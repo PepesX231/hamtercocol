@@ -4,13 +4,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Work } from "@/lib/map";
 
 /*
- * Thailand Game Show stage (owner, 28 พ.ย., from two Pinterest refs: a drinks site whose page colour sweeps across to the
- * next flavour, and a smoothie carousel whose glass and fruit pop out over the card). Each game has its own colours
- * (lib/map.ts `tone`). The card in the middle is the game's colour, its clip pops out over the card's top edge, and the
- * cards before and after stay in view at the sides (owner: the others must not disappear). On change the section's pale
- * wash sweeps in from the side in the new game's colour and the new clip turns in. Clips play once and the next comes;
- * arrows, pause and swipe; no dots (owner: don't spoil). Only the middle card plays video, the sides show posters.
- * The middle clip is never left under a CSS scale (a scaled video leaves a 1px line on its edge).
+ * Thailand Game Show (owner, 28 พ.ย., final ask): one box, one clip, big, the full width of the screen. The name, maker
+ * and award sit on a square white label on the clip. On change a band in the game's colour (lib/map.ts `tone`) sweeps
+ * across and the next clip is revealed behind it (from the owner's drinks-site ref). Each clip plays once, then the next.
+ * Arrows, pause, swipe; no dots (owner: don't spoil). Reduced-motion users get a plain swap and no autoplay.
  */
 const HOLD_MIN = 4500;
 const HOLD_MAX = 10000;
@@ -18,33 +15,30 @@ const HOLD_MAX = 10000;
 export function ClipStage({ works }: { works: Work[] }) {
   const n = works.length;
   const [at, setAt] = useState(0);
-  const [from, setFrom] = useState(0); // the game whose colour the sweep starts from
+  const [prev, setPrev] = useState<number | null>(null);
   const [dir, setDir] = useState(1);
   const [paused, setPaused] = useState(false);
   const [seen, setSeen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const atRef = useRef(0);
-  const still = useRef(false);
 
   const go = useCallback((i: number, d?: number) => {
     const k = ((i % n) + n) % n;
     if (k === atRef.current) return;
-    setFrom(atRef.current);
+    setPrev(atRef.current);
     setDir(d ?? (k > atRef.current ? 1 : -1));
     atRef.current = k;
     setAt(k);
   }, [n]);
 
   useEffect(() => {
-    still.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still.current) setPaused(true);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true);
     const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.3 });
     if (box.current) io.observe(box.current);
     return () => io.disconnect();
   }, []);
 
-  // the middle clip plays from the start; the next game comes after it (between HOLD_MIN and HOLD_MAX)
   useEffect(() => {
     const v = video.current;
     if (v) { if (seen && !paused) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); }
@@ -65,71 +59,46 @@ export function ClipStage({ works }: { works: Work[] }) {
   }, [works, go]);
 
   const w = works[at];
-  const tone = (x: Work) => x.tone ?? { bg: "#f4ebdf", card: "#1d1712" };
+  const p = prev === null ? null : works[prev];
   return (
-    <div ref={box} className="tgx" style={{ "--card": tone(w).card } as React.CSSProperties}>
-      {/* the page wash: the last game's colour underneath, the new one sweeping in over it */}
-      <div className="tgx-wash" aria-hidden="true" style={{ background: tone(works[from]).bg }}>
-        <span key={at} data-dir={dir} style={{ background: tone(w).bg }} />
+    <div
+      ref={box}
+      className="tgf"
+      onPointerDown={(e) => { (e.currentTarget as HTMLElement).dataset.x = String(e.clientX); }}
+      onPointerUp={(e) => {
+        const x = Number((e.currentTarget as HTMLElement).dataset.x);
+        if (!Number.isFinite(x) || n < 2) return;
+        const dx = e.clientX - x;
+        if (Math.abs(dx) > 48) go(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      }}
+    >
+      {p && <img className="tgf-under" src={p.poster} alt="" aria-hidden="true" />}
+      <div key={at} className="tgf-cur" data-dir={dir} data-first={prev === null || undefined}>
+        <video
+          ref={video}
+          src={w.clip}
+          poster={w.poster}
+          muted
+          playsInline
+          preload="auto"
+          onEnded={() => { if (!paused) go(at + 1, 1); }}
+          aria-label={`คลิป ${w.name} โดย ${w.by}`}
+        />
+        <span className="tgf-band" style={{ background: w.tone?.card ?? "#c8561b" }} aria-hidden="true" />
       </div>
 
-      <div
-        className="tgx-stage"
-        onPointerDown={(e) => { (e.currentTarget as HTMLElement).dataset.x = String(e.clientX); }}
-        onPointerUp={(e) => {
-          const x = Number((e.currentTarget as HTMLElement).dataset.x);
-          if (!Number.isFinite(x) || n < 2) return;
-          const dx = e.clientX - x;
-          if (Math.abs(dx) > 48) go(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
-        }}
-      >
-        {works.map((item, k) => {
-          let off = (((k - at) % n) + n) % n;
-          if (off > n / 2) off -= n;
-          const mid = off === 0;
-          return (
-            <div
-              key={item.id}
-              className="tgx-card"
-              data-mid={mid || undefined}
-              data-far={Math.abs(off) > 1 || undefined}
-              style={{ "--off": off, "--c": tone(item).card } as React.CSSProperties}
-              onClick={() => { if (!mid) go(k, off > 0 ? 1 : -1); }}
-            >
-              <div className="tgx-face" />
-              <div className="tgx-shot" key={mid ? `${item.id}-${at}` : item.id} data-dir={dir}>
-                {mid ? (
-                  <video
-                    ref={video}
-                    src={item.clip}
-                    poster={item.poster}
-                    muted
-                    playsInline
-                    preload="metadata"
-                    onEnded={() => { if (!paused) go(at + 1, 1); }}
-                    aria-label={`คลิป ${item.name} โดย ${item.by}`}
-                  />
-                ) : (
-                  <img src={item.poster} alt="" loading="lazy" />
-                )}
-              </div>
-              <div className="tgx-text" key={`t-${item.id}-${mid ? at : "side"}`}>
-                <p className="tgx-name">{item.name}</p>
-                <p className="tgx-by">{item.by}</p>
-                {item.award && <p className="tgx-award">{item.award}</p>}
-              </div>
-            </div>
-          );
-        })}
+      <div key={`l-${at}`} className="tgf-label" aria-live="polite">
+        {w.award && <p className="tgf-award" style={{ color: w.tone?.card ?? "#c8561b" }}>{w.award}</p>}
+        <p className="tgf-name">{w.name}</p>
+        <p className="tgf-by">{w.by}</p>
       </div>
-      <p className="sr-only" aria-live="polite">{w.name} โดย {w.by}{w.award ? ` ${w.award}` : ""}</p>
 
       {n > 1 && (
-        <div className="afo-ctl tgx-ctl">
+        <div className="tgf-ctl">
           <button type="button" className="afo-play" onClick={() => go(at - 1, -1)} aria-label="เกมก่อนหน้า">
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
           </button>
-          <button type="button" className="afo-play" onClick={() => setPaused((p) => !p)} aria-label={paused ? "เล่นต่อ" : "หยุด"}>
+          <button type="button" className="afo-play" onClick={() => setPaused((q) => !q)} aria-label={paused ? "เล่นต่อ" : "หยุด"}>
             {paused
               ? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
               : <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor" /></svg>}

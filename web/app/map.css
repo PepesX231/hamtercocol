@@ -26,47 +26,33 @@
 .mp-h { margin: 0 0 clamp(28px, 4vw, 48px); text-align: center; font-family: var(--font-display); font-weight: 700;
   font-size: clamp(36px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -0.02em; }
 
-/* Thailand Game Show stage (components/map/ClipStage.tsx): each game in its own colours; the middle card's clip pops
-   out over its top edge; the side cards stay in view; the section's pale wash sweeps to the new game's colour */
-#tgs { position: relative; isolation: isolate; }
-.tgx-wash { position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%); } /* melts into the cream above and below */
-.tgx-wash span { position: absolute; inset: 0; animation: tgx-sweep 1000ms cubic-bezier(0.7, 0, 0.2, 1) both; }
-.tgx-wash span[data-dir="-1"] { animation-name: tgx-sweep-back; }
-@keyframes tgx-sweep { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
-@keyframes tgx-sweep-back { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-
-.tgx { --cw: min(620px, 46vw, calc((100svh - 300px) / 0.95)); --ch: calc(var(--cw) * 0.74); --pop: calc(var(--ch) * 0.22); --step: calc(var(--cw) * 0.86); }
-@media (max-width: 720px) { .tgx { --cw: 76vw; --step: calc(var(--cw) * 0.9); } }
-.tgx-stage { position: relative; height: calc(var(--ch) + var(--pop) + 20px); touch-action: pan-y; overflow-x: clip; overflow-y: visible; }
-.tgx-card { position: absolute; left: 50%; top: var(--pop); width: var(--cw); height: var(--ch); cursor: pointer;
-  translate: calc(-50% + var(--off) * var(--step)) 0; scale: 0.74; opacity: 0.9;
-  transition: translate 900ms cubic-bezier(0.7, 0, 0.2, 1), scale 900ms cubic-bezier(0.7, 0, 0.2, 1), opacity 600ms ease; }
-.tgx-card[data-mid] { z-index: 2; scale: none; opacity: 1; cursor: default; }
-.tgx-card[data-far] { opacity: 0; pointer-events: none; }
-.tgx-card:not([data-mid]):hover { opacity: 1; }
-.tgx-face { position: absolute; inset: 0; background: var(--c); transition: background 900ms ease;
-  box-shadow: 0 50px 70px -46px color-mix(in srgb, var(--c) 70%, #000); }
-/* the clip pops out over the card's top edge */
-.tgx-shot { position: absolute; left: 6%; width: 88%; top: calc(var(--pop) * -1); aspect-ratio: 16 / 9; background: #120d0a;
-  box-shadow: 0 30px 44px -24px rgba(20, 10, 5, 0.55); }
-.tgx-shot video, .tgx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tgx-card[data-mid] .tgx-shot { animation: tgx-turn 900ms cubic-bezier(0.2, 0.85, 0.2, 1) both; }
-.tgx-card[data-mid] .tgx-shot[data-dir="-1"] { animation-name: tgx-turn-back; }
-@keyframes tgx-turn { from { transform: translateX(22%) rotate(5deg); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes tgx-turn-back { from { transform: translateX(-22%) rotate(-5deg); opacity: 0; } to { transform: none; opacity: 1; } }
-.tgx-text { position: absolute; left: 6%; right: 6%; bottom: 8%; color: #fff; }
-.tgx-card[data-mid] .tgx-text { animation: tgx-up 700ms 300ms cubic-bezier(0.2, 0.85, 0.2, 1) both; }
-@keyframes tgx-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.tgx-name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: calc(var(--cw) * 0.068); line-height: 1; letter-spacing: -0.025em; }
-.tgx-by { margin: 8px 0 0; font-size: calc(var(--cw) * 0.026); color: rgba(255, 255, 255, 0.82); }
-.tgx-award { position: absolute; right: 0; bottom: 0; margin: 0; padding: 6px 11px; background: #fff; color: var(--c);
-  font-family: var(--font-display); font-weight: 700; font-size: calc(var(--cw) * 0.022); }
-@media (max-width: 720px) { .tgx-name { font-size: 24px; } .tgx-by { font-size: 13px; } .tgx-award { position: static; display: inline-block; margin-top: 8px; font-size: 12px; } }
-.tgx-ctl { margin-top: 8px; }
-.tgx button:focus-visible { outline: 2px solid #e07a1f; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .tgx-card, .tgx-face { transition: none; } .tgx-wash span, .tgx-shot, .tgx-text { animation: none !important; } }
+/* Thailand Game Show (components/map/ClipStage.tsx): one clip, the full width of the screen, sharp edges.
+   On change a band in the game's colour sweeps across, then the next clip is revealed behind it. */
+.tgf { position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: min(56.25vw, calc(100svh - 200px)); min-height: 220px;
+  overflow: hidden; background: var(--st-dark); touch-action: pan-y; }
+.tgf-under, .tgf-cur, .tgf-cur video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tgf-cur { animation: tgf-in 1100ms cubic-bezier(0.7, 0, 0.2, 1) both; }
+.tgf-cur[data-dir="-1"] { animation-name: tgf-in-back; }
+.tgf-cur[data-first] { animation: none; }
+@keyframes tgf-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tgf-in-back { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* the colour band: covers the new clip as it sweeps in, then slides off the far side */
+.tgf-band { position: absolute; inset: 0; animation: tgf-band 1100ms 350ms cubic-bezier(0.7, 0, 0.2, 1) both; }
+.tgf-cur[data-dir="-1"] .tgf-band { animation-name: tgf-band-back; }
+.tgf-cur[data-first] .tgf-band { display: none; }
+@keyframes tgf-band { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 100% 0 0); } }
+@keyframes tgf-band-back { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
+.tgf-label { position: absolute; left: clamp(16px, 4vw, 64px); bottom: clamp(16px, 4vw, 56px); max-width: min(70%, 560px);
+  padding: clamp(12px, 1.6vw, 22px) clamp(16px, 2.2vw, 30px); background: #fff; box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.6);
+  animation: tgf-label 700ms 900ms cubic-bezier(0.2, 0.85, 0.2, 1) both; }
+@keyframes tgf-label { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+.tgf-award { margin: 0 0 6px; font-family: var(--font-display); font-weight: 700; font-size: clamp(12px, 1vw, 15px); }
+.tgf-name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 3.6vw, 56px); line-height: 1; letter-spacing: -0.025em; color: var(--st-ink); }
+.tgf-by { margin: 6px 0 0; font-size: clamp(13px, 1.1vw, 17px); color: var(--st-sub); }
+.tgf-ctl { position: absolute; right: clamp(16px, 4vw, 64px); bottom: clamp(16px, 4vw, 56px); display: flex; gap: 8px; }
+.tgf button:focus-visible { outline: 2px solid #ffd84d; outline-offset: 3px; }
+@media (max-width: 720px) { .tgf { height: 60vw; } .tgf-label { padding: 8px 12px; } .tgf-ctl { top: 12px; bottom: auto; } }
+@media (prefers-reduced-motion: reduce) { .tgf-cur, .tgf-band, .tgf-label { animation: none !important; } .tgf-band { display: none; } }
 
 /* caption (All for One): name and maker; slides up when the work changes */
 .afo-cap { margin: 30px auto 0; padding: 0 16px; min-height: 72px; display: flex; justify-content: center; }
