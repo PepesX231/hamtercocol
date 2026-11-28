@@ -1,4 +1,4 @@
-# Hamster Hub website: handoff (27 พ.ย. 2569)
+# Hamster Hub website: handoff (28 พ.ย. 2569)
 
 For the next person or Claude taking over. Read all of it before changing anything. The owner is strict about look and copy, and many ideas have already been tried and rejected (section 8).
 
@@ -186,6 +186,17 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - Do not invent facts. If unsure, ask him and say clearly what is a sample.
 
 ## 8. Tried and rejected (do not bring back)
+
+**Top of home, 28 พ.ย. (many rounds in one evening):**
+- Thailand Game Show: 3D cover flow, filmstrip of thumbnails, white gallery cards, squares melting into the page, a full-width band fading into cream, a coloured glow, coloured cards with the clip popping out. The owner kept only: one full-width clip, sharp edges, name on the clip, "ถัดไป" card.
+- All for One: an opening-book animation (cover and pages swinging open). He prefers the spine turning to face out.
+- Numbers like 01/04 under clips; rows of dots ("don't spoil").
+- "TCAS 2026" as the map title (went back to "2026 everyHam'sProjects").
+
+**How to work with the owner (lessons):**
+- When he sends a Pinterest/Dribbble link, the pin is usually a GIF or a video. Open the real file and look at every frame before building; a still image of the first frame misled two rounds.
+- Fading dark game clips into the cream page always looks muddy to him. Keep clips sharp.
+- He judges by screenshots at full size: check the result yourself at 1440 and 390 before saying it is done, and send him a screenshot.
 
 **Earlier versions:**
 - dark cinematic hero with background video
