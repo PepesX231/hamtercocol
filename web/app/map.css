@@ -27,31 +27,22 @@
   font-size: clamp(36px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -0.02em; }
 
 /* Thailand Game Show (components/map/ClipStage.tsx), after the owner's gallery GIF: big landscape cards in a row; the one
-   in the middle opens: it spreads to the full width and fades into the page at top and bottom, so the clip becomes the
-   background itself ("เนื้อเดียวกัน", owner 28 พ.ย.); the neighbours fade away; then it closes back into a card */
-@property --fx { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
-@property --fy { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
-.gx { --w: min(860px, 62vw, calc((100svh - 380px) * 16 / 9 / 1.26)); --h: calc(var(--w) * 9 / 16); --gap: clamp(20px, 3vw, 48px); --up: 22%; }
-@media (max-width: 720px) { .gx { --w: 82vw; --up: 14%; } }
+   in the middle opens into a bigger, sharp card with a soft shadow (no fading into the page: owner chose this 28 พ.ย.,
+   game clips are dark and fading them into cream looked muddy); the neighbours fade away; then it closes and the row moves */
+.gx { --w: min(860px, 62vw, calc((100svh - 380px) * 16 / 9 / 1.26)); --h: calc(var(--w) * 9 / 16); --gap: clamp(20px, 3vw, 48px); --grow: 10%; }
+@media (max-width: 720px) { .gx { --w: 82vw; --grow: 5%; } }
 .gx-stage { position: relative; height: calc(var(--h) * 1.26); touch-action: pan-y; overflow-x: clip; overflow-y: visible; }
 .gx-card { position: absolute; top: 50%; left: 50%; width: var(--w); height: var(--h); cursor: pointer;
   translate: calc(-50% + var(--off) * (var(--w) + var(--gap))) -50%;
   transition: translate 900ms cubic-bezier(0.65, 0, 0.25, 1), opacity 700ms ease; }
 .gx-card[data-mid] { z-index: 2; cursor: default; }
 .gx-card[data-far] { opacity: 0; pointer-events: none; }
-.gx-pic { position: absolute; inset: 0; overflow: hidden; background: var(--st-dark); --fx: 0%; --fy: 0%;
-  box-shadow: 0 40px 60px -38px rgba(60, 35, 15, 0.55);
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fx), #000 calc(100% - var(--fx)), transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 var(--fy), #000 calc(100% - var(--fy)), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 var(--fx), #000 calc(100% - var(--fx)), transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 var(--fy), #000 calc(100% - var(--fy)), transparent 100%);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-  transition: top 1100ms cubic-bezier(0.65, 0, 0.25, 1), bottom 1100ms cubic-bezier(0.65, 0, 0.25, 1), left 1100ms cubic-bezier(0.65, 0, 0.25, 1),
-    right 1100ms cubic-bezier(0.65, 0, 0.25, 1), --fx 1100ms ease, --fy 1100ms ease, box-shadow 800ms ease; }
+/* the picture grows at real size (inset), never with a CSS scale: a scaled video leaves a 1px line on its edge */
+.gx-pic { position: absolute; inset: 0; overflow: hidden; background: var(--st-dark);
+  box-shadow: 0 34px 56px -36px rgba(60, 35, 15, 0.55);
+  transition: inset 1000ms cubic-bezier(0.65, 0, 0.25, 1), box-shadow 1000ms ease; }
 .gx-pic video { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* open: full width (the card is centred, so reach (100vw - card) / 2 each way), taller, long fades top and bottom */
-.gx[data-open] .gx-card[data-mid] .gx-pic { left: calc((var(--w) - 100vw) / 2); right: calc((var(--w) - 100vw) / 2);
-  top: calc(var(--up) * -1); bottom: calc(var(--up) * -1); --fx: 6%; --fy: 30%; box-shadow: 0 40px 60px -38px rgba(60, 35, 15, 0); }
+.gx[data-open] .gx-card[data-mid] .gx-pic { inset: calc(var(--grow) * -1); box-shadow: 0 60px 90px -44px rgba(60, 35, 15, 0.7); }
 .gx[data-open] .gx-card:not([data-mid]) { opacity: 0; translate: calc(-50% + var(--off) * (var(--w) + var(--gap)) * 1.25) -50%; }
 .gx-card:not([data-mid]):hover { opacity: 0.85; }
 .gx-info { min-height: 96px; margin-top: 10px; text-align: center; padding: 0 16px; }
