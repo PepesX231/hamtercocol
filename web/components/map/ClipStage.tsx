@@ -8,8 +8,9 @@ import type { Work } from "@/lib/map";
  *  1. the big box: the playing game's clip the full width of the screen, sharp edges, its name straight on the clip;
  *     on change a band in the game's colour (lib/map.ts `tone`) sweeps across and reveals the next clip
  *  2. the Agrumea ref under it: the other games stand on a wheel that rises over the bottom of the box (next one in the
- *     middle, with a bar that fills until it plays), over an octagon in the game's colour with
- *     "THAILAND GAME SHOW 2026 • HAMSTER HUB" curving over it. On change the wheel turns one step.
+ *     middle, with a bar that fills until it plays; the one after on the right, the one just played on the left). The
+ *     box carries on below as a band in the game's colour with "THAILAND GAME SHOW 2026" across it (an octagon with
+ *     curved words was tried first and looked odd on wide screens: owner 28 พ.ย.). On change the wheel turns one step.
  * Play/pause: a white circle with thin words turning round it (owner: simple, grand), top right of the box.
  * On a mouse a small chip follows the pointer ("เกมถัดไป" / "ดูเกมนี้"); a click goes there. Swipe on touch.
  * Each clip plays once (between HOLD_MIN and HOLD_MAX), then the next. Reduced motion: no autoplay, no turning.
@@ -17,7 +18,6 @@ import type { Work } from "@/lib/map";
 const HOLD_MIN = 4500;
 const HOLD_MAX = 10000;
 const STEP = 17; // degrees between games on the wheel
-const WORDS = "THAILAND GAME SHOW 2026 • HAMSTER HUB • ";
 
 const wrap = (d: number, n: number) => (d > n / 2 ? d - n : d < -n / 2 ? d + n : d);
 
@@ -141,7 +141,7 @@ export function ClipStage({ works }: { works: Work[] }) {
           <button type="button" className="tgw-pp" onClick={() => setPaused((q) => !q)} aria-label={paused ? "เล่นต่อ" : "หยุด"}>
             <svg className="tgw-pp-ring" viewBox="0 0 120 120" aria-hidden="true">
               <defs><path id="tgw-pp-c" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0" /></defs>
-              <text><textPath href="#tgw-pp-c" textLength="298">{paused ? "PLAY • PLAY • PLAY • " : "PAUSE • PAUSE • PAUSE • "}</textPath></text>
+              <text><textPath href="#tgw-pp-c" textLength="298">{paused ? "PLAY  PLAY  PLAY  " : "PAUSE  PAUSE  PAUSE  "}</textPath></text>
             </svg>
             <span className="tgw-pp-dot">
               {paused
@@ -155,12 +155,7 @@ export function ClipStage({ works }: { works: Work[] }) {
       {/* 2. the Agrumea part: the other games on a wheel over a shape in the game's colour */}
       {n > 1 && (
         <div className="tgw">
-          <div className="tgw-shape" aria-hidden="true">
-            <svg className="tgw-words" viewBox="-170 -170 340 340">
-              <defs><path id="tgw-arc" d="M0,0 m-132,0 a132,132 0 1,1 264,0 a132,132 0 1,1 -264,0" /></defs>
-              <text><textPath href="#tgw-arc" textLength="826" lengthAdjust="spacing">{WORDS.repeat(6)}</textPath></text>
-            </svg>
-          </div>
+          <p className="tgw-words" aria-hidden="true">THAILAND GAME SHOW 2026</p>
           <div className="tgw-wheel">
             {works.map((x, i) => {
               const slot = slotOf(i);
@@ -169,7 +164,7 @@ export function ClipStage({ works }: { works: Work[] }) {
               // a card that wraps from the left end to the right end fades in there instead of swinging across
               if (was !== undefined && was !== 9 && slot !== 9 && Math.abs(was - slot) > 1) jumpTurn.current[x.id] = turn;
               const jump = jumpTurn.current[x.id] === turn;
-              const shown = !playing && slot <= 2;
+              const shown = !playing && slot <= 1;
               return (
                 <button key={x.id} type="button" className="tgw-card" data-slot={slot} data-playing={playing || undefined} data-jump={jump || undefined}
                   style={{ "--rel": `${playing ? 0 : slot * STEP}deg` } as React.CSSProperties}
