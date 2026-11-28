@@ -43,7 +43,10 @@ export function HomeMap() {
         </div>
       </section>
       <section id="tgs" className="mp-sec" aria-labelledby="tgs-h">
-        <h2 id="tgs-h" className="mp-h">{SECTIONS.tgs}</h2>
+        <h2 id="tgs-h" className="mp-h" aria-label={SECTIONS.tgs}>
+          {/* the O of "Show" is the show's colourful d20 (owner, 28 พ.ย.) */}
+          <span aria-hidden="true">Thailand Game Sh<D20 />w</span>
+        </h2>
         <ClipStage works={GAME_SHOW} />
       </section>
 
@@ -53,5 +56,21 @@ export function HomeMap() {
       </section>
 
     </div>
+  );
+}
+
+/** The Thailand Game Show mark that stands in for the O of "Show": a d20 in the show's colours, white seams. */
+function D20() {
+  const P = { A: "50,3", B: "91,27", C: "91,73", D: "50,97", E: "9,73", F: "9,27", G: "27,41", H: "73,41", I: "50,81" } as const;
+  const faces: [string, string][] = [
+    ["A F G", "#cfe03a"], ["A G H", "#e3e64c"], ["A B H", "#86812f"], ["B C H", "#8e1b1f"], ["F E G", "#8fd6f1"],
+    ["G H I", "#f4e61d"], ["H C I", "#e4188d"], ["G E I", "#2aa7e0"], ["E D I", "#3c63d6"], ["C D I", "#8d3fb0"],
+  ];
+  return (
+    <svg className="mp-d20" viewBox="0 0 100 100">
+      <g transform="rotate(-9 50 50)">
+        {faces.map(([f, c]) => <polygon key={f} points={f.split(" ").map((k) => P[k as keyof typeof P]).join(" ")} fill={c} />)}
+      </g>
+    </svg>
   );
 }

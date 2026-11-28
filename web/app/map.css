@@ -166,12 +166,12 @@
 .tgf button:focus-visible { outline: 2px solid #ffd84d; outline-offset: 3px; }
 
 /* combined with the Agrumea part (owner, 28 พ.ย. "เอามารวมกัน"): the name sits top left, the wheel covers the bottom */
-.tgx { position: relative; width: 100vw; margin-left: calc(50% - 50vw); --w: clamp(220px, 21vw, 340px); --r: calc(var(--w) * 4); --cy: calc(var(--w) * 0.5);
+.tgx { position: relative; width: 100vw; margin-left: calc(50% - 50vw); --w: clamp(240px, 25vw, 420px); --r: calc(var(--w) * 4); --cy: calc(var(--w) * 0.5);
   touch-action: pan-y; user-select: none; overflow: hidden; }
 .tgx .tgf { width: 100%; margin-left: 0; }
 .tgf-label { top: clamp(16px, 3.5vw, 52px); bottom: auto; max-width: min(60%, 760px); }
 
-.tgw { position: relative; z-index: 2; height: calc(var(--w) * 1.22); margin-top: calc(var(--w) * -0.6); perspective: 1000px; }
+.tgw { position: relative; z-index: 2; height: calc(var(--w) * 1.45); margin-top: calc(var(--w) * -0.6); perspective: 1000px; }
 .tgw-wheel { position: absolute; inset: 0; }
 .tgw-card { position: absolute; left: 50%; top: var(--cy); width: var(--w); padding: 0; border: 0; cursor: pointer; text-align: left; background: none;
   transform: translate(-50%, -50%) rotate(var(--rel)); transform-origin: 50% calc(50% + var(--r)); transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1); }
@@ -179,7 +179,7 @@
 .tgw-card { transform-style: preserve-3d; }
 /* depth: a thin edge under each card, a long soft shadow, and the side cards turned in towards the middle */
 .tgw-in { position: relative; display: block; background: #fff; transform-style: preserve-3d;
-  box-shadow: 0 1px 0 #ece4d9, 0 2px 0 #e2d8ca, 0 3px 0 #d6cab9, 0 4px 0 #c9bba8, 0 30px 44px -18px rgba(30, 15, 5, 0.55), 0 60px 80px -40px rgba(30, 15, 5, 0.35);
+  box-shadow: 0 1px 0 #ece4d9, 0 2px 0 #e2d8ca, 0 3px 0 #d6cab9, 0 4px 0 #c9bba8, 0 26px 36px -18px rgba(30, 15, 5, 0.5), 0 44px 56px -34px rgba(30, 15, 5, 0.3);
   transform: scale(0.84); transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1), opacity 700ms; }
 .tgw-card[data-slot="0"] { z-index: 1; }
 .tgw-card[data-side="l"] .tgw-in { transform: scale(0.84) rotateY(34deg); }
@@ -194,7 +194,6 @@
 .tgw-card[data-slot="9"]:not([data-playing]) .tgw-in, .tgw-card[data-slot="2"] .tgw-in { opacity: 0; }
 .tgw-card[data-slot="2"] { pointer-events: none; }
 .tgw-card[data-jump] { transition: none; }
-.tgw-card[data-jump] .tgw-in { animation: tgw-pop 800ms 300ms cubic-bezier(0.2, 0.85, 0.2, 1) both; }
 @keyframes tgw-pop { from { opacity: 0; transform: translateY(30px) scale(0.84); } to { opacity: 1; transform: scale(0.84); } }
 .tgw-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--st-dark); }
 .tgw-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -241,3 +240,7 @@
   .tgf-cur, .tgf-band, .tgf-label, .tgw-card, .tgw-in, .tgw-bar::before { animation: none !important; transition: none !important; }
   .tgf-band { display: none; } .tgw-pp-ring { animation: none; }
 }
+
+/* the d20 that is the O in "Thailand Game Show" (HomeMap.tsx) */
+.mp-d20 { display: inline-block; width: 0.86em; height: 0.86em; margin: 0 0.02em; vertical-align: -0.1em; }
+.mp-d20 polygon { stroke: var(--st-bg, #fffaf3); stroke-width: 1.6; stroke-linejoin: round; }
