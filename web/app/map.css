@@ -181,7 +181,7 @@
 }
 
 /* 28 พ.ย. Agrumea ref, inside the one box (ClipStage.tsx): ring, floating next games on an arc, pointer chip */
-.tgf-label { max-width: min(48%, 640px); }
+.tgf-label { max-width: min(46%, 640px); }
 .tgf-ring { position: absolute; z-index: 3; right: clamp(16px, 3vw, 48px); top: clamp(16px, 3vw, 48px); width: clamp(118px, 11vw, 176px); aspect-ratio: 1;
   display: grid; place-items: center; }
 .tgf-ring::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--tone); transition: background-color 900ms 400ms;
@@ -198,21 +198,25 @@
 .tgf-back:hover { background: #fff; color: var(--st-ink); }
 .tgf-back svg { width: 16px; height: 16px; }
 
-.tgf-arc { position: absolute; z-index: 2; right: 0; bottom: 0; width: 50%; height: 62%; pointer-events: none; }
-.tgf-jar { --w: clamp(170px, 15vw, 250px); position: absolute; left: 4%; bottom: 16%; width: var(--w); padding: 0; border: 0; cursor: pointer; text-align: left;
-  background: #fff; box-shadow: 0 26px 44px -20px rgba(0, 0, 0, 0.65); pointer-events: auto; transform-origin: 50% 100%;
-  transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1), opacity 700ms; will-change: transform; }
+/* three cards of the same size on a shallow arc (middle a little higher), small tilts, all fully inside the box so
+   nothing is cut by its edge; cards arriving or leaving fade instead of sliding past the edge */
+.tgf-arc { --w: clamp(150px, 12.5vw, 210px); --g: 14px; position: absolute; z-index: 2; right: clamp(16px, 4vw, 64px); bottom: clamp(22px, 3.6vw, 56px);
+  width: calc(var(--w) * 3 + var(--g) * 2); height: calc(var(--w) * 0.5625 + 70px); pointer-events: none; }
+.tgf-jar { position: absolute; left: 0; bottom: 0; width: var(--w); padding: 0; border: 0; cursor: pointer; text-align: left;
+  background: #fff; box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.55); pointer-events: auto; transform-origin: 50% 50%;
+  transition: transform 1000ms cubic-bezier(0.7, 0, 0.2, 1), opacity 600ms; will-change: transform; }
 .tgf-jar img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.tgf-jar-t { display: block; padding: 8px 10px 10px; font-family: var(--font-display); font-weight: 700; font-size: clamp(13px, 1.05vw, 16px); line-height: 1.15; color: var(--st-ink); }
-.tgf-jar-t small { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 600; color: var(--st-sub); }
-.tgf-jar[data-slot="-1"] { transform: translate(-150%, -40%) rotate(-16deg) scale(1.25); opacity: 0; pointer-events: none; }
-.tgf-jar[data-slot="0"] { transform: translate(0, 0) rotate(-7deg); }
-.tgf-jar[data-slot="1"] { transform: translate(92%, 22%) rotate(4deg) scale(0.88); }
-.tgf-jar[data-slot="2"] { transform: translate(172%, 58%) rotate(15deg) scale(0.78); }
-.tgf-jar[data-slot="3"] { transform: translate(250%, 110%) rotate(24deg) scale(0.7); opacity: 0; pointer-events: none; }
-.tgf-jar[data-slot="0"]:hover { transform: translate(0, -8px) rotate(-4deg); }
-.tgf-jar[data-slot="1"]:hover { transform: translate(92%, calc(22% - 8px)) rotate(1deg) scale(0.88); }
-.tgf-jar[data-slot="2"]:hover { transform: translate(172%, calc(58% - 8px)) rotate(11deg) scale(0.78); }
+.tgf-jar-t { display: block; padding: 7px 10px 9px; font-family: var(--font-display); font-weight: 700; font-size: clamp(13px, 1vw, 15px); line-height: 1.15; color: var(--st-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tgf-jar-t small { display: block; margin-bottom: 1px; font-size: 11px; font-weight: 600; color: var(--st-sub); }
+.tgf-jar[data-slot="-1"] { transform: translate(calc(-1 * (var(--w) + var(--g))), -24px) rotate(-6deg); opacity: 0; pointer-events: none; }
+.tgf-jar[data-slot="0"] { transform: translate(0, 0) rotate(-3deg); }
+.tgf-jar[data-slot="1"] { transform: translate(calc(var(--w) + var(--g)), -16px) rotate(0deg); }
+.tgf-jar[data-slot="2"] { transform: translate(calc((var(--w) + var(--g)) * 2), 0) rotate(3deg); }
+.tgf-jar[data-slot="3"] { transform: translate(calc((var(--w) + var(--g)) * 2), 10px) rotate(5deg) scale(0.92); opacity: 0; pointer-events: none; }
+.tgf-jar[data-slot="0"]:hover { transform: translate(0, -6px) rotate(-3deg); }
+.tgf-jar[data-slot="1"]:hover { transform: translate(calc(var(--w) + var(--g)), -22px); }
+.tgf-jar[data-slot="2"]:hover { transform: translate(calc((var(--w) + var(--g)) * 2), -6px) rotate(3deg); }
 .tgf-jar .tgf-next-bar { top: auto; }
 
 .tgf-chip { position: absolute; z-index: 4; left: 0; top: 0; margin: 14px 0 0 14px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px;
@@ -227,10 +231,10 @@
   .tgf-ring { width: 74px; top: 10px; right: 10px; }
   .tgf-ring text { font-size: 21px; }
   .tgf-back { top: 10px; left: 10px; width: 36px; height: 36px; }
-  .tgf-arc { width: 44%; height: 50%; }
-  .tgf-jar { --w: 31vw; left: auto; right: 10px; bottom: 10px; transform-origin: 100% 100%; }
-  .tgf-jar[data-slot="0"] { transform: rotate(-4deg); }
-  .tgf-jar[data-slot="1"], .tgf-jar[data-slot="2"] { transform: translate(60%, 40%) rotate(12deg) scale(0.8); opacity: 0; pointer-events: none; }
+  .tgf-arc { --w: 30vw; right: 12px; bottom: 14px; width: var(--w); }
+  .tgf-jar[data-slot="0"] { transform: rotate(-2deg); }
+  .tgf-jar[data-slot="1"], .tgf-jar[data-slot="2"], .tgf-jar[data-slot="3"] { transform: translate(0, 0) rotate(2deg) scale(0.94); opacity: 0; pointer-events: none; }
+  .tgf-jar[data-slot="-1"] { transform: translate(0, -12px); opacity: 0; }
   .tgf-jar-t { padding: 3px 6px 5px; font-size: 11px; } .tgf-jar-t small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .tgf-jar, .tgf-ring > svg, .tgf-chip { transition: none !important; } }
