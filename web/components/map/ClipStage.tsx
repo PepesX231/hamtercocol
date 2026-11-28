@@ -5,8 +5,8 @@ import type { Work } from "@/lib/map";
 
 /*
  * Thailand Game Show, after the owner's Pinterest gallery GIF (28 พ.ย.): big landscape cards in a row with normal edges.
- * The row slides one card along; then the card in the middle "opens": its frame dissolves, the clip grows and melts
- * into the page colour, the neighbours fade away and the details (award, name, maker) come in. After a while it closes
+ * The row slides one card along; then the card in the middle "opens": it grows, its edges soften and a blurred glow in
+ * the clip's own colours spreads into the page (owner: a plain fade to cream looked muddy), the neighbours fade away and the details (award, name, maker) come in. After a while it closes
  * back into a card and the row slides on. Clips all play while the section is on screen; the open one restarts.
  * Growth is real size (no CSS scale: a scaled video leaves a 1px line on its edge). Arrows and pause, no dots
  * (owner: don't spoil). RE//SLASH first, as พี่ฮิว asked. Reduced-motion users get the row without the movement.
@@ -105,6 +105,8 @@ export function ClipStage({ works }: { works: Work[] }) {
               style={{ "--off": off } as React.CSSProperties}
               onClick={() => { if (off !== 0) go(k); }}
             >
+              {/* when open, a blurred copy of the poster glows around the clip in its own colours */}
+              <img className="gx-glow" src={item.poster} alt="" aria-hidden="true" loading="lazy" />
               <div className="gx-pic">
                 <video
                   ref={(el) => { vids.current[k] = el; }}
