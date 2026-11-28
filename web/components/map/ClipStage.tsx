@@ -88,7 +88,7 @@ export function ClipStage({ works }: { works: Work[] }) {
       </div>
 
       <div key={`l-${at}`} className="tgf-label" aria-live="polite">
-        {w.award && <p className="tgf-award" style={{ color: w.tone?.card ?? "#c8561b" }}>{w.award}</p>}
+        {w.award && <p className="tgf-award">{w.award}</p>}
         <p className="tgf-name">{w.name}</p>
         <p className="tgf-by">{w.by}</p>
       </div>

@@ -42,16 +42,19 @@
 .tgf-cur[data-first] .tgf-band { display: none; }
 @keyframes tgf-band { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 100% 0 0); } }
 @keyframes tgf-band-back { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
-.tgf-label { position: absolute; left: clamp(16px, 4vw, 64px); bottom: clamp(16px, 4vw, 56px); max-width: min(70%, 560px);
-  padding: clamp(12px, 1.6vw, 22px) clamp(16px, 2.2vw, 30px); background: #fff; box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.6);
+/* one box (owner, 28 พ.ย.): the name sits straight on the clip in white, no label box; a soft shadow keeps it readable */
+.tgf-label { position: absolute; left: clamp(16px, 4vw, 64px); bottom: clamp(16px, 4vw, 56px); max-width: min(70%, 720px); color: #fff;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.8), 0 4px 28px rgba(0, 0, 0, 0.85), 0 0 60px rgba(0, 0, 0, 0.6);
   animation: tgf-label 700ms 900ms cubic-bezier(0.2, 0.85, 0.2, 1) both; }
 @keyframes tgf-label { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
-.tgf-award { margin: 0 0 6px; font-family: var(--font-display); font-weight: 700; font-size: clamp(12px, 1vw, 15px); }
-.tgf-name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 3.6vw, 56px); line-height: 1; letter-spacing: -0.025em; color: var(--st-ink); }
-.tgf-by { margin: 6px 0 0; font-size: clamp(13px, 1.1vw, 17px); color: var(--st-sub); }
+.tgf-award { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: clamp(13px, 1.1vw, 17px); color: #ffd84d !important; }
+.tgf-name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 5vw, 80px); line-height: 0.95; letter-spacing: -0.03em; }
+.tgf-by { margin: 10px 0 0; font-size: clamp(14px, 1.3vw, 19px); color: rgba(255, 255, 255, 0.9); }
 .tgf-ctl { position: absolute; right: clamp(16px, 4vw, 64px); bottom: clamp(16px, 4vw, 56px); display: flex; gap: 8px; }
+.tgf-ctl .afo-play { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.8); }
+.tgf-ctl .afo-play:hover { background: #fff; color: var(--st-ink); }
 .tgf button:focus-visible { outline: 2px solid #ffd84d; outline-offset: 3px; }
-@media (max-width: 720px) { .tgf { height: 60vw; } .tgf-label { padding: 8px 12px; } .tgf-ctl { top: 12px; bottom: auto; } }
+@media (max-width: 720px) { .tgf { height: 60vw; } .tgf-name { font-size: 26px; } .tgf-ctl { top: 12px; bottom: auto; } }
 @media (prefers-reduced-motion: reduce) { .tgf-cur, .tgf-band, .tgf-label { animation: none !important; } .tgf-band { display: none; } }
 
 /* caption (All for One): name and maker; slides up when the work changes */
