@@ -26,47 +26,42 @@
 .mp-h { margin: 0 0 clamp(28px, 4vw, 48px); text-align: center; font-family: var(--font-display); font-weight: 700;
   font-size: clamp(36px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -0.02em; }
 
-/* Thailand Game Show as a gallery wall (components/map/ClipStage.tsx): big squares filled with their clips, all playing;
-   the one in the middle grows and its edges melt into the page colour */
+/* Thailand Game Show (components/map/ClipStage.tsx), after the owner's gallery GIF: big landscape cards in a row; the one
+   in the middle opens: its frame dissolves, the clip grows (real size) and melts into the page, the neighbours fade */
 @property --fade { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
 @property --edge { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
-.gw { --cw: clamp(220px, min(28vw, 41svh), 440px); }
-@media (max-width: 720px) { .gw { --cw: 66vw; } }
-.gw-row { position: relative; display: flex; align-items: flex-start; gap: clamp(22px, 3vw, 56px); overflow-x: auto; overflow-y: visible;
-  scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
-  padding: 64px calc((100% - var(--cw)) / 2) 70px; margin-block: -40px -50px; }
-.gw-row::-webkit-scrollbar { display: none; }
-.gw-card { position: relative; z-index: 1; flex: 0 0 var(--cw); scroll-snap-align: center; cursor: pointer; }
-.gw-card[data-mid] { z-index: 2; }
-/* the square slot keeps the row's spacing; the picture inside grows past it in the middle (--grow), melting at the edges */
-.gw { --grow: 14%; }
-@media (max-width: 720px) { .gw { --grow: 6%; } }
-.gw-media { position: relative; aspect-ratio: 1; }
-.gw-pic { position: absolute; inset: 0; overflow: hidden; background: var(--st-dark); opacity: 0.6;
-  --fade: 14%; --edge: 2%;
+.gx { --w: min(860px, 62vw, calc((100svh - 380px) * 16 / 9 / 1.26)); --h: calc(var(--w) * 9 / 16); --gap: clamp(20px, 3vw, 48px); --grow: 12%; }
+@media (max-width: 720px) { .gx { --w: 82vw; --grow: 7%; } }
+.gx-stage { position: relative; height: calc(var(--h) * 1.26); touch-action: pan-y; overflow-x: clip; overflow-y: visible; }
+.gx-card { position: absolute; top: 50%; left: 50%; width: var(--w); height: var(--h); cursor: pointer;
+  translate: calc(-50% + var(--off) * (var(--w) + var(--gap))) -50%;
+  transition: translate 900ms cubic-bezier(0.65, 0, 0.25, 1), opacity 700ms ease; }
+.gx-card[data-mid] { z-index: 2; cursor: default; }
+.gx-card[data-far] { opacity: 0; pointer-events: none; }
+.gx-pic { position: absolute; inset: 0; overflow: hidden; background: var(--st-dark); --fade: 0%; --edge: 0%;
+  box-shadow: 0 40px 60px -38px rgba(60, 35, 15, 0.55);
   -webkit-mask-image: linear-gradient(to right, transparent 0, transparent var(--edge), #000 var(--fade), #000 calc(100% - var(--fade)), transparent calc(100% - var(--edge)), transparent 100%),
     linear-gradient(to bottom, transparent 0, transparent var(--edge), #000 var(--fade), #000 calc(100% - var(--fade)), transparent calc(100% - var(--edge)), transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, transparent var(--edge), #000 var(--fade), #000 calc(100% - var(--fade)), transparent calc(100% - var(--edge)), transparent 100%),
     linear-gradient(to bottom, transparent 0, transparent var(--edge), #000 var(--fade), #000 calc(100% - var(--fade)), transparent calc(100% - var(--edge)), transparent 100%);
   -webkit-mask-composite: source-in; mask-composite: intersect;
-  transition: inset 700ms cubic-bezier(0.2, 0.85, 0.2, 1), opacity 700ms ease, --fade 700ms ease, --edge 700ms ease; }
-.gw-pic video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.gw-card[data-mid] .gw-pic { inset: calc(var(--grow) * -1); opacity: 1; --fade: 24%; --edge: 3%; }
-.gw-card[data-mid] .gw-name { margin-top: calc(var(--cw) * var(--grow-n, 0.14) + 12px); }
-@media (max-width: 720px) { .gw-card[data-mid] .gw-name { margin-top: calc(var(--cw) * 0.06 + 14px); } }
-.gw-card:not([data-mid]):hover .gw-pic { opacity: 0.85; }
-.gw .gw-card { opacity: 0; }
-.gw[data-in] .gw-card { animation: gw-up 900ms cubic-bezier(0.2, 0.85, 0.2, 1) calc(var(--i) * 110ms) both; }
-@keyframes gw-up { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
-.gw-name { margin: 18px 0 0; text-align: center; font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.1;
-  letter-spacing: -0.02em; color: var(--st-ink); }
-.gw-by { margin: 5px 0 0; text-align: center; font-size: 14px; color: var(--st-sub); }
-.gw-award { position: absolute; z-index: 1; left: 50%; top: 14%; transform: translateX(-50%); margin: 0; padding: 5px 10px; background: #c8561b; color: #fff;
-  font-family: var(--font-display); font-weight: 700; font-size: 13px; white-space: nowrap; }
-.gw-ctl { display: flex; justify-content: center; gap: 10px; margin-top: 14px; position: relative; }
-.gw-ctl button:disabled { opacity: 0.35; cursor: default; }
-.gw button:focus-visible { outline: 2px solid #e07a1f; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .gw .gw-card { opacity: 1; } .gw[data-in] .gw-card { animation: none; } .gw-pic { transition: none; } }
+  transition: inset 1000ms cubic-bezier(0.65, 0, 0.25, 1), --fade 1000ms ease, --edge 1000ms ease, box-shadow 800ms ease; }
+.gx-pic video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* open: the middle card's frame dissolves into the page and it grows; the others step back and fade */
+.gx[data-open] .gx-card[data-mid] .gx-pic { inset: calc(var(--grow) * -1); --fade: 22%; --edge: 2%; box-shadow: 0 40px 60px -38px rgba(60, 35, 15, 0); }
+.gx[data-open] .gx-card:not([data-mid]) { opacity: 0; translate: calc(-50% + var(--off) * (var(--w) + var(--gap)) * 1.25) -50%; }
+.gx-card:not([data-mid]):hover { opacity: 0.85; }
+.gx-info { min-height: 96px; margin-top: 10px; text-align: center; padding: 0 16px; }
+.gx-info-in { animation: gx-in 700ms cubic-bezier(0.2, 0.85, 0.2, 1) both; }
+.gx[data-open] .gx-info-in { animation-delay: 350ms; }
+@keyframes gx-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.gx-award { display: inline-block; margin: 0 0 8px; padding: 4px 10px; background: #c8561b; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 13px; }
+.gx-name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.1; letter-spacing: -0.02em; color: var(--st-ink);
+  transition: font-size 600ms ease; }
+.gx[data-open] .gx-name { font-size: clamp(26px, 3vw, 44px); }
+.gx-by { margin: 6px 0 0; font-size: 15px; color: var(--st-sub); }
+.gx button:focus-visible { outline: 2px solid #e07a1f; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .gx-card, .gx-pic, .gx-name { transition: none; } .gx-info-in { animation: none; } }
 
 /* caption (All for One): name and maker; slides up when the work changes */
 .afo-cap { margin: 30px auto 0; padding: 0 16px; min-height: 72px; display: flex; justify-content: center; }
