@@ -26,36 +26,47 @@
 .mp-h { margin: 0 0 clamp(28px, 4vw, 48px); text-align: center; font-family: var(--font-display); font-weight: 700;
   font-size: clamp(36px, 5.6vw, 72px); line-height: 1.04; letter-spacing: -0.02em; }
 
-/* Thailand Game Show (components/map/ClipStage.tsx), after the owner's gallery GIF: big landscape cards in a row; the one
-   in the middle opens into a bigger, sharp card with a soft shadow (no fading into the page: owner chose this 28 พ.ย.,
-   game clips are dark and fading them into cream looked muddy); the neighbours fade away; then it closes and the row moves */
-.gx { --w: min(860px, 62vw, calc((100svh - 380px) * 16 / 9 / 1.26)); --h: calc(var(--w) * 9 / 16); --gap: clamp(20px, 3vw, 48px); --grow: 10%; }
-@media (max-width: 720px) { .gx { --w: 82vw; --grow: 5%; } }
-.gx-stage { position: relative; height: calc(var(--h) * 1.26); touch-action: pan-y; overflow-x: clip; overflow-y: visible; }
-.gx-card { position: absolute; top: 50%; left: 50%; width: var(--w); height: var(--h); cursor: pointer;
-  translate: calc(-50% + var(--off) * (var(--w) + var(--gap))) -50%;
-  transition: translate 900ms cubic-bezier(0.65, 0, 0.25, 1), opacity 700ms ease; }
-.gx-card[data-mid] { z-index: 2; cursor: default; }
-.gx-card[data-far] { opacity: 0; pointer-events: none; }
-/* the picture grows at real size (inset), never with a CSS scale: a scaled video leaves a 1px line on its edge */
-.gx-pic { position: absolute; inset: 0; overflow: hidden; background: var(--st-dark);
-  box-shadow: 0 34px 56px -36px rgba(60, 35, 15, 0.55);
-  transition: inset 1000ms cubic-bezier(0.65, 0, 0.25, 1), box-shadow 1000ms ease; }
-.gx-pic video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.gx[data-open] .gx-card[data-mid] .gx-pic { inset: calc(var(--grow) * -1); box-shadow: 0 60px 90px -44px rgba(60, 35, 15, 0.7); }
-.gx[data-open] .gx-card:not([data-mid]) { opacity: 0; translate: calc(-50% + var(--off) * (var(--w) + var(--gap)) * 1.25) -50%; }
-.gx-card:not([data-mid]):hover { opacity: 0.85; }
-.gx-info { min-height: 96px; margin-top: 10px; text-align: center; padding: 0 16px; }
-.gx-info-in { animation: gx-in 700ms cubic-bezier(0.2, 0.85, 0.2, 1) both; }
-.gx[data-open] .gx-info-in { animation-delay: 350ms; }
-@keyframes gx-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-.gx-award { display: inline-block; margin: 0 0 8px; padding: 4px 10px; background: #c8561b; color: #fff; font-family: var(--font-display); font-weight: 700; font-size: 13px; }
-.gx-name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 2.2vw, 32px); line-height: 1.1; letter-spacing: -0.02em; color: var(--st-ink);
-  transition: font-size 600ms ease; }
-.gx[data-open] .gx-name { font-size: clamp(26px, 3vw, 44px); }
-.gx-by { margin: 6px 0 0; font-size: 15px; color: var(--st-sub); }
-.gx button:focus-visible { outline: 2px solid #e07a1f; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .gx-card, .gx-pic, .gx-name { transition: none; } .gx-info-in { animation: none; } }
+/* Thailand Game Show stage (components/map/ClipStage.tsx): each game in its own colours; the middle card's clip pops
+   out over its top edge; the side cards stay in view; the section's pale wash sweeps to the new game's colour */
+#tgs { position: relative; isolation: isolate; }
+.tgx-wash { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 80%, transparent 100%); } /* melts into the cream above and below */
+.tgx-wash span { position: absolute; inset: 0; animation: tgx-sweep 1000ms cubic-bezier(0.7, 0, 0.2, 1) both; }
+.tgx-wash span[data-dir="-1"] { animation-name: tgx-sweep-back; }
+@keyframes tgx-sweep { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tgx-sweep-back { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.tgx { --cw: min(620px, 46vw, calc((100svh - 300px) / 0.95)); --ch: calc(var(--cw) * 0.74); --pop: calc(var(--ch) * 0.22); --step: calc(var(--cw) * 0.86); }
+@media (max-width: 720px) { .tgx { --cw: 76vw; --step: calc(var(--cw) * 0.9); } }
+.tgx-stage { position: relative; height: calc(var(--ch) + var(--pop) + 20px); touch-action: pan-y; overflow-x: clip; overflow-y: visible; }
+.tgx-card { position: absolute; left: 50%; top: var(--pop); width: var(--cw); height: var(--ch); cursor: pointer;
+  translate: calc(-50% + var(--off) * var(--step)) 0; scale: 0.74; opacity: 0.9;
+  transition: translate 900ms cubic-bezier(0.7, 0, 0.2, 1), scale 900ms cubic-bezier(0.7, 0, 0.2, 1), opacity 600ms ease; }
+.tgx-card[data-mid] { z-index: 2; scale: none; opacity: 1; cursor: default; }
+.tgx-card[data-far] { opacity: 0; pointer-events: none; }
+.tgx-card:not([data-mid]):hover { opacity: 1; }
+.tgx-face { position: absolute; inset: 0; background: var(--c); transition: background 900ms ease;
+  box-shadow: 0 50px 70px -46px color-mix(in srgb, var(--c) 70%, #000); }
+/* the clip pops out over the card's top edge */
+.tgx-shot { position: absolute; left: 6%; width: 88%; top: calc(var(--pop) * -1); aspect-ratio: 16 / 9; background: #120d0a;
+  box-shadow: 0 30px 44px -24px rgba(20, 10, 5, 0.55); }
+.tgx-shot video, .tgx-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tgx-card[data-mid] .tgx-shot { animation: tgx-turn 900ms cubic-bezier(0.2, 0.85, 0.2, 1) both; }
+.tgx-card[data-mid] .tgx-shot[data-dir="-1"] { animation-name: tgx-turn-back; }
+@keyframes tgx-turn { from { transform: translateX(22%) rotate(5deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tgx-turn-back { from { transform: translateX(-22%) rotate(-5deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.tgx-text { position: absolute; left: 6%; right: 6%; bottom: 8%; color: #fff; }
+.tgx-card[data-mid] .tgx-text { animation: tgx-up 700ms 300ms cubic-bezier(0.2, 0.85, 0.2, 1) both; }
+@keyframes tgx-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.tgx-name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: calc(var(--cw) * 0.068); line-height: 1; letter-spacing: -0.025em; }
+.tgx-by { margin: 8px 0 0; font-size: calc(var(--cw) * 0.026); color: rgba(255, 255, 255, 0.82); }
+.tgx-award { position: absolute; right: 0; bottom: 0; margin: 0; padding: 6px 11px; background: #fff; color: var(--c);
+  font-family: var(--font-display); font-weight: 700; font-size: calc(var(--cw) * 0.022); }
+@media (max-width: 720px) { .tgx-name { font-size: 24px; } .tgx-by { font-size: 13px; } .tgx-award { position: static; display: inline-block; margin-top: 8px; font-size: 12px; } }
+.tgx-ctl { margin-top: 8px; }
+.tgx button:focus-visible { outline: 2px solid #e07a1f; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .tgx-card, .tgx-face { transition: none; } .tgx-wash span, .tgx-shot, .tgx-text { animation: none !important; } }
 
 /* caption (All for One): name and maker; slides up when the work changes */
 .afo-cap { margin: 30px auto 0; padding: 0 16px; min-height: 72px; display: flex; justify-content: center; }
