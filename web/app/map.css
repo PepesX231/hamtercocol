@@ -139,44 +139,76 @@
 }
 
 
-/* Thailand Game Show (components/map/ClipStage.tsx), laid out like the owner's Agrumea ref (28 พ.ย.):
-   games on a big wheel over a shape in the playing game's colour, the show's name curving over the shape.
-   --w is the playing card's width; the wheel turns round a point --r below the card's middle. */
-.tgw { --w: clamp(230px, 26vw, 420px); --r: calc(var(--w) * 4); --cy: calc(var(--w) * 0.5);
-  position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: calc(var(--w) * 1.42); overflow: hidden; touch-action: pan-y; user-select: none; }
+/* Thailand Game Show (components/map/ClipStage.tsx): one clip, the full width of the screen, sharp edges.
+   On change a band in the game's colour sweeps across, then the next clip is revealed behind it. */
+.tgf { position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: min(56.25vw, calc(100svh - 200px)); min-height: 220px;
+  overflow: hidden; background: var(--st-dark); touch-action: pan-y; }
+.tgf-under, .tgf-cur, .tgf-cur video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.tgf-cur { animation: tgf-in 1100ms cubic-bezier(0.7, 0, 0.2, 1) both; }
+.tgf-cur[data-dir="-1"] { animation-name: tgf-in-back; }
+.tgf-cur[data-first] { animation: none; }
+@keyframes tgf-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes tgf-in-back { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* the colour band: covers the new clip as it sweeps in, then slides off the far side */
+.tgf-band { position: absolute; inset: 0; animation: tgf-band 1100ms 350ms cubic-bezier(0.7, 0, 0.2, 1) both; }
+.tgf-cur[data-dir="-1"] .tgf-band { animation-name: tgf-band-back; }
+.tgf-cur[data-first] .tgf-band { display: none; }
+@keyframes tgf-band { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 100% 0 0); } }
+@keyframes tgf-band-back { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 0 100%); } }
+/* one box (owner, 28 พ.ย.): the name sits straight on the clip in white, no label box; a soft shadow keeps it readable */
+.tgf-label { position: absolute; left: clamp(16px, 4vw, 64px); bottom: clamp(16px, 4vw, 56px); max-width: min(70%, 720px); color: #fff;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 2px 6px rgba(0, 0, 0, 0.8), 0 4px 28px rgba(0, 0, 0, 0.85), 0 0 60px rgba(0, 0, 0, 0.6);
+  animation: tgf-label 700ms 900ms cubic-bezier(0.2, 0.85, 0.2, 1) both; }
+@keyframes tgf-label { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+.tgf-award { margin: 0 0 8px; font-family: var(--font-display); font-weight: 700; font-size: clamp(13px, 1.1vw, 17px); color: #ffd84d !important; }
+.tgf-name { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 5vw, 80px); line-height: 0.95; letter-spacing: -0.03em; }
+.tgf-by { margin: 10px 0 0; font-size: clamp(14px, 1.3vw, 19px); color: rgba(255, 255, 255, 0.9); }
+.tgf button:focus-visible { outline: 2px solid #ffd84d; outline-offset: 3px; }
 
-.tgw-shape { position: absolute; left: 50%; top: calc(var(--w) * 0.8); width: min(84vw, calc(var(--w) * 3.2)); height: calc(var(--w) * 0.6);
+/* combined with the Agrumea part (owner, 28 พ.ย. "เอามารวมกัน"): the name sits top left, the wheel covers the bottom */
+.tgx { position: relative; width: 100vw; margin-left: calc(50% - 50vw); --w: clamp(190px, 18vw, 290px); --r: calc(var(--w) * 4); --cy: calc(var(--w) * 0.5);
+  touch-action: pan-y; user-select: none; overflow: hidden; }
+.tgx .tgf { width: 100%; margin-left: 0; }
+.tgf-label { top: clamp(16px, 3.5vw, 52px); bottom: auto; max-width: min(60%, 760px); }
+
+.tgw { position: relative; z-index: 2; height: calc(var(--w) * 1.42); margin-top: calc(var(--w) * -0.62); }
+.tgw-shape { position: absolute; left: 50%; top: calc(var(--w) * 0.8); width: min(90vw, calc(var(--w) * 4.4)); height: calc(var(--w) * 0.58);
   transform: translateX(-50%); background: var(--tone); transition: background-color 900ms 200ms;
-  clip-path: polygon(9% 0, 91% 0, 100% 22%, 100% 78%, 91% 100%, 9% 100%, 0 78%, 0 22%); overflow: hidden; }
-/* the words sit on a circle centred on the wheel's centre, so they curve the same way the cards do */
-.tgw-words { position: absolute; left: 50%; width: calc(var(--w) * 9.14); top: calc(var(--w) * -0.85);
+  clip-path: polygon(7% 0, 93% 0, 100% 24%, 100% 76%, 93% 100%, 7% 100%, 0 76%, 0 24%); overflow: hidden; }
+.tgw-words { position: absolute; left: 50%; width: calc(var(--w) * 9.14); top: calc(var(--w) * -0.82);
   transform: translateX(-50%) rotate(calc(var(--turn) * -6deg)); transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1); overflow: visible; }
 .tgw-words text { font-family: var(--font-display); font-weight: 700; font-size: 5.4px; letter-spacing: 0.06em; fill: var(--tone-bg); opacity: 0.85; }
 
 .tgw-wheel { position: absolute; inset: 0; }
 .tgw-card { position: absolute; left: 50%; top: var(--cy); width: var(--w); padding: 0; border: 0; cursor: pointer; text-align: left; background: none;
   transform: translate(-50%, -50%) rotate(var(--rel)); transform-origin: 50% calc(50% + var(--r)); transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1); }
-.tgw-in { position: relative; display: block; background: #fff; box-shadow: 0 24px 40px -24px rgba(40, 20, 5, 0.55);
-  transform: scale(0.78); transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1); }
-.tgw-card[data-slot="0"] { cursor: default; z-index: 1; }
+.tgw-in { position: relative; display: block; background: #fff; box-shadow: 0 22px 36px -22px rgba(40, 20, 5, 0.6);
+  transform: scale(0.84); transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1), opacity 700ms; }
+.tgw-card[data-slot="0"] { z-index: 1; }
 .tgw-card[data-slot="0"] .tgw-in { transform: none; }
-.tgw-card[data-jump], .tgw-card[data-jump] .tgw-in { transition: none; }
+.tgw-card:not([data-slot="0"]):hover .tgw-in { transform: scale(0.87); }
+.tgw-card[data-slot="0"]:hover .tgw-in { transform: translateY(-6px); }
+/* the game that starts playing rises into the box and fades */
+.tgw-card[data-playing] { pointer-events: none; }
+.tgw-card[data-playing] .tgw-in { transform: translateY(-90%) scale(1.15); opacity: 0; }
+.tgw-card[data-slot="9"]:not([data-playing]) .tgw-in { opacity: 0; }
+.tgw-card[data-jump] { transition: none; }
+.tgw-card[data-jump] .tgw-in { animation: tgw-pop 800ms 300ms cubic-bezier(0.2, 0.85, 0.2, 1) both; }
+@keyframes tgw-pop { from { opacity: 0; transform: translateY(30px) scale(0.84); } to { opacity: 1; transform: scale(0.84); } }
 .tgw-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--st-dark); }
-.tgw-pic video, .tgw-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.tgw-lab { display: block; padding: 10px 14px 13px; }
-.tgw-lab small { display: block; margin-bottom: 3px; font-size: clamp(11px, 0.9vw, 13px); font-weight: 700; color: var(--tone); }
-.tgw-lab b { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(16px, 1.6vw, 26px); line-height: 1.1; color: var(--st-ink);
+.tgw-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tgw-lab { display: block; padding: 8px 12px 10px; }
+.tgw-lab small { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 700; color: var(--tone); }
+.tgw-lab b { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(14px, 1.2vw, 18px); line-height: 1.15; color: var(--st-ink);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tgw-lab em { display: block; margin-top: 3px; font-style: normal; font-size: clamp(12px, 1vw, 15px); color: var(--st-sub); }
-.tgw-card:not([data-slot="0"]):hover .tgw-in { transform: scale(0.81); }
 .tgw-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(29, 23, 18, 0.1); }
 .tgw-bar::before { content: ""; position: absolute; inset: 0; background: var(--tone); transform-origin: left; transform: scaleX(0); }
 .tgw-bar[data-run]::before { animation: tgf-fill var(--hold) linear both; }
 @keyframes tgf-fill { to { transform: scaleX(1); } }
 
-/* play / pause: white circle, thin words running round it (owner: simple, grand) */
-.tgw-pp { position: absolute; z-index: 2; left: 50%; top: calc(var(--w) * 1.06); width: clamp(84px, 7.5vw, 112px); aspect-ratio: 1; transform: translate(-50%, 0);
-  padding: 0; border: 0; background: none; cursor: pointer; color: #fff; }
+/* play / pause: white circle, thin words turning round it (owner: simple, grand) */
+.tgw-pp { position: absolute; z-index: 3; right: clamp(16px, 3.5vw, 52px); top: clamp(16px, 3.5vw, 52px); width: clamp(84px, 7.5vw, 112px); aspect-ratio: 1;
+  padding: 0; border: 0; background: none; cursor: pointer; color: #fff; filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45)); }
 .tgw-pp-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: tgw-spin 18s linear infinite; }
 .tgw-pp-ring text { font-family: var(--font-display); font-weight: 600; font-size: 11px; letter-spacing: 0.18em; fill: currentColor; }
 .tgw-pp-dot { position: absolute; inset: 27%; border-radius: 50%; background: #fff; color: var(--tone); display: grid; place-items: center;
@@ -186,16 +218,25 @@
 .tgw-pp:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 50%; }
 @keyframes tgw-spin { to { transform: rotate(360deg); } }
 
-.tgw-chip { position: absolute; z-index: 3; left: 0; top: 0; margin: 14px 0 0 14px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
+.tgw-chip { position: absolute; z-index: 4; left: 0; top: 0; margin: 14px 0 0 14px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
   background: #fff; color: var(--st-ink); font-family: var(--font-display); font-weight: 700; font-size: 12px; white-space: nowrap; pointer-events: none;
   box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.4); opacity: 0; scale: 0.6; transition: opacity 0.2s, scale 0.25s cubic-bezier(0.2, 0.85, 0.2, 1); }
 .tgw-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--tone); }
-.tgw[data-hover] .tgw-chip { opacity: 1; scale: 1; }
-.tgw button:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; }
+.tgx[data-hover] { cursor: none; }
+.tgx[data-hover] .tgw-chip { opacity: 1; scale: 1; }
+.tgx button:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; }
 
 @media (max-width: 720px) {
-  .tgw { --w: 62vw; height: calc(var(--w) * 1.5); }
-  .tgw-shape { width: 94vw; }
-  .tgw-pp { width: 76px; top: calc(var(--w) * 1.1); }
+  .tgx { --w: 40vw; --r: calc(var(--w) * 3.4); }
+  .tgw { margin-top: calc(var(--w) * -0.36); }
+  .tgx .tgf { height: 66vw !important; }
+  .tgx .tgf { height: 62vw; }
+  .tgf-name { font-size: 24px; } .tgf-by { margin-top: 4px; } .tgf-label { top: 12px; left: 12px; max-width: 62%; }
+  .tgw-pp { width: 64px; top: 8px; right: 8px; }
+  .tgw-shape { width: 96vw; }
+  .tgw-lab { padding: 5px 8px 7px; } .tgw-lab b { font-size: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .tgw-card, .tgw-in, .tgw-words, .tgw-shape { transition: none !important; } .tgw-pp-ring { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .tgf-cur, .tgf-band, .tgf-label, .tgw-card, .tgw-in, .tgw-words, .tgw-shape, .tgw-bar::before { animation: none !important; transition: none !important; }
+  .tgf-band { display: none; } .tgw-pp-ring { animation: none; }
+}
