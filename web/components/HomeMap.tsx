@@ -1,6 +1,7 @@
 import { AutoVideo } from "@/components/AutoVideo";
 import { MapFrame } from "@/components/MapFrame";
 import { BookShelf } from "@/components/map/BookShelf";
+import { img } from "@/lib/site";
 import { ClipStage } from "@/components/map/ClipStage";
 import { ALL_FOR_ONE, CAMP, GAME_SHOW, SECTIONS } from "@/lib/map";
 
@@ -51,7 +52,10 @@ export function HomeMap() {
       </section>
 
       <section id="afo" className="mp-sec mp-small" aria-labelledby="afo-h">
-        <h2 id="afo-h" className="mp-h">{SECTIONS.afo}</h2>
+        <h2 id="afo-h" className="mp-h mp-logo" aria-label={SECTIONS.afo}>
+          {/* the event's own logo says what it is (a university-level event) without adding words (owner, 28 พ.ย.) */}
+          <img src={img("k-afo-logo.webp")} alt="" />
+        </h2>
         <BookShelf works={ALL_FOR_ONE} />
       </section>
 

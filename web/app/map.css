@@ -244,3 +244,7 @@
 /* the d20 that is the O in "Thailand Game Show" (HomeMap.tsx) */
 .mp-d20 { display: inline-block; width: 0.86em; height: 0.86em; margin: 0 0.02em; vertical-align: -0.1em; }
 .mp-d20 polygon { stroke: var(--st-bg, #fffaf3); stroke-width: 1.6; stroke-linejoin: round; }
+
+/* All for One: the heading is the event's own logo */
+.mp-logo { line-height: 0; }
+.mp-logo img { display: inline-block; height: clamp(96px, 11vw, 168px); width: auto; }
