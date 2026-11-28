@@ -4,45 +4,45 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Work } from "@/lib/map";
 
 /*
- * Thailand Game Show (owner, 28 พ.ย., final ask): one box, one clip, big, the full width of the screen. The name, maker
- * and award sit on a square white label on the clip. On change a band in the game's colour (lib/map.ts `tone`) sweeps
- * across and the next clip is revealed behind it (from the owner's drinks-site ref). Each clip plays once, then the next.
- * A "next" card shows the next game with a bar that fills until it comes (owner: show there is more than one work;
- * no dots, don't spoil). Previous, pause, swipe. Reduced-motion users get a plain swap and no autoplay.
- *
- * 28 พ.ย. (owner's Agrumea ref: jars floating on an arc, text running round a big shape, a "discover" chip at the
- * cursor), kept inside the one square box:
- *  - the next games float as tilted cards on an arc at the bottom right; on change they move one place along it
- *  - a disc in the game's colour carries "THAILAND GAME SHOW 2026" round its edge; it turns as the page scrolls and one
- *    step per game; the play/pause button sits in its middle
- *  - on a mouse, a small chip follows the pointer over the clip: "เกมถัดไป ›"; a click goes there
+ * Thailand Game Show, laid out like the owner's Agrumea ref (28 พ.ย.: "display layout แบบรูปสอง แปะๆ เลย"):
+ *  - the games stand on a big wheel: the one playing sits in the middle, the next and previous lean out to the sides
+ *    and the outer ones run off the screen; on change the whole wheel turns one step
+ *  - under them, a big shape in the playing game's colour (lib/map.ts `tone`) with "THAILAND GAME SHOW 2026" curving
+ *    over it; it turns with the wheel
+ *  - the play/pause button (owner: simple, grand) sits on the shape: a white circle with thin text running round it
+ *  - on a mouse, a small chip follows the pointer ("เกมถัดไป" / "ดูเกมนี้"); a click goes there
+ * Each clip plays once (between HOLD_MIN and HOLD_MAX), then the next. Swipe works on touch.
+ * Reduced-motion users get no autoplay and no turning.
  */
 const HOLD_MIN = 4500;
 const HOLD_MAX = 10000;
-const RING = "THAILAND GAME SHOW 2026 • HAMSTER HUB • ";
+const STEP = 17; // degrees between games on the wheel
+const WORDS = "THAILAND GAME SHOW 2026 • HAMSTER HUB • ";
 
 export function ClipStage({ works }: { works: Work[] }) {
   const n = works.length;
   const [at, setAt] = useState(0);
-  const [prev, setPrev] = useState<number | null>(null);
-  const [dir, setDir] = useState(1);
+  const [turn, setTurn] = useState(0); // total steps turned, so the wheel always turns the short way and never jumps back
   const [paused, setPaused] = useState(false);
   const [seen, setSeen] = useState(false);
-  const [hold, setHold] = useState(7000); // how long this clip stays, for the "next" card's bar
+  const [hold, setHold] = useState(7000);
+  const [chipText, setChipText] = useState<string | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const atRef = useRef(0);
-  const ring = useRef<HTMLDivElement>(null);
   const chip = useRef<HTMLSpanElement>(null);
-  const [hover, setHover] = useState(false);
+  const atRef = useRef(0);
+  const lastSlot = useRef<Record<string, number>>({});
 
-  const go = useCallback((i: number, d?: number) => {
+  const go = useCallback((i: number) => {
     const k = ((i % n) + n) % n;
-    if (k === atRef.current) return;
-    setPrev(atRef.current);
-    setDir(d ?? (k > atRef.current ? 1 : -1));
+    const from = atRef.current;
+    if (k === from) return;
+    let d = k - from;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
     atRef.current = k;
     setAt(k);
+    setTurn((t) => t + d);
   }, [n]);
 
   useEffect(() => {
@@ -58,36 +58,9 @@ export function ClipStage({ works }: { works: Work[] }) {
     if (!seen || paused || n < 2) return;
     const d = v && v.duration ? Math.min(HOLD_MAX, Math.max(HOLD_MIN, v.duration * 1000)) : 7000;
     setHold(d);
-    const t = setTimeout(() => go(atRef.current + 1, 1), d);
+    const t = setTimeout(() => go(atRef.current + 1), d);
     return () => clearTimeout(t);
   }, [at, seen, paused, n, go]);
-
-  // the ring turns with the page while the stage is on screen (no motion when nobody scrolls)
-  useEffect(() => {
-    if (!seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => ring.current?.style.setProperty("--scroll", `${scrollY * 0.12}deg`)); };
-    on();
-    addEventListener("scroll", on, { passive: true });
-    return () => { removeEventListener("scroll", on); cancelAnimationFrame(raf); };
-  }, [seen]);
-
-  // the chip eases after the pointer (only while it is over the clip)
-  const target = useRef({ x: 0, y: 0, cx: 0, cy: 0, raf: 0 });
-  const follow = useCallback(() => {
-    const t = target.current;
-    t.cx += (t.x - t.cx) * 0.22; t.cy += (t.y - t.cy) * 0.22;
-    chip.current?.style.setProperty("transform", `translate3d(${t.cx}px, ${t.cy}px, 0)`);
-    t.raf = Math.abs(t.x - t.cx) + Math.abs(t.y - t.cy) > 0.3 ? requestAnimationFrame(follow) : 0;
-  }, []);
-  const onMove = (e: React.PointerEvent) => {
-    if (e.pointerType !== "mouse") return;
-    const r = box.current!.getBoundingClientRect(), t = target.current;
-    const over = !(e.target as HTMLElement).closest("button, .tgf-ring, .tgf-arc");
-    setHover(over);
-    t.x = e.clientX - r.left; t.y = e.clientY - r.top;
-    if (!t.raf) t.raf = requestAnimationFrame(follow);
-  };
 
   // the map's student cards can ask to show one work here (components/MapFrame.tsx)
   useEffect(() => {
@@ -99,88 +72,121 @@ export function ClipStage({ works }: { works: Work[] }) {
     return () => window.removeEventListener("hh-show", show);
   }, [works, go]);
 
+  // the chip eases after the pointer
+  const pt = useRef({ x: 0, y: 0, cx: 0, cy: 0, raf: 0 });
+  const follow = useCallback(() => {
+    const t = pt.current;
+    t.cx += (t.x - t.cx) * 0.22; t.cy += (t.y - t.cy) * 0.22;
+    chip.current?.style.setProperty("transform", `translate3d(${t.cx}px, ${t.cy}px, 0)`);
+    t.raf = Math.abs(t.x - t.cx) + Math.abs(t.y - t.cy) > 0.3 ? requestAnimationFrame(follow) : 0;
+  }, []);
+  const onMove = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || n < 2) return;
+    const el = e.target as HTMLElement;
+    const card = el.closest<HTMLElement>(".tgw-card");
+    setChipText(el.closest(".tgw-pp") ? null : card && card.dataset.slot !== "0" ? "ดูเกมนี้" : "เกมถัดไป");
+    const r = box.current!.getBoundingClientRect(), t = pt.current;
+    t.x = e.clientX - r.left; t.y = e.clientY - r.top;
+    if (!t.raf) t.raf = requestAnimationFrame(follow);
+  };
+
+  useEffect(() => {
+    works.forEach((x, i) => {
+      let slot = i - at;
+      if (slot > n / 2) slot -= n;
+      if (slot < -n / 2) slot += n;
+      lastSlot.current[x.id] = slot;
+    });
+  }, [at, works, n]);
+
   const w = works[at];
-  const p = prev === null ? null : works[prev];
-  const nx = works[(at + 1) % n];
   const running = seen && !paused;
+  const tone = w.tone?.card ?? "#a9361c";
   return (
     <div
       ref={box}
-      className="tgf"
+      className="tgw"
+      style={{ "--tone": tone, "--tone-bg": w.tone?.bg ?? "#fbe3d6", "--turn": turn } as React.CSSProperties}
+      data-hover={chipText ? "" : undefined}
+      onPointerMove={onMove}
+      onPointerLeave={() => setChipText(null)}
       onPointerDown={(e) => { (e.currentTarget as HTMLElement).dataset.x = String(e.clientX); }}
       onPointerUp={(e) => {
         const x = Number((e.currentTarget as HTMLElement).dataset.x);
         if (!Number.isFinite(x) || n < 2) return;
         const dx = e.clientX - x;
-        if (Math.abs(dx) > 48) go(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
-        else if (e.pointerType === "mouse" && hover) go(at + 1, 1);
+        if (Math.abs(dx) > 48) { go(at + (dx < 0 ? 1 : -1)); return; }
+        if (e.pointerType !== "mouse" || (e.target as HTMLElement).closest(".tgw-pp, .tgw-card")) return;
+        go(at + 1);
       }}
-      onPointerMove={onMove}
-      onPointerLeave={() => setHover(false)}
-      data-hover={hover || undefined}
     >
-      {p && <img className="tgf-under" src={p.poster} alt="" aria-hidden="true" />}
-      <div key={at} className="tgf-cur" data-dir={dir} data-first={prev === null || undefined}>
-        <video
-          ref={video}
-          src={w.clip}
-          poster={w.poster}
-          muted
-          playsInline
-          preload="auto"
-          onEnded={() => { if (!paused) go(at + 1, 1); }}
-          aria-label={`คลิป ${w.name} โดย ${w.by}`}
-        />
-        <span className="tgf-band" style={{ background: w.tone?.card ?? "#c8561b" }} aria-hidden="true" />
-      </div>
-
-      <div key={`l-${at}`} className="tgf-label" aria-live="polite">
-        {w.award && <p className="tgf-award">{w.award}</p>}
-        <p className="tgf-name">{w.name}</p>
-        <p className="tgf-by">{w.by}</p>
-      </div>
-
-      {/* a disc in the game's colour with the show's name running round it; play/pause in the middle */}
-      <div ref={ring} className="tgf-ring" style={{ "--tone": w.tone?.card ?? "#c8561b", "--step": `${at * -72}deg` } as React.CSSProperties}>
-        <svg viewBox="0 0 200 200" aria-hidden="true">
-          <defs><path id="tgf-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
-          <text><textPath href="#tgf-circle" textLength="488">{RING}</textPath></text>
+      {/* the shape in the playing game's colour, with the show's name curving over it */}
+      <div className="tgw-shape" aria-hidden="true">
+        <svg className="tgw-words" viewBox="-170 -170 340 340">
+          <defs><path id="tgw-arc" d="M0,0 m-132,0 a132,132 0 1,1 264,0 a132,132 0 1,1 -264,0" /></defs>
+          <text><textPath href="#tgw-arc" textLength="826" lengthAdjust="spacing">{WORDS.repeat(6)}</textPath></text>
         </svg>
-        {n > 1 && (
-          <button type="button" className="tgf-pp" onClick={() => setPaused((q) => !q)} aria-label={paused ? "เล่นต่อ" : "หยุด"}>
-            {paused
-              ? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>
-              : <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor" /></svg>}
-          </button>
-        )}
       </div>
 
+      {/* the games on the wheel */}
+      <div className="tgw-wheel">
+        {works.map((x, i) => {
+          let slot = i - at;
+          if (slot > n / 2) slot -= n;
+          if (slot < -n / 2) slot += n;
+          const now = slot === 0;
+          // a card that wraps round from one end to the other jumps there instead of swinging across the middle
+          const was = lastSlot.current[x.id];
+          const jump = was !== undefined && Math.abs(was - slot) > 1;
+          return (
+            <button
+              key={x.id}
+              type="button"
+              className="tgw-card"
+              data-slot={slot}
+              data-jump={jump || undefined}
+              style={{ "--rel": `${slot * STEP}deg` } as React.CSSProperties}
+              tabIndex={Math.abs(slot) <= 1 ? 0 : -1}
+              aria-hidden={Math.abs(slot) > 1 || undefined}
+              aria-label={now ? `${x.name} โดย ${x.by}${x.award ? ` ${x.award}` : ""}` : `ดูเกม ${x.name}`}
+              onClick={() => { if (!now) go(i); }}
+            >
+              <span className="tgw-in">
+              <span className="tgw-pic">
+                {now
+                  ? <video key={at} ref={video} src={x.clip} poster={x.poster} muted playsInline preload="auto"
+                      onEnded={() => { if (!paused) go(at + 1); }} />
+                  : <img src={x.poster} alt="" />}
+              </span>
+              <span className="tgw-lab">
+                {now && x.award && <small>{x.award}</small>}
+                <b>{x.name}</b>
+                {now && <em>{x.by}</em>}
+              </span>
+              {now && n > 1 && <span key={`b-${at}-${running}`} className="tgw-bar" data-run={running || undefined}
+                style={{ "--hold": `${hold}ms` } as React.CSSProperties} />}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* play / pause: a white circle with thin words running round it */}
       {n > 1 && (
-        <button type="button" className="tgf-back" onClick={() => go(at - 1, -1)} aria-label="เกมก่อนหน้า">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+        <button type="button" className="tgw-pp" onClick={() => setPaused((q) => !q)} aria-label={paused ? "เล่นต่อ" : "หยุด"}>
+          <svg className="tgw-pp-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="tgw-pp-c" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0" /></defs>
+            <text><textPath href="#tgw-pp-c" textLength="298">{paused ? "PLAY • PLAY • PLAY • " : "PAUSE • PAUSE • PAUSE • "}</textPath></text>
+          </svg>
+          <span className="tgw-pp-dot">
+            {paused
+              ? <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor" /></svg>
+              : <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h2.6v11H4zM9.4 2.5H12v11H9.4z" fill="currentColor" /></svg>}
+          </span>
         </button>
       )}
 
-      {/* the next games float on an arc; each moves one place along it when the game changes (owner: show there is
-          more than one work, no dots). The first one fills a bar until it comes. */}
-      {n > 1 && (
-        <div className="tgf-arc">
-          {works.map((x, i) => {
-            const slot = ((i - at + n) % n) - 1; // -1 = playing now, 0 = next
-            return (
-              <button key={x.id} type="button" className="tgf-jar" data-slot={Math.min(slot, 3)} tabIndex={slot >= 0 && slot < 3 ? 0 : -1}
-                aria-hidden={slot < 0 || slot > 2 || undefined} onClick={() => go(i, 1)} aria-label={`ดูเกม ${x.name}`}>
-                <img src={x.poster} alt="" />
-                <span className="tgf-jar-t">{slot === 0 && <small>ถัดไป</small>}{x.name}</span>
-                {slot === 0 && <span key={`b-${at}-${running}`} className="tgf-next-bar" data-run={running || undefined}
-                  style={{ "--hold": `${hold}ms` } as React.CSSProperties} />}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {n > 1 && <span ref={chip} className="tgf-chip" aria-hidden="true"><i />เกมถัดไป ›</span>}
+      {n > 1 && <span ref={chip} className="tgw-chip" aria-hidden="true"><i />{chipText ?? "เกมถัดไป"}</span>}
     </div>
   );
 }
