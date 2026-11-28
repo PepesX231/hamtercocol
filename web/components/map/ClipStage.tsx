@@ -8,9 +8,10 @@ import type { Work } from "@/lib/map";
  *  1. the big box: the playing game's clip the full width of the screen, sharp edges, its name straight on the clip;
  *     on change a band in the game's colour (lib/map.ts `tone`) sweeps across and reveals the next clip
  *  2. the Agrumea ref under it: the other games stand on a wheel that rises over the bottom of the box (next one in the
- *     middle, with a bar that fills until it plays; the one after on the right, the one just played on the left). The
- *     box carries on below as a band in the game's colour with "THAILAND GAME SHOW 2026" across it (an octagon with
- *     curved words was tried first and looked odd on wide screens: owner 28 พ.ย.). On change the wheel turns one step.
+ *     middle, with a bar that fills until it plays; the one after on the right, the one just played on the left). Cards
+ *     only, no band or words under them (owner 28 พ.ย.: "มีแต่คลิปและกล่องพอ"; an octagon with curved words and then a
+ *     coloured band were tried and dropped). The cards have depth: the side ones turn in towards the middle.
+ *     On change the wheel turns one step.
  * Play/pause: a white circle with thin words turning round it (owner: simple, grand), top right of the box.
  * On a mouse a small chip follows the pointer ("เกมถัดไป" / "ดูเกมนี้"); a click goes there. Swipe on touch.
  * Each clip plays once (between HOLD_MIN and HOLD_MAX), then the next. Reduced motion: no autoplay, no turning.
@@ -155,7 +156,6 @@ export function ClipStage({ works }: { works: Work[] }) {
       {/* 2. the Agrumea part: the other games on a wheel over a shape in the game's colour */}
       {n > 1 && (
         <div className="tgw">
-          <p className="tgw-words" aria-hidden="true">THAILAND GAME SHOW 2026</p>
           <div className="tgw-wheel">
             {works.map((x, i) => {
               const slot = slotOf(i);
@@ -166,7 +166,7 @@ export function ClipStage({ works }: { works: Work[] }) {
               const jump = jumpTurn.current[x.id] === turn;
               const shown = !playing && slot <= 1;
               return (
-                <button key={x.id} type="button" className="tgw-card" data-slot={slot} data-playing={playing || undefined} data-jump={jump || undefined}
+                <button key={x.id} type="button" className="tgw-card" data-slot={slot} data-side={slot < 0 ? "l" : slot > 0 && slot !== 9 ? "r" : undefined} data-playing={playing || undefined} data-jump={jump || undefined}
                   style={{ "--rel": `${playing ? 0 : slot * STEP}deg` } as React.CSSProperties}
                   tabIndex={shown && Math.abs(slot) <= 1 ? 0 : -1} aria-hidden={!shown || undefined}
                   aria-label={`ดูเกม ${x.name}`} onClick={() => go(i)}>
