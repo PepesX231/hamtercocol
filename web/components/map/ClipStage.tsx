@@ -82,11 +82,17 @@ export function ClipStage({ works }: { works: Work[] }) {
   // the wheel's middle (slot 0) is the NEXT game, then the ones after it to the right; the game that just played stands
   // on the left (slot -1); the playing one has risen into the box (slot 9 = hidden over the middle)
   // (owner, 29 พ.ย.: the games run out to both edges, so the rest are split between the right and the left)
-  const slotOf = (i: number) => {
-    const r = (i - at - 1 + 2 * n) % n;
-    return r === n - 1 ? 9 : r <= Math.floor((n - 2) / 2) ? r : r - (n - 1);
+  // With few games the ring holds each one twice, so both sides stay full (owner, 29 พ.ย.: nothing on the right).
+  // vat is the playing card's place on that ring; turn moves with every step, so it never jumps at the wrap.
+  const copies = n > 1 && n < 8 ? 2 : 1;
+  const m = n * copies;
+  const vat = ((turn % m) + m) % m;
+  const ring = Array.from({ length: m }, (_, v) => ({ v, i: v % n, x: works[v % n], key: `${works[v % n].id}~${Math.floor(v / n)}` }));
+  const slotOf = (v: number) => {
+    const r = (v - vat - 1 + 2 * m) % m;
+    return r === m - 1 ? 9 : r <= Math.floor((m - 2) / 2) ? r : r - (m - 1);
   };
-  useEffect(() => { works.forEach((x, i) => { lastSlot.current[x.id] = slotOf(i); }); });
+  useEffect(() => { ring.forEach((c) => { lastSlot.current[c.key] = slotOf(c.v); }); });
 
   // the chip eases after the pointer
   const pt = useRef({ x: 0, y: 0, cx: 0, cy: 0, raf: 0 });
@@ -159,16 +165,16 @@ export function ClipStage({ works }: { works: Work[] }) {
       {n > 1 && (
         <div className="tgw">
           <div className="tgw-wheel">
-            {works.map((x, i) => {
-              const slot = slotOf(i);
-              const playing = i === at;
-              const was = lastSlot.current[x.id];
+            {ring.map(({ v, i, x, key }) => {
+              const slot = slotOf(v);
+              const playing = v === vat;
+              const was = lastSlot.current[key];
               // a card that wraps from the left end to the right end fades in there instead of swinging across
-              if (was !== undefined && was !== 9 && slot !== 9 && Math.abs(was - slot) > 1) jumpTurn.current[x.id] = turn;
-              const jump = jumpTurn.current[x.id] === turn;
+              if (was !== undefined && was !== 9 && slot !== 9 && Math.abs(was - slot) > 1) jumpTurn.current[key] = turn;
+              const jump = jumpTurn.current[key] === turn;
               const shown = !playing && Math.abs(slot) <= 2;
               return (
-                <button key={x.id} type="button" className="tgw-card" data-slot={slot} data-side={slot < 0 ? "l" : slot > 0 && slot !== 9 ? "r" : undefined} data-playing={playing || undefined} data-jump={jump || undefined}
+                <button key={key} type="button" className="tgw-card" data-slot={slot} data-side={slot < 0 ? "l" : slot > 0 && slot !== 9 ? "r" : undefined} data-playing={playing || undefined} data-jump={jump || undefined}
                   style={{ "--k": playing ? 0 : slot } as React.CSSProperties}
                   tabIndex={shown && Math.abs(slot) <= 1 ? 0 : -1} aria-hidden={!shown || undefined}
                   aria-label={`ดูเกม ${x.name}`} onClick={() => go(i)}>
