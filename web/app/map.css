@@ -481,4 +481,13 @@
 @keyframes mp-chev { 0%, 40% { transform: translateY(-6px) rotate(45deg); opacity: 0.3; } 60% { transform: translateY(2px) rotate(45deg); opacity: 1; } 100% { transform: translateY(-6px) rotate(45deg); opacity: 0.3; } }
 .mp-down:hover::after { border-color: #e07a1f; }
 @media (prefers-reduced-motion: reduce) { .mp-down::after { animation: none; } }
-.mp-down { display: none !important; } /* owner 29 พ.ย.: the thin line was rejected; a drawn cue in the pin art style comes next */
+/* scroll cue: a flat-vector hamster (art made with gpt-image in the style of the owner's Pinterest pick) standing at the
+   foot of the first screen, pointing down; it hops now and then, click goes to the camp */
+.mp-down { display: block !important; position: absolute; left: auto; right: clamp(20px, 6vw, 120px); bottom: 0; translate: none; padding: 0; gap: 0;
+  width: clamp(96px, 9vw, 150px); animation: mp-hop 3.2s cubic-bezier(0.3, 1.4, 0.5, 1) infinite; transform-origin: 50% 100%; }
+.mp-down::after, .mp-down i, .mp-down b { display: none !important; }
+.mp-down img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 12px rgba(120, 60, 20, 0.25)); }
+.mp-down:hover { animation-play-state: paused; transform: scale(1.06) rotate(-3deg); }
+@keyframes mp-hop { 0%, 70%, 100% { transform: none; } 78% { transform: scale(1.04, 0.94); } 86% { transform: translateY(-14px) rotate(-3deg); } 93% { transform: scale(1.03, 0.97); } }
+@media (max-width: 720px) { .mp-down { width: 84px; right: 12px; } }
+@media (prefers-reduced-motion: reduce) { .mp-down { animation: none; } }

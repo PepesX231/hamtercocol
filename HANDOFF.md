@@ -327,3 +327,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
     - สำเนา sheet อยู่ที่ dev/data-sheet-2026-11-29.xlsx
     - ไม่ได้ใส่ผลงานที่ไม่มีคลิป ได้แก่ Simkornz, MoodMorph, PROJECT NONE X, CatiX (showOnMap=False) และ VOICE-G
 - ชั้นหนังสือ AFO: สันหนังสือใช้โปสเตอร์ย้อมเป็นสีของสันแบบ duotone ชื่อเป็นตัวขาวไม่มีกล่องรอง ปกเปิดไม่มีป้ายขาวแล้ว แต่มีขอบสันกับขอบหน้ากระดาษให้ดูเป็นหนังสือ ส่วนตัวบอกเลื่อนลงซ่อนไว้ก่อน รอรูปวาดจาก ChatGPT
+- ตัวบอกเลื่อนลง: แฮมสเตอร์ flat vector ชี้ลงที่มุมขวาล่างของจอแรก (img/ham-point-down.webp) เด้งเป็นจังหวะ กดแล้วไปที่ค่าย รูปเจนด้วย gpt-image ผ่าน Netlify AI Gateway (สคริปต์ dev/gen_img.py ส่วน function อยู่ที่ dev/guide_server/img_entry.ts ป้องกันด้วยคีย์ใน dev/guide_server/.imgkey ซึ่งไม่ได้อยู่ใน git)
