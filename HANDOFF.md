@@ -248,3 +248,10 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
   - TGS: คนมากว่า 2 แสน (gamescom asia x TGS 2026 มี 219,546 คน)
   - AFO: ข้อมูลจากโปสเตอร์ k-afo.webp และรอบชิงที่ IoTE สจล.
 - ยังไม่ทำ: เมนู "ผลงาน" ให้ไปที่ "โกดัง", รูปแฮมสเตอร์ที่วาดใหม่ (เครดิต Figma/Canva หมด ตอนนี้ใช้สติกเกอร์เดิม Figma ได้เครดิตคืน 1 ธ.ค.), แจ้งพี่เมื่อแผนที่เชื่อมกันเสร็จ
+- หน้ากิจกรรม: การ์ดเหลือแค่รูป ประเภท วันที่ ชื่อ และป้าย "จัดแล้ว" ใต้หัวข้อมีบรรทัด "จัดไปแล้ว 17 งาน"
+  - กดการ์ดแล้วเปิดหน้ารายละเอียด: ในกิจกรรม / น้องได้ / ผลงานจากกิจกรรมนี้ (กดดูคลิปได้)
+  - โค้ด: dev/builds/parts/activity_detail.js + .css ซึ่ง legacy_next.py แทรกให้
+  - ผลงานดึงจากคลังผลงาน (HH_AR) โดยจับคู่จากชื่อกลุ่ม: Game Pee Camp→ค่ายเกมผี, GameJam X ปีที่ 5→GameJam X, NSC→NSC 2026, Intelligence Camp→Intelligence Camp, AI Camp Season 2→AI Camp (เฉพาะคลิปที่อัปโหลดตั้งแต่ 19 มิ.ย. ส่วนคลิปก่อนหน้าน่าจะเป็นของ Season 1)
+- ป้ายค่าย:
+  - ฝั่ง Portfolio: พื้นครีม รูปพอร์ตตัดพื้นชมพูออก (img/camp-portfolio-cut.webp) และมีโลโก้ TCAS 70
+  - ฝั่ง Project: โลโก้ Unity กับ Roblox Studio (img/logo-*.webp จากรูปที่ Pesd ส่งมา) แต่ละอันมีบรรทัดอธิบายสั้นๆ ข้อมูลว่าใช้ Unity หรือ Roblox มาจากหน้า PortfolioCamp

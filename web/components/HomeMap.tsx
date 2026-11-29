@@ -29,6 +29,14 @@ export function HomeMap() {
             {CAMP.tracks.map((t, k) => (
               <article key={t.name} className={`cp-t t${k}`} aria-label={t.name}>
                 <p className="cp-get"><small>{t.name}</small>{t.get}</p>
+                <ul className="cp-tools" aria-label={k ? "ทำเกมด้วย" : "ใช้ยื่น"}>
+                  {t.tools.map((o) => (
+                    <li key={o.name} data-wide={"wide" in o || undefined}>
+                      <img src={o.logo} alt={o.name} />
+                      <span>{"wide" in o ? null : <b>{o.name}</b>}{o.say}</span>
+                    </li>
+                  ))}
+                </ul>
                 <div className="cp-who">
                   <p className="cp-say">{t.say}</p>
                   <img className="cp-ham" src={t.who} alt="" />

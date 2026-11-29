@@ -228,11 +228,11 @@
    the tile's sides and bottom. The portfolio tile takes the picture's own coral so the picture has no edge; the game clip
    fades in from the dark tile at its top */
 .cp-t { --px: clamp(22px, 3.4vw, 48px); position: relative; display: flex; flex-direction: column; overflow: hidden; padding: clamp(30px, 3.8vw, 52px) var(--px) 0; }
-.cp-t.t0 { background: #f8747a; color: #1d1712; }
+.cp-t.t0 { background: #ffeddb; color: #1d1712; }
 .cp-t.t1 { background: #1d1712; color: #fff; }
 .cp-get { position: relative; z-index: 3; margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 3.3vw, 46px); line-height: 1.12; letter-spacing: -0.01em; }
 .cp-get small { display: block; margin-bottom: 8px; font-size: 14px; letter-spacing: 0; }
-.cp-t.t0 .cp-get small { color: #fff; }
+.cp-t.t0 .cp-get small { color: #c8561b; }
 .cp-t.t1 .cp-get small { color: #ffb070; }
 .cp-who { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: flex-end; gap: 6px; margin: clamp(6px, 1vw, 14px) 0 calc(-1 * clamp(18px, 2vw, 28px)); }
 .cp-ham { height: clamp(120px, 12vw, 168px); width: auto; flex: none; filter: drop-shadow(0 10px 14px rgba(29, 23, 18, 0.28)); }
@@ -240,8 +240,21 @@
   font-weight: 700; font-size: clamp(15px, 1.35vw, 18px); line-height: 1.35; box-shadow: 0 12px 26px -14px rgba(29, 23, 18, 0.55); }
 .cp-say::after { content: ""; position: absolute; right: -10px; bottom: 14px; border-left: 11px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
 .cp-media { position: relative; margin: auto calc(-1 * var(--px)) 0; aspect-ratio: 16 / 10; overflow: hidden; }
+@media (min-width: 821px) { .cp-tools { min-height: 108px; align-content: flex-start; } }
+.cp-tools { position: relative; z-index: 3; display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 18px 0 0; padding: 0; list-style: none; }
+.cp-tools li { display: flex; align-items: center; gap: 10px; max-width: 250px; }
+.cp-tools img { width: 34px; height: 34px; object-fit: contain; flex: none; }
+.cp-tools li[data-wide] { max-width: none; }
+.cp-tools li[data-wide] img { width: auto; height: clamp(40px, 3.6vw, 52px); }
+.cp-tools span { font-size: 13px; line-height: 1.4; color: rgba(29, 23, 18, 0.72); }
+.cp-t.t1 .cp-tools span { color: rgba(255, 255, 255, 0.68); }
+.cp-tools b { display: block; font-family: var(--font-display); font-size: 15px; color: #1d1712; }
+.cp-t.t1 .cp-tools b { color: #fff; }
 .cp-media img, .cp-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cp-t.t0 .cp-media img { object-position: 50% 0; }
+.cp-t.t0 .cp-media { overflow: visible; }
+.cp-t.t0 .cp-media img { object-position: 50% 0; filter: drop-shadow(0 24px 30px rgba(120, 60, 20, 0.28)); }
+.cp-t.t0 .cp-say { background: #1d1712; color: #fff; }
+.cp-t.t0 .cp-say::after { border-left-color: #1d1712; }
 .cp-t.t1 .cp-media video, .cp-t.t1 .cp-media img { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 26%); mask-image: linear-gradient(to bottom, transparent, #000 26%); }
 .cp-strip { display: flex; align-items: center; gap: 20px; padding: 16px clamp(22px, 3vw, 44px); }
 .cp-name { margin: 0 auto 0 0; font-weight: 600; font-size: 15px; line-height: 1.35; }

@@ -107,7 +107,7 @@ body = body.replace('<nav class="drawer" id="drawer" hidden aria-label="เม�
 body = body.replace('<span class="roll"><span>กิจกรรม</span><span class="nx" id="nvNext">ถัดไป 14 พ.ย.</span></span>', '<span class="roll"><span>กิจกรรม</span><span class="nx" id="nvNext">ดูทั้งหมด</span></span>')
 body = body.replace('<a href="#activity">กิจกรรม</a><a href="#works">', '<a href="#activity">กิจกรรม</a><a href="#works">')
 # owner 29 พ.ย. (from _mrX): activity heading reads "กิจกรรมทั้งปี"; #avCount stays (legacy JS writes to it) but hidden
-body = body.replace('<h2>ปี 2569 เราจัดไปแล้ว <span id="avCount">17</span> งาน</h2>', '<h2>กิจกรรมทั้งปี 2569<span id="avCount" hidden></span></h2>')
+body = body.replace('<h2>ปี 2569 เราจัดไปแล้ว <span id="avCount">17</span> งาน</h2>', '<div class="av-hd"><h2>กิจกรรมทั้งปี 2569</h2><p class="av-done">จัดไปแล้ว <span id="avCount">17</span> งาน</p></div>')
 # owner 29 พ.ย.: drop the closing "สร้างอนาคตไปด้วยกัน" block (Hams Route + LINE buttons)
 import re as _re
 body = _re.sub(r'\s*<section class="end">.*?</section>', '', body, count=1, flags=_re.S)
@@ -117,6 +117,7 @@ if fi > -1:
 
 shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(os.path.join(OUT, 'js'))
+css += open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'activity_detail.css')).read()
 open(os.path.join(OUT, 'legacy.css'), 'w').write(fix(css))
 open(os.path.join(OUT, 'body.html'), 'w').write(fix(body))
 # let the Next.js pages run the old page transition when moving between pages (LegacyRuntime)
@@ -130,6 +131,24 @@ for sc in scripts:
         sc['code'] = sc['code'].replace("{n:'Mr. City',w:'',r:'ขายให้สวนสัตว์สงขลาแล้ว'}", "{n:'Mr. City',w:'',r:'ขายให้สวนสัตว์สงขลาแล้ว',m:[1]}").replace("{n:'Hamster Quest',w:'',r:'กำลังจะใช้ในมหาวิทยาลัย',m:[1,2]}", "{n:'Hamster Quest',w:'',r:'กำลังจะใช้ในมหาวิทยาลัย',m:[2]}")
         sc['code'] = sc['code'].replace("{n:'LYNO',w:'',r:'เกม 3 มิติของน้องดา',m:[0]}", "{n:'SLASH//SPEED',w:'',r:'เกมของน้องดินสอ',m:[0]}").replace("{n:'Time Keeper',w:'',r:'เกม Roblox ของพี่มิคกี้',m:[1]}", "{n:'Apocalypis Building',w:'',r:'ชนะ depa 2026 รางวัล 200,000 บาท',m:[1]}").replace("{n:'Z.O.O.',w:'',r:'เกมสืบสวนของพี่ไอซ์',m:[2]}", "{n:'Eugation Strike',w:'',r:'เกมของน้องไผ่',m:[2]}")
         sc['code'] = sc['code'].replace("a=el('a','ia-lk','ดูคอร์สทั้งหมด');a.href='#courses'", "a=el('a','ia-lk','ดู Hams Route');a.href='" + R + "'")
+
+# owner 29 พ.ย.: activity cards carry only picture, type, date, name and a "จัดแล้ว" mark; the rest (what happened, what
+# the kids got, the works that came out of it) opens in a detail panel (parts/activity_detail.js + .css)
+CARD_OLD = "</div><div class=\"avc-t\"><p class=\"avc-d\"><span>'+a[3]+'</span>'+a[0]+'</p><h3>'+a[1]+'</h3><p>'+a[2]+'</p><p class=\"avc-g\">น้องได้: '+GN[a[3]]+'</p></div></article>'}"
+CARD_NEW = "<i class=\"avc-ok\">จัดแล้ว</i></div><div class=\"avc-t\"><p class=\"avc-d\"><span>'+a[3]+'</span>'+a[0]+'</p><h3>'+a[1]+'</h3></div></article>'}"
+hit = 0
+for sc in scripts:
+    if 'code' in sc and CARD_OLD in sc['code']:
+        c = sc['code'].replace(CARD_OLD, CARD_NEW)
+        c = c.replace("return '<article class=\"avc\" style=\"--tc:'+c+'\">", "return '<article class=\"avc\" tabindex=\"0\" role=\"button\" data-k=\"'+ACT.indexOf(a)+'\" aria-label=\"'+a[1]+' ดูรายละเอียด\" style=\"--tc:'+c+'\">")
+        c = c.replace("var GN={", "var GN=window.HH_GN={").replace("var IMG={'IoTE", "var IMG=window.HH_AIMG={'IoTE").replace("var TC={'ค่าย'", "var TC=window.HH_TC={'ค่าย'")
+        sc['code'] = c; hit += 1
+    if 'code' in sc and 'var AR=[' in sc['code']:
+        sc['code'] = sc['code'].replace('var AR=[', 'var AR=window.HH_AR=[', 1)
+    if 'code' in sc and '"escape-rolling"],ACT=[' in sc['code']:
+        sc['code'] = sc['code'].replace('"escape-rolling"],ACT=[', '"escape-rolling"],ACT=window.HH_ACT=[', 1)
+assert hit == 1, 'activity card() not found'
+scripts.append({'code': open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'activity_detail.js')).read()})
 
 names = []
 for i, sc in enumerate(scripts):
