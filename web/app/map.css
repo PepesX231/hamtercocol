@@ -442,14 +442,8 @@
   .cp-t.t0 .cp-media img { transform: scale(1.12); transform-origin: 50% 0; }
 }
 
-.mp-down { position: absolute; z-index: 3; left: 50%; bottom: clamp(14px, 3vh, 28px); width: 52px; height: 52px; margin-left: -26px;
-  display: grid; place-items: center; background: #1d1712; color: #fff; box-shadow: 4px 4px 0 #e07a1f; animation: mp-down 1.8s ease-in-out infinite; }
-.mp-down svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: square; }
-.mp-down svg path + path { opacity: 0.45; }
-.mp-down:hover { background: #e07a1f; }
-.mp-down:focus-visible { outline: 3px solid #e07a1f; outline-offset: 4px; }
-@keyframes mp-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
-@media (prefers-reduced-motion: reduce) { .mp-down { animation: none; } }
+.mp-map { height: calc(100svh - 60px - clamp(96px, 13svh, 130px)); min-height: 460px; }
+#join { padding-top: clamp(20px, 3vw, 36px); }
 @media (min-width: 821px) {
   .cp-t.t0 .cp-get { flex-wrap: nowrap; }
   .cp-get { font-size: clamp(32px, 3.2vw, 52px); }
