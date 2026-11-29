@@ -28,15 +28,18 @@ export function HomeMap() {
           <div className="cp-tracks">
             {CAMP.tracks.map((t, k) => (
               <article key={t.name} className={`cp-t t${k}`} aria-label={t.name}>
-                <p className="cp-get"><small>{t.name}</small>{t.get}</p>
-                <ul className="cp-tools" aria-label={k ? "ทำเกมด้วย" : "ใช้ยื่น"}>
-                  {t.tools.map((o) => (
-                    <li key={o.name} data-wide={"wide" in o || undefined}>
-                      <img src={o.logo} alt={o.name} />
-                      <span>{"wide" in o ? null : <b>{o.name}</b>}{o.say}</span>
-                    </li>
-                  ))}
-                </ul>
+                <p className="cp-tr">{t.name}</p>
+                <h3 className="cp-get">
+                  <span className="cp-st">
+                    {t.tools.map((o, i) => <img key={o.name} src={o.logo} alt={o.name} style={{ ["--r" as string]: `${i % 2 ? 6 : -5}deg` }} />)}
+                  </span>
+                  {t.get}
+                </h3>
+                {t.tools.some((o) => o.say) && (
+                  <ul className="cp-tools">
+                    {t.tools.map((o) => <li key={o.name}><b>{o.name}</b>{o.say}</li>)}
+                  </ul>
+                )}
                 <div className="cp-who">
                   <p className="cp-say">{t.say}</p>
                   <img className="cp-ham" src={t.who} alt="" />
@@ -51,8 +54,11 @@ export function HomeMap() {
           </div>
           <div className="cp-strip">
             <p className="cp-name">{CAMP.name} for {CAMP.for}<span>{CAMP.when} · {CAMP.where}</span></p>
-            <p className="cp-price">{CAMP.price}</p>
-            <a className="cp-btn" href={CAMP.apply} target="_blank" rel="noopener">สมัครค่าย</a>
+            <a className="cp-btn" href={CAMP.apply} target="_blank" rel="noopener">
+              <span className="cp-btn-t">สมัครค่าย</span>
+              <span className="cp-btn-p">{CAMP.price}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+            </a>
           </div>
         </div>
       </section>

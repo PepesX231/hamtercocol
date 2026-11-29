@@ -45,16 +45,16 @@ export const CAMP = {
   apply: "https://www.hamsterhub.co/portcamp",
   // 29 พ.ย. (พี่'s review): each track is told by a hamster who is that kind of student; the result is what the camp gives
   tracks: [
-    { name: "Portfolio Track", who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "จบค่าย ได้พอร์ต 1 เล่ม",
+    { name: "Portfolio Track", who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "ได้พอร์ต 1 เล่ม",
       // the portfolio pages cut out of their coral background (img/camp-portfolio-cut.webp, from camp-portfolio.webp)
       media: { img: img("camp-portfolio-cut.webp") },
-      // owner 29 พ.ย.: logos to dress the tiles, each with one plain line for people who don't know them (facts: PortfolioCamp page)
-      tools: [{ logo: img("logo-tcas70.webp"), name: "TCAS 70", say: "พอร์ตพร้อมยื่น TCAS รอบ 1 Portfolio", wide: true }] },
-    { name: "Project Track", who: img("n-gamer.webp"), say: "ไม่ใช่เด็ก ม.6 แต่ก็อยากมีผลงาน", get: "จบค่าย ได้เกม 1 เกม",
+      // owner 29 พ.ย.: logos (as die-cut stickers, img/st-*.webp) stand in for "จบค่าย" in the heading, each with one plain line for people who don't know them (facts: PortfolioCamp page)
+      tools: [{ logo: img("st-tcas70.webp"), name: "TCAS 70", say: "", wide: true }] },
+    { name: "Project Track", who: img("n-gamer.webp"), say: "ไม่ใช่เด็ก ม.6 แต่ก็อยากมีผลงาน", get: "ได้เกม 1 เกม",
       media: { clip: img("camp-command-select.mp4"), img: img("camp-command-select.webp") },
       tools: [
-        { logo: img("logo-unity.webp"), name: "Unity", say: "โปรแกรมที่บริษัทเกมใช้สร้างเกมจริง" },
-        { logo: img("logo-roblox-studio.webp"), name: "Roblox Studio", say: "โปรแกรมสร้างเกมลง Roblox ให้เพื่อนเข้ามาเล่นได้" },
+        { logo: img("st-unity.webp"), name: "Unity", say: "โปรแกรมที่บริษัทเกมใช้สร้างเกมจริง" },
+        { logo: img("st-roblox-studio.webp"), name: "Roblox Studio", say: "โปรแกรมสร้างเกมลง Roblox ให้เพื่อนเข้ามาเล่นได้" },
       ] },
   ],
 };

@@ -255,3 +255,7 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - ป้ายค่าย:
   - ฝั่ง Portfolio: พื้นครีม รูปพอร์ตตัดพื้นชมพูออก (img/camp-portfolio-cut.webp) และมีโลโก้ TCAS 70
   - ฝั่ง Project: โลโก้ Unity กับ Roblox Studio (img/logo-*.webp จากรูปที่ Pesd ส่งมา) แต่ละอันมีบรรทัดอธิบายสั้นๆ ข้อมูลว่าใช้ Unity หรือ Roblox มาจากหน้า PortfolioCamp
+- ป้ายค่ายรอบ 3:
+  - หัวข้อแต่ละฝั่งใช้โลโก้แบบสติกเกอร์ไดคัทแทนคำว่า "จบค่าย" (img/st-tcas70.webp, st-unity.webp, st-roblox-studio.webp) วางเอียงเล็กน้อย และเด้งตอนเอาเมาส์ชี้
+  - Unity กับ Roblox Studio มีบรรทัดอธิบายสั้นๆ
+  - เอาแถบส้มด้านล่างออกแล้ว ชื่อค่ายกับวันวางบนพื้นหน้าเว็บเลย ส่วนปุ่ม "สมัครค่าย" เป็นปุ่มส้มใหญ่ มีป้ายราคาและเงาดำแข็ง
