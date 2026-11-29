@@ -104,8 +104,11 @@ body = body.replace('LYNO เกมปริศนา 3 มิติของน
 # (the store stays reachable from the home page); "กิจกรรม" lists past events, so it is "กิจกรรมที่ผ่านมา"
 body = body.replace('<a class="v nv-c" href="' + R + '"><span>Hams Route</span></a>', '')
 body = body.replace('<nav class="drawer" id="drawer" hidden aria-label="เมนู"><a href="' + R + '">Hams Route</a>', '<nav class="drawer" id="drawer" hidden aria-label="เมนู">')
-body = body.replace('<span class="roll"><span>กิจกรรม</span><span class="nx" id="nvNext">ถัดไป 14 พ.ย.</span></span>', '<span>กิจกรรมที่ผ่านมา</span><span id="nvNext" hidden></span>')
+body = body.replace('<span class="roll"><span>กิจกรรม</span><span class="nx" id="nvNext">ถัดไป 14 พ.ย.</span></span>', '<span class="roll"><span>กิจกรรมที่ผ่านมา</span><span class="nx" id="nvNext">ดูทั้งหมด</span></span>')
 body = body.replace('<a href="#activity">กิจกรรม</a><a href="#works">', '<a href="#activity">กิจกรรมที่ผ่านมา</a><a href="#works">')
+# owner 29 พ.ย.: drop the closing "สร้างอนาคตไปด้วยกัน" block (Hams Route + LINE buttons)
+import re as _re
+body = _re.sub(r'\s*<section class="end">.*?</section>', '', body, count=1, flags=_re.S)
 fi = body.find('<footer')
 if fi > -1:
     body = body[:fi] + body[fi:].replace('>คอร์ส<', '>Hams Route<')
