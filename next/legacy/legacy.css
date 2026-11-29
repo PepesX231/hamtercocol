@@ -41,3 +41,11 @@
 .avd-w button[data-on]>span{box-shadow:0 0 0 3px #F7A23E}
 @media (max-width:640px){.avd-t dl{grid-template-columns:1fr}.avd-w{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .avd-in:focus,.avd-in:focus-visible,.avd:focus,.avd:focus-visible{outline:none!important}
+/* owner 29 พ.ย.: the LINE button in the top bar should look like something you want to press */
+html body header.nav .nav-in>a.lbtn{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;font:700 1rem var(--display);background:#06C755;color:#fff;box-shadow:4px 4px 0 #04803a;transition:transform .15s,box-shadow .15s,background .15s}
+html body header.nav .nav-in>a.lbtn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #04803a;background:#0ad862}
+html body header.nav .nav-in>a.lbtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #04803a}
+html body header.nav .nav-in>a.lbtn::after{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 2px #fff;animation:lb-ping 2.4s ease-out infinite}
+@keyframes lb-ping{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){html body header.nav .nav-in>a.lbtn::after{animation:none}}
+html body header.nav .brand{white-space:nowrap}@media (max-width:420px){html body header.nav .nav-in>a.lbtn{padding:0 10px;min-height:36px;font-size:.88rem;gap:5px;margin-left:12px;box-shadow:3px 3px 0 #04803a}html body header.nav .nav-in>a.lbtn svg{width:18px;height:18px}html body header.nav .brand{font-size:.95rem}}

@@ -122,6 +122,7 @@ if fi > -1:
 shutil.rmtree(OUT, ignore_errors=True)
 os.makedirs(os.path.join(OUT, 'js'))
 css += open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'activity_detail.css')).read()
+css += open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'site_extra.css')).read()
 open(os.path.join(OUT, 'legacy.css'), 'w').write(fix(css))
 open(os.path.join(OUT, 'body.html'), 'w').write(fix(body))
 # let the Next.js pages run the old page transition when moving between pages (LegacyRuntime)
