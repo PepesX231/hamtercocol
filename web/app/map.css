@@ -204,7 +204,8 @@
   .tgx .tgf { height: 62vw; }
   .tgf-name { font-size: 24px; } .tgf-by { margin-top: 4px; } .tgf-label { top: 12px; left: 12px; max-width: 62%; }
   .tgw-pp { width: 64px; top: 8px; right: 8px; }
-  .tgw { height: calc(var(--w) * 1.25); }
+  .tgw { height: calc(var(--w) * 1.08); }
+  .mp-sec { padding-top: 56px; }
   .tgw-lab { padding: 5px 8px 7px; } .tgw-lab b { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -316,7 +317,7 @@
   opacity: 0; transform: translateY(6px); transform-origin: left bottom; pointer-events: none; transition: opacity 0.22s, transform 0.3s cubic-bezier(0.2, 0.85, 0.2, 1); }
 .gd-say::before { content: ""; position: absolute; left: -8px; bottom: 12px; border-right: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
 .gd[data-open] .gd-say { opacity: 1; transform: none; }
-@media (max-width: 720px) { .gd { padding-top: 30px; --hw: 54px; } .gd-say { bottom: calc(-1 * var(--gy) - 18px); font-size: 14px; } }
+@media (max-width: 720px) { .gd { padding-top: 58px; --hw: 54px; } .gd-say { bottom: calc(-1 * var(--gy) + 8px); max-width: calc(100vw - var(--gx) - 86px); padding: 7px 11px; font-size: 13px; line-height: 1.4; } .gd-say::before { bottom: 8px; } }
 @media (prefers-reduced-motion: reduce) { .gd-say, .gd-ham { transition: none; } }
 .cp-tools p { white-space: nowrap; }
 @media (max-width: 370px) { .cp-tools { gap: 6px; } .cp-tools img { width: 24px; } .cp-tools p { padding: 4px 7px; font-size: 11px; } .cp-tools b { font-size: 12px; } }
