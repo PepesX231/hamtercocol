@@ -30,14 +30,19 @@ export function HomeMap() {
               <article key={t.name} className={`cp-t t${k}`} aria-label={t.name}>
                 <p className="cp-tr">{t.name}</p>
                 <h3 className="cp-get">
-                  <span className="cp-st">
-                    {t.tools.map((o, i) => <img key={o.name} src={o.logo} alt={o.name} style={{ ["--r" as string]: `${i % 2 ? 6 : -5}deg` }} />)}
-                  </span>
+                  {!t.tools.some((o) => o.say) && (
+                    <span className="cp-st">{t.tools.map((o) => <img key={o.name} src={o.logo} alt={o.name} />)}</span>
+                  )}
                   {t.get}
                 </h3>
                 {t.tools.some((o) => o.say) && (
                   <ul className="cp-tools">
-                    {t.tools.map((o) => <li key={o.name}><b>{o.name}</b>{o.say}</li>)}
+                    {t.tools.map((o, i) => (
+                      <li key={o.name} style={{ ["--r" as string]: `${i % 2 ? 5 : -5}deg` }}>
+                        <img src={o.logo} alt="" />
+                        <p><b>{o.name}</b>{o.say}</p>
+                      </li>
+                    ))}
                   </ul>
                 )}
                 <div className="cp-who">
