@@ -22,7 +22,7 @@ export function HomeMap() {
         </div>
         {/* people did not know the page scrolls (owner, 29 พ.ย.). A quiet mouse with a rolling wheel over a line that draws
             downward, like product pages do; no box, no words */}
-        <a className="mp-down" href="#join" aria-label="เลื่อนลงไปดูต่อ"><img src={img("ham-point-down.webp")} alt="" /></a>      </section>
+        <a className="mp-down" href="#join" aria-label="เลื่อนลงไปดูต่อ"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5l7 7 7-7" /></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5l7 7 7-7" /></svg></span></a>      </section>
 
       {/* 29 พ.ย. (พี่'s review): the heading sells (not "กิจกรรม"); two hamsters say who each track is for, each track its own
           panel so they don't blend; the camp's name, date and place sit small in a strip at the bottom with the price and button */}
