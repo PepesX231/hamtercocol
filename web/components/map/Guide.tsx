@@ -36,6 +36,8 @@ export function Guide({ text, label, at }: { text: string; label: string; at: "t
       <button type="button" className="gd-ham" aria-expanded={open} aria-label={`${label} คืออะไร`} onClick={() => (open ? setOpen(false) : say(8000))}>
         <img src={img("ham-happy.webp")} alt="" />
       </button>
+      {/* the paws again, drawn in front of the box so the hamster grips its edge (the sticker's flat bottom stays behind the box) */}
+      <img className="gd-paw" src={img("ham-happy-paws.webp")} alt="" aria-hidden="true" />
       <p className="gd-say" role="status">{text}</p>
     </div>
   );

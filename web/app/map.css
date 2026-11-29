@@ -268,17 +268,20 @@
 .gd-tgs { --gx: clamp(20px, 4vw, 64px); --gy: 0px; }
 .gd-afo { --CW: min(600px, 46vw); --gx: calc(50% - var(--CW) / 2 + 18px); --gy: calc(var(--CW) * 9 / 16 * 0.12 + 8px); }
 @media (max-width: 720px) { .gd-afo { --CW: 70vw; } }
-.gd-ham { position: absolute; z-index: 1; left: var(--gx); bottom: calc(-1 * var(--gy)); width: clamp(64px, 6vw, 84px); aspect-ratio: 183 / 150;
+.gd { --hw: clamp(64px, 6vw, 84px); }
+.gd-ham, .gd-paw { position: absolute; left: var(--gx); bottom: calc(-1 * var(--gy) - var(--hw) * 0.045); width: var(--hw); aspect-ratio: 180 / 148; }
+.gd-ham { z-index: 1;
   padding: 0; border: 0; background: none; cursor: pointer; transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
 .gd-ham img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
 .gd[data-up] .gd-ham { transform: none; }
-.gd[data-up] .gd-ham:hover { transform: translateY(-4px); }
+.gd-paw { z-index: 3; pointer-events: none; opacity: 0; transition: opacity 0.15s 0.35s; }
+.gd[data-up] .gd-paw { opacity: 1; }
 .gd-ham:focus-visible { outline: 2px solid #e07a1f; outline-offset: 3px; }
-.gd-say { position: absolute; z-index: 3; left: calc(var(--gx) + clamp(64px, 6vw, 84px) + 6px); bottom: calc(-1 * var(--gy) + 12px);
+.gd-say { position: absolute; z-index: 4; left: calc(var(--gx) + var(--hw) + 6px); bottom: calc(-1 * var(--gy) + 12px);
   margin: 0; width: max-content; max-width: min(calc(100vw - var(--gx) - 110px), 680px); padding: 9px 13px; background: #fff; color: #1d1712;
   font-size: 15px; line-height: 1.45; box-shadow: 0 10px 24px -12px rgba(29, 23, 18, 0.45);
   opacity: 0; transform: translateY(6px); transform-origin: left bottom; pointer-events: none; transition: opacity 0.22s, transform 0.3s cubic-bezier(0.2, 0.85, 0.2, 1); }
 .gd-say::before { content: ""; position: absolute; left: -8px; bottom: 12px; border-right: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
 .gd[data-open] .gd-say { opacity: 1; transform: none; }
-@media (max-width: 720px) { .gd { padding-top: 30px; } .gd-ham { width: 54px; } .gd-say { left: calc(var(--gx) + 60px); bottom: calc(-1 * var(--gy) - 18px); font-size: 14px; } }
+@media (max-width: 720px) { .gd { padding-top: 30px; --hw: 54px; } .gd-say { bottom: calc(-1 * var(--gy) - 18px); font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .gd-say, .gd-ham { transition: none; } }

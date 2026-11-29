@@ -54,7 +54,7 @@ export function HomeMap() {
           <span aria-hidden="true">Thailand Game Sh<D20 />w</span>
         </h2>
         {/* fact: gamescom asia x Thailand Game Show 2026 had 219,546 visitors (organisers' closing figures, 1 Nov 2026) */}
-        <Guide at="tgs" label={SECTIONS.tgs} text="งานเกมระดับนานาชาติ คนมากว่า 2 แสนคน เกมของน้องๆ เราก็ได้ไปโชว์!" />
+        <Guide at="tgs" label={SECTIONS.tgs} text={"งานเกมระดับนานาชาติ คนมากว่า 2\u00a0แสนคน เกมของน้องๆ เราก็ได้ไปโชว์!"} />
         <ClipStage works={GAME_SHOW} />
       </section>
 
@@ -63,8 +63,8 @@ export function HomeMap() {
           {/* the event's own logo says what it is (a university-level event) without adding words (owner, 28 พ.ย.) */}
           <img src={img("k-afo-logo.webp")} alt="" />
         </h2>
-        {/* fact: the All for One poster (k-afo.webp): games, web, IoT for students nationwide; final at IoTE KMITL */}
-        <Guide at="afo" label={SECTIONS.afo} text="ค่ายแข่งสร้างเกม เว็บ และ IoT ของนักเรียนมัธยมทั่วประเทศ รอบชิงจัดที่ สจล." />
+        {/* fact (owner, 29 พ.ย.): national technology competition, run with IoTE KMITL, the IT faculty of KMITL and EDUverse */}
+        <Guide at="afo" label={SECTIONS.afo} text="รายการแข่งเทคโนโลยีระดับประเทศ จัดร่วมกับ IoTE และคณะ IT สจล. และ EDUverse" />
         <BookShelf works={ALL_FOR_ONE} />
       </section>
 
