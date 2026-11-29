@@ -262,3 +262,18 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - ป้ายค่ายรอบ 4:
   - Unity กับ Roblox Studio อธิบายตัวเองผ่านกล่องคำพูดสีขาวข้างสติกเกอร์ (หัวข้อ Project เหลือแค่ "ได้เกม 1 เกม")
   - ปุ่มสมัครเป็นสีส้ม เงาแข็งสีส้มเข้ม ราคา 190 บาทตัวใหญ่สีเหลืองเรืองแสง (Pesd ไม่เอาสีดำ)
+
+## 29 พ.ย. 2569: แผนที่เวอร์ชันใหม่ของน้องไอดิน และทำให้เว็บลื่นขึ้น
+- แผนที่ (map-app/) build ใหม่จาก github.com/dulch29/hamsterhub-hall-of-fame-map ที่ commit 4cea954 (29 พ.ย.)
+- **ส่วนที่เราแก้ในแผนที่เก็บไว้ที่ dev/builds/map_patches/ แล้ว** (เวอร์ชันก่อนแก้ในก๊อปปี้ local ของ repo แผนที่ แล้วก๊อปปี้นั้นหายไป)
+  - ไฟล์: embed.ts, embed.css (กู้มาจาก build วันที่ 28 พ.ย.) และ patch.py ที่แก้ main.tsx, StudentPreview.tsx, ThailandMap.tsx, useGuideChat.ts
+  - map_app.py เรียก patch.py ให้เองก่อน build
+  - ถ้า repo แผนที่เปลี่ยนจนจุดที่ต้องแก้หาไม่เจอ build จะหยุดและบอกว่าจุดไหน
+- ทำให้เว็บลื่นขึ้น:
+  - คลิปใน React (AutoVideo, ClipStage, BookShelf) ใส่ src ตอนเลื่อนมาใกล้เท่านั้น (components/useNear.ts)
+  - คลิปเก่าที่เคย autoplay ใน legacy เปลี่ยนเป็นเล่นเฉพาะตอนอยู่บนจอ (parts/lazy_media.js) และรูป legacy ทุกรูปใส่ loading="lazy"
+  - ในเว็บ แผนที่วาดที่ pixel ratio ไม่เกิน 1.25 และการหมุนของรางวัลตอนอยู่เฉยๆ วิ่งประมาณ 15 fps
+  - ผลวัด: ตอนโหลดหน้าแรก วิดีโอลดจาก 11 MB เหลือ 2.3 MB
+- แชตแฮมสเตอร์ (Gemini): ใน build ใส่ VITE_GUIDE_URL ได้ แต่ API บน Vercel ของน้องไอดิน (hamsterhub-map-review.vercel.app) รับคำขอจากเว็บของตัวเองเท่านั้น
+  - pepesx231.github.io ได้ 403 ORIGIN
+  - ทางที่ทำให้ใช้ได้: ให้ server ของน้องไอดินยอมรับ origin นี้และรองรับ CORS หรือตั้ง server แยกที่มี GEMINI_API_KEY ของเราเอง

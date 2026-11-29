@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""hamtercocol's changes to น้องไอดิน's map repo, applied before every build by map_app.py.
+They used to live only in a local copy of the map repo and were lost; keep them here so a new map version can take them again.
+Each edit must match exactly once; if the map repo changes so much that one no longer matches, the build stops and says which."""
+import os, shutil, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+def edit(src, path, old, new, count=1):
+    p = os.path.join(src, path)
+    s = open(p, encoding="utf-8").read()
+    if new in s:
+        return  # already applied
+    n = s.count(old)
+    if n != count:
+        sys.exit(f"map patch: {path}: expected {count} match(es), found {n}:\n{old[:200]}")
+    open(p, "w", encoding="utf-8").write(s.replace(old, new))
+
+def apply(src):
+    shutil.copy(os.path.join(HERE, "embed.ts"), os.path.join(src, "src", "embed.ts"))
+    shutil.copy(os.path.join(HERE, "embed.css"), os.path.join(src, "src", "embed.css"))
+
+    edit(src, "src/main.tsx", "import './styles.css';\n",
+         "import './styles.css';\nimport './embed.css';\nimport { embedded } from './embed';\n\n"
+         "if (embedded) { document.documentElement.dataset.embed = ''; document.documentElement.dataset.theme = 'light'; }\n")
+
+    # student card: "ดูใน Thailand Game Show ↓" for works that have a clip on the home page
+    sp = "src/ui/StudentPreview.tsx"
+    edit(src, sp, 'import { resolveGodangProjectUrl } from "../data/godangLinks";\n',
+         'import { resolveGodangProjectUrl } from "../data/godangLinks";\nimport { gotoSection, useSections } from "../embed";\n')
+    edit(src, sp, "  const profileUrl = safeExternalUrl(kid.profileUrl);\n",
+         "  const profileUrl = safeExternalUrl(kid.profileUrl);\n  const sections = useSections();\n"
+         "  const homeLinks = kid.projects.map((p) => ({ project: p.id, section: sections[p.id] })).filter((l) => !!l.section);\n")
+    edit(src, sp, "{(!competition || showFullProjectButton || showReadMore) && <footer",
+         "{(!competition || showFullProjectButton || showReadMore || homeLinks.length > 0) && <footer")
+    edit(src, sp, '          {showReadMore && <button className="student-preview__read-more"',
+         '          {!competition && homeLinks.map(({ project: id, section }) => <button type="button" key={id}\n'
+         '            className="student-profile-link student-preview__home-link" onClick={() => gotoSection(section!.target, id)}>\n'
+         '            <span>ดูใน {section!.label}</span><span aria-hidden="true">↓</span></button>)}\n'
+         '          {showReadMore && <button className="student-preview__read-more"')
+
+    # map scene: site colours in ?embed, the wheel and one-finger swipe scroll the page, phones look from the south
+    tm = "src/scene/ThailandMap.tsx"
+    edit(src, tm, "    const scene = new THREE.Scene();\n",
+         "    const scene = new THREE.Scene();\n    const light = document.documentElement.dataset.theme === \"light\";\n")
+    edit(src, tm, "    controls.update();\n    scene.add(new THREE.HemisphereLight(0xe9f5ff, 0x25446c, props.preview ? 2.2 : 2.8));\n    const sun = new THREE.DirectionalLight(0xffffff, 2.1);",
+         "    if (new URLSearchParams(window.location.search).has(\"embed\")) {\n"
+         "      controls.enableZoom = false;\n      controls.touches = { ONE: -1 as THREE.TOUCH, TWO: THREE.TOUCH.DOLLY_ROTATE };\n"
+         "      renderer.domElement.style.touchAction = \"pan-y\";\n    }\n"
+         "    controls.update();\n    scene.add(new THREE.HemisphereLight(light ? 0xfff8ee : 0xe9f5ff, light ? 0x9c7b55 : 0x25446c, props.preview ? (light ? 1.15 : 2.2) : 2.8));\n"
+         "    const sun = new THREE.DirectionalLight(0xffffff, light ? 1.5 : 2.1);")
+    edit(src, tm, "      const rim = new THREE.DirectionalLight(0x79b9ff, 2.6);",
+         "      const rim = new THREE.DirectionalLight(light ? 0xffd6a0 : 0x79b9ff, light ? 1.4 : 2.6);")
+    edit(src, tm, "      ? [0x4c85bc, 0x6095c4, 0x417bae, 0x6a9bc9, 0x528dbd]\n",
+         "      ? (light ? [0xf1dcbf, 0xeccfab, 0xf4e4cc, 0xe7c9a2, 0xefd7b6] : [0x4c85bc, 0x6095c4, 0x417bae, 0x6a9bc9, 0x528dbd])\n")
+    edit(src, tm, "    const sides = new THREE.MeshStandardMaterial({ color: 0x163c68, roughness: 0.6, metalness: 0.15 });",
+         "    const sides = new THREE.MeshStandardMaterial({ color: light ? 0xe2c9a6 : 0x163c68, roughness: 0.6, metalness: light ? 0 : 0.15 });")
+    edit(src, tm, "        color: 0xf3f8ff,\n        transparent: true,\n        opacity: props.preview ? 0.3 : 0.85,",
+         "        color: light ? 0xffffff : 0xf3f8ff,\n        transparent: true,\n        opacity: props.preview ? (light ? 0.9 : 0.3) : 0.85,")
+    edit(src, tm, "      ? new THREE.Vector3(-10, 19, 12)\n",
+         "      ? (element.clientWidth > 0 && element.clientWidth / Math.max(1, element.clientHeight) < 0.9\n"
+         "        ? new THREE.Vector3(-2.5, 19, 9) : new THREE.Vector3(-10, 19, 12))\n")
+    edit(src, tm, "            material.color.setHex(0xdcfff0);\n            material.emissive.setHex(0x28795d);",
+         "            material.color.setHex(light ? 0xffd9a3 : 0xdcfff0);\n            material.emissive.setHex(light ? 0x7a3a06 : 0x28795d);")
+    edit(src, tm, 'material.color.setHex(tone === "bright" ? 0xd2f7ec : tone === "dark" ? 0x68c0ab : 0xa9eddb);',
+         'material.color.setHex(light ? (tone === "bright" ? 0xffe3bd : tone === "dark" ? 0xf2a65a : 0xffc98a) : (tone === "bright" ? 0xd2f7ec : tone === "dark" ? 0x68c0ab : 0xa9eddb));', 2)
+    edit(src, tm, 'material.emissive.setHex(tone === "bright" ? 0x226c55 : tone === "dark" ? 0x0e3a2e : 0x164b3b);',
+         'material.emissive.setHex(light ? (tone === "bright" ? 0x6b3305 : tone === "dark" ? 0x3d1d03 : 0x542803) : (tone === "bright" ? 0x226c55 : tone === "dark" ? 0x0e3a2e : 0x164b3b));', 2)
+
+    # lag (owner, 29 พ.ย.): inside the site the map draws fewer pixels and its idle award motion runs at ~15 fps
+    edit(src, tm, "    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));",
+         "    renderer.setPixelRatio(Math.min(window.devicePixelRatio, new URLSearchParams(window.location.search).has(\"embed\") ? 1.25 : 1.5));")
+    edit(src, tm, "    const IDLE_FRAME_MS = 42;",
+         "    const IDLE_FRAME_MS = new URLSearchParams(window.location.search).has(\"embed\") ? 66 : 42;")
+    # the hamster chat (Gemini) needs a server; VITE_GUIDE_URL points it at one (empty: same site, which GitHub Pages lacks,
+    # so the chat shows its "browse by hand" fallback)
+    edit(src, "src/ui/useGuideChat.ts", "fetch('/api/guide',", "fetch(import.meta.env.VITE_GUIDE_URL || '/api/guide',")
+
+if __name__ == "__main__":
+    apply(os.path.abspath(sys.argv[1]))
+    print("map patches applied")

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Work } from "@/lib/map";
+import { useNear } from "@/components/useNear";
 
 /*
  * Thailand Game Show = the owner's two asks of 28 พ.ย. put together ("เอามารวมกัน"):
@@ -33,6 +34,7 @@ export function ClipStage({ works }: { works: Work[] }) {
   const [hold, setHold] = useState(7000);
   const [chipText, setChipText] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  const near = useNear(root);
   const video = useRef<HTMLVideoElement>(null);
   const chip = useRef<HTMLSpanElement>(null);
   const atRef = useRef(0);
@@ -129,7 +131,7 @@ export function ClipStage({ works }: { works: Work[] }) {
       <div className="tgf">
         {p && <img className="tgf-under" src={p.poster} alt="" aria-hidden="true" />}
         <div key={at} className="tgf-cur" data-dir={dir} data-first={prev === null || undefined}>
-          <video ref={video} src={w.clip} poster={w.poster} muted playsInline preload="auto"
+          <video ref={video} src={near ? w.clip : undefined} poster={w.poster} muted playsInline preload={near ? "auto" : "none"}
             onEnded={() => { if (!paused) go(at + 1); }} aria-label={`คลิป ${w.name} โดย ${w.by}`} />
           <span className="tgf-band" style={{ background: w.tone?.card ?? "#a9361c" }} aria-hidden="true" />
         </div>

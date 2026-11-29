@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Work } from "@/lib/map";
+import { useNear } from "@/components/useNear";
 import { img } from "@/lib/site";
 
 /*
@@ -28,6 +29,7 @@ export function BookShelf({ works }: { works: Work[] }) {
   const [paused, setPaused] = useState(false);
   const [seen, setSeen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  const near = useNear(box);
   const video = useRef<HTMLVideoElement>(null);
 
   const go = useCallback((i: number) => setAt(((i % n) + n) % n), [n]);
@@ -82,12 +84,12 @@ export function BookShelf({ works }: { works: Work[] }) {
                   {item.clip ? (
                     <video
                       ref={video}
-                      src={item.clip}
+                      src={near ? item.clip : undefined}
                       poster={item.poster}
                       muted
                       playsInline
                       loop={n < 2}
-                      preload="metadata"
+                      preload={near ? "metadata" : "none"}
                       onEnded={() => { if (!paused) go(at + 1); }}
                       aria-label={`คลิป ${item.name} โดย ${item.by}`}
                     />

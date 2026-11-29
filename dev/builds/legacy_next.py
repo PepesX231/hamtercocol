@@ -111,6 +111,10 @@ body = body.replace('<h2>ปี 2569 เราจัดไปแล้ว <span 
 # owner 29 พ.ย.: drop the closing "สร้างอนาคตไปด้วยกัน" block (Hams Route + LINE buttons)
 import re as _re
 body = _re.sub(r'\s*<section class="end">.*?</section>', '', body, count=1, flags=_re.S)
+# owner 29 พ.ย. (lag): clips stop autoplaying (they downloaded on load, even in hidden views) and play only on screen
+# (parts/lazy_media.js); pictures without loading="lazy" get it
+body = body.replace(' autoplay preload="metadata"', ' data-autoplay preload="none"').replace(' autoplay preload="none"', ' data-autoplay preload="none"')
+body = _re.sub(r'<img (?![^>]*loading=)', '<img loading="lazy" decoding="async" ', body)
 fi = body.find('<footer')
 if fi > -1:
     body = body[:fi] + body[fi:].replace('>คอร์ส<', '>Hams Route<')
@@ -149,6 +153,7 @@ for sc in scripts:
         sc['code'] = sc['code'].replace('"escape-rolling"],ACT=[', '"escape-rolling"],ACT=window.HH_ACT=[', 1)
 assert hit == 1, 'activity card() not found'
 scripts.append({'code': open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'activity_detail.js')).read()})
+scripts.append({'code': open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'lazy_media.js')).read()})
 
 names = []
 for i, sc in enumerate(scripts):

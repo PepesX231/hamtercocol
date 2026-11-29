@@ -1,0 +1,77 @@
+/* hamtercocol: the map's look inside the site (?embed, light theme). Recovered from the 28 พ.ย. build; appended after the map's own CSS */
+html[data-embed] .map-canvas{touch-action:pan-y}
+html[data-embed] .brand-mark{display:none}
+html[data-theme=light],html[data-theme=light] .map-preview,html[data-theme=light] .character-guides{--surface-panel:#fffaf3f5;--surface-elevated:#fff;--surface-hover:#f6ecdf;--border-hairline:#1d17121a;--border-strong:#1d171238;--ink-primary:#1d1712;--ink-secondary:#6e6259;--accent-amber:#e07a1f;--accent-amber-text:#a84f12;--accent-amber-soft:#e07a1f1f;--accent-amber-border:#e07a1f57;--discovery-surface:#fff;--discovery-mint:#c7651a;--card-text:#1d1712;--card-border:#e6ded3}
+html[data-theme=light] body{background:#fffaf3}
+html[data-theme=light] .map-preview{color:#1d1712;background:#fffaf3}
+html[data-theme=light] .map-preview:before{display:none}
+html[data-theme=light] .map-preview .building-label{color:#1d1712;background:#fffffff2;border-color:#1d17121f;box-shadow:0 8px 18px -8px #3c281459}
+html[data-theme=light] .map-preview .building-label__count{color:#a84f12}
+html[data-theme=light] .map-preview .cluster-marker[data-award] .marker-value{color:#1d1712;background:#fff;border-color:#e6ded3}
+html[data-theme=light] .map-preview .map-marker[data-award=silver]{color:#8b9bb0}
+html[data-theme=light] .award-constellation line{stroke:#d99a3f}
+html[data-theme=light] .award-constellation circle{fill:#e0a040}
+html[data-theme=light] .award-constellation path{fill:#f6c46a}
+html[data-theme=light] .province-recipients,html[data-theme=light] .student-preview,html[data-theme=light] .guide-panel,html[data-theme=light] .map-failure{box-shadow:0 24px 48px -24px #3c281466!important}
+html[data-theme=light] .credits-link{color:#6e6259!important;background:#ffffffd9!important;border-color:#1d171224!important}
+html[data-theme=light] .credits-link:hover{color:#1d1712!important}
+html[data-theme=light] .map-recovery{color:#1d1712;background:#fffffff0}
+html[data-theme=light] :is(.student-preview__surface,.province-recipients,.recipient-list,.is-directory .award-discovery){background:#fffaf3f7!important}
+html[data-theme=light] :is(.discovery-close,.province-journey__close,.award-choice,.map-failure__province,.directory-award,.directory-filters input,.directory-filters select){color:#1d1712!important;background:#fffe!important}
+html[data-theme=light] :is(.discovery-close,.province-journey__close):hover{color:#1d1712!important;background:#f6ecdf!important;box-shadow:0 6px 16px -6px #3c281459!important}
+html[data-theme=light] .award-choice[aria-pressed=true]{background:#ffe9cc!important}
+html[data-theme=light] :is(.recipient-count,.discovery-all,.student-preview__name,.student-preview__name *){color:#1d1712!important;text-shadow:0 1px 8px #fffaf3!important}
+html[data-theme=light] .recipient-bubble__name{color:#1d1712!important;text-shadow:0 1px 4px #fffaf3,0 0 2px #fffaf3!important}
+html[data-theme=light] .recipient-portrait{color:#a84f12!important;background:#f3e6d2!important}
+html[data-theme=light] :is(.recipient-orb,.bubble-film){border-color:#1d171229!important}
+html[data-theme=light] .recipient-orb{color:#a84f12!important}
+html[data-theme=light] :is(.province-back-pill,.discovery-back,.student-profile-link):is(:hover,:focus-visible){color:#1d1712!important}
+html[data-theme=light] :is(.competition-featured,.province-recipient:hover .province-recipient__badge,.student-competition:hover .student-competition__arrow){color:#a84f12!important;background:#e07a1f1f!important}
+html[data-theme=light] :is(.student-preview__document:hover,.student-preview__empty>span,.directory-status){color:#a84f12!important}
+html[data-theme=light] :is(.presentation-speech .student-preview__description,.presentation-speech .presentation-speech__measure){color:#1d1712!important}
+html[data-theme=light] .presentation-speech .student-preview__description [data-typing=true]:after{background:#1d1712!important}
+html[data-theme=light] .student-preview__body{scrollbar-color:#1d171240 transparent}
+html[data-theme=light] :is(.guide-panel,.guide-panel:has(.guide-chat__turn)){color:#1d1712!important;background:#fffaf3f7!important}
+html[data-theme=light] :is(.explainer__caption,.student-presenter__speech,.student-presenter__name,.guide-hover-bubble,.guide-chat__turn,.guide-chat__bar,.guide-chat__messages>[role=status]){color:#1d1712!important;background:#fff!important;box-shadow:0 8px 20px -8px #3c281459!important}
+html[data-theme=light] :is(.explainer__caption p,.student-presenter__name strong,.guide-chat__turn button,.guide-chat__bar textarea,.guide-chat textarea){color:#1d1712!important}
+html[data-theme=light] .guide-chat textarea{background:#fff!important}
+html[data-theme=light] .explainer__caption p[data-typing=true]:after{background:#1d1712!important}
+html[data-theme=light] :is(.explainer__caption strong,.explainer__hl-count){color:#a84f12!important}
+html[data-theme=light] .guide-chat__turn[data-role=user]{background:#ffe9cc!important}
+html[data-theme=light] :is(.guide-choices button,.guide-chat button,.guide-panel__close,.map-failure button){color:#1d1712!important;background:#f6ecdf!important}
+html[data-theme=light] .guide-panel__close:hover{box-shadow:none!important;background:#efe2d1!important}
+html[data-theme=light] :is(.guide-chat__send,.guide-chat .guide-chat__send,.guide-chat .guide-chat__stop){color:#fff!important;box-shadow:none!important;background:#1d1712!important}
+html[data-theme=light] :is(.guide-chat__send:disabled,.guide-chat .guide-chat__send:disabled){color:#fff!important;background:#d9cfc3!important}
+html[data-theme=light] .guide-chat__error{color:#9f1d1d!important;background:#fff1f0!important;border-color:#9f1d1d40!important}
+html[data-theme=light] :is(.guide-launcher,.guide-launcher[data-hovered=true],.explainer__body,.explainer-roam,.mascot-fight img,.mascot-loser img,.student-presenter img){filter:drop-shadow(0 4px 6px #3c28142e)!important}
+html[data-embed] .credits-link{display:none!important}
+html[data-embed] :is(.province-recipients,.student-preview__surface,.province-recipient,.student-competition,.province-back-pill,.discovery-back,.province-journey__close,.discovery-close,.province-recipient__badge,.student-competition__arrow,.competition-featured,.recipient-portrait,.student-preview__thumbnail,.student-preview__read-more,.student-preview__empty,.student-profile-link,.award-choice,.recipient-list button,.directory-award,.directory-filters input,.directory-filters select,.guide-panel,.guide-panel header button,.guide-question,.guide-choices button,.guide-chat__turn,.guide-chat__bar,.guide-chat button,.guide-chat textarea,.guide-chat__send,.guide-chat__stop,.guide-chat__clear,.guide-panel__close,.map-failure,.map-failure button,.map-failure__province,.map-recovery,.explainer__caption,.student-presenter__speech,.student-presenter__name,.guide-hover-bubble,.building-label,.presentation-media,.presentation-media :is(img,video,iframe,button),.pin-card,.pin-card__close,.pin-card__thumbnail,.pin-card__project a){border-radius:0!important}
+html[data-embed] .student-preview{--preview-radius:0px}
+html[data-embed] :is(.province-recipients,.student-preview__surface){background:#fffaf3!important;border:0!important;box-shadow:0 48px 90px -40px #3c230f80,0 2px #1d17120a!important}
+html[data-embed] .province-recipients__header:after{display:none}
+html[data-embed] .province-recipients__header{padding:24px 24px 8px}
+html[data-embed] .province-recipients__header h2{letter-spacing:0;color:#6e6259;text-transform:none;font-size:15px;font-weight:600}
+html[data-embed] .province-recipients__header h2 strong{letter-spacing:-.02em;color:#1d1712;font-size:30px;font-weight:700;line-height:1.05;display:block}
+html[data-embed] .province-recipients__list{padding:12px 24px 24px}
+html[data-embed] .competition-list>.discovery-muted{padding-bottom:0;border-bottom:0!important}
+html[data-embed] .student-preview__no-profile{display:none}
+html[data-embed] .student-preview__footer{border-top:0!important}
+html[data-embed] .competition-presentation h3,html[data-embed] .competition-list h3{letter-spacing:-.02em;font-size:24px;font-weight:700}
+html[data-embed] :is(.province-recipient,.student-competition){box-shadow:0 14px 28px -22px #3c230f73;background:#fff!important;border:0!important;transition:background .22s,transform .22s cubic-bezier(.2,.85,.2,1),box-shadow .22s!important}
+html[data-embed] :is(.province-recipient,.student-competition):is(:hover,:focus-visible){transform:translate(4px);box-shadow:0 22px 36px -22px #1d1712b3;background:#1d1712!important}
+html[data-embed] :is(.province-recipient,.student-competition):is(:hover,:focus-visible) :is(strong,.province-recipient__identity strong){color:#fff!important}
+html[data-embed] :is(.province-recipient,.student-competition):is(:hover,:focus-visible) :is(.student-competition__project,.province-recipient__identity>span){color:#d9cfc3!important}
+html[data-embed] :is(.province-recipient__badge,.student-competition__arrow){color:#a84f12!important;background:#f6ecdf!important;border:0!important;transition:background .22s,color .22s,transform .22s!important}
+html[data-embed] :is(.province-recipient:hover .province-recipient__badge,.student-competition:hover .student-competition__arrow){color:#fff!important;background:#c8561b!important;transform:translate(3px)!important}
+html[data-embed] .province-recipient .recipient-portrait{border:0!important}
+html[data-embed][data-theme] .competition-featured{padding:4px 10px;font-weight:700;color:#fff!important;background:#c8561b!important;border:0!important}
+html[data-embed][data-theme] .student-competition:hover .competition-featured{color:#1d1712!important;background:#ffd84d!important}
+html[data-embed] :is(.province-journey__close,.discovery-close,.province-back-pill,.discovery-back){color:#fff!important;box-shadow:none!important;background:#1d1712!important;border:0!important}
+html[data-embed] :is(.province-journey__close,.discovery-close,.province-back-pill,.discovery-back):is(:hover,:focus-visible){color:#fff!important;box-shadow:none!important;background:#c8561b!important;transform:none!important}
+html[data-embed] .student-profile-link{font-weight:700;color:#fff!important;background:#1d1712!important;border:0!important}
+html[data-embed] .student-profile-link:is(:hover,:focus-visible){color:#fff!important;background:#c8561b!important}
+html[data-embed] :is(.province-recipients__list,.student-preview__body){scrollbar-width:thin;scrollbar-color:#1d171247 transparent}
+html[data-embed] :is(.province-recipients__list,.student-preview__body)::-webkit-scrollbar{width:4px}
+html[data-embed] :is(.province-recipients__list,.student-preview__body)::-webkit-scrollbar-track{background:0 0;border-radius:0}
+html[data-embed] :is(.province-recipients__list,.student-preview__body)::-webkit-scrollbar-thumb{background:#1d171247;border:0;border-radius:0}
+@media (prefers-reduced-motion:reduce){html[data-embed] :is(.province-recipient,.student-competition,.province-recipient__badge,.student-competition__arrow){transition:none!important;transform:none!important}}

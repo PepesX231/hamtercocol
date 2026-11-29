@@ -26,6 +26,10 @@ def main():
     src = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "..", "hamsterhub-hall-of-fame-map"))
     if not os.path.isdir(os.path.join(src, "node_modules")):
         sys.exit(f"Run `npm ci` in {src} first.")
+    # hamtercocol's own changes to the map (embed, site colours, home-page links): dev/builds/map_patches/
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "map_patches"))
+    import patch
+    patch.apply(src)
     tmp = tempfile.mkdtemp(prefix="map-app-")
     env = dict(os.environ, VITE_PUBLIC_REVIEW="true")
     subprocess.run(["npx", "vite", "build", f"--base={BASE}", f"--outDir={tmp}", "--emptyOutDir"],
@@ -44,6 +48,18 @@ def main():
                 changed += 1
     print(f"prefixed public paths in {changed} files")
 
+    # Clips nobody links to stay out of the site (links live in the review data and in the map's own code).
+    refs = ""
+    for folder, _, files in os.walk(tmp):
+        for name in files:
+            if name.endswith((".js", ".json")):
+                refs += open(os.path.join(folder, name), encoding="utf-8", errors="ignore").read()
+    for folder, _, files in os.walk(os.path.join(tmp, "projects")):
+        for name in files:
+            rel = os.path.relpath(os.path.join(folder, name), tmp).replace(os.sep, "/")
+            if name.endswith(".mp4") and rel not in refs:
+                os.remove(os.path.join(folder, name))
+
     # Project clips are 6-97 MB. Re-encode big ones for the web (720p, sharp enough on a big screen).
     if shutil.which("ffmpeg"):
         for folder, _, files in os.walk(os.path.join(tmp, "projects")):
@@ -58,13 +74,6 @@ def main():
                     os.replace(small, path)
     else:
         print("ffmpeg not found: project clips are copied at full size")
-
-    # Clips nobody links to (project-none-x) stay out of the site.
-    data = open(os.path.join(tmp, "__local-preview", "data.json"), encoding="utf-8").read()
-    for folder in os.listdir(os.path.join(tmp, "projects")):
-        clip = os.path.join(tmp, "projects", folder, "video.mp4")
-        if os.path.exists(clip) and f"projects/{folder}/video.mp4" not in data:
-            os.remove(clip)
 
     # The map repo's credits end with a note for its demo build ("students ... are fictional samples"), which is not
     # true of this build. Keep only the data credits. The site's footer links here ("เครดิตแผนที่").
