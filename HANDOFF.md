@@ -329,3 +329,8 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - ชั้นหนังสือ AFO: สันหนังสือใช้โปสเตอร์ย้อมเป็นสีของสันแบบ duotone ชื่อเป็นตัวขาวไม่มีกล่องรอง ปกเปิดไม่มีป้ายขาวแล้ว แต่มีขอบสันกับขอบหน้ากระดาษให้ดูเป็นหนังสือ ส่วนตัวบอกเลื่อนลงซ่อนไว้ก่อน รอรูปวาดจาก ChatGPT
 - ตัวบอกเลื่อนลง: แฮมสเตอร์ flat vector ชี้ลงที่มุมขวาล่างของจอแรก (img/ham-point-down.webp) เด้งเป็นจังหวะ กดแล้วไปที่ค่าย รูปเจนด้วย gpt-image ผ่าน Netlify AI Gateway (สคริปต์ dev/gen_img.py ส่วน function อยู่ที่ dev/guide_server/img_entry.ts ป้องกันด้วยคีย์ใน dev/guide_server/.imgkey ซึ่งไม่ได้อยู่ใน git)
 - แฮมสเตอร์ในป้ายค่ายเปลี่ยนเป็นรูปวาดใหม่สไตล์ flat vector (img/ham-camp-port.webp, ham-camp-game.webp เจนด้วย dev/gen_img.py) รูปเดิม why-cheek/n-gamer ยังเก็บไว้
+- เจนรูปด้วย ChatGPT ของ Pesd (บัญชีที่จ่ายเงิน ใน Chrome "Browser 1"):
+  - ใช้ Claude in Chrome เปิด chatgpt.com ลากรูปอ้างอิงเข้าไป แล้วพิมพ์สั่ง
+  - เอารูปออกมาโดยแคปรูปบนพื้นดำครั้งหนึ่งกับพื้นขาวอีกครั้ง แล้วรัน dev/matte.py ตัดพื้นหลัง เพราะหน้า ChatGPT ดาวน์โหลดหรือส่งไฟล์ออกไปที่อื่นไม่ได้
+  - img/ham-point-down.webp เป็นรูปจาก ChatGPT แล้ว (แทนรูปจาก Netlify gateway)
+  - จากนี้ให้ใช้ทางนี้เป็นหลักเพื่อไม่ให้กินเครดิต Netlify
