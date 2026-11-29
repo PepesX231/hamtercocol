@@ -406,3 +406,15 @@
   .cp-btn { min-height: 64px; }
   #join .mp-h { margin-bottom: clamp(18px, 2.4vw, 32px); }
 }
+
+/* no cut edges (owner, 29 พ.ย.): the cards no longer share one 3D space, where turned cards and their shadows sliced
+   through each other. Each card turns in its own perspective; the middle one sits on top, the outer ones below */
+.tgw, .tgw-wheel, .tgw-card, .tgw-in { transform-style: flat; }
+.tgw-card { z-index: calc(10 - var(--d, 0)); }
+.tgw-card[data-slot="0"] { --d: 0; } .tgw-card[data-slot="1"], .tgw-card[data-slot="-1"] { --d: 1; } .tgw-card[data-slot="2"], .tgw-card[data-slot="-2"] { --d: 2; }
+.tgw-card[data-side="l"] .tgw-in { transform: perspective(1000px) scale(0.84) rotateY(34deg); }
+.tgw-card[data-side="r"] .tgw-in { transform: perspective(1000px) scale(0.84) rotateY(-34deg); }
+.tgw-card[data-side="l"]:hover .tgw-in { transform: perspective(1000px) scale(0.87) rotateY(24deg); }
+.tgw-card[data-side="r"]:hover .tgw-in { transform: perspective(1000px) scale(0.87) rotateY(-24deg); }
+.tgw-card[data-slot="0"] .tgw-in { transform: perspective(1000px); }
+.tgw-card[data-slot="0"]:hover .tgw-in { transform: perspective(1000px) translateY(-6px); }
