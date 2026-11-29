@@ -4,6 +4,7 @@ import { BookShelf } from "@/components/map/BookShelf";
 import { img } from "@/lib/site";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Guide } from "@/components/map/Guide";
+import { ToolStickers } from "@/components/map/ToolStickers";
 import { ALL_FOR_ONE, CAMP, GAME_SHOW, SECTIONS } from "@/lib/map";
 
 // Top of the home page (28 พ.ย., owner after พี่อุ้ย's review): the 3D map under "2026 every Ham's Projects", then the current activity
@@ -30,21 +31,11 @@ export function HomeMap() {
               <article key={t.name} className={`cp-t t${k}`} aria-label={t.name}>
                 <p className="cp-tr">{t.name}</p>
                 <h3 className="cp-get">
-                  {!t.tools.some((o) => o.say) && (
-                    <span className="cp-st">{t.tools.map((o) => <img key={o.name} src={o.logo} alt={o.name} />)}</span>
-                  )}
+                  {t.tools.some((o) => o.say)
+                    ? <ToolStickers tools={t.tools} />
+                    : <span className="cp-st">{t.tools.map((o) => <img key={o.name} src={o.logo} alt={o.name} />)}</span>}
                   {t.get}
                 </h3>
-                {t.tools.some((o) => o.say) && (
-                  <ul className="cp-tools">
-                    {t.tools.map((o, i) => (
-                      <li key={o.name} style={{ ["--r" as string]: `${i % 2 ? 5 : -5}deg` }}>
-                        <img src={o.logo} alt="" />
-                        <p><b>{o.name}</b>{o.say}</p>
-                      </li>
-                    ))}
-                  </ul>
-                )}
                 <div className="cp-who">
                   <p className="cp-say">{t.say}</p>
                   <img className="cp-ham" src={t.who} alt="" />

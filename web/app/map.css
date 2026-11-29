@@ -255,7 +255,8 @@
 .cp-tools p::before { content: ""; position: absolute; left: -8px; top: 50%; translate: 0 -50%; border-right: 10px solid #fff; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
 .cp-tools li:hover p { transform: rotate(-1.5deg) scale(1.03); }
 .cp-tools b { display: block; font-family: var(--font-display); font-size: 14.5px; color: #1d1712; }
-@media (min-width: 821px) { .cp-t.t0 .cp-get { min-height: calc(clamp(58px, 5.6vw, 78px) + 66px); align-content: flex-start; } }
+.cp-t.t1 .cp-get { margin-bottom: 62px; }
+@media (min-width: 821px) { .cp-t.t0 .cp-get { min-height: calc(clamp(58px, 5.6vw, 78px) + 62px); align-content: flex-start; } }
 .cp-media img, .cp-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .cp-t.t0 .cp-media { overflow: visible; }
 .cp-t.t0 .cp-media img { object-position: 50% 0; filter: drop-shadow(0 24px 30px rgba(120, 60, 20, 0.28)); }
@@ -317,3 +318,19 @@
 @media (prefers-reduced-motion: reduce) { .gd-say, .gd-ham { transition: none; } }
 .cp-tools p { white-space: nowrap; }
 @media (max-width: 370px) { .cp-tools { gap: 6px; } .cp-tools img { width: 24px; } .cp-tools p { padding: 4px 7px; font-size: 11px; } .cp-tools b { font-size: 12px; } }
+
+/* Unity / Roblox Studio stickers in the heading line; their bubbles pop out underneath, one at a time (ToolStickers.tsx) */
+.cp-ts { gap: 6px; }
+.cp-ts-i { position: relative; display: inline-flex; outline: none; }
+.cp-ts-i img { height: clamp(50px, 4.8vw, 64px); width: auto; transform: rotate(var(--r)); filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.4));
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.cp-ts-i[data-on] img { transform: rotate(calc(var(--r) * -1)) translateY(-3px) scale(1.08); }
+.cp-ts-i:focus-visible img { outline: 2px solid #ffb070; outline-offset: 4px; }
+.cp-ts-say { position: absolute; z-index: 6; left: 50%; top: calc(100% + 12px); width: max-content; padding: 7px 12px; background: #fff; color: #5a4a3e;
+  font-family: var(--font-body, inherit); font-weight: 400; font-size: 13px; line-height: 1.35; letter-spacing: 0; white-space: nowrap;
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.6); opacity: 0; transform: translate(-22px, -6px) scale(0.92); transform-origin: 22px 0;
+  pointer-events: none; transition: opacity 0.2s, transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.cp-ts-say::before { content: ""; position: absolute; left: 16px; top: -8px; border-bottom: 9px solid #fff; border-left: 7px solid transparent; border-right: 7px solid transparent; }
+.cp-ts-say b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 14.5px; color: #1d1712; }
+.cp-ts-i[data-on] .cp-ts-say { opacity: 1; transform: translate(-22px, 0); }
+@media (prefers-reduced-motion: reduce) { .cp-ts-say, .cp-ts-i img { transition: none; } }
