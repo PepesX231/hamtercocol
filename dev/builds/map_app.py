@@ -99,6 +99,11 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(tmp, OUT)
     shutil.rmtree(tmp)
+    # bump the iframe's ?v= in web/lib/map.ts so browsers load the new map instead of a cached one
+    js = [f for f in os.listdir(os.path.join(OUT, "assets")) if f.startswith("index-") and f.endswith(".js")][0][6:-3]
+    lib = os.path.join(ROOT, "web", "lib", "map.ts")
+    text = open(lib, encoding="utf-8").read()
+    open(lib, "w", encoding="utf-8").write(re.sub(r'(MAP_APP = "/hamtercocol/map-app/\?embed&v=)[^"]*"', r'\g<1>' + js + '"', text))
     print("map-app ready:", OUT)
 
 
