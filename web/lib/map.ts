@@ -53,8 +53,8 @@ export const CAMP = {
     { name: "Project Track", who: img("n-gamer.webp"), say: "ไม่ใช่เด็ก ม.6 แต่ก็อยากมีผลงาน", get: "ได้เกม 1 เกม",
       media: { clip: img("camp-command-select.mp4"), img: img("camp-command-select.webp") },
       tools: [
-        { logo: img("st-unity.webp"), name: "Unity", say: "โปรแกรมที่บริษัทเกมใช้จริง" },
-        { logo: img("st-roblox-studio.webp"), name: "Roblox Studio", say: "สร้างเกมลง Roblox ให้เพื่อนเล่น" },
+        { logo: img("st-unity.webp"), name: "Unity", say: "บริษัทเกมใช้จริง" },
+        { logo: img("st-roblox-studio.webp"), name: "Roblox Studio", say: "ทำเกมให้เพื่อนเล่น" },
       ] },
   ],
 };
