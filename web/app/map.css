@@ -137,15 +137,15 @@
 .tgf button:focus-visible { outline: 2px solid #ffd84d; outline-offset: 3px; }
 
 /* combined with the Agrumea part (owner, 28 พ.ย. "เอามารวมกัน"): the name sits top left, the wheel covers the bottom */
-.tgx { position: relative; width: 100vw; margin-left: calc(50% - 50vw); --w: clamp(240px, 25vw, 420px); --r: calc(var(--w) * 4); --cy: calc(var(--w) * 0.5);
-  touch-action: pan-y; user-select: none; overflow: hidden; }
+.tgx { position: relative; width: 100vw; margin-left: calc(50% - 50vw); --w: clamp(240px, 25vw, 420px); --r: calc(var(--w) * 6); --step: 8.5deg; --cy: calc(var(--w) * 0.5);
+  touch-action: pan-y; user-select: none; overflow-x: clip; overflow-y: visible; }
 .tgx .tgf { width: 100%; margin-left: 0; }
 .tgf-label { top: clamp(16px, 3.5vw, 52px); bottom: auto; max-width: min(60%, 760px); }
 
-.tgw { position: relative; z-index: 2; height: calc(var(--w) * 1.2); margin-top: calc(var(--w) * -0.3); perspective: 1000px; }
+.tgw { position: relative; z-index: 2; height: calc(var(--w) * 1.02); margin-top: calc(var(--w) * -0.3); perspective: 1000px; }
 .tgw-wheel { position: absolute; inset: 0; }
 .tgw-card { position: absolute; left: 50%; top: var(--cy); width: var(--w); padding: 0; border: 0; cursor: pointer; text-align: left; background: none;
-  transform: translate(-50%, -50%) rotate(var(--rel)); transform-origin: 50% calc(50% + var(--r)); transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1); }
+  transform: translate(-50%, -50%) rotate(calc(var(--k) * var(--step))); transform-origin: 50% calc(50% + var(--r)); transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1); }
 .tgw-wheel { transform-style: preserve-3d; }
 .tgw-card { transform-style: preserve-3d; }
 /* depth: a thin edge under each card, a long soft shadow, and the side cards turned in towards the middle */
@@ -162,8 +162,8 @@
 /* the game that starts playing rises into the box and fades */
 .tgw-card[data-playing] { pointer-events: none; }
 .tgw-card[data-playing] .tgw-in { transform: translateY(-90%) scale(1.15); opacity: 0; }
-.tgw-card[data-slot="9"]:not([data-playing]) .tgw-in, .tgw-card[data-slot="2"] .tgw-in { opacity: 0; }
-.tgw-card[data-slot="2"] { pointer-events: none; }
+.tgw-card[data-slot="9"]:not([data-playing]) .tgw-in, .tgw-card[data-slot="3"] .tgw-in, .tgw-card[data-slot="-3"] .tgw-in, .tgw-card[data-slot="-4"] .tgw-in, .tgw-card[data-slot="4"] .tgw-in { opacity: 0; }
+.tgw-card[data-slot="3"], .tgw-card[data-slot="-3"], .tgw-card[data-slot="4"], .tgw-card[data-slot="-4"] { pointer-events: none; }
 .tgw-card[data-jump] { transition: none; }
 @keyframes tgw-pop { from { opacity: 0; transform: translateY(30px) scale(0.84); } to { opacity: 1; transform: scale(0.84); } }
 .tgw-pic { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--st-dark); }
@@ -198,7 +198,7 @@
 .tgx button:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; }
 
 @media (max-width: 720px) {
-  .tgx { --w: 44vw; --r: calc(var(--w) * 3.4); }
+  .tgx { --w: 44vw; --r: calc(var(--w) * 3.4); --step: 17deg; }
   .tgw { margin-top: calc(var(--w) * -0.16); }
   .tgx .tgf { height: 66vw !important; }
   .tgx .tgf { height: 62vw; }
@@ -376,3 +376,13 @@
   .cp-name { font-size: 17px; } .cp-name span { font-size: 13px; }
   .cp-btn { width: calc(100% - 6px); min-height: 60px; }
 }
+
+/* "ค่าย" as an orange stamp with a tent, so the section reads as a camp at first look (owner, 29 พ.ย.) */
+.cp-camp { position: relative; display: inline-flex; align-items: center; gap: 0.16em; margin-right: 0.12em; padding: 0.02em 0.28em 0.08em 0.22em;
+  background: #ff7a1a; color: #fff; transform: rotate(-3deg); box-shadow: 0.09em 0.09em 0 #b8460c; vertical-align: 0.04em; }
+.cp-camp svg { width: 0.78em; height: 0.7em; fill: #fff; }
+.cp-camp svg path + path { fill: #b8460c; }
+.cp-camp svg path:last-child { fill: none; }
+/* AFO: logo sits close to the shelf (owner, 29 พ.ย.) */
+.mp-h.mp-logo { margin-bottom: 0; }
+#afo { padding-top: clamp(40px, 5vw, 72px); }

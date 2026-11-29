@@ -19,7 +19,6 @@ import { useNear } from "@/components/useNear";
  */
 const HOLD_MIN = 4500;
 const HOLD_MAX = 10000;
-const STEP = 17; // degrees between games on the wheel
 
 const wrap = (d: number, n: number) => (d > n / 2 ? d - n : d < -n / 2 ? d + n : d);
 
@@ -82,9 +81,10 @@ export function ClipStage({ works }: { works: Work[] }) {
 
   // the wheel's middle (slot 0) is the NEXT game, then the ones after it to the right; the game that just played stands
   // on the left (slot -1); the playing one has risen into the box (slot 9 = hidden over the middle)
+  // (owner, 29 พ.ย.: the games run out to both edges, so the rest are split between the right and the left)
   const slotOf = (i: number) => {
     const r = (i - at - 1 + 2 * n) % n;
-    return r === n - 1 ? 9 : r <= n - 3 ? r : r - (n - 1);
+    return r === n - 1 ? 9 : r <= Math.floor((n - 2) / 2) ? r : r - (n - 1);
   };
   useEffect(() => { works.forEach((x, i) => { lastSlot.current[x.id] = slotOf(i); }); });
 
@@ -166,10 +166,10 @@ export function ClipStage({ works }: { works: Work[] }) {
               // a card that wraps from the left end to the right end fades in there instead of swinging across
               if (was !== undefined && was !== 9 && slot !== 9 && Math.abs(was - slot) > 1) jumpTurn.current[x.id] = turn;
               const jump = jumpTurn.current[x.id] === turn;
-              const shown = !playing && slot <= 1;
+              const shown = !playing && Math.abs(slot) <= 2;
               return (
                 <button key={x.id} type="button" className="tgw-card" data-slot={slot} data-side={slot < 0 ? "l" : slot > 0 && slot !== 9 ? "r" : undefined} data-playing={playing || undefined} data-jump={jump || undefined}
-                  style={{ "--rel": `${playing ? 0 : slot * STEP}deg` } as React.CSSProperties}
+                  style={{ "--k": playing ? 0 : slot } as React.CSSProperties}
                   tabIndex={shown && Math.abs(slot) <= 1 ? 0 : -1} aria-hidden={!shown || undefined}
                   aria-label={`ดูเกม ${x.name}`} onClick={() => go(i)}>
                   <span className="tgw-in">
