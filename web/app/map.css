@@ -386,3 +386,23 @@
 /* AFO: logo sits close to the shelf (owner, 29 พ.ย.) */
 .mp-h.mp-logo { margin-bottom: 0; }
 #afo { padding-top: clamp(40px, 5vw, 72px); }
+
+/* "ได้[ผลงาน ⇄ พอร์ต]สุดเจ๋ง": the word flips between the two tracks' outcomes (owner, 29 พ.ย.) */
+.cp-swap { display: inline-grid; vertical-align: bottom; overflow: hidden; padding: 0.1em 0.04em 0.22em; margin: -0.1em 0 -0.22em; color: #e0641a; }
+.cp-swap > span { grid-area: 1 / 1; text-align: center; opacity: 0; transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.35s; }
+.cp-swap > span[data-on] { opacity: 1; transform: none; }
+.cp-swap > span[data-was] { opacity: 0; transform: translateY(-100%); }
+
+/* desktop: the whole camp (heading, both tracks, button) fits one screen (owner, 29 พ.ย.: too big) */
+@media (min-width: 821px) {
+  .cp { width: min(1240px, calc(100% - 2 * clamp(16px, 3vw, 48px))); }
+  .cp-t { --px: clamp(22px, 2.6vw, 40px); padding-top: clamp(22px, 2.6vw, 36px); }
+  .cp-get { font-size: clamp(26px, 2.5vw, 38px); }
+  .cp-st img, .cp-ts-i img { height: clamp(44px, 3.8vw, 58px); }
+  .cp-ham { height: clamp(96px, 9vw, 140px); }
+  .cp-say { font-size: clamp(13px, 1.1vw, 16px); margin-bottom: clamp(50px, 5vw, 80px); }
+  .cp-media { aspect-ratio: auto; height: clamp(220px, calc(100svh - 520px), 400px); }
+  .cp-strip { padding-top: 18px; }
+  .cp-btn { min-height: 64px; }
+  #join .mp-h { margin-bottom: clamp(18px, 2.4vw, 32px); }
+}
