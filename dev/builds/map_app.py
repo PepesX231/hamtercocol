@@ -31,7 +31,11 @@ def main():
     import patch
     patch.apply(src)
     tmp = tempfile.mkdtemp(prefix="map-app-")
+    # The hamster chat asks น้องไอดิน's Guide server on Vercel (Gemini key lives there). It answers this site once that
+    # server lists https://pepesx231.github.io in GUIDE_ALLOWED_ORIGINS (patch sent 29 พ.ย.); until then the chat
+    # shows its "browse by hand" fallback.
     env = dict(os.environ, VITE_PUBLIC_REVIEW="true")
+    env.setdefault("VITE_GUIDE_URL", "https://hamsterhub-map-review.vercel.app/api/guide")
     subprocess.run(["npx", "vite", "build", f"--base={BASE}", f"--outDir={tmp}", "--emptyOutDir"],
                    cwd=src, env=env, check=True)
 

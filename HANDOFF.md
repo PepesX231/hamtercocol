@@ -277,3 +277,7 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - แชตแฮมสเตอร์ (Gemini): ใน build ใส่ VITE_GUIDE_URL ได้ แต่ API บน Vercel ของน้องไอดิน (hamsterhub-map-review.vercel.app) รับคำขอจากเว็บของตัวเองเท่านั้น
   - pepesx231.github.io ได้ 403 ORIGIN
   - ทางที่ทำให้ใช้ได้: ให้ server ของน้องไอดินยอมรับ origin นี้และรองรับ CORS หรือตั้ง server แยกที่มี GEMINI_API_KEY ของเราเอง
+- Gemini: แผนที่ใน build นี้เรียก https://hamsterhub-map-review.vercel.app/api/guide แล้ว (ตั้งใน map_app.py ผ่าน VITE_GUIDE_URL)
+  - patch ฝั่ง server ของน้องไอดินอยู่ที่ dev/map_patches_for_friend/guide-allow-hamsterhub-site.patch ทำให้ยอมรับ origin pepesx231.github.io และรองรับ CORS (ผ่านเทสต์ครบ 164 ตัว)
+  - session นี้ push เข้า repo ของน้องไอดินไม่ได้ เลยส่ง patch ให้ Pesd ส่งต่อ
+  - ถ้าน้องไอดินยังไม่ merge และ deploy แชตจะขึ้นข้อความ "Guide ไม่พร้อมตอบตอนนี้" และให้เลือกดูผลงานเองแทน

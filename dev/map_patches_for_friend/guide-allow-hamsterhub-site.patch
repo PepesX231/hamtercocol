@@ -1,0 +1,112 @@
+From 98f7512bba940d321cc2c9a66b0007173cd418d1 Mon Sep 17 00:00:00 2001
+From: PepesX231 <chompapopd@gmail.com>
+Date: Sun, 29 Nov 2026 15:10:36 +0700
+Subject: [PATCH] Guide: let partner sites that embed the map call /api/guide
+ (CORS)
+
+Hamster Hub's site (https://pepesx231.github.io/hamtercocol/) embeds the map in an iframe. The Guide
+rejected its requests with 403 ORIGIN, so the hamster chat there could only show its fallback.
+Exact origins in GUIDE_ALLOWED_ORIGINS (default https://pepesx231.github.io) may now POST and get
+CORS headers; an OPTIONS preflight from them gets 204. Every other origin is still refused.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015vAgjDeRSw6soRRSRcNB1f
+---
+ .env.example         |  2 ++
+ server/guide.test.ts | 16 ++++++++++++++++
+ server/guide.ts      | 18 +++++++++++++-----
+ 3 files changed, 31 insertions(+), 5 deletions(-)
+
+diff --git a/.env.example b/.env.example
+index 3d0f8f7..fb1b553 100644
+--- a/.env.example
++++ b/.env.example
+@@ -2,3 +2,5 @@
+ GEMINI_API_KEY=
+ GEMINI_MODEL=gemini-3.5-flash-lite
+ GOOGLE_SHEET_CSV_URL=
++# Exact origins (comma-separated) of partner sites that embed the map and may call /api/guide. Default: https://pepesx231.github.io
++# GUIDE_ALLOWED_ORIGINS=https://pepesx231.github.io
+diff --git a/server/guide.test.ts b/server/guide.test.ts
+index 82ae644..4497ab9 100644
+--- a/server/guide.test.ts
++++ b/server/guide.test.ts
+@@ -57,6 +57,22 @@ test('Guide rejects methods, origins, malformed/oversize input and missing key w
+   assert.equal(calls, 0);
+ });
+ 
++test('Guide lets listed partner sites call it cross-origin (CORS) and nobody else', async () => {
++  const handle = createGuideHandler({ env: { GEMINI_API_KEY: 'test-key' }, fetch: async () => answer() });
++  const preflight = await handle(new Request('http://localhost/api/guide', { method: 'OPTIONS', headers: { Origin: 'https://pepesx231.github.io' } }));
++  assert.equal(preflight.status, 204);
++  assert.equal(preflight.headers.get('Access-Control-Allow-Origin'), 'https://pepesx231.github.io');
++  const partner = await handle(request(undefined, { Origin: 'https://pepesx231.github.io', 'Sec-Fetch-Site': 'cross-site' }));
++  assert.equal(partner.status, 200);
++  assert.equal(partner.headers.get('Access-Control-Allow-Origin'), 'https://pepesx231.github.io');
++  const other = await handle(request(undefined, { Origin: 'https://other.test' }));
++  assert.equal(other.status, 403);
++  assert.equal(other.headers.get('Access-Control-Allow-Origin'), null);
++  assert.equal((await handle(new Request('http://localhost/api/guide', { method: 'OPTIONS', headers: { Origin: 'https://other.test' } }))).status, 405);
++  const none = createGuideHandler({ env: { GEMINI_API_KEY: 'test-key', GUIDE_ALLOWED_ORIGINS: '' }, fetch: async () => answer() });
++  assert.equal((await none(request(undefined, { Origin: 'https://pepesx231.github.io' }))).status, 403);
++});
++
+ test('Guide keeps errors generic and does not retry rate limits, blocked or malformed provider replies', async () => {
+   for (const reply of [new Response('secret provider body', { status: 429 }),
+     Response.json({ status: 'failed' }), answer('', []), Response.json({ status: 'completed', steps: [] }),
+diff --git a/server/guide.ts b/server/guide.ts
+index da036fe..6349c8c 100644
+--- a/server/guide.ts
++++ b/server/guide.ts
+@@ -2,7 +2,6 @@ import { parseGuideReply, parseGuideRequest } from '../src/guide/contract.js';
+ import { guideCatalog, sheetGuideCatalog } from './guideCatalog.js';
+ 
+ const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
+-const error = (status: number, code: string) => Response.json({ error: { code } }, { status, headers });
+ async function boundedText(body: ReadableStream<Uint8Array> | null, limit: number) {
+   if (!body) return '';
+   const reader = body.getReader();
+@@ -25,11 +24,20 @@ export function createGuideHandler(options: {
+ } = {}) {
+   const providerFetch = options.fetch ?? fetch;
+   const env = options.env ?? process.env;
++  // Partner sites that embed the map (Hamster Hub's site on GitHub Pages) may call the Guide from their own origin.
++  // Override with GUIDE_ALLOWED_ORIGINS (comma-separated, exact origins); set it to an empty string to allow none.
++  const partners = new Set((env.GUIDE_ALLOWED_ORIGINS ?? 'https://pepesx231.github.io')
++    .split(',').map((value) => value.trim()).filter(Boolean));
+   let windowStart = Date.now(), count = 0, active = 0;
+   return async (request: Request): Promise<Response> => {
+-    if (request.method !== 'POST') return new Response(null, { status: 405, headers: { ...headers, Allow: 'POST' } });
+     const origin = request.headers.get('origin');
+-    if ((origin && origin !== new URL(request.url).origin) || request.headers.get('sec-fetch-site') === 'cross-site') return error(403, 'ORIGIN');
++    const partner = !!origin && partners.has(origin);
++    const cors: Record<string, string> = partner ? { 'Access-Control-Allow-Origin': origin!, Vary: 'Origin' } : {};
++    const error = (status: number, code: string) => Response.json({ error: { code } }, { status, headers: { ...headers, ...cors } });
++    if (request.method === 'OPTIONS' && partner) return new Response(null, { status: 204, headers: { ...cors,
++      'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '600' } });
++    if (request.method !== 'POST') return new Response(null, { status: 405, headers: { ...headers, ...cors, Allow: 'POST' } });
++    if (!partner && ((origin && origin !== new URL(request.url).origin) || request.headers.get('sec-fetch-site') === 'cross-site')) return error(403, 'ORIGIN');
+     if (!/^application\/json(?:;|$)/i.test(request.headers.get('content-type') ?? '')) return error(415, 'CONTENT_TYPE');
+     let input;
+     try { input = parseGuideRequest(JSON.parse(await boundedText(request.body, 48 * 1024))); }
+@@ -37,7 +45,7 @@ export function createGuideHandler(options: {
+     if (!input) return error(400, 'INVALID_REQUEST');
+     if (!env.GEMINI_API_KEY) return error(503, 'NOT_CONFIGURED');
+     if (Date.now() - windowStart >= 60_000) { windowStart = Date.now(); count = 0; }
+-    if (active >= 2 || count >= 10) return new Response(JSON.stringify({ error: { code: 'RATE_LIMIT' } }), { status: 429, headers: { ...headers, 'Retry-After': '60' } });
++    if (active >= 2 || count >= 10) return new Response(JSON.stringify({ error: { code: 'RATE_LIMIT' } }), { status: 429, headers: { ...headers, ...cors, 'Retry-After': '60' } });
+     const model = env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+     if (!/^[a-zA-Z0-9._-]{1,100}$/.test(model)) return error(503, 'NOT_CONFIGURED');
+     const catalog = (input.dataset === 'default'
+@@ -95,7 +103,7 @@ Catalog: ${JSON.stringify(catalog)}`,
+         .filter((part: { type?: string; text?: unknown }) => part?.type === 'text' && typeof part.text === 'string')
+         .map((part: { text: string }) => part.text).join('');
+       const reply = parseGuideReply(JSON.parse(output), catalog);
+-      return Response.json(reply, { headers });
++      return Response.json(reply, { headers: { ...headers, ...cors } });
+     } catch (failure) {
+       console.warn(`[guide] handler error: ${controller.signal.aborted ? 'timeout' : (failure instanceof Error ? failure.message : 'unknown')}`);
+       return error(controller.signal.aborted ? 504 : 502, controller.signal.aborted ? 'TIMEOUT' : 'PROVIDER_UNAVAILABLE');
+-- 
+2.43.0
+
