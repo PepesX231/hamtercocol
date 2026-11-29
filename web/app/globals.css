@@ -201,3 +201,8 @@ section.end .end-in>p{display:none!important}
 /* owner 29 พ.ย.: no visible scrollbars inside the page (rows still scroll by swipe, wheel and arrows); the page's own bar stays */
 body *, body *::before, body *::after { scrollbar-width: none !important; }
 body *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+
+/* owner 30 พ.ย.: no pale boxes behind the top menu links, and no page scrollbar either (inner ones already hidden) */
+html.nv-top .nav-in > a.v, html.nv-top .nav-in > a.v:hover { background: transparent !important; }
+html { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
