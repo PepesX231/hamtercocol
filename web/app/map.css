@@ -355,3 +355,24 @@
   .gd-say { max-width: calc(100vw - var(--gx) - 82px); }
 }
 .mp-h .nw { white-space: nowrap; }
+
+/* phones: the camp is its own compact design (owner, 29 พ.ย.: the stacked tiles were far too long). The two tracks are
+   cards side by side that swipe (the second peeks in), each = what you get + the picture, with the hamster and its line
+   sitting on the picture's corner; then the camp line and the button */
+@media (max-width: 720px) {
+  .cp { width: auto; margin: 0; }
+  .cp-tracks { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 16px 4px; scroll-padding: 0 16px; }
+  .cp-t { flex: 0 0 84vw; scroll-snap-align: start; --px: 16px; padding: 18px 16px 0; }
+  .cp-tr { margin-bottom: 6px; font-size: 12px; }
+  .cp-get { font-size: 23px; gap: 8px; margin: 0 !important; min-height: 0 !important; }
+  .cp-st img, .cp-ts-i img { height: 34px; }
+  .cp-ts-say { top: calc(100% + 8px); }
+  .cp-media { margin: 14px -16px 0; aspect-ratio: 16 / 10; }
+  .cp-who { position: absolute; right: 8px; bottom: 8px; margin: 0 !important; gap: 4px; z-index: 4; }
+  .cp-ham { height: 78px; }
+  .cp-say { margin: 0 0 30px; padding: 6px 9px; font-size: 12px; line-height: 1.35; max-width: 46vw; }
+  .cp-say::after { bottom: 8px; }
+  .cp-strip { padding: 16px 16px 0; }
+  .cp-name { font-size: 17px; } .cp-name span { font-size: 13px; }
+  .cp-btn { width: calc(100% - 6px); min-height: 60px; }
+}

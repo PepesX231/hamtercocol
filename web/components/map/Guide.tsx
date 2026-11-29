@@ -24,7 +24,7 @@ export function Guide({ text, label, at }: { text: string; label: string; at: "t
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !shown.current) { shown.current = true; setUp(true); timer.current = window.setTimeout(() => say(6500), 700); }
+      if (e.isIntersecting && !shown.current) { shown.current = true; setUp(true); timer.current = window.setTimeout(() => say(20000), 700); }
     }, { rootMargin: "0px 0px -35% 0px" });
     if (box.current) io.observe(box.current);
     return () => { io.disconnect(); clearTimeout(timer.current); };
