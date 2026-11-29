@@ -100,6 +100,12 @@ body = body.replace('<p class="flegal">© 2569 Hamster Hub ตัวเลขบ
 body = body.replace('>ดูผลงานที่มีคนใช้จริง<', '>ดูผลงาน<').replace('>ดูเกมของน้องๆ ทั้งหมด<', '>ดูเกม<')
 body = body.replace('ดู Hams Route ทั้งหมด<', 'ดู Hams Route<').replace('>คุยกับทีมทาง LINE<', '>ทัก LINE<').replace('>ดูรุ่นพี่ทั้งหมด<', '>ดูรุ่นพี่<').replace('>ดูผลงานทั้งหมด<', '>ดูผลงาน<').replace('rel="noopener">รายละเอียดงาน<', 'rel="noopener">ดูงาน<')
 body = body.replace('LYNO เกมปริศนา 3 มิติของน้องดา Time Keeper เกมผจญภัยบน Roblox ของพี่มิคกี้ และ Z.O.O. เกมสืบสวนของพี่ไอซ์', 'SLASH//SPEED เกมฟันดาบของน้องดินสอ Apocalypis Building เกมสร้างตึกของน้องฟาร์ ชนะ depa 2026 รางวัล 200,000 บาท และ Eugation Strike เกมฝึกสมการของน้องไผ่')
+# 29 พ.ย. (พี่'s review video): the menu says where each item leads. "Hams Route" is unclear there, so it leaves the menu
+# (the store stays reachable from the home page); "กิจกรรม" lists past events, so it is "กิจกรรมที่ผ่านมา"
+body = body.replace('<a class="v nv-c" href="' + R + '"><span>Hams Route</span></a>', '')
+body = body.replace('<nav class="drawer" id="drawer" hidden aria-label="เมนู"><a href="' + R + '">Hams Route</a>', '<nav class="drawer" id="drawer" hidden aria-label="เมนู">')
+body = body.replace('<span class="roll"><span>กิจกรรม</span><span class="nx" id="nvNext">ถัดไป 14 พ.ย.</span></span>', '<span>กิจกรรมที่ผ่านมา</span><span id="nvNext" hidden></span>')
+body = body.replace('<a href="#activity">กิจกรรม</a><a href="#works">', '<a href="#activity">กิจกรรมที่ผ่านมา</a><a href="#works">')
 fi = body.find('<footer')
 if fi > -1:
     body = body[:fi] + body[fi:].replace('>คอร์ส<', '>Hams Route<')

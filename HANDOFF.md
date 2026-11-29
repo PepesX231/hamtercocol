@@ -237,3 +237,13 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 
 - 28 พ.ย.: "ดู Hams Route" in สร้างอนาคตไปด้วยกัน is the most prominent button (big orange, first; `app/map.css` @layer theme). The map's panels have a hamsterhub.co skin in the map repo's `src/ui/light.css` (square corners, no hairlines, black square buttons, rows that turn black on hover), only with ?embed.
 - 28 พ.ย. (later): phones: the map looks from the south so Thailand stands upright (map repo `src/scene/ThailandMap.tsx`, `tallScreen`); the white 's in the map title has an orange outline; the camp banner's pictures are smaller on phones.
+
+## 29 พ.ย. 2569: แก้ตามคลิปรีวิวของพี่ 2 คลิป
+- ค่าย (#join): ทำใหม่ทั้งกล่อง หัวข้อ "สร้างผลงานสุดเจ๋ง ใน 3 วัน" แฮมสเตอร์ 1 ตัวต่อ 1 สาย และชื่อค่ายอยู่แถบส้มล่าง (HomeMap.tsx, map.ts CAMP.tracks, map.css .cp*)
+- เมนู: "กิจกรรม" เปลี่ยนเป็น "กิจกรรมที่ผ่านมา" ส่วน Hams Route เอาออกจากเมนูบนและ drawer แต่ยังอยู่ใน footer (dev/builds/legacy_next.py)
+- หัวแผนที่: "every Ham's Projects" เติมเว้นวรรคแล้ว
+- ชั้นหนังสือ All for One: สันเล่มไหนมี poster จะใช้รูปเป็นสัน (BookShelf.tsx data-img) ตอนนี้มีแค่ SmartParkin' เล่มอื่นยังเป็นเล่มสี
+- แฮมสเตอร์อธิบายงาน (components/map/Guide.tsx): โผล่ใต้หัวข้อ TGS และ AFO และพูด 1 บรรทัดตอนเลื่อนมาถึง ปิดเองใน 6.5 วินาที แตะหรือชี้ที่แฮมสเตอร์เพื่อดูอีกครั้ง
+  - TGS: คนมากว่า 2 แสน (gamescom asia x TGS 2026 มี 219,546 คน)
+  - AFO: ข้อมูลจากโปสเตอร์ k-afo.webp และรอบชิงที่ IoTE สจล.
+- ยังไม่ทำ: เมนู "ผลงาน" ให้ไปที่ "โกดัง", รูปแฮมสเตอร์ที่วาดใหม่ (เครดิต Figma/Canva หมด ตอนนี้ใช้สติกเกอร์เดิม Figma ได้เครดิตคืน 1 ธ.ค.), แจ้งพี่เมื่อแผนที่เชื่อมกันเสร็จ

@@ -110,7 +110,8 @@ export function BookShelf({ works }: { works: Work[] }) {
           const k = v - FILL;
           return (
             <button key={item.id} type="button" className="bs-spine" onClick={() => go(k)} aria-label={`ดู ${item.name}`}
-              data-light={LIGHT.has(c) || undefined} style={style}>
+              data-light={LIGHT.has(c) || undefined} data-img={item.poster ? "" : undefined}
+              style={item.poster ? { ...style, "--img": `url("${item.poster}")` } as React.CSSProperties : style}>
               <span>{item.mock ? "All for One" : item.name}</span>
             </button>
           );

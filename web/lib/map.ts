@@ -43,8 +43,11 @@ export const CAMP = {
   where: "ออนไลน์ผ่าน Discord",
   price: "190 บาท",
   apply: "https://www.hamsterhub.co/portcamp",
+  // 29 พ.ย. (พี่'s review): each track is told by a hamster who is that kind of student; the result is what the camp gives
   tracks: [
-    { name: "Portfolio Track", have: "มีผลงานแล้ว", get: "พอร์ต 1 เล่ม", media: { img: img("camp-portfolio.webp") } },
-    { name: "Project Track", have: "ยังไม่มีผลงาน", get: "เกม 1 เกม", media: { clip: img("camp-command-select.mp4"), img: img("camp-command-select.webp") } },
+    { name: "Portfolio Track", who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "จบค่าย ได้พอร์ต 1 เล่ม",
+      media: { img: img("camp-portfolio.webp") } },
+    { name: "Project Track", who: img("n-gamer.webp"), say: "ไม่ใช่เด็ก ม.6 แต่ก็อยากมีผลงาน", get: "จบค่าย ได้เกม 1 เกม",
+      media: { clip: img("camp-command-select.mp4"), img: img("camp-command-select.webp") } },
   ],
 };

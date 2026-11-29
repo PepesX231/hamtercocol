@@ -3,6 +3,7 @@ import { MapFrame } from "@/components/MapFrame";
 import { BookShelf } from "@/components/map/BookShelf";
 import { img } from "@/lib/site";
 import { ClipStage } from "@/components/map/ClipStage";
+import { Guide } from "@/components/map/Guide";
 import { ALL_FOR_ONE, CAMP, GAME_SHOW, SECTIONS } from "@/lib/map";
 
 // Top of the home page (28 พ.ย., owner after พี่อุ้ย's review): the 3D map under "2026 every Ham's Projects", then the current activity
@@ -15,31 +16,35 @@ export function HomeMap() {
       <section className="mp-map" aria-label="แผนที่ผลงาน">
         <MapFrame />
         <div className="mp-title">
-          <h1>2026 every<i>Ham<span>&apos;s</span></i>Projects</h1>
+          <h1>2026 every<i>Ham<span>&apos;s</span></i> Projects</h1>
         </div>
       </section>
 
+      {/* 29 พ.ย. (พี่'s review): the heading sells (not "กิจกรรม"); two hamsters say who each track is for, each track its own
+          panel so they don't blend; the camp's name, date and place sit small in a strip at the bottom with the price and button */}
       <section id="join" className="mp-sec" aria-labelledby="join-h">
-        <h2 id="join-h" className="mp-h">กิจกรรม</h2>
-        <div className="camp">
-          <div className="camp-l">
-            <p className="camp-k">เปิดรับสมัคร</p>
-            <h3 className="camp-name">{CAMP.name}<br />for {CAMP.for}</h3>
-            <p className="camp-meta">{CAMP.when} · {CAMP.where}</p>
-            <div className="camp-buy">
-              <a className="camp-btn" href={CAMP.apply} target="_blank" rel="noopener">สมัครค่าย</a>
-              <p className="camp-price">{CAMP.price}</p>
-            </div>
-          </div>
-          <div className="camp-art">
+        <h2 id="join-h" className="mp-h">สร้างผลงานสุดเจ๋ง ใน 3 วัน</h2>
+        <div className="cp">
+          <div className="cp-tracks">
             {CAMP.tracks.map((t, k) => (
-              <div key={t.name} className={`camp-media m${k}`}>
-                {"clip" in t.media
-                  ? <AutoVideo src={t.media.clip} poster={t.media.img} aria-label={`คลิปเกม ${t.name}`} />
-                  : <img src={t.media.img} alt={`ตัวอย่างพอร์ต ${t.name}`} />}
-                <p className="camp-tag"><b>{t.name}</b> {t.have} <span aria-hidden="true">→</span><span className="sr-only">ได้</span> {t.get}</p>
-              </div>
+              <article key={t.name} className={`cp-t t${k}`} aria-label={t.name}>
+                <div className="cp-who">
+                  <img className="cp-ham" src={t.who} alt="" />
+                  <p className="cp-say">{t.say}</p>
+                </div>
+                <div className="cp-media">
+                  {"clip" in t.media
+                    ? <AutoVideo src={t.media.clip} poster={t.media.img} aria-label={`ตัวอย่างเกม ${t.name}`} />
+                    : <img src={t.media.img} alt={`ตัวอย่างพอร์ต ${t.name}`} />}
+                </div>
+                <p className="cp-get"><small>{t.name}</small>{t.get}</p>
+              </article>
             ))}
+          </div>
+          <div className="cp-strip">
+            <p className="cp-name">{CAMP.name} for {CAMP.for}<span>{CAMP.when} · {CAMP.where}</span></p>
+            <p className="cp-price">{CAMP.price}</p>
+            <a className="cp-btn" href={CAMP.apply} target="_blank" rel="noopener">สมัครค่าย</a>
           </div>
         </div>
       </section>
@@ -48,6 +53,8 @@ export function HomeMap() {
           {/* the O of "Show" is the show's colourful d20 (owner, 28 พ.ย.) */}
           <span aria-hidden="true">Thailand Game Sh<D20 />w</span>
         </h2>
+        {/* fact: gamescom asia x Thailand Game Show 2026 had 219,546 visitors (organisers' closing figures, 1 Nov 2026) */}
+        <Guide label={SECTIONS.tgs} text="งานเกมระดับนานาชาติ คนมาเที่ยวกว่า 2 แสนคน เกมของน้องๆ เราก็ได้ไปโชว์!" />
         <ClipStage works={GAME_SHOW} />
       </section>
 
@@ -56,6 +63,8 @@ export function HomeMap() {
           {/* the event's own logo says what it is (a university-level event) without adding words (owner, 28 พ.ย.) */}
           <img src={img("k-afo-logo.webp")} alt="" />
         </h2>
+        {/* fact: the All for One poster (k-afo.webp): games, web, IoT for students nationwide; final at IoTE KMITL */}
+        <Guide label={SECTIONS.afo} text="ค่ายแข่งสร้างเกม เว็บ และ IoT ของนักเรียนมัธยมทั่วประเทศ รอบชิงจัดที่ สจล." />
         <BookShelf works={ALL_FOR_ONE} />
       </section>
 
