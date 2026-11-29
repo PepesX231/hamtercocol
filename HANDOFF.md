@@ -286,3 +286,8 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
   - sheet มีคนเพิ่มเมื่อไหร่ ต้อง build แผนที่ใหม่
 - ป้ายค่าย: กว้างขึ้นจนเกือบเต็มจอ (สูงสุด 1440px) แฮมสเตอร์วางทับขอบรูปผลงาน ที่ว่างลดลง เอาจุด · ระหว่างวันกับสถานที่ออก
 - แผนที่: มีปุ่ม "ดูทั้งประเทศ" ตอนซูมเข้าไป กดแล้วกลับไปเห็นทั้งแผนที่ และไม่วาดเกาะเล็กที่เคยขึ้นเป็นขีดๆ ตามชายฝั่งแล้ว (map_patches/patch.py)
+- **แชตแฮมสเตอร์ (Gemini) ของเราเอง:** https://hamsterhub-guide.netlify.app/api/guide (Netlify project hamsterhub-guide)
+  - ใช้ Netlify AI Gateway จึงไม่มี API key ของเราเอง ค่าใช้คิดเป็นเครดิตของทีม Netlify ของ Pesd ส่วน model ตั้งได้ที่ env GUIDE_MODEL (ค่าเริ่มต้น gemini-3.5-flash-lite)
+  - โค้ดอยู่ที่ dev/guide_server/entry.ts ใช้กฎกับ catalog ชุดเดียวกับ server ของน้องไอดิน ข้อมูลอ่านจาก map-app/hall-of-fame.json ตอนทำงานจริง (ไม่ได้ฝังไว้ในโค้ด) และรับคำขอเฉพาะจาก pepesx231.github.io
+  - build: `sh dev/guide_server/build.sh /path/to/map-repo` แล้ว deploy โฟลเดอร์ dev/guide_server/site
+- ซ่อน scrollbar ภายในหน้าเว็บและในแผนที่ทั้งหมด แต่ยังเลื่อนได้ (globals.css, embed.css)

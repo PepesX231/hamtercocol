@@ -197,3 +197,7 @@ section.end .end-in>p{display:none!important}
 }
 @layer theme{.mc .mc-k,.h5f .h5f-k,#auK{display:none!important}}
 @layer theme{.yt-pane[data-p="hof"] .vc b{color:#fff!important}}
+
+/* owner 29 พ.ย.: no visible scrollbars inside the page (rows still scroll by swipe, wheel and arrows); the page's own bar stays */
+body *, body *::before, body *::after { scrollbar-width: none !important; }
+body *::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
