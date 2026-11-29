@@ -11,7 +11,7 @@
 :HL["/hamtercocol/next/_next/static/media/a2a942dd4d28daae-s.p.2vx-usavuz-_v.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/hamtercocol/next/_next/static/media/a86bc8e8711b62bb-s.p.2t1pwrt0o-zp3.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/hamtercocol/next/_next/static/media/fe99e0d97b1bdacf-s.p.2chmmw5jncpj5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/hamtercocol/next/_next/static/chunks/2kddl-wt7ilz5.css","style"]
+:HL["/hamtercocol/next/_next/static/chunks/32vp2hgtt6_ix.css","style"]
 :HL["/hamtercocol/next/legacy/legacy.css","style"]
 :HL["/hamtercocol/next/legacy/body.html","fetch",{"crossOrigin":"anonymous"}]
 :HL["/hamtercocol/next/legacy/manifest.json","fetch",{"crossOrigin":"anonymous"}]
@@ -20,4 +20,4 @@
 :HL["/hamtercocol/img/n-gamer.webp","image"]
 :HL["/hamtercocol/img/k-afo-logo.webp","image"]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"LVxV9QdGTcnwb-KB0q-1j","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"Dxt6z6SUYEo363UmhcqyO","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

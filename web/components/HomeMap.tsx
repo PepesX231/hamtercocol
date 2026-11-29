@@ -28,16 +28,16 @@ export function HomeMap() {
           <div className="cp-tracks">
             {CAMP.tracks.map((t, k) => (
               <article key={t.name} className={`cp-t t${k}`} aria-label={t.name}>
+                <p className="cp-get"><small>{t.name}</small>{t.get}</p>
                 <div className="cp-who">
-                  <img className="cp-ham" src={t.who} alt="" />
                   <p className="cp-say">{t.say}</p>
+                  <img className="cp-ham" src={t.who} alt="" />
                 </div>
                 <div className="cp-media">
                   {"clip" in t.media
                     ? <AutoVideo src={t.media.clip} poster={t.media.img} aria-label={`ตัวอย่างเกม ${t.name}`} />
                     : <img src={t.media.img} alt={`ตัวอย่างพอร์ต ${t.name}`} />}
                 </div>
-                <p className="cp-get"><small>{t.name}</small>{t.get}</p>
               </article>
             ))}
           </div>
@@ -54,7 +54,7 @@ export function HomeMap() {
           <span aria-hidden="true">Thailand Game Sh<D20 />w</span>
         </h2>
         {/* fact: gamescom asia x Thailand Game Show 2026 had 219,546 visitors (organisers' closing figures, 1 Nov 2026) */}
-        <Guide at="tgs" label={SECTIONS.tgs} text={"งานเกมระดับนานาชาติ คนมากว่า 2\u00a0แสนคน เกมของน้องๆ เราก็ได้ไปโชว์!"} />
+        <Guide at="tgs" label={SECTIONS.tgs} text={"งานเกมระดับนานาชาติ คนมากว่า 2\u00a0แสน\u2060คน เกมของน้องๆ เราก็ได้ไปโชว์!"} />
         <ClipStage works={GAME_SHOW} />
       </section>
 
@@ -64,7 +64,7 @@ export function HomeMap() {
           <img src={img("k-afo-logo.webp")} alt="" />
         </h2>
         {/* fact (owner, 29 พ.ย.): national technology competition, run with IoTE KMITL, the IT faculty of KMITL and EDUverse */}
-        <Guide at="afo" label={SECTIONS.afo} text="รายการแข่งเทคโนโลยีระดับประเทศ จัดร่วมกับ IoTE และคณะ IT สจล. และ EDUverse" />
+        <Guide at="afo" label={SECTIONS.afo} text="รายการแข่งเทคโนโลยีระดับประเทศ จัดร่วมกับคณะ IoTE และคณะ IT สจล. และ EDUverse" />
         <BookShelf works={ALL_FOR_ONE} />
       </section>
 
