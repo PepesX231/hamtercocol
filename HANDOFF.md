@@ -326,3 +326,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
     - เอาผลงานรางวัล All for One University 2026 / IoTE KMITL 2026 Showcase ที่มีทั้งรูปและคลิป รูปกับคลิปใช้ไฟล์ใน map-app/projects
     - สำเนา sheet อยู่ที่ dev/data-sheet-2026-11-29.xlsx
     - ไม่ได้ใส่ผลงานที่ไม่มีคลิป ได้แก่ Simkornz, MoodMorph, PROJECT NONE X, CatiX (showOnMap=False) และ VOICE-G
+- ชั้นหนังสือ AFO: สันหนังสือใช้โปสเตอร์ย้อมเป็นสีของสันแบบ duotone ชื่อเป็นตัวขาวไม่มีกล่องรอง ปกเปิดไม่มีป้ายขาวแล้ว แต่มีขอบสันกับขอบหน้ากระดาษให้ดูเป็นหนังสือ ส่วนตัวบอกเลื่อนลงซ่อนไว้ก่อน รอรูปวาดจาก ChatGPT

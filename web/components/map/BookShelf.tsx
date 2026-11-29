@@ -96,10 +96,7 @@ export function BookShelf({ works }: { works: Work[] }) {
                   ) : (
                     <img className="bs-logo" src={img("k-afo-logo.webp")} alt="" />
                   )}
-                  <div className="bs-label">
-                    <p className="bs-ev">{EVENT}</p>
-                    <p className="bs-t">{item.name}</p>
-                  </div>
+                  <span className="bs-bind" aria-hidden="true" />
                 </div>
               </div>
             );

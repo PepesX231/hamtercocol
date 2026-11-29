@@ -293,8 +293,21 @@
 }
 
 /* 29 พ.ย. (Pesd, approved by พี่ in the review): a work that has a picture shows it on its spine as a preview */
-.bs-spine[data-img] { background: var(--c) var(--img) 50% 50% / cover no-repeat; }
-.bs-spine[data-img] span { background: #fff; color: var(--st-ink); padding: 8px 4px; }
+/* spines printed from each work's poster (owner, 29 พ.ย.: no white label boxes, the picture should look designed): the poster
+   in the spine's own colour (duotone), darker towards the foot, a cloth fold at both edges, the title in white straight on it */
+.bs-spine[data-img] { background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.38), rgba(255, 255, 255, 0.10) 18%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, 0.32)),
+    linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.45)),
+    linear-gradient(color-mix(in srgb, var(--c) 62%, transparent), color-mix(in srgb, var(--c) 62%, transparent)),
+    var(--img) 50% 50% / cover no-repeat,
+    var(--c);
+  background-blend-mode: normal, normal, normal, luminosity, normal; color: #fff; }
+.bs-spine span { max-height: calc(100% - 28px); overflow: hidden; text-overflow: ellipsis; }
+.bs-spine[data-img] span { background: none; color: #fff; padding: 0; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 10px rgba(0, 0, 0, 0.45); }
+/* the open cover reads as a book: a bound edge on the left, page edges on the right, no white label (the name is below) */
+.bs-bind { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.16) 1.6%, rgba(0, 0, 0, 0.22) 3.2%, rgba(0, 0, 0, 0) 7%); }
+.bs-book .bs-cover { box-shadow: 3px 0 0 #f4ede2, 5px 1px 0 #e3d8c8, 7px 2px 0 #f4ede2, 9px 3px 0 #d8ccba; }
 
 /* the hamster that says what an event is (components/map/Guide.tsx): a zero-height strip just above the media box; the hamster
    sits behind the box with its paws on the top edge, the bubble floats above everything */
@@ -468,3 +481,4 @@
 @keyframes mp-chev { 0%, 40% { transform: translateY(-6px) rotate(45deg); opacity: 0.3; } 60% { transform: translateY(2px) rotate(45deg); opacity: 1; } 100% { transform: translateY(-6px) rotate(45deg); opacity: 0.3; } }
 .mp-down:hover::after { border-color: #e07a1f; }
 @media (prefers-reduced-motion: reduce) { .mp-down::after { animation: none; } }
+.mp-down { display: none !important; } /* owner 29 พ.ย.: the thin line was rejected; a drawn cue in the pin art style comes next */
