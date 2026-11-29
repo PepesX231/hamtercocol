@@ -76,6 +76,23 @@ def apply(src):
     # so the chat shows its "browse by hand" fallback)
     edit(src, "src/ui/useGuideChat.ts", "fetch('/api/guide',", "fetch(import.meta.env.VITE_GUIDE_URL || '/api/guide',")
 
+    # inside the site the wheel scrolls the page, so a zoomed-in map had no way back out (owner, 29 พ.ย.):
+    # a "ดูทั้งประเทศ" button shows while the map is zoomed in or turned to a province, and takes it home
+    edit(src, tm, "  const [recovering, setRecovering] = useState(false);\n",
+         "  const [recovering, setRecovering] = useState(false);\n  const [awayFromHome, setAwayFromHome] = useState(false);\n")
+    edit(src, tm, "    const draw = () => {\n",
+         "    const draw = () => {\n      setAwayFromHome(camera.zoom > 1.08 || camera.position.distanceTo(homePosition) > 0.6);\n")
+    edit(src, tm, "      {!props.preview && (\n        <>\n          <div className=\"map-controls\"",
+         "      {props.preview && awayFromHome && (\n"
+         "        <button type=\"button\" className=\"map-home\" onClick={(event) => actions.current?.reset(event.detail > 0)}>\n"
+         "          <span aria-hidden=\"true\">⤢</span> ดูทั้งประเทศ\n        </button>\n      )}\n"
+         "      {!props.preview && (\n        <>\n          <div className=\"map-controls\"")
+
+    # tiny islands drew as thin vertical slivers around the coast (owner, 29 พ.ย.: "ขีดๆ ไม่สวย"); skip them inside the site
+    edit(src, tm, "        const shape = new THREE.Shape(toPath(ring));\n",
+         "        if (new URLSearchParams(window.location.search).has(\"embed\") && Math.abs(THREE.ShapeUtils.area(toPath(ring))) < 0.02) return;\n"
+         "        const shape = new THREE.Shape(toPath(ring));\n")
+
     # data (owner, 29 พ.ย.): the team sheet, as served by น้องไอดิน's /api/hall-of-fame, not the 10-student review set.
     # GitHub Pages has no server, so map_app.py saves a snapshot to hall-of-fame.json and VITE_HOF_URL points at it.
     edit(src, "src/ui/MapPreview.tsx", "fetch('/api/hall-of-fame',", "fetch(import.meta.env.VITE_HOF_URL || '/api/hall-of-fame',")

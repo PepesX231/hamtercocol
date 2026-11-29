@@ -75,3 +75,9 @@ html[data-embed] :is(.province-recipients__list,.student-preview__body)::-webkit
 html[data-embed] :is(.province-recipients__list,.student-preview__body)::-webkit-scrollbar-track{background:0 0;border-radius:0}
 html[data-embed] :is(.province-recipients__list,.student-preview__body)::-webkit-scrollbar-thumb{background:#1d171247;border:0;border-radius:0}
 @media (prefers-reduced-motion:reduce){html[data-embed] :is(.province-recipient,.student-competition,.province-recipient__badge,.student-competition__arrow){transition:none!important;transform:none!important}}
+/* "ดูทั้งประเทศ": back to the whole map after zooming in (patch.py) */
+.map-home{position:absolute;z-index:30;left:50%;bottom:28px;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border:0;background:#1d1712;color:#fff;font:700 15px/1 "IBM Plex Sans Thai",system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 30px -14px rgba(29,23,18,.7);animation:map-home-in .3s cubic-bezier(.3,1.5,.5,1)}
+.map-home:hover{background:#e07a1f}
+.map-home:focus-visible{outline:3px solid #e07a1f;outline-offset:3px}
+.map-home span{font-size:18px}
+@keyframes map-home-in{from{opacity:0;translate:-50% 12px}to{opacity:1;translate:-50% 0}}

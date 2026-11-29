@@ -285,3 +285,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
   - map_app.py ดึง snapshot จาก https://hamsterhub-map-review.vercel.app/api/hall-of-fame เก็บเป็น map-app/hall-of-fame.json และแผนที่อ่านไฟล์นั้นผ่าน VITE_HOF_URL
   - sheet มีคนเพิ่มเมื่อไหร่ ต้อง build แผนที่ใหม่
 - ป้ายค่าย: กว้างขึ้นจนเกือบเต็มจอ (สูงสุด 1440px) แฮมสเตอร์วางทับขอบรูปผลงาน ที่ว่างลดลง เอาจุด · ระหว่างวันกับสถานที่ออก
+- แผนที่: มีปุ่ม "ดูทั้งประเทศ" ตอนซูมเข้าไป กดแล้วกลับไปเห็นทั้งแผนที่ และไม่วาดเกาะเล็กที่เคยขึ้นเป็นขีดๆ ตามชายฝั่งแล้ว (map_patches/patch.py)
