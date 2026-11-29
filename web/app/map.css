@@ -418,3 +418,13 @@
 .tgw-card[data-side="r"]:hover .tgw-in { transform: perspective(1000px) scale(0.87) rotateY(-24deg); }
 .tgw-card[data-slot="0"] .tgw-in { transform: perspective(1000px); }
 .tgw-card[data-slot="0"]:hover .tgw-in { transform: perspective(1000px) translateY(-6px); }
+
+/* cooler wheel (owner, 29 พ.ย.: "ขอเท่กว่านี้"): depth of field, the outer cards soften out of focus; the next game steps
+   forward and glows in its own colour */
+.tgw-in { transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1), opacity 700ms, filter 900ms, box-shadow 900ms; }
+.tgw-card[data-slot="2"] .tgw-in, .tgw-card[data-slot="-2"] .tgw-in { filter: blur(1.4px); }
+.tgw-card[data-side]:hover .tgw-in { filter: none; }
+.tgw-card[data-slot="0"] .tgw-in { transform: perspective(1000px) scale(1.06);
+  box-shadow: 0 1px 0 #ece4d9, 0 2px 0 #e2d8ca, 0 3px 0 #d6cab9, 0 4px 0 #c9bba8, 0 30px 60px -22px var(--tone), 0 44px 56px -34px rgba(30, 15, 5, 0.35); }
+.tgw-card[data-slot="0"]:hover .tgw-in { transform: perspective(1000px) scale(1.09) translateY(-6px); }
+.tgw-card[data-slot="0"] .tgw-lab b { font-size: clamp(16px, 1.4vw, 22px); }
