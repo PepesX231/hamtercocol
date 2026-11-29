@@ -49774,7 +49774,7 @@ var entry_default = async (request) => {
     windowStart = Date.now();
     count = 0;
   }
-  if (active >= 2 || count >= 20) return new Response(JSON.stringify({ error: { code: "RATE_LIMIT" } }), { status: 429, headers: { ...headers, "Retry-After": "60" } });
+  if (active >= 2 || count >= 10) return new Response(JSON.stringify({ error: { code: "RATE_LIMIT" } }), { status: 429, headers: { ...headers, "Retry-After": "60" } });
   active++;
   count++;
   try {

@@ -19,7 +19,7 @@ async function catalog() {
   return cache.records;
 }
 
-// per-instance limits, as in the map repo: at most 2 at a time and 20 a minute
+// per-instance limits: at most 2 at a time and 10 a minute (free Netlify plan, 300 credits a month for the whole team)
 let windowStart = Date.now(), count = 0, active = 0;
 
 export default async (request: Request) => {
@@ -39,7 +39,7 @@ export default async (request: Request) => {
   if (!input) return error(400, "INVALID_REQUEST");
   if (!process.env.GEMINI_API_KEY) return error(503, "NOT_CONFIGURED");
   if (Date.now() - windowStart >= 60_000) { windowStart = Date.now(); count = 0; }
-  if (active >= 2 || count >= 20) return new Response(JSON.stringify({ error: { code: "RATE_LIMIT" } }), { status: 429, headers: { ...headers, "Retry-After": "60" } });
+  if (active >= 2 || count >= 10) return new Response(JSON.stringify({ error: { code: "RATE_LIMIT" } }), { status: 429, headers: { ...headers, "Retry-After": "60" } });
   active++; count++;
   try {
     const records = await catalog();
