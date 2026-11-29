@@ -10,8 +10,8 @@
 .mp-map iframe { flex: 1; min-height: 0; }
 .mp-map iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--st-bg);
   /* when the map is zoomed in, land reaches the frame's edges: let it fade out there instead of stopping on a line */
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px, #000 calc(100% - 110px), transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 36px, #000 calc(100% - 110px), transparent 100%); }
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 36px, #000 calc(100% - 18px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 36px, #000 calc(100% - 18px), transparent 100%); }
 .mp-title { position: relative; z-index: 2; order: -1; padding: clamp(14px, 2.6vh, 28px) 16px 0; text-align: center; pointer-events: none; }
 .mp-title h1 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 4vw, 56px); letter-spacing: -0.015em;
   line-height: 1.05; color: var(--st-ink); }
@@ -402,8 +402,8 @@
 #afo { padding-top: clamp(40px, 5vw, 72px); }
 
 /* "ได้[ผลงาน ⇄ พอร์ต]สุดเจ๋ง": the word flips between the two tracks' outcomes (owner, 29 พ.ย.) */
-.cp-swap { display: inline-grid; vertical-align: bottom; overflow: hidden; padding: 0.1em 0.04em 0.22em; margin: -0.1em 0 -0.22em; color: #e0641a; }
-.cp-swap > span { grid-area: 1 / 1; text-align: center; opacity: 0; transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.35s; }
+.cp-swap { display: inline-grid; vertical-align: bottom; overflow: hidden; justify-items: start; transition: width 0.5s cubic-bezier(0.7, 0, 0.2, 1); padding: 0.1em 0.04em 0.22em; margin: -0.1em 0 -0.22em; color: #e0641a; }
+.cp-swap > span { grid-area: 1 / 1; text-align: center; white-space: nowrap; opacity: 0; transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.35s; }
 .cp-swap > span[data-on] { opacity: 1; transform: none; }
 .cp-swap > span[data-was] { opacity: 0; transform: translateY(-100%); }
 

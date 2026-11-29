@@ -342,3 +342,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
   - รูป flat vector (ham-point-down, ham-camp-*) เก็บไว้ใช้กับอย่างอื่น
 - ข้อความป้ายค่ายเทียบกับหน้า Portfolio Camp แล้ว: Project Track เป็น "ได้เกม 1 เกม" และแฮมสเตอร์พูดว่า "ยังไม่มีผลงาน อยากทำเกมชิ้นแรก" รูปพอร์ตติดป้าย "ภาพตัวอย่าง" ส่วนคลิปติด "ผลงานจริง: COMMAND SELECT" ตามที่หน้าค่ายเขียนไว้
 - 2026-11-30: removed pale boxes behind top menu links (html.nv-top) and hid the page scrollbar (globals.css).
+- 2026-11-30: camp heading swap word now eases to each word's own width (no gaps); map iframe bottom fade cut from 110px to 18px (south no longer washed white).
