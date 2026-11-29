@@ -24,7 +24,7 @@ export function HomeMap() {
       {/* 29 พ.ย. (พี่'s review): the heading sells (not "กิจกรรม"); two hamsters say who each track is for, each track its own
           panel so they don't blend; the camp's name, date and place sit small in a strip at the bottom with the price and button */}
       <section id="join" className="mp-sec" aria-labelledby="join-h">
-        <h2 id="join-h" className="mp-h">สร้างผลงานสุดเจ๋ง ใน 3 วัน</h2>
+        <h2 id="join-h" className="mp-h"><span className="nw">ค่าย 3 วัน</span> <span className="nw">ได้ผลงานสุดเจ๋ง</span></h2>
         <div className="cp">
           <div className="cp-tracks">
             {CAMP.tracks.map((t, k) => (

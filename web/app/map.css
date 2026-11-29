@@ -142,7 +142,7 @@
 .tgx .tgf { width: 100%; margin-left: 0; }
 .tgf-label { top: clamp(16px, 3.5vw, 52px); bottom: auto; max-width: min(60%, 760px); }
 
-.tgw { position: relative; z-index: 2; height: calc(var(--w) * 1.45); margin-top: calc(var(--w) * -0.6); perspective: 1000px; }
+.tgw { position: relative; z-index: 2; height: calc(var(--w) * 1.2); margin-top: calc(var(--w) * -0.3); perspective: 1000px; }
 .tgw-wheel { position: absolute; inset: 0; }
 .tgw-card { position: absolute; left: 50%; top: var(--cy); width: var(--w); padding: 0; border: 0; cursor: pointer; text-align: left; background: none;
   transform: translate(-50%, -50%) rotate(var(--rel)); transform-origin: 50% calc(50% + var(--r)); transition: transform 1100ms cubic-bezier(0.7, 0, 0.2, 1); }
@@ -199,7 +199,7 @@
 
 @media (max-width: 720px) {
   .tgx { --w: 44vw; --r: calc(var(--w) * 3.4); }
-  .tgw { margin-top: calc(var(--w) * -0.36); }
+  .tgw { margin-top: calc(var(--w) * -0.16); }
   .tgx .tgf { height: 66vw !important; }
   .tgx .tgf { height: 62vw; }
   .tgf-name { font-size: 24px; } .tgf-by { margin-top: 4px; } .tgf-label { top: 12px; left: 12px; max-width: 62%; }
@@ -301,7 +301,7 @@
 .gd-tgs + .tgx, .gd-afo + .bs { position: relative; z-index: 2; }
 .gd-tgs { --gx: clamp(20px, 4vw, 64px); --gy: 0px; }
 .gd-afo { --CW: min(600px, 46vw); --gx: calc(50% - var(--CW) / 2 + 18px); --gy: calc(var(--CW) * 9 / 16 * 0.12 + 8px); }
-@media (max-width: 720px) { .gd-afo { --CW: 70vw; } }
+@media (max-width: 720px) { .gd-afo { --CW: 70vw; --gx: calc(15vw + 12px); } }
 .gd { --hw: clamp(64px, 6vw, 84px); }
 .gd-ham, .gd-paw { position: absolute; left: var(--gx); bottom: calc(-1 * var(--gy) - var(--hw) * 0.045); width: var(--hw); aspect-ratio: 180 / 148; }
 .gd-ham { z-index: 1;
@@ -337,3 +337,21 @@
 .cp-ts-say b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 14.5px; color: #1d1712; }
 .cp-ts-i[data-on] .cp-ts-say { opacity: 1; transform: translate(-22px, 0); }
 @media (prefers-reduced-motion: reduce) { .cp-ts-say, .cp-ts-i img { transition: none; } }
+
+/* phones (owner, 29 พ.ย.: iPhone/Android looked off): nothing in the camp tiles wraps awkwardly */
+.cp-btn, .cp-btn-t, .cp-btn-p { white-space: nowrap; }
+@media (max-width: 480px) {
+  .cp-t { --px: 18px; padding-top: 24px; }
+  .cp-get { font-size: 27px; gap: 4px 10px; flex-wrap: nowrap; }
+  .cp-st img, .cp-ts-i img { height: 40px; }
+  .cp-t.t1 .cp-get { margin-bottom: 58px; }
+  .cp-ts-say { font-size: 12px; padding: 5px 9px; top: calc(100% + 9px); }
+  .cp-ts-say b { font-size: 13px; }
+  .cp-ham { height: 104px; }
+  .cp-say { font-size: 14px; padding: 8px 11px; margin-bottom: 52px; }
+  .cp-who { margin-top: 10px; margin-bottom: -34px; }
+  .cp-btn { min-height: 64px; gap: 10px; padding: 0 16px 0 18px; }
+  .cp-btn-t { font-size: 20px; } .cp-btn-p { font-size: 26px; } .cp-btn svg { width: 22px; height: 22px; }
+  .gd-say { max-width: calc(100vw - var(--gx) - 82px); }
+}
+.mp-h .nw { white-space: nowrap; }

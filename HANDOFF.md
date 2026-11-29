@@ -292,3 +292,7 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
   - build: `sh dev/guide_server/build.sh /path/to/map-repo` แล้ว deploy โฟลเดอร์ dev/guide_server/site
 - ซ่อน scrollbar ภายในหน้าเว็บและในแผนที่ทั้งหมด แต่ยังเลื่อนได้ (globals.css, embed.css)
 - มือถือ: กล่องคำพูดของแฮมสเตอร์ TGS/AFO วางเหนือกล่อง ไม่ทับชื่อเกมแล้ว และลดช่องว่างระหว่าง section
+- 29 พ.ย. เย็น:
+  - หัวข้อค่ายเป็น "ค่าย 3 วัน ได้ผลงานสุดเจ๋ง" เพราะ Pesd บอกว่าคนเห็นครั้งแรกไม่รู้ว่าเป็นค่าย
+  - การ์ดเกมใต้คลิป TGS ทับคลิปน้อยลง
+  - มือถือ (≤480px): ป้ายค่าย ปุ่มสมัคร และกล่องคำพูด AFO ไม่ตัดบรรทัดแปลกๆ แล้ว
