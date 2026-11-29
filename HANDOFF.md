@@ -4,7 +4,7 @@ For the next person or Claude taking over. Read all of it before changing anythi
 
 ## 1. The project in one minute
 
-- 2026-11-29: Project Track copy = concept only (owner: no "เกม"/"ผลงาน" as the outcome): get "ได้คอนเซ็ปเกม", bubble "ยังไม่มีผลงาน อยากเริ่มคิดเกม", clip tag "ตัวอย่างเกม: COMMAND SELECT", heading swap พอร์ต/คอนเซ็ปเกม. Map scroll cue: no box, three chevrons lighting orange in sequence. Official camp page still says "เกม 1 เกม" — team to fix there.
+- 2026-11-29: Project Track copy = concept only (owner: no "เกม"/"ผลงาน" as the outcome): get "ได้คอนเซ็ปเกม", bubble "ยังไม่มีผลงาน อยากเริ่มคิดเกม", clip tag "ตัวอย่างเกม: COMMAND SELECT", heading swap พอร์ต/คอนเซ็ปเกม. Map scroll cue: no box, three dark chevrons (faint→solid), whole stack dips once every 3.6s; no orange (owner: orange wave cheap, too busy). Official camp page still says "เกม 1 เกม" — team to fix there.
 - **Client:** Hamster Hub (hamsterhub.co). It teaches high-school students (ม.ปลาย) to build games, web apps, IoT and startups. The students' work gets them into university (TCAS portfolio round), wins national competitions and is sold or used for real.
 - **Audience:** students choose, parents pay. Parents need to trust the site at a glance.
 - **Owner:** Pesd (ชมน์ปภพ), GitHub `PepesX231`. He relays comments from พี่ฮิว and พี่เก่ง. **Always reply to him in Thai, in plain words.** He writes in blunt, casual Thai with typos, sometimes typed on the wrong keyboard layout (English letters that are really Thai). He often sends screenshots numbered "รูป 1, รูป 2…" and the order of the images is the numbering.
