@@ -47,6 +47,7 @@ export function HomeMap() {
                   {"clip" in t.media
                     ? <AutoVideo src={t.media.clip} poster={t.media.img} aria-label={`ตัวอย่างเกม ${t.name}`} />
                     : <img src={t.media.img} alt={`ตัวอย่างพอร์ต ${t.name}`} />}
+                  {"tag" in t && <span className="cp-tag">{t.tag}</span>}
                 </div>
               </article>
             ))}

@@ -39,14 +39,17 @@ export const CAMP = {
   where: "ออนไลน์ผ่าน Discord",
   price: "190 บาท",
   apply: "https://www.hamsterhub.co/portcamp",
+  // words checked against the camp page (PortfolioCamp, 29 พ.ย.): Portfolio "มีผลงานแล้ว … พอร์ต 1 เล่ม พร้อมยื่น",
+  // Project "ยังไม่มีผลงาน … เกม 1 เกม ที่น้องทำเองด้วย Roblox หรือ Unity"; the page marks the portfolio picture as an example
+  // and COMMAND SELECT as real work, so the tiles do too.
   // 29 พ.ย. (พี่'s review): each track is told by a hamster who is that kind of student; the result is what the camp gives
   tracks: [
-    { name: "Portfolio Track", who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "ได้พอร์ต 1 เล่ม",
+    { name: "Portfolio Track", who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "ได้พอร์ต 1 เล่ม", tag: "ภาพตัวอย่าง",
       // the portfolio pages cut out of their coral background (img/camp-portfolio-cut.webp, from camp-portfolio.webp)
       media: { img: img("camp-portfolio-cut.webp") },
       // owner 29 พ.ย.: logos (as die-cut stickers, img/st-*.webp) stand in for "จบค่าย" in the heading, each with one plain line for people who don't know them (facts: PortfolioCamp page)
       tools: [{ logo: img("st-tcas70.webp"), name: "TCAS 70", say: "", wide: true }] },
-    { name: "Project Track", who: img("n-gamer.webp"), say: "ไม่ใช่เด็ก ม.6 แต่ก็อยากมีผลงาน", get: "ได้ไอเดียเกม",
+    { name: "Project Track", who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากทำเกมชิ้นแรก", get: "ได้เกม 1 เกม", tag: "ผลงานจริง: COMMAND SELECT",
       media: { clip: img("camp-command-select.mp4"), img: img("camp-command-select.webp") },
       tools: [
         { logo: img("st-unity.webp"), name: "Unity", say: "บริษัทเกมใช้จริง" },
