@@ -261,16 +261,24 @@
 .bs-spine[data-img] { background: var(--c) var(--img) 50% 50% / cover no-repeat; }
 .bs-spine[data-img] span { background: #fff; color: var(--st-ink); padding: 8px 4px; }
 
-/* the hamster that says what an event is (components/map/Guide.tsx): sits under the right end of the heading */
-.mp-sec { position: relative; }
-.gd { position: relative; z-index: 5; width: max-content; margin: calc(-1 * clamp(20px, 3vw, 40px)) auto clamp(14px, 2vw, 24px); display: flex; align-items: center; gap: 10px; }
-.gd-ham { width: 54px; height: 54px; padding: 0; border: 0; background: none; cursor: pointer; flex: none; transition: transform 0.25s cubic-bezier(0.2, 0.85, 0.2, 1); }
-.gd-ham img { width: 100%; height: 100%; object-fit: contain; }
-.gd-ham:hover, .gd[data-open] .gd-ham { transform: rotate(-8deg) scale(1.08); }
+/* the hamster that says what an event is (components/map/Guide.tsx): a zero-height strip just above the media box; the hamster
+   sits behind the box with its paws on the top edge, the bubble floats above everything */
+.gd { position: relative; height: 0; padding-top: clamp(8px, 1.6vw, 22px); box-sizing: content-box; }
+.gd-tgs + .tgx, .gd-afo + .bs { position: relative; z-index: 2; }
+.gd-tgs { --gx: clamp(20px, 4vw, 64px); --gy: 0px; }
+.gd-afo { --CW: min(600px, 46vw); --gx: calc(50% - var(--CW) / 2 + 18px); --gy: calc(var(--CW) * 9 / 16 * 0.12 + 8px); }
+@media (max-width: 720px) { .gd-afo { --CW: 70vw; } }
+.gd-ham { position: absolute; z-index: 1; left: var(--gx); bottom: calc(-1 * var(--gy)); width: clamp(64px, 6vw, 84px); aspect-ratio: 183 / 150;
+  padding: 0; border: 0; background: none; cursor: pointer; transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.gd-ham img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.gd[data-up] .gd-ham { transform: none; }
+.gd[data-up] .gd-ham:hover { transform: translateY(-4px); }
 .gd-ham:focus-visible { outline: 2px solid #e07a1f; outline-offset: 3px; }
-.gd-say { position: relative; margin: 0; max-width: min(78vw, 460px); padding: 10px 14px; background: #1d1712; color: #fff; font-size: 15px; line-height: 1.4;
-  opacity: 0; transform: translateX(-8px) scale(0.96); transform-origin: left center; pointer-events: none;
-  transition: opacity 0.25s, transform 0.3s cubic-bezier(0.2, 0.85, 0.2, 1); }
-.gd-say::before { content: ""; position: absolute; left: -9px; top: 50%; translate: 0 -50%; border-right: 10px solid #1d1712; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+.gd-say { position: absolute; z-index: 3; left: calc(var(--gx) + clamp(64px, 6vw, 84px) + 6px); bottom: calc(-1 * var(--gy) + 12px);
+  margin: 0; width: max-content; max-width: min(calc(100vw - var(--gx) - 110px), 680px); padding: 9px 13px; background: #fff; color: #1d1712;
+  font-size: 15px; line-height: 1.45; box-shadow: 0 10px 24px -12px rgba(29, 23, 18, 0.45);
+  opacity: 0; transform: translateY(6px); transform-origin: left bottom; pointer-events: none; transition: opacity 0.22s, transform 0.3s cubic-bezier(0.2, 0.85, 0.2, 1); }
+.gd-say::before { content: ""; position: absolute; left: -8px; bottom: 12px; border-right: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
 .gd[data-open] .gd-say { opacity: 1; transform: none; }
+@media (max-width: 720px) { .gd { padding-top: 30px; } .gd-ham { width: 54px; } .gd-say { left: calc(var(--gx) + 60px); bottom: calc(-1 * var(--gy) - 18px); font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .gd-say, .gd-ham { transition: none; } }

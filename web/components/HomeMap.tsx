@@ -54,7 +54,7 @@ export function HomeMap() {
           <span aria-hidden="true">Thailand Game Sh<D20 />w</span>
         </h2>
         {/* fact: gamescom asia x Thailand Game Show 2026 had 219,546 visitors (organisers' closing figures, 1 Nov 2026) */}
-        <Guide label={SECTIONS.tgs} text="งานเกมระดับนานาชาติ คนมาเที่ยวกว่า 2 แสนคน เกมของน้องๆ เราก็ได้ไปโชว์!" />
+        <Guide at="tgs" label={SECTIONS.tgs} text="งานเกมระดับนานาชาติ คนมากว่า 2 แสนคน เกมของน้องๆ เราก็ได้ไปโชว์!" />
         <ClipStage works={GAME_SHOW} />
       </section>
 
@@ -64,7 +64,7 @@ export function HomeMap() {
           <img src={img("k-afo-logo.webp")} alt="" />
         </h2>
         {/* fact: the All for One poster (k-afo.webp): games, web, IoT for students nationwide; final at IoTE KMITL */}
-        <Guide label={SECTIONS.afo} text="ค่ายแข่งสร้างเกม เว็บ และ IoT ของนักเรียนมัธยมทั่วประเทศ รอบชิงจัดที่ สจล." />
+        <Guide at="afo" label={SECTIONS.afo} text="ค่ายแข่งสร้างเกม เว็บ และ IoT ของนักเรียนมัธยมทั่วประเทศ รอบชิงจัดที่ สจล." />
         <BookShelf works={ALL_FOR_ONE} />
       </section>
 

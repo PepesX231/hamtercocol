@@ -4,14 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { img } from "@/lib/site";
 
 /*
- * A hamster beside a section heading that says, in one line, what the event is (owner, 28 พ.ย.: visitors who don't know
+ * A hamster peeking over the top edge of a section's media box (paws on the edge) that says, in one line, what the event is (owner, 28 พ.ย.: visitors who don't know
  * Thailand Game Show or All for One should understand it, without more words on the page; in the map app the hamster
  * explains things the same way). The line pops up once when the heading comes into view, goes away after a few seconds,
- * and comes back when the hamster is clicked or hovered.
+ * and comes back when the hamster is clicked or hovered. It rises from behind the box the first time the box scrolls in.
  */
-export function Guide({ text, label }: { text: string; label: string }) {
+export function Guide({ text, label, at }: { text: string; label: string; at: "tgs" | "afo" }) {
   const box = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
+  const [up, setUp] = useState(false);
   const shown = useRef(false);
   const timer = useRef(0);
 
@@ -23,14 +24,14 @@ export function Guide({ text, label }: { text: string; label: string }) {
 
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !shown.current) { shown.current = true; timer.current = window.setTimeout(() => say(6500), 500); }
-    }, { threshold: 1 });
+      if (e.isIntersecting && !shown.current) { shown.current = true; setUp(true); timer.current = window.setTimeout(() => say(6500), 700); }
+    }, { rootMargin: "0px 0px -35% 0px" });
     if (box.current) io.observe(box.current);
     return () => { io.disconnect(); clearTimeout(timer.current); };
   }, []);
 
   return (
-    <div ref={box} className="gd" data-open={open || undefined}
+    <div ref={box} className={`gd gd-${at}`} data-up={up || undefined} data-open={open || undefined}
       onMouseEnter={() => say(0)} onMouseLeave={() => say(1200)}>
       <button type="button" className="gd-ham" aria-expanded={open} aria-label={`${label} คืออะไร`} onClick={() => (open ? setOpen(false) : say(8000))}>
         <img src={img("ham-happy.webp")} alt="" />
