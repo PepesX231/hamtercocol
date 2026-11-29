@@ -34,10 +34,20 @@ def main():
     # The hamster chat asks น้องไอดิน's Guide server on Vercel (Gemini key lives there). It answers this site once that
     # server lists https://pepesx231.github.io in GUIDE_ALLOWED_ORIGINS (patch sent 29 พ.ย.); until then the chat
     # shows its "browse by hand" fallback.
-    env = dict(os.environ, VITE_PUBLIC_REVIEW="true")
+    env = dict(os.environ)
+    # Students come from the team sheet (snapshot below), the same data as น้องไอดิน's live map.
+    env.setdefault("VITE_HOF_URL", BASE + "hall-of-fame.json")
     env.setdefault("VITE_GUIDE_URL", "https://hamsterhub-map-review.vercel.app/api/guide")
     subprocess.run(["npx", "vite", "build", f"--base={BASE}", f"--outDir={tmp}", "--emptyOutDir"],
                    cwd=src, env=env, check=True)
+
+    # Snapshot of the team sheet as น้องไอดิน's server serves it. Rebuild to pick up new rows.
+    import urllib.request
+    snap = urllib.request.urlopen("https://hamsterhub-map-review.vercel.app/api/hall-of-fame", timeout=60).read().decode("utf-8")
+    import json as _json
+    if _json.loads(snap).get("source") != "sheets":
+        sys.exit("hall-of-fame snapshot: unexpected reply")
+    open(os.path.join(tmp, "hall-of-fame.json"), "w", encoding="utf-8").write(snap)
 
     changed = 0
     for folder, _, files in os.walk(tmp):

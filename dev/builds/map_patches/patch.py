@@ -76,6 +76,10 @@ def apply(src):
     # so the chat shows its "browse by hand" fallback)
     edit(src, "src/ui/useGuideChat.ts", "fetch('/api/guide',", "fetch(import.meta.env.VITE_GUIDE_URL || '/api/guide',")
 
+    # data (owner, 29 พ.ย.): the team sheet, as served by น้องไอดิน's /api/hall-of-fame, not the 10-student review set.
+    # GitHub Pages has no server, so map_app.py saves a snapshot to hall-of-fame.json and VITE_HOF_URL points at it.
+    edit(src, "src/ui/MapPreview.tsx", "fetch('/api/hall-of-fame',", "fetch(import.meta.env.VITE_HOF_URL || '/api/hall-of-fame',")
+
 if __name__ == "__main__":
     apply(os.path.abspath(sys.argv[1]))
     print("map patches applied")

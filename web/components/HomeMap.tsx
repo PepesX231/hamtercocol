@@ -49,7 +49,7 @@ export function HomeMap() {
             ))}
           </div>
           <div className="cp-strip">
-            <p className="cp-name">{CAMP.name} for {CAMP.for}<span>{CAMP.when} · {CAMP.where}</span></p>
+            <p className="cp-name">{CAMP.name} for {CAMP.for}<span>{CAMP.when} {CAMP.where}</span></p>
             <a className="cp-btn" href={CAMP.apply} target="_blank" rel="noopener">
               <span className="cp-btn-t">สมัครค่าย</span>
               <span className="cp-btn-p">{CAMP.price}</span>

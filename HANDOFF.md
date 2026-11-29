@@ -281,3 +281,7 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
   - patch ฝั่ง server ของน้องไอดินอยู่ที่ dev/map_patches_for_friend/guide-allow-hamsterhub-site.patch ทำให้ยอมรับ origin pepesx231.github.io และรองรับ CORS (ผ่านเทสต์ครบ 164 ตัว)
   - session นี้ push เข้า repo ของน้องไอดินไม่ได้ เลยส่ง patch ให้ Pesd ส่งต่อ
   - ถ้าน้องไอดินยังไม่ merge และ deploy แชตจะขึ้นข้อความ "Guide ไม่พร้อมตอบตอนนี้" และให้เลือกดูผลงานเองแทน
+- แผนที่ใช้ข้อมูลจาก sheet ของทีมแล้ว (51 คน 28 จังหวัด) เป็นชุดเดียวกับแผนที่ล่าสุดของน้องไอดิน
+  - map_app.py ดึง snapshot จาก https://hamsterhub-map-review.vercel.app/api/hall-of-fame เก็บเป็น map-app/hall-of-fame.json และแผนที่อ่านไฟล์นั้นผ่าน VITE_HOF_URL
+  - sheet มีคนเพิ่มเมื่อไหร่ ต้อง build แผนที่ใหม่
+- ป้ายค่าย: กว้างขึ้นจนเกือบเต็มจอ (สูงสุด 1440px) แฮมสเตอร์วางทับขอบรูปผลงาน ที่ว่างลดลง เอาจุด · ระหว่างวันกับสถานที่ออก
