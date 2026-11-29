@@ -481,23 +481,23 @@
 @keyframes mp-chev { 0%, 40% { transform: translateY(-6px) rotate(45deg); opacity: 0.3; } 60% { transform: translateY(2px) rotate(45deg); opacity: 1; } 100% { transform: translateY(-6px) rotate(45deg); opacity: 0.3; } }
 .mp-down:hover::after { border-color: #e07a1f; }
 @media (prefers-reduced-motion: reduce) { .mp-down::after { animation: none; } }
-/* scroll cue (owner, 29 พ.ย.: the square button was right, make it nicer): a still square at the foot of the first screen
-   with a hard orange shadow; inside, the chevron keeps dropping out of the bottom and coming back in from the top */
-.mp-down { display: grid !important; place-items: center; position: absolute; left: 50%; right: auto; bottom: clamp(18px, 3.4vh, 34px); translate: -50% 0;
-  width: 58px; height: 58px; padding: 0; background: #1d1712; box-shadow: 5px 5px 0 #e07a1f; animation: none;
-  transition: background 0.2s, box-shadow 0.2s, transform 0.2s; }
-.mp-down span { position: relative; display: block; width: 28px; height: 28px; overflow: hidden; }
-.mp-down svg { position: absolute; inset: 0; display: block; width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: square;
-  animation: mp-drop 1.6s cubic-bezier(0.7, 0, 0.3, 1) infinite; }
-.mp-down svg + svg { animation-name: mp-drop-in; }
-.mp-down:hover { background: #e07a1f; box-shadow: 7px 7px 0 #1d1712; transform: translate(-2px, -2px); }
-.mp-down:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #e07a1f; }
+/* scroll cue, no box (owner, 29 พ.ย.): three thick chevrons stacked like a runway, lighting up one after another from the top
+   in orange, then fading; nothing else */
+.mp-down { display: flex !important; flex-direction: column; align-items: center; position: absolute; left: 50%; right: auto; bottom: clamp(14px, 3vh, 30px);
+  translate: -50% 0; width: auto; height: auto; padding: 6px 10px; gap: 0; background: none; box-shadow: none; animation: none; }
+.mp-down::after, .mp-down span, .mp-down img, .mp-down b { display: none !important; content: none !important; }
+.mp-down i { display: block !important; width: 34px; height: 34px; margin-top: -16px; border: 0; border-radius: 0 !important;
+  border-right: 5px solid #1d1712; border-bottom: 5px solid #1d1712; transform: rotate(45deg) scale(0.86); opacity: 0.16;
+  animation: mp-run 1.5s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+.mp-down i:first-child { margin-top: 0; }
+.mp-down i:nth-child(2) { animation-delay: 0.16s; }
+.mp-down i:nth-child(3) { animation-delay: 0.32s; }
+@keyframes mp-run { 0%, 100% { opacity: 0.16; border-color: #1d1712; transform: rotate(45deg) scale(0.86); }
+  25% { opacity: 1; border-color: #e07a1f; transform: rotate(45deg) scale(1) translate(3px, 3px); } 55% { opacity: 0.16; border-color: #1d1712; } }
+.mp-down:hover i { border-color: #e07a1f; }
 .mp-down:focus-visible { outline: 3px solid #e07a1f; outline-offset: 4px; }
-@keyframes mp-drop { 0%, 30% { transform: translateY(0); } 70%, 100% { transform: translateY(110%); } }
-@keyframes mp-drop-in { 0%, 30% { transform: translateY(-110%); } 70%, 100% { transform: translateY(0); } }
-@media (max-width: 720px) { .mp-down { width: 50px; height: 50px; } }
-@media (prefers-reduced-motion: reduce) { .mp-down svg { animation: none; } .mp-down svg + svg { display: none; } }
-.mp-down::after { content: none !important; display: none !important; }
+@media (max-width: 720px) { .mp-down i { width: 26px; height: 26px; margin-top: -12px; border-width: 4px; } }
+@media (prefers-reduced-motion: reduce) { .mp-down i { animation: none; opacity: 0.6; } }
 
 /* the camp page marks the portfolio picture as an example and COMMAND SELECT as real work; the tiles say so too */
 .cp-tag { position: absolute; z-index: 3; left: 12px; bottom: 12px; padding: 4px 9px; background: rgba(29, 23, 18, 0.78); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.3; }
