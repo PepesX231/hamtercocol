@@ -465,21 +465,17 @@
 }
 /* square site: no mouse outline; a line draws down and ends in a small chevron */
 @keyframes mp-chev { 0%, 40% { transform: translateY(-6px) rotate(45deg); opacity: 0.3; } 60% { transform: translateY(2px) rotate(45deg); opacity: 1; } 100% { transform: translateY(-6px) rotate(45deg); opacity: 0.3; } }
-/* scroll cue, no box (owner, 29 พ.ย.: the orange wave was cheap and too busy): three dark chevrons fading top to
-   bottom; the whole stack drops once, slowly, then rests ~2.5s */
-.mp-down { display: flex !important; flex-direction: column; align-items: center; position: absolute; left: 50%; right: auto; bottom: clamp(14px, 3vh, 30px);
-  translate: -50% 0; width: auto; height: auto; padding: 6px 10px; gap: 0; background: none; box-shadow: none;
+/* scroll cue (owner, 30 พ.ย.): one chevron, brand orange, a slow dip every 3.6s; nothing else */
+.mp-down { display: flex !important; align-items: center; justify-content: center; position: absolute; left: 50%; right: auto; bottom: clamp(16px, 3vh, 32px);
+  translate: -50% 0; width: 48px; height: 40px; padding: 0; background: none; box-shadow: none;
   animation: mp-drop 3.6s cubic-bezier(0.45, 0, 0.2, 1) infinite; }
-.mp-down::after, .mp-down span, .mp-down img, .mp-down b { display: none !important; content: none !important; }
-.mp-down i { display: block !important; width: 22px; height: 22px; margin-top: -9px; border: 0; border-radius: 0 !important;
-  border-right: 4px solid #1d1712; border-bottom: 4px solid #1d1712; transform: rotate(45deg); animation: none; transition: opacity 0.3s; }
-.mp-down i:first-child { margin-top: 0; opacity: 0.18; }
-.mp-down i:nth-child(2) { opacity: 0.42; }
-.mp-down i:nth-child(3) { opacity: 0.9; }
-@keyframes mp-drop { 0%, 30%, 100% { transform: translateY(0); } 15% { transform: translateY(8px); } }
-.mp-down:hover i { opacity: 1; }
-.mp-down:focus-visible { outline: 2px solid #1d1712; outline-offset: 4px; }
-@media (max-width: 720px) { .mp-down i { width: 18px; height: 18px; margin-top: -7px; border-width: 3px; } }
+.mp-down::after, .mp-down::before, .mp-down span, .mp-down img, .mp-down b { display: none !important; content: none !important; }
+.mp-down i { display: block !important; width: 22px; height: 22px; margin-top: -10px; border: 0; border-radius: 0 !important;
+  border-right: 4px solid #e07a1f; border-bottom: 4px solid #e07a1f; transform: rotate(45deg); animation: none; }
+@keyframes mp-drop { 0%, 30%, 100% { transform: translateY(0); } 15% { transform: translateY(7px); } }
+.mp-down:hover i { border-color: #c4600c; }
+.mp-down:focus-visible { outline: 2px solid #e07a1f; outline-offset: 4px; }
+@media (max-width: 720px) { .mp-down i { width: 18px; height: 18px; margin-top: -8px; border-width: 3px; } }
 @media (prefers-reduced-motion: reduce) { .mp-down { animation: none; } }
 
 /* the camp page marks the portfolio picture as an example and COMMAND SELECT as real work; the tiles say so too */
