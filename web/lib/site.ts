@@ -7,7 +7,7 @@ export const LOGIN_URL = "https://www.hamsterhub.co/login";
 export const ROUTE = { home: "/hamtercocol/next/", courses: "/hamtercocol/next/courses/", activity: "/hamtercocol/next/activity/", works: "/hamtercocol/next/works/", about: "/hamtercocol/next/about/" } as const;
 
 export const NAV = [
-  { label: "กิจกรรม", href: ROUTE.activity },
+  { label: "กิจกรรมทั้งปี", href: ROUTE.activity },
   { label: "ผลงาน", href: ROUTE.works },
   { label: "เกี่ยวกับเรา", href: ROUTE.about },
 ] as const;

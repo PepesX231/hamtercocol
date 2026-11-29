@@ -84,3 +84,7 @@ html[data-embed] :is(.province-recipients__list,.student-preview__body)::-webkit
 /* no visible scrollbars inside the map (owner, 29 พ.ย.) */
 html[data-embed] body *{scrollbar-width:none!important}
 html[data-embed] body *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+/* owner 29 พ.ย.: the dark search box in a province's list covered the names and is gone; the full name under a student's
+   nickname reads as plain text, not a dark pill */
+html[data-embed] .province-recipients__search-wrap{display:none!important}
+html[data-embed] .student-preview__fullname{background:none!important;border:0!important;border-radius:0!important;padding:0!important;color:#6b5a4c!important;font-size:14px!important;font-weight:600!important;text-shadow:none!important}

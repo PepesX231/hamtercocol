@@ -20,11 +20,11 @@ const LIGHT = new Set(["#ffd84d", "#7aa7f0", "#e8dccb", "#f29a4a", "#f4ead9"]);
 const TALL = [0.96, 0.86, 1.04, 0.9, 1, 0.82, 0.94, 1.08, 0.88, 0.98];
 const THICK = [1, 0.8, 1.25, 0.9, 1.1, 0.75, 1, 1.35, 0.85, 1.05];
 const EVENT = "All for One University 2026";
-const FILL = 16; // plain books on each end so the shelf runs from edge to edge (owner, 28 พ.ย.: "เต็มซ้ายขวา")
+const FILL = 6; // plain books on each end so the shelf runs from edge to edge (owner, 28 พ.ย.: "เต็มซ้ายขวา")
 
 export function BookShelf({ works }: { works: Work[] }) {
   const n = works.length;
-  const first = Math.max(0, works.findIndex((w) => !w.mock));
+  const first = Math.max(0, works.findIndex((w) => w.mapProject === "project-smartparkin"));
   const [at, setAt] = useState(first);
   const [paused, setPaused] = useState(false);
   const [seen, setSeen] = useState(false);
@@ -112,8 +112,8 @@ export function BookShelf({ works }: { works: Work[] }) {
           const k = v - FILL;
           return (
             <button key={item.id} type="button" className="bs-spine" onClick={() => go(k)} aria-label={`ดู ${item.name}`}
-              data-light={LIGHT.has(c) || undefined} data-img={item.poster ? "" : undefined}
-              style={item.poster ? { ...style, "--img": `url("${item.poster}")` } as React.CSSProperties : style}>
+              data-light={LIGHT.has(c) || undefined} data-img={item.poster && near ? "" : undefined}
+              style={item.poster && near ? { ...style, "--img": `url("${item.poster}")` } as React.CSSProperties : style}>
               <span>{item.mock ? "All for One" : item.name}</span>
             </button>
           );

@@ -1,4 +1,5 @@
 import { img } from "./site";
+import { AFO_WORKS } from "./afo";
 
 // Data for the top of the home page (map, กิจกรรม, Thailand Game Show, All for One). Only facts we can point to:
 // - names and makers: the map's review data (hamsterhub-hall-of-fame-map, public/__local-preview/data.json)
@@ -7,7 +8,7 @@ import { img } from "./site";
 // RE//SLASH is the newer name of SLASH//SPEED (same game by น้องดินสอ), so it is listed once.
 
 // &v= changes with every map build so browsers drop their cached copy of the map page (GitHub Pages caches 10 min)
-export const MAP_APP = "/hamtercocol/map-app/?embed&v=Dj3B_hmu";
+export const MAP_APP = "/hamtercocol/map-app/?embed&v=87WyJ07z";
 
 // mapProject: the same work's id in the 3D map's data, so a student card on the map can jump here.
 // mock: a stand-in until the team sends the work (the owner, 28 พ.ย.); shown as a plain All for One card, no clip.
@@ -25,14 +26,8 @@ export const GAME_SHOW: Work[] = [
   { id: "lasthost", name: "The Last Host", by: "น้องปัณณ์", clip: img("afo-lasthost.mp4"), poster: img("afo-lasthost.webp"), mapProject: "project-the-last-host", tone: { bg: "#e0e8f5", card: "#1f4a7c" } },
 ];
 
-// All for One University: only SmartParkin' is marked All for One in the map data so far. The owner (28 พ.ย.) asked for
-// mock cards for the rest until the team sends them, enough to fill the shelf (the real work sits in the middle); replace each mock with the real work (name, maker, clip, poster).
-const AFO_MOCK = (k: number): Work => ({ id: `afo-mock-${k}`, name: "ผลงานถัดไป", by: "รอคลิปจากทีม", mock: true });
-export const ALL_FOR_ONE: Work[] = [
-  AFO_MOCK(1), AFO_MOCK(2), AFO_MOCK(3), AFO_MOCK(4),
-  { id: "smartparkin", name: "SmartParkin'", by: "น้องปันปัน", clip: img("afo-smartparkin.mp4"), poster: img("afo-smartparkin.webp"), mapProject: "project-smartparkin" },
-  AFO_MOCK(5), AFO_MOCK(6), AFO_MOCK(7), AFO_MOCK(8), AFO_MOCK(9),
-];
+// All for One University: the real works from the team sheet (lib/afo.ts), SmartParkin' in the middle.
+export const ALL_FOR_ONE: Work[] = AFO_WORKS;
 
 // Sections of the home page the map can send visitors to (see components/MapFrame.tsx).
 export const SECTIONS = { tgs: "Thailand Game Show", afo: "All for One" } as const;
@@ -51,7 +46,7 @@ export const CAMP = {
       media: { img: img("camp-portfolio-cut.webp") },
       // owner 29 พ.ย.: logos (as die-cut stickers, img/st-*.webp) stand in for "จบค่าย" in the heading, each with one plain line for people who don't know them (facts: PortfolioCamp page)
       tools: [{ logo: img("st-tcas70.webp"), name: "TCAS 70", say: "", wide: true }] },
-    { name: "Project Track", who: img("n-gamer.webp"), say: "ไม่ใช่เด็ก ม.6 แต่ก็อยากมีผลงาน", get: "ได้เกม 1 เกม",
+    { name: "Project Track", who: img("n-gamer.webp"), say: "ไม่ใช่เด็ก ม.6 แต่ก็อยากมีผลงาน", get: "ได้ไอเดียเกม",
       media: { clip: img("camp-command-select.mp4"), img: img("camp-command-select.webp") },
       tools: [
         { logo: img("st-unity.webp"), name: "Unity", say: "บริษัทเกมใช้จริง" },

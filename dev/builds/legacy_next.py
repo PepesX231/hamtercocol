@@ -94,7 +94,7 @@ body = body.replace('สร้างอนาคตไปด้วยกัน<b
 # anchor for links to the seniors' section
 body = body.replace('<section class="mc">', '<section id="tcas" class="mc">', 1)
 # 28 พ.ย. (owner): the seniors' heading says which year
-body = body.replace('<h2 class="rv">รุ่นพี่ติดมหาลัยแล้ว <span>48 คน</span></h2>', '<h2 class="rv">รุ่นพี่ปี 69 ติดมหาลัยแล้ว <span>48 คน</span></h2>')
+body = body.replace('<h2 class="rv">รุ่นพี่ติดมหาลัยแล้ว <span>48 คน</span></h2>', '<h2 class="rv">รุ่นพี่ปี 69 ติดมหาลัยแล้ว</h2>')  # owner 29 พ.ย.: no "48 คน"
 # the 3D map's data licence (CC BY) asks for credit; the map's own "i" button was removed, so the footer carries it
 body = body.replace('<p class="flegal">© 2569 Hamster Hub ตัวเลขบนเว็บนี้อ้างอิงจากรายงาน 2025 Success Story</p>', '<p class="flegal">© 2569 Hamster Hub ตัวเลขบนเว็บนี้อ้างอิงจากรายงาน 2025 Success Story · <a href="/hamtercocol/map-app/credits.txt" target="_blank" rel="noopener">เครดิตแผนที่</a></p>')
 body = body.replace('>ดูผลงานที่มีคนใช้จริง<', '>ดูผลงาน<').replace('>ดูเกมของน้องๆ ทั้งหมด<', '>ดูเกม<')
@@ -104,8 +104,8 @@ body = body.replace('LYNO เกมปริศนา 3 มิติของน
 # (the store stays reachable from the home page); "กิจกรรม" lists past events, so it is "กิจกรรมที่ผ่านมา"
 body = body.replace('<a class="v nv-c" href="' + R + '"><span>Hams Route</span></a>', '')
 body = body.replace('<nav class="drawer" id="drawer" hidden aria-label="เมนู"><a href="' + R + '">Hams Route</a>', '<nav class="drawer" id="drawer" hidden aria-label="เมนู">')
-body = body.replace('<span class="roll"><span>กิจกรรม</span><span class="nx" id="nvNext">ถัดไป 14 พ.ย.</span></span>', '<span class="roll"><span>กิจกรรม</span><span class="nx" id="nvNext">ดูทั้งหมด</span></span>')
-body = body.replace('<a href="#activity">กิจกรรม</a><a href="#works">', '<a href="#activity">กิจกรรม</a><a href="#works">')
+body = body.replace('<span class="roll"><span>กิจกรรม</span><span class="nx" id="nvNext">ถัดไป 14 พ.ย.</span></span>', '<span class="roll"><span>กิจกรรมทั้งปี</span><span class="nx" id="nvNext">ดูทั้งหมด</span></span>')
+body = body.replace('<a href="#activity">กิจกรรม</a><a href="#works">', '<a href="#activity">กิจกรรมทั้งปี</a><a href="#works">')
 # owner 29 พ.ย. (from _mrX): activity heading reads "กิจกรรมทั้งปี"; #avCount stays (legacy JS writes to it) but hidden
 body = body.replace('<h2>ปี 2569 เราจัดไปแล้ว <span id="avCount">17</span> งาน</h2>', '<div class="av-hd"><h2>กิจกรรมทั้งปี 2569</h2><p class="av-done">จัดไปแล้ว <span id="avCount">17</span> งาน</p></div>')
 # owner 29 พ.ย.: drop the closing "สร้างอนาคตไปด้วยกัน" block (Hams Route + LINE buttons)

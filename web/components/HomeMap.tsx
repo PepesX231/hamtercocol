@@ -18,10 +18,11 @@ export function HomeMap() {
       <section className="mp-map" aria-label="แผนที่ผลงาน">
         <MapFrame />
         <div className="mp-title">
-          <h1>2026 every<i>Ham<span>&apos;s</span></i> Projects</h1>
+          <h1>2026 <i>Ham<span>&apos;s</span></i> Projects</h1>
         </div>
-        {/* people did not know the page scrolls (owner, 29 พ.ย.); a floating arrow looked cheap, so the map stops short and
-            the camp heading peeks in at the bottom of the first screen */}      </section>
+        {/* people did not know the page scrolls (owner, 29 พ.ย.). A quiet mouse with a rolling wheel over a line that draws
+            downward, like product pages do; no box, no words */}
+        <a className="mp-down" href="#join" aria-label="เลื่อนลงไปดูต่อ"><i /><b /></a>      </section>
 
       {/* 29 พ.ย. (พี่'s review): the heading sells (not "กิจกรรม"); two hamsters say who each track is for, each track its own
           panel so they don't blend; the camp's name, date and place sit small in a strip at the bottom with the price and button */}
