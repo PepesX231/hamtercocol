@@ -88,6 +88,14 @@ def apply(src):
     # Thailand's tall shape fills a tall screen instead of lying sideways across it
     edit(src, tm, "      ? new THREE.Vector3(-10, 19, 12)\n",
          "      ? (window.innerWidth < window.innerHeight * 0.8 ? new THREE.Vector3(-2.5, 19, 13) : new THREE.Vector3(-10, 19, 12))\n")
+    # owner 1 ธ.ค. ("อ่านยากมาก"): Thai words in the province list, and phones zoom in less so the map strip above a sheet
+    # still shows where you are instead of a few giant pins
+    pr = "src/ui/ProvinceRecipients.tsx"
+    edit(src, pr, '<strong>{rows.length === 1 ? "A hamster" : `${rows.length} hamsters`}</strong>{" "}\n            in {provinceNames[group.province]}',
+         '<strong>{`น้อง ${rows.length} คน`}</strong>{" "}\n            <span className="province-recipients__where">{provinceNamesTh[group.province] || provinceNames[group.province]}</span>')
+    edit(src, pr, '<span className="province-back-pill__label" aria-hidden="true">Back</span>', '<span className="province-back-pill__label" aria-hidden="true">ปิด</span>')
+    edit(src, pr, 'import { provinceNames } from "../geo/provinces";', 'import { provinceNames, provinceNamesTh } from "../geo/provinces";')
+    edit(src, "src/ui/StudentPreview.tsx", '<span className="discovery-back__label" aria-hidden="true">Back</span>', '<span className="discovery-back__label" aria-hidden="true">กลับ</span>')
     # phones use the same tilted view as the computer (owner, 30 พ.ย.: "แผนที่ไทยเอียงแบบในคอม เท่ดี")
     edit(src, tm, "            material.color.setHex(0xdcfff0);\n            material.emissive.setHex(0x28795d);",
          "            material.color.setHex(light ? 0xffd9a3 : 0xdcfff0);\n            material.emissive.setHex(light ? 0x7a3a06 : 0x28795d);")
