@@ -24,9 +24,17 @@ export function MapFrame() {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== location.origin || event.source !== el.contentWindow) return;
       const data = event.data as { type?: string; target?: string; project?: string };
+      if (data?.type === "hh-sheet") {
+        // phones: while a kid's sheet is open the map fills the whole screen (owner, 30 พ.ย.)
+        const open = !!(data as { open?: boolean }).open;
+        el.closest(".mp-map")?.toggleAttribute("data-sheet", open);
+        document.documentElement.classList.toggle("hh-sheet-open", open && window.matchMedia("(max-width: 720px)").matches);
+      }
       if (data?.type === "hh-busy") el.closest(".mp-map")?.toggleAttribute("data-busy", !!(data as { busy?: boolean }).busy);
       if (data?.type === "hh-map-ready") { send({ type: "hh-sections", sections }); send({ type: "hh-visible", visible }); }
       if (data?.type === "hh-goto" && data.target) {
+        el.closest(".mp-map")?.removeAttribute("data-sheet");
+        document.documentElement.classList.remove("hh-sheet-open");
         document.getElementById(data.target)?.scrollIntoView({ behavior: "smooth", block: "start" });
         window.dispatchEvent(new CustomEvent("hh-show", { detail: { project: data.project } }));
       }

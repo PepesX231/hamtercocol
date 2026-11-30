@@ -151,3 +151,21 @@ html[data-embed] .student-preview__body{flex:0 1 auto!important}
 html[data-embed] .student-preview__footer{margin-top:18px!important}
 /* the wandering hamster walked over the kid's photo while a sheet was open; it steps aside until the sheet closes */
 html[data-embed] .map-preview:has(.student-preview,.province-recipients) .explainer-roam{opacity:0!important;pointer-events:none!important}
+/* owner 30 พ.ย. (phone: "เต็มทั้งหน้า", too little shown, cut edges everywhere) — the page now turns the map full screen while
+   a sheet is open (MapFrame + map.css), so the sheet's 85% is 85% of the phone, not of a small frame. Inside: */
+html[data-busy] .explainer-roam{opacity:0!important;pointer-events:none!important}
+/* full description, no 4-line clamp that cut a line in half, no "อ่านเพิ่มเติม" */
+html[data-embed] .student-preview__description,html[data-embed] .student-preview__description[data-expanded=false],html[data-embed] .student-preview__description[data-expanded=false]>[aria-hidden]{display:block!important;-webkit-line-clamp:unset!important;line-clamp:none!important;overflow:visible!important;max-height:none!important}
+html[data-embed] .student-preview__read-more{display:none!important}
+/* inner lists scroll softly instead of slicing cards at a hard line */
+html[data-embed] :is(.province-recipients__list,.student-preview__body){-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 22px),transparent);padding-block:8px 18px}
+@media (max-width:700px){html[data-embed] :is(.student-preview__surface,.province-recipients){box-shadow:0 -16px 36px -22px #3c230f59!important}}
+html[data-busy] :is(.explainer,.explainer__trigger,.explainer-roam){opacity:0!important;pointer-events:none!important}
+/* phone: the page turns the map full screen while a sheet is open, so the sheet takes the whole screen (no empty strip
+   of map above it, no hairline) */
+@media (max-width:700px){
+html[data-embed] .student-preview,html[data-embed] .province-recipients{top:0!important;height:100%!important;max-height:none!important}
+html[data-embed] .student-preview__content{padding-top:calc(106px + env(safe-area-inset-top,0px))!important}
+html[data-embed] .student-preview__name,html[data-embed] .student-preview[data-stage] .student-preview__name,html[data-embed] .student-preview[data-side-portrait=true] .student-preview__name{top:calc(22px + env(safe-area-inset-top,0px))!important}
+html[data-embed] :is(.student-preview__surface,.province-recipients){box-shadow:none!important}
+}

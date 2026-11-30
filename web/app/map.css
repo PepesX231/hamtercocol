@@ -483,3 +483,9 @@
 /* owner 30 พ.ย.: once the map is zoomed in or a card is open, the page's down arrow gets out of the way */
 .mp-down { transition: opacity 0.3s; }
 .mp-map[data-busy] .mp-down { opacity: 0; pointer-events: none; }
+
+/* phones: a kid's sheet takes the whole screen (owner 30 พ.ย.: "ให้เต็มทั้งหน้า") */
+@media (max-width: 720px) {
+  .mp-map[data-sheet] iframe { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; z-index: 2147483000; background: var(--st-bg); }
+  html.hh-sheet-open, html.hh-sheet-open body { overflow: hidden !important; overscroll-behavior: none; }
+}

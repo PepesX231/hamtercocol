@@ -34,6 +34,7 @@ if (embedded) {
   // owner 30 พ.ย.: (1) tell the page when the map is zoomed in or a card is open, so it hides its "scroll down" arrow;
   // (2) project clips play like the site's other clips: no browser controls, muted loop, tap for sound.
   let busy = false;
+  let sheet = false;
   const SND_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>';
   const SND_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
   const tune = (v: HTMLVideoElement) => {
@@ -55,6 +56,8 @@ if (embedded) {
   const scan = () => {
     document.querySelectorAll<HTMLVideoElement>("video.presentation-video").forEach(tune);
     const now = document.documentElement.hasAttribute("data-edge") || !!document.querySelector(".map-home, .student-preview, .province-recipients, .guide-panel, .pin-card");
+    const open = !!document.querySelector(".student-preview, .province-recipients:not([hidden])");
+    if (open !== sheet) { sheet = open; window.parent.postMessage({ type: "hh-sheet", open }, window.location.origin); }
     if (now !== busy) { busy = now; document.documentElement.toggleAttribute("data-busy", busy); window.parent.postMessage({ type: "hh-busy", busy }, window.location.origin); }
   };
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-edge"] });
