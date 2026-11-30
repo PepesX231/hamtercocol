@@ -106,8 +106,8 @@ body = body.replace('<a class="v nv-c" href="' + R + '"><span>Hams Route</span><
 body = body.replace('<nav class="drawer" id="drawer" hidden aria-label="เมนู"><a href="' + R + '">Hams Route</a>', '<nav class="drawer" id="drawer" hidden aria-label="เมนู">')
 body = body.replace('<span class="roll"><span>กิจกรรม</span><span class="nx" id="nvNext">ถัดไป 14 พ.ย.</span></span>', '<span class="roll"><span>กิจกรรมทั้งปี</span><span class="nx" id="nvNext">ดูทั้งหมด</span></span>')
 body = body.replace('<a href="#activity">กิจกรรม</a><a href="#works">', '<a href="#activity">กิจกรรมทั้งปี</a><a href="#works">')
-# owner 29 พ.ย. (from _mrX): activity heading reads "กิจกรรมทั้งปี"; #avCount stays (legacy JS writes to it) but hidden
-body = body.replace('<h2>ปี 2569 เราจัดไปแล้ว <span id="avCount">17</span> งาน</h2>', '<div class="av-hd"><h2>กิจกรรมทั้งปี 2569</h2><p class="av-done">จัดไปแล้ว <span id="avCount">17</span> งาน</p></div>')
+# owner 30 พ.ย.: back to the original heading "ปี 2569 เราจัดไปแล้ว 17 งาน"; keep "เราจัดไปแล้ว" on one line on phones
+body = body.replace('<h2>ปี 2569 เราจัดไปแล้ว <span id="avCount">', '<h2>ปี 2569 <span style="white-space:nowrap">เราจัดไปแล้ว</span> <span id="avCount">')
 # owner 29 พ.ย.: drop the closing "สร้างอนาคตไปด้วยกัน" block (Hams Route + LINE buttons)
 import re as _re
 body = _re.sub(r'\s*<section class="end">.*?</section>', '', body, count=1, flags=_re.S)
