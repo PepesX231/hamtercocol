@@ -61,6 +61,10 @@ def apply(src):
     # down to 12px above the map's bottom edge instead of leaving 56px empty
     edit(src, "src/ui/AwardDiscovery.tsx", "      next.height = viewport.height - next.y - 56;",
          "      next.height = viewport.height - next.y - (new URLSearchParams(window.location.search).has(\"embed\") ? 12 : 56);")
+    # owner 30 พ.ย. (straight horizontal cut across land near the bottom when zoomed): the orthographic camera's near plane
+    # (0.1) sliced the land closest to the camera; an orthographic camera can look behind itself, so open the depth range
+    edit(src, tm, "    const camera = new THREE.OrthographicCamera(-8, 8, 8, -8, 0.1, 100);",
+         "    const camera = new THREE.OrthographicCamera(-8, 8, 8, -8, -400, 400);")
     # phones use the same tilted view as the computer (owner, 30 พ.ย.: "แผนที่ไทยเอียงแบบในคอม เท่ดี")
     edit(src, tm, "            material.color.setHex(0xdcfff0);\n            material.emissive.setHex(0x28795d);",
          "            material.color.setHex(light ? 0xffd9a3 : 0xdcfff0);\n            material.emissive.setHex(light ? 0x7a3a06 : 0x28795d);")
