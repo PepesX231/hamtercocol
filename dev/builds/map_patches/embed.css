@@ -185,3 +185,14 @@ html[data-embed] .student-preview__name,html[data-embed] .student-preview[data-s
 html[data-embed] .student-preview::before,html[data-embed] .province-recipients::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:64px;background:linear-gradient(#fffaf300,#fffaf3);pointer-events:none}
 html[data-embed][data-theme] :is(.student-preview,.student-preview__surface,.province-recipients){box-shadow:none!important}
 }
+/* owner 30 พ.ย. ("ให้เห็นข้อมูลทั้งหมด"): nothing inside the sheet shrinks or gets clipped any more; the parts stack at full
+   size (title, whole picture/clip, full description, buttons) and the whole sheet scrolls as one page */
+html[data-embed] .student-preview__body{flex:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;max-height:none!important;min-height:0!important}
+html[data-embed] .student-preview__content{overflow-y:auto!important;overflow-x:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html[data-embed] .student-preview__content *{max-height:none}
+html[data-embed] .presentation-media img{max-height:none!important}
+html[data-embed] .competition-presentation,html[data-embed] .presentation-gallery,html[data-embed] .presentation-speech{flex:none!important;min-height:0;overflow:visible!important}
+html[data-embed] .presentation-speech .student-preview__description{position:static!important;visibility:visible!important}
+/* the scrolling part starts under the photo + name header, so text never slides beneath them; it fades softly at that edge */
+@media (max-width:900px){html[data-embed] .student-preview__content{margin-top:96px!important;height:calc(100% - 96px)!important;padding-top:10px!important;-webkit-mask-image:linear-gradient(transparent,#000 14px);mask-image:linear-gradient(transparent,#000 14px)}}
+@media (min-width:901px){html[data-embed] .student-preview__content{margin-top:138px!important;height:calc(100% - 138px)!important;padding-top:10px!important;-webkit-mask-image:linear-gradient(transparent,#000 14px);mask-image:linear-gradient(transparent,#000 14px)}}
