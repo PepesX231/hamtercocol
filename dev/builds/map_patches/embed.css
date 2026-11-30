@@ -119,3 +119,18 @@ html[data-embed][data-edge] .map-canvas canvas{-webkit-mask-image:linear-gradien
 /* owner 30 พ.ย.: the card's big soft shadow (up to ~100px) ran past the frame's bottom and stopped on a straight line;
    keep it short enough to fade out inside the gap under the card */
 html[data-embed][data-theme] :is(.province-recipients,.student-preview,.student-preview__surface,.guide-panel){box-shadow:0 6px 16px -10px #3c230f66,0 0 0 1px #1d17120d!important}
+/* owner/พี่อุ้ย 30 พ.ย. ("display แคบมาก", cut edges): follow the pattern every big map product uses — Apple Maps, Google
+   Maps, Airbnb, Material — the detail is a sheet docked to the frame's edge, not a small floating card:
+   computer = a full-height side sheet on the right, map stays live on the left; phone = a full-width bottom sheet. */
+@media (min-width:701px){
+html[data-embed] .student-preview{left:auto!important;right:0!important;top:0!important;height:100%!important;max-height:none!important;min-height:100%!important;width:min(620px,46vw)!important;--portrait-size:96px!important;--portrait-x:72px!important;--portrait-y:76px!important;--preview-radius:0px!important}
+html[data-embed] .student-preview__name,html[data-embed] .student-preview[data-stage] .student-preview__name,html[data-embed] .student-preview[data-side-portrait=true] .student-preview__name{left:140px!important;top:44px!important;bottom:auto!important;width:calc(100% - 172px)!important;transform:none!important;text-align:left!important;background:none!important;box-shadow:none!important;padding:0!important;border:0!important}
+html[data-embed] .student-preview__content{padding:148px 40px 32px!important}
+html[data-embed] .province-recipients{top:0!important;right:0!important;bottom:0!important;max-height:none!important;width:min(620px,46vw)!important;border-radius:0!important}
+html[data-embed] :is(.student-preview__surface,.province-recipients){box-shadow:-24px 0 48px -28px #3c230f55!important}
+}
+@media (max-width:700px){
+html[data-embed] .student-preview{left:0!important;width:100%!important;bottom:0!important;height:auto!important;--preview-radius:0px!important;--portrait-x:50%!important;--name-x:50%!important}
+html[data-embed] :is(.student-preview__surface,.province-recipients){box-shadow:0 -18px 40px -26px #3c230f66!important}
+html[data-embed] .province-recipients{left:0!important;right:0!important;bottom:0!important;width:100%!important;border-radius:0!important}
+}
