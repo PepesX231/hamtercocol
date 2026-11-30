@@ -54,10 +54,10 @@ if (embedded) {
   };
   const scan = () => {
     document.querySelectorAll<HTMLVideoElement>("video.presentation-video").forEach(tune);
-    const now = !!document.querySelector(".map-home, .student-preview, .province-recipients, .guide-panel, .pin-card");
+    const now = document.documentElement.hasAttribute("data-edge") || !!document.querySelector(".map-home, .student-preview, .province-recipients, .guide-panel, .pin-card");
     if (now !== busy) { busy = now; document.documentElement.toggleAttribute("data-busy", busy); window.parent.postMessage({ type: "hh-busy", busy }, window.location.origin); }
   };
-  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-edge"] });
 }
 
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };

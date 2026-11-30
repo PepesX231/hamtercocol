@@ -113,7 +113,7 @@ html[data-embed] .student-project-link{border-radius:0!important}
 @media (max-width:700px){html[data-embed] .presentation-media{max-height:none!important}}
 /* owner 30 พ.ย.: the soft top/bottom fade lives on the map drawing only, never on names and cards (the page used to fade the
    whole frame, which washed out a kid's name tag near the top) */
-html[data-embed][data-busy] .map-canvas canvas{-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18px,rgba(0,0,0,.75) 42px,#000 72px,#000 calc(100% - 160px),rgba(0,0,0,.85) calc(100% - 118px),rgba(0,0,0,.5) calc(100% - 72px),rgba(0,0,0,.18) calc(100% - 32px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18px,rgba(0,0,0,.75) 42px,#000 72px,#000 calc(100% - 160px),rgba(0,0,0,.85) calc(100% - 118px),rgba(0,0,0,.5) calc(100% - 72px),rgba(0,0,0,.18) calc(100% - 32px),transparent 100%)}
+html[data-embed][data-edge] .map-canvas canvas{-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18px,rgba(0,0,0,.75) 42px,#000 72px,#000 calc(100% - 160px),rgba(0,0,0,.85) calc(100% - 118px),rgba(0,0,0,.5) calc(100% - 72px),rgba(0,0,0,.18) calc(100% - 32px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18px,rgba(0,0,0,.75) 42px,#000 72px,#000 calc(100% - 160px),rgba(0,0,0,.85) calc(100% - 118px),rgba(0,0,0,.5) calc(100% - 72px),rgba(0,0,0,.18) calc(100% - 32px),transparent 100%)}
 /* owner 30 พ.ย.: at the whole-country view nothing is faded (the top fade washed the northern pins); the soft edge only
    comes on once the map is zoomed in or a card is open */
 /* owner 30 พ.ย.: the card's big soft shadow (up to ~100px) ran past the frame's bottom and stopped on a straight line;

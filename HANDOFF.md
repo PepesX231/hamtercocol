@@ -354,3 +354,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - 2026-11-30: map down arrow is a client component (map/DownArrow.tsx) that scrolls to #join without touching the hash (href=#join triggered the legacy router's brand intro).
 - 2026-11-30: map card shadow shortened to ~6px reach (+1px hairline) so it never gets clipped by the frame's bottom edge.
 - 2026-11-30: ortho camera depth range -400..400 (near 0.1 could slice the land nearest the camera into a straight horizontal cut when zoomed).
+- 2026-11-30: map edge fade now driven by real geometry: ThailandMap projects sampled land points each frame and sets <html data-edge> when land crosses the frame top/bottom; embed.css fades canvas only then; page arrow hides on data-edge too.

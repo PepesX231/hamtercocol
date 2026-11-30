@@ -65,6 +65,23 @@ def apply(src):
     # (0.1) sliced the land closest to the camera; an orthographic camera can look behind itself, so open the depth range
     edit(src, tm, "    const camera = new THREE.OrthographicCamera(-8, 8, 8, -8, 0.1, 100);",
          "    const camera = new THREE.OrthographicCamera(-8, 8, 8, -8, -400, 400);")
+    # owner 30 พ.ย. ("ขอบตัด" again): fade the map's top/bottom exactly when land actually runs past the frame's top or bottom
+    # edge, however it got there (pin click, zoom, pan, card). Sample the land outline once, project it every frame, and
+    # flag <html data-edge>; embed.css fades the canvas edges only while that flag is on, so the whole-country view stays crisp.
+    edit(src, tm, "    let silBottom = Infinity, silTop = -Infinity;\n",
+         "    let silBottom = Infinity, silTop = -Infinity;\n    const edgeSamples: THREE.Vector3[] = [];\n    const edgeV = new THREE.Vector3();\n")
+    edit(src, tm, "          vertex.fromBufferAttribute(vertices, index).applyMatrix4(land.matrixWorld).applyMatrix4(camera.matrixWorldInverse);\n",
+         "          vertex.fromBufferAttribute(vertices, index).applyMatrix4(land.matrixWorld);\n"
+         "          edgeSamples.push(vertex.clone());\n"
+         "          vertex.applyMatrix4(camera.matrixWorldInverse);\n")
+    edit(src, tm, "    const draw = () => {\n",
+         "    const draw = () => {\n"
+         "      if (edgeSamples.length) {\n"
+         "        let lo = Infinity, hi = -Infinity;\n"
+         "        for (const point of edgeSamples) { edgeV.copy(point).project(camera); if (edgeV.y < lo) lo = edgeV.y; if (edgeV.y > hi) hi = edgeV.y; }\n"
+         "        const tall = element.clientHeight || 1;\n"
+         "        document.documentElement.toggleAttribute(\"data-edge\", (1 - hi) / 2 * tall < 6 || (1 + lo) / 2 * tall < 6);\n"
+         "      }\n")
     # phones use the same tilted view as the computer (owner, 30 พ.ย.: "แผนที่ไทยเอียงแบบในคอม เท่ดี")
     edit(src, tm, "            material.color.setHex(0xdcfff0);\n            material.emissive.setHex(0x28795d);",
          "            material.color.setHex(light ? 0xffd9a3 : 0xdcfff0);\n            material.emissive.setHex(light ? 0x7a3a06 : 0x28795d);")
