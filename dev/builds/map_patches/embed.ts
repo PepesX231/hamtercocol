@@ -55,7 +55,7 @@ if (embedded) {
   const scan = () => {
     document.querySelectorAll<HTMLVideoElement>("video.presentation-video").forEach(tune);
     const now = !!document.querySelector(".map-home, .student-preview, .province-recipients, .guide-panel, .pin-card");
-    if (now !== busy) { busy = now; window.parent.postMessage({ type: "hh-busy", busy }, window.location.origin); }
+    if (now !== busy) { busy = now; document.documentElement.toggleAttribute("data-busy", busy); window.parent.postMessage({ type: "hh-busy", busy }, window.location.origin); }
   };
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
 }

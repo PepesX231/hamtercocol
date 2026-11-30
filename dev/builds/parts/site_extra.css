@@ -5,3 +5,10 @@ html body header.nav .nav-in>a.lbtn{display:inline-flex;align-items:center;gap:8
 html body header.nav .nav-in>a.lbtn:hover{background:#05b34c;transform:translateY(-1px)}
 html body header.nav .nav-in>a.lbtn svg{width:20px;height:20px}
 @media (max-width:420px){html body header.nav .nav-in>a.lbtn{padding:0 12px;min-height:36px;font-size:.9rem;gap:6px;margin-left:12px}html body header.nav .nav-in>a.lbtn svg{width:18px;height:18px}html body header.nav .brand{font-size:.95rem}}
+/* back to top (owner 30 พ.ย.) */
+.hh-top{position:fixed;right:clamp(14px,2.4vw,32px);bottom:clamp(14px,3vh,32px);z-index:60;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:0;background:#1d1712;color:#fff;cursor:pointer;box-shadow:0 14px 30px -14px #1d1712aa;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1),background .2s}
+.hh-top[data-on]{opacity:1;transform:none;pointer-events:auto}
+.hh-top:hover{background:#e07a1f}
+.hh-top:focus-visible{outline:3px solid #e07a1f;outline-offset:3px}
+.hh-top svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:square}
+@media (max-width:720px){.hh-top{width:46px;height:46px}}

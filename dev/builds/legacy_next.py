@@ -155,6 +155,7 @@ for sc in scripts:
 assert hit == 1, 'activity card() not found'
 scripts.append({'code': open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'activity_detail.js')).read()})
 scripts.append({'code': open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'lazy_media.js')).read()})
+scripts.append({'code': open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'to_top.js')).read()})
 
 names = []
 for i, sc in enumerate(scripts):

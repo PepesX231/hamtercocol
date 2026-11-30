@@ -349,3 +349,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - 2026-11-30: phones now use the computer's tilted home camera (-10,19,12) (owner); phone portrait camera patch removed.
 - 2026-11-30 (พี่อุ้ย via friend: card too narrow, drop ดูทั้งประเทศ, bigger clip): .map-home hidden; phone clip full 16:9 (no 112–190px cap); phone kid card runs to 12px above map bottom in embed (AwardDiscovery patch).
 - 2026-11-30: the top/bottom fade moved from the page's iframe mask onto the map canvas only (embed.css), 56px eased; names/cards are never faded (owner: white wash hid the name tag).
+- 2026-11-30: back-to-top square button (.hh-top, parts/to_top.js; legacy .to-top stays hidden) shows near the page bottom; map edge fade only while zoomed/card open (html[data-busy] set by embed.ts), none at the whole-country view.
