@@ -92,7 +92,7 @@ html[data-embed] .student-preview__fullname{background:none!important;border:0!i
 /* "ดูทั้งประเทศ" sat right on top of the page's down arrow: move it to the bottom-right corner */
 .map-home{left:auto!important;right:20px;bottom:24px;translate:0 0!important;animation-name:map-home-in2!important}
 @keyframes map-home-in2{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media (max-width:700px){.map-home{right:12px;bottom:16px;padding:10px 14px;font-size:14px}}
+@media (max-width:900px){.map-home{right:12px;bottom:16px;padding:10px 14px;font-size:14px}}
 /* phone: the name tag above a kid's card was a dark navy box with dark text; make it the page's cream */
 html[data-embed] .student-preview__name{background:#fffaf3!important;border:0!important;border-radius:0!important;box-shadow:0 10px 24px -12px #3c230f80!important}
 /* competition logo that fails to load showed its title spilling out of the round bubble: hide the bubble instead */
@@ -110,7 +110,7 @@ html[data-embed] .student-project-link{border-radius:0!important}
 /* พี่อุ้ย via friend (30 พ.ย.): drop "ดูทั้งประเทศ" (the card's back button already returns), and on phones let the clip
    run full 16:9 width instead of a 112–190px strip */
 .map-home{display:none!important}
-@media (max-width:700px){html[data-embed] .presentation-media{max-height:none!important}}
+@media (max-width:900px){html[data-embed] .presentation-media{max-height:none!important}}
 /* owner 30 พ.ย.: the soft top/bottom fade lives on the map drawing only, never on names and cards (the page used to fade the
    whole frame, which washed out a kid's name tag near the top) */
 html[data-embed][data-edge] .map-canvas canvas{-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18px,rgba(0,0,0,.75) 42px,#000 72px,#000 calc(100% - 160px),rgba(0,0,0,.85) calc(100% - 118px),rgba(0,0,0,.5) calc(100% - 72px),rgba(0,0,0,.18) calc(100% - 32px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18px,rgba(0,0,0,.75) 42px,#000 72px,#000 calc(100% - 160px),rgba(0,0,0,.85) calc(100% - 118px),rgba(0,0,0,.5) calc(100% - 72px),rgba(0,0,0,.18) calc(100% - 32px),transparent 100%)}
@@ -122,14 +122,14 @@ html[data-embed][data-theme] :is(.province-recipients,.student-preview,.student-
 /* owner/พี่อุ้ย 30 พ.ย. ("display แคบมาก", cut edges): follow the pattern every big map product uses — Apple Maps, Google
    Maps, Airbnb, Material — the detail is a sheet docked to the frame's edge, not a small floating card:
    computer = a full-height side sheet on the right, map stays live on the left; phone = a full-width bottom sheet. */
-@media (min-width:701px){
+@media (min-width:901px){
 html[data-embed] .student-preview{left:auto!important;right:0!important;top:0!important;height:100%!important;max-height:none!important;min-height:100%!important;width:min(620px,46vw)!important;--portrait-size:96px!important;--portrait-x:72px!important;--portrait-y:76px!important;--preview-radius:0px!important}
 html[data-embed] .student-preview__name,html[data-embed] .student-preview[data-stage] .student-preview__name,html[data-embed] .student-preview[data-side-portrait=true] .student-preview__name{left:140px!important;top:44px!important;bottom:auto!important;width:calc(100% - 172px)!important;transform:none!important;text-align:left!important;background:none!important;box-shadow:none!important;padding:0!important;border:0!important}
 html[data-embed] .student-preview__content{padding:148px 40px 32px!important}
 html[data-embed] .province-recipients{top:0!important;right:0!important;bottom:0!important;max-height:none!important;width:min(620px,46vw)!important;border-radius:0!important}
 html[data-embed] :is(.student-preview__surface,.province-recipients){box-shadow:-24px 0 48px -28px #3c230f55!important}
 }
-@media (max-width:700px){
+@media (max-width:900px){
 html[data-embed] .student-preview{left:0!important;width:100%!important;bottom:0!important;height:auto!important;--preview-radius:0px!important;--portrait-x:50%!important;--name-x:50%!important}
 html[data-embed] :is(.student-preview__surface,.province-recipients){box-shadow:0 -18px 40px -26px #3c230f66!important}
 html[data-embed] .province-recipients{left:0!important;right:0!important;bottom:0!important;width:100%!important;border-radius:0!important}
@@ -137,7 +137,7 @@ html[data-embed] .province-recipients{left:0!important;right:0!important;bottom:
 /* owner 30 พ.ย.: clips/posters were squeezed into a short strip; always show the whole 16:9 frame, and let the sheet scroll */
 html[data-embed] .presentation-media{flex:none!important;height:auto!important;max-height:none!important;aspect-ratio:16/9!important}
 html[data-embed] .student-preview__content{overflow-y:auto;overscroll-behavior:contain}
-@media (max-width:700px){
+@media (max-width:900px){
 /* phone sheet = 85% of the frame (AwardDiscovery patch); portrait and name sit inside its top, like the computer sheet */
 html[data-embed] .student-preview{top:15%!important;height:85%!important;max-height:none!important;--portrait-size:76px!important;--portrait-x:54px!important;--portrait-y:52px!important}
 html[data-embed] .student-preview__name,html[data-embed] .student-preview[data-stage] .student-preview__name,html[data-embed] .student-preview[data-side-portrait=true] .student-preview__name{left:104px!important;top:22px!important;bottom:auto!important;width:calc(100% - 170px)!important;transform:none!important;text-align:left!important;background:none!important;box-shadow:none!important;padding:0!important;border:0!important}
@@ -159,13 +159,17 @@ html[data-embed] .student-preview__description,html[data-embed] .student-preview
 html[data-embed] .student-preview__read-more{display:none!important}
 /* inner lists scroll softly instead of slicing cards at a hard line */
 html[data-embed] :is(.province-recipients__list,.student-preview__body){-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 22px),transparent);padding-block:8px 18px}
-@media (max-width:700px){html[data-embed] :is(.student-preview__surface,.province-recipients){box-shadow:0 -16px 36px -22px #3c230f59!important}}
+@media (max-width:900px){html[data-embed] :is(.student-preview__surface,.province-recipients){box-shadow:0 -16px 36px -22px #3c230f59!important}}
 html[data-busy] :is(.explainer,.explainer__trigger,.explainer-roam){opacity:0!important;pointer-events:none!important}
 /* phone: the page turns the map full screen while a sheet is open, so the sheet takes the whole screen (no empty strip
    of map above it, no hairline) */
-@media (max-width:700px){
+@media (max-width:900px){
 html[data-embed] .student-preview,html[data-embed] .province-recipients{top:0!important;height:100%!important;max-height:none!important}
 html[data-embed] .student-preview__content{padding-top:calc(106px + env(safe-area-inset-top,0px))!important}
 html[data-embed] .student-preview__name,html[data-embed] .student-preview[data-stage] .student-preview__name,html[data-embed] .student-preview[data-side-portrait=true] .student-preview__name{top:calc(22px + env(safe-area-inset-top,0px))!important}
 html[data-embed] :is(.student-preview__surface,.province-recipients){box-shadow:none!important}
 }
+/* owner 30 พ.ย.: list rows' big hover shadow got sliced by the list's own edge, and the orange focus ring boxed it again;
+   rows keep a flat hairline look and change colour only */
+html[data-embed] :is(.province-recipient,.student-competition),html[data-embed] :is(.province-recipient,.student-competition):is(:hover,:focus-visible,[aria-current],[aria-pressed=true]){box-shadow:0 0 0 1px #1d171214!important;outline:0!important}
+html[data-embed] :is(.province-recipient,.student-competition):focus-visible{box-shadow:0 0 0 2px #e07a1f!important}

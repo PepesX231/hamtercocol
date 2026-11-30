@@ -28,7 +28,7 @@ export function MapFrame() {
         // phones: while a kid's sheet is open the map fills the whole screen (owner, 30 พ.ย.)
         const open = !!(data as { open?: boolean }).open;
         el.closest(".mp-map")?.toggleAttribute("data-sheet", open);
-        document.documentElement.classList.toggle("hh-sheet-open", open && window.matchMedia("(max-width: 720px)").matches);
+        document.documentElement.classList.toggle("hh-sheet-open", open && window.matchMedia("(max-width: 900px)").matches);
       }
       if (data?.type === "hh-busy") el.closest(".mp-map")?.toggleAttribute("data-busy", !!(data as { busy?: boolean }).busy);
       if (data?.type === "hh-map-ready") { send({ type: "hh-sections", sections }); send({ type: "hh-visible", visible }); }
