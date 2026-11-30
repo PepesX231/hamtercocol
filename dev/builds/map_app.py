@@ -107,3 +107,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # small poster copies for the page's shelf and wheel (see thumbs.py)
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "thumbs.py")], check=True)

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Work } from "@/lib/map";
 import { useNear } from "@/components/useNear";
+import { thumb } from "@/lib/site";
 
 /*
  * Thailand Game Show = the owner's two asks of 28 พ.ย. put together ("เอามารวมกัน"):
@@ -118,7 +119,7 @@ export function ClipStage({ works }: { works: Work[] }) {
   return (
     <div
       ref={root}
-      className="tgx"
+      className="tgx" data-off={!seen || undefined}
       style={{ "--tone": w.tone?.card ?? "#a9361c", "--tone-bg": w.tone?.bg ?? "#fbe3d6", "--turn": turn } as React.CSSProperties}
       data-hover={chipText ? "" : undefined}
       onPointerMove={onMove}
@@ -179,7 +180,7 @@ export function ClipStage({ works }: { works: Work[] }) {
                   tabIndex={shown && Math.abs(slot) <= 1 ? 0 : -1} aria-hidden={!shown || undefined}
                   aria-label={`ดูเกม ${x.name}`} onClick={() => go(i)}>
                   <span className="tgw-in">
-                    <span className="tgw-pic"><img src={x.poster} alt="" /></span>
+                    <span className="tgw-pic"><img src={thumb(x.poster, "m")} alt="" loading="lazy" decoding="async" /></span>
                     <span className="tgw-lab">{slot === 0 && <small>ถัดไป</small>}<b>{x.name}</b></span>
                     {slot === 0 && <span key={`b-${at}-${running}`} className="tgw-bar" data-run={running || undefined}
                       style={{ "--hold": `${hold}ms` } as React.CSSProperties} />}

@@ -365,3 +365,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - 2026-11-30: phone sheet starts at 32% (map strip shows tapped pin), 68% sheet.
 - 2026-11-30: slim sheet header (52px photo, nickname+full name on one line, content starts 76px down); 'เลื่อนดูต่อ ↓' chip only when the sheet has more to scroll (embed.ts sets data-more).
 - 2026-12-01 (friend stuck on zoomed map): 'ดูทั้งประเทศ' back, bottom centre, only while zoomed and no sheet open.
+- 2026-12-01 perf (owner: TGS + AFO lag most): TGS wipe moved from clip-path to composited transforms (raster during a turn 484ms→50ms in a trace); wheel outer cards dim instead of blur; spinning ring paused off screen; dev/builds/thumbs.py makes poster-s/-m.webp (240/720px), used by shelf spines and wheel cards via lib/site.ts thumb(); shelf has no 3D context. map_app.py runs thumbs.py at the end.

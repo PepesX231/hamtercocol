@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Work } from "@/lib/map";
 import { useNear } from "@/components/useNear";
-import { img } from "@/lib/site";
+import { img, thumb } from "@/lib/site";
 
 /*
  * All for One as a bookshelf (owner, 28 พ.ย., from a Pinterest "personal curation" shelf): every work is a book.
@@ -110,7 +110,7 @@ export function BookShelf({ works }: { works: Work[] }) {
           return (
             <button key={item.id} type="button" className="bs-spine" onClick={() => go(k)} aria-label={`ดู ${item.name}`}
               data-light={LIGHT.has(c) || undefined} data-img={item.poster && near ? "" : undefined}
-              style={item.poster && near ? { ...style, "--img": `url("${item.poster}")` } as React.CSSProperties : style}>
+              style={item.poster && near ? { ...style, "--img": `url("${thumb(item.poster, "s")}")` } as React.CSSProperties : style}>
               <span>{item.mock ? "All for One" : item.name}</span>
             </button>
           );

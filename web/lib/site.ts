@@ -49,3 +49,6 @@ export const CARDS: WorkCard[] = [
   { side: "r", img: "dek69-1.webp", ratio: 5 / 4, name: "น้องปลื้ม", line: "ติด สจล.", face: [68, 46], desk: [78.5, 28, 166, -3], phone: [-3, 0, 27, 6] },
   { side: "r", img: "work-slash-speed.webp", ratio: 9 / 16, name: "SLASH//SPEED", line: "Final TGS", clip: "hole-slash-speed2.mp4", desk: [83.5, 58, 224, 2], phone: [-9, 5, 44, -5] },
 ];
+
+// a small copy of a poster made by dev/builds/thumbs.py: "s" 240 px (shelf spines), "m" 720 px (wheel cards)
+export const thumb = (url: string | undefined, size: "s" | "m") => url?.replace(/\.(jpe?g|png|webp)$/i, `-${size}.webp`);
