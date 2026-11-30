@@ -363,3 +363,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - 2026-11-30: phone home camera looks from the south (-2.5,19,13) when portrait so Thailand fills the tall screen; phone sheet = full screen with zoomed map in top 36% melting (cream gradient ::before) into the sheet below.
 - 2026-11-30 (owner: show all info): sheet parts never shrink/clip; content area starts under photo+name header and scrolls as one page (soft top fade); whole posters, full descriptions.
 - 2026-11-30: phone sheet starts at 32% (map strip shows tapped pin), 68% sheet.
+- 2026-11-30: slim sheet header (52px photo, nickname+full name on one line, content starts 76px down); 'เลื่อนดูต่อ ↓' chip only when the sheet has more to scroll (embed.ts sets data-more).

@@ -197,3 +197,15 @@ html[data-embed] .presentation-speech .student-preview__description{position:sta
 @media (max-width:900px){html[data-embed] .student-preview__content{margin-top:96px!important;height:calc(100% - 96px)!important;padding-top:10px!important;-webkit-mask-image:linear-gradient(transparent,#000 14px);mask-image:linear-gradient(transparent,#000 14px)}}
 @media (min-width:901px){html[data-embed] .student-preview__content{margin-top:138px!important;height:calc(100% - 138px)!important;padding-top:10px!important;-webkit-mask-image:linear-gradient(transparent,#000 14px);mask-image:linear-gradient(transparent,#000 14px)}}
 @media (max-width:900px){html[data-embed] .student-preview,html[data-embed] .province-recipients{top:32%!important;height:68%!important}}
+/* owner 30 พ.ย. ("header กับข้างล่างกินที่เยอะไป"): a slim header — small photo, nickname and full name on one line —
+   so the picture/clip and text get the room; the content scrolls right under it */
+html[data-embed] .student-preview{--portrait-size:52px!important;--portrait-x:52px!important;--portrait-y:40px!important}
+html[data-embed] .student-preview__name,html[data-embed] .student-preview[data-stage] .student-preview__name,html[data-embed] .student-preview[data-side-portrait=true] .student-preview__name{left:90px!important;top:24px!important;width:calc(100% - 160px)!important;font-size:0!important;line-height:1.2!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-embed] .student-preview__nickname{display:inline!important;font-size:20px!important;font-weight:700}
+html[data-embed] .student-preview__fullname{display:inline!important;margin:0 0 0 10px!important;padding:0!important;font-size:13px!important;background:none!important;border:0!important;color:#6b5a4c!important}
+html[data-embed] .student-preview__content{margin-top:76px!important;height:calc(100% - 76px)!important;padding-top:8px!important;padding-bottom:28px!important}
+html[data-embed] .student-preview__footer{margin-top:14px!important;padding-top:0!important}
+/* "there is more below" chip: only when the sheet really has more to scroll (embed.ts sets data-more) */
+html[data-embed] .student-preview[data-more]::after{content:"เลื่อนดูต่อ  ↓";position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:6;padding:8px 14px;background:#1d1712;color:#fff;font:600 13px/1 inherit;pointer-events:none;box-shadow:0 8px 18px -8px #1d171299;animation:hh-more 2.4s ease-in-out infinite}
+@keyframes hh-more{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){html[data-embed] .student-preview[data-more]::after{animation:none}}

@@ -53,7 +53,19 @@ if (embedded) {
     v.parentElement?.appendChild(btn);
     void v.play().catch(() => {});
   };
+  // owner 30 พ.ย.: tell people when a sheet has more below; nothing shows when it all fits
+  const more = () => {
+    const sheet = document.querySelector<HTMLElement>(".student-preview");
+    const box = sheet?.querySelector<HTMLElement>(".student-preview__content");
+    if (!sheet || !box) return;
+    sheet.toggleAttribute("data-more", box.scrollHeight - box.clientHeight - box.scrollTop > 24);
+  };
+  document.addEventListener("scroll", more, true);
+  document.addEventListener("load", more, true);
+  document.addEventListener("loadedmetadata", more, true);
+  window.addEventListener("resize", more);
   const scan = () => {
+    more();
     document.querySelectorAll<HTMLVideoElement>("video.presentation-video").forEach(tune);
     const now = document.documentElement.hasAttribute("data-edge") || !!document.querySelector(".map-home, .student-preview, .province-recipients, .guide-panel, .pin-card");
     const open = !!document.querySelector(".student-preview, .province-recipients:not([hidden])");
