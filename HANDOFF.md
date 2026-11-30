@@ -351,3 +351,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - 2026-11-30: the top/bottom fade moved from the page's iframe mask onto the map canvas only (embed.css), 56px eased; names/cards are never faded (owner: white wash hid the name tag).
 - 2026-11-30: back-to-top square button (.hh-top, parts/to_top.js; legacy .to-top stays hidden) shows near the page bottom; map edge fade only while zoomed/card open (html[data-busy] set by embed.ts), none at the whole-country view.
 - 2026-11-30: zoomed-map fade lengthened: top 72px, bottom eased over 160px (the 18px bottom fade read as a hard cut).
+- 2026-11-30: map down arrow is a client component (map/DownArrow.tsx) that scrolls to #join without touching the hash (href=#join triggered the legacy router's brand intro).
