@@ -57,9 +57,7 @@ def apply(src):
          "    const sides = new THREE.MeshStandardMaterial({ color: light ? 0xe2c9a6 : 0x163c68, roughness: 0.6, metalness: light ? 0 : 0.15 });")
     edit(src, tm, "        color: 0xf3f8ff,\n        transparent: true,\n        opacity: props.preview ? 0.3 : 0.85,",
          "        color: light ? 0xffffff : 0xf3f8ff,\n        transparent: true,\n        opacity: props.preview ? (light ? 0.9 : 0.3) : 0.85,")
-    edit(src, tm, "      ? new THREE.Vector3(-10, 19, 12)\n",
-         "      ? (element.clientWidth > 0 && element.clientWidth / Math.max(1, element.clientHeight) < 0.9\n"
-         "        ? new THREE.Vector3(-2.5, 19, 9) : new THREE.Vector3(-10, 19, 12))\n")
+    # phones use the same tilted view as the computer (owner, 30 พ.ย.: "แผนที่ไทยเอียงแบบในคอม เท่ดี")
     edit(src, tm, "            material.color.setHex(0xdcfff0);\n            material.emissive.setHex(0x28795d);",
          "            material.color.setHex(light ? 0xffd9a3 : 0xdcfff0);\n            material.emissive.setHex(light ? 0x7a3a06 : 0x28795d);")
     edit(src, tm, 'material.color.setHex(tone === "bright" ? 0xd2f7ec : tone === "dark" ? 0x68c0ab : 0xa9eddb);',
