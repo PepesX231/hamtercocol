@@ -24,6 +24,7 @@ export function MapFrame() {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== location.origin || event.source !== el.contentWindow) return;
       const data = event.data as { type?: string; target?: string; project?: string };
+      if (data?.type === "hh-busy") el.closest(".mp-map")?.toggleAttribute("data-busy", !!(data as { busy?: boolean }).busy);
       if (data?.type === "hh-map-ready") { send({ type: "hh-sections", sections }); send({ type: "hh-visible", visible }); }
       if (data?.type === "hh-goto" && data.target) {
         document.getElementById(data.target)?.scrollIntoView({ behavior: "smooth", block: "start" });

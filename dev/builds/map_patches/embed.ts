@@ -30,6 +30,34 @@ if (embedded) {
     }
   });
   window.parent.postMessage({ type: "hh-map-ready" }, window.location.origin);
+
+  // owner 30 พ.ย.: (1) tell the page when the map is zoomed in or a card is open, so it hides its "scroll down" arrow;
+  // (2) project clips play like the site's other clips: no browser controls, muted loop, tap for sound.
+  let busy = false;
+  const SND_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>';
+  const SND_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  const tune = (v: HTMLVideoElement) => {
+    if (v.dataset.hh) return;
+    v.dataset.hh = "1";
+    v.controls = false; v.removeAttribute("controls");
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = "auto";
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "hh-snd"; btn.setAttribute("aria-label", "เปิดเสียง"); btn.innerHTML = SND_OFF;
+    const flip = () => {
+      v.muted = !v.muted; btn.innerHTML = v.muted ? SND_OFF : SND_ON; btn.dataset.on = v.muted ? "" : "1";
+      btn.setAttribute("aria-label", v.muted ? "เปิดเสียง" : "ปิดเสียง"); void v.play().catch(() => {});
+    };
+    btn.addEventListener("click", (e) => { e.stopPropagation(); flip(); });
+    v.addEventListener("click", flip);
+    v.parentElement?.appendChild(btn);
+    void v.play().catch(() => {});
+  };
+  const scan = () => {
+    document.querySelectorAll<HTMLVideoElement>("video.presentation-video").forEach(tune);
+    const now = !!document.querySelector(".map-home, .student-preview, .province-recipients, .guide-panel, .pin-card");
+    if (now !== busy) { busy = now; window.parent.postMessage({ type: "hh-busy", busy }, window.location.origin); }
+  };
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
 }
 
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };

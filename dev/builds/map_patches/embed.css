@@ -97,3 +97,13 @@ html[data-embed] .student-preview__fullname{background:none!important;border:0!i
 html[data-embed] .student-preview__name{background:#fffaf3!important;border:0!important;border-radius:0!important;box-shadow:0 10px 24px -12px #3c230f80!important}
 /* competition logo that fails to load showed its title spilling out of the round bubble: hide the bubble instead */
 .competition-bubble:has(.pin-card__placeholder){display:none!important}
+/* owner 30 พ.ย.: the card was 97% opaque, so pins ghosted through it */
+html[data-embed][data-theme] :is(.student-preview__surface,.province-recipients){background:#fffaf3!important}
+/* project clip: edge-to-edge, no frame, no browser controls (embed.ts), a small sound toggle in the corner */
+html[data-embed] .presentation-media{border:0!important;border-radius:0!important;background:#1d1712!important}
+html[data-embed] .presentation-media :is(video,img){border-radius:0!important;background:#1d1712!important;cursor:pointer}
+.hh-snd{position:absolute;right:10px;bottom:10px;z-index:2;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:0;background:#1d1712cc;color:#fff;cursor:pointer}
+.hh-snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hh-snd svg path:first-child{fill:currentColor;stroke:none}
+.hh-snd[data-on="1"]{background:#e07a1f}
+html[data-embed] .student-project-link{border-radius:0!important}
