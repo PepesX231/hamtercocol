@@ -60,7 +60,9 @@ def apply(src):
     # phones (พี่อุ้ย via friend, 30 พ.ย.: "แคบไป"): inside the site there is no bottom control row, so a kid's card runs
     # down to 12px above the map's bottom edge instead of leaving 56px empty
     edit(src, "src/ui/AwardDiscovery.tsx", "      next.height = viewport.height - next.y - 56;",
-         "      next.height = viewport.height - next.y - (new URLSearchParams(window.location.search).has(\"embed\") ? 12 : 56);")
+         "      next.height = viewport.height - next.y - 56;\n"
+         "      // owner 30 พ.ย.: inside the site the phone sheet takes 85% of the map frame, edge to edge\n"
+         "      if (new URLSearchParams(window.location.search).has(\"embed\")) { next.y = Math.round(viewport.height * .15); next.height = viewport.height - next.y; }")
     # owner 30 พ.ย. (straight horizontal cut across land near the bottom when zoomed): the orthographic camera's near plane
     # (0.1) sliced the land closest to the camera; an orthographic camera can look behind itself, so open the depth range
     edit(src, tm, "    const camera = new THREE.OrthographicCamera(-8, 8, 8, -8, 0.1, 100);",
