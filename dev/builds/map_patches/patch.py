@@ -62,7 +62,7 @@ def apply(src):
     edit(src, "src/ui/AwardDiscovery.tsx", "      next.height = viewport.height - next.y - 56;",
          "      next.height = viewport.height - next.y - 56;\n"
          "      // owner 30 พ.ย.: inside the site the phone sheet takes 85% of the map frame, edge to edge\n"
-         "      if (new URLSearchParams(window.location.search).has(\"embed\")) { next.y = Math.round(viewport.height * .15); next.height = viewport.height - next.y; }")
+         "      if (new URLSearchParams(window.location.search).has(\"embed\")) { next.y = Math.round(viewport.height * .36); next.height = viewport.height - next.y; }")
     # owner 30 พ.ย. (straight horizontal cut across land near the bottom when zoomed): the orthographic camera's near plane
     # (0.1) sliced the land closest to the camera; an orthographic camera can look behind itself, so open the depth range
     edit(src, tm, "    const camera = new THREE.OrthographicCamera(-8, 8, 8, -8, 0.1, 100);",
@@ -84,6 +84,10 @@ def apply(src):
          "        const tall = element.clientHeight || 1;\n"
          "        document.documentElement.toggleAttribute(\"data-edge\", (1 - hi) / 2 * tall < 6 || (1 + lo) / 2 * tall < 6);\n"
          "      }\n")
+    # phones (owner 30 พ.ย.: map too small, big gap under the title): still tilted, but looking from the south so
+    # Thailand's tall shape fills a tall screen instead of lying sideways across it
+    edit(src, tm, "      ? new THREE.Vector3(-10, 19, 12)\n",
+         "      ? (window.innerWidth < window.innerHeight * 0.8 ? new THREE.Vector3(-2.5, 19, 13) : new THREE.Vector3(-10, 19, 12))\n")
     # phones use the same tilted view as the computer (owner, 30 พ.ย.: "แผนที่ไทยเอียงแบบในคอม เท่ดี")
     edit(src, tm, "            material.color.setHex(0xdcfff0);\n            material.emissive.setHex(0x28795d);",
          "            material.color.setHex(light ? 0xffd9a3 : 0xdcfff0);\n            material.emissive.setHex(light ? 0x7a3a06 : 0x28795d);")

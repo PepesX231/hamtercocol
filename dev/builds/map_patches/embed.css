@@ -173,3 +173,15 @@ html[data-embed] :is(.student-preview__surface,.province-recipients){box-shadow:
    rows keep a flat hairline look and change colour only */
 html[data-embed] :is(.province-recipient,.student-competition),html[data-embed] :is(.province-recipient,.student-competition):is(:hover,:focus-visible,[aria-current],[aria-pressed=true]){box-shadow:0 0 0 1px #1d171214!important;outline:0!important}
 html[data-embed] :is(.province-recipient,.student-competition):focus-visible{box-shadow:0 0 0 2px #e07a1f!important}
+/* owner 30 พ.ย.: middle ground on phones — full screen, the zoomed map stays visible in the top ~36% so you see where you
+   tapped, the sheet takes the rest; the map melts into the sheet (cream glow) instead of stopping on a line */
+@media (max-width:900px){
+html[data-embed] .student-preview,html[data-embed] .province-recipients{top:36%!important;height:64%!important}
+html[data-embed] :is(.student-preview__surface,.province-recipients){box-shadow:0 -56px 44px -12px #fffaf3!important}
+html[data-embed] .student-preview__content{padding-top:106px!important}
+html[data-embed] .student-preview__name,html[data-embed] .student-preview[data-stage] .student-preview__name,html[data-embed] .student-preview[data-side-portrait=true] .student-preview__name{top:22px!important}
+}
+@media (max-width:900px){
+html[data-embed] .student-preview::before,html[data-embed] .province-recipients::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:64px;background:linear-gradient(#fffaf300,#fffaf3);pointer-events:none}
+html[data-embed][data-theme] :is(.student-preview,.student-preview__surface,.province-recipients){box-shadow:none!important}
+}
