@@ -36,5 +36,5 @@ export function MapFrame() {
     return () => { io.disconnect(); window.removeEventListener("message", onMessage); el.removeEventListener("load", onLoad); };
   }, []);
 
-  return <iframe ref={frame} src={MAP_APP} title="แผนที่ผลงานน้อง Hamster Hub ทั่วประเทศ" loading="eager" allow="autoplay; fullscreen" />;
+  return <iframe ref={frame} src={MAP_APP} aria-label="แผนที่ผลงานน้อง Hamster Hub ทั่วประเทศ" loading="eager" allow="autoplay; fullscreen" />;
 }

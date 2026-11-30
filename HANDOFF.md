@@ -344,3 +344,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - 2026-11-30: removed pale boxes behind top menu links (html.nv-top) and hid the page scrollbar (globals.css).
 - 2026-11-30: camp heading swap word now eases to each word's own width (no gaps); map iframe bottom fade cut from 110px to 18px (south no longer washed white).
 - 2026-11-30: activity heading back to the original "ปี 2569 เราจัดไปแล้ว 17 งาน" (owner); the "กิจกรรมทั้งปี 2569" heading + sub-line removed.
+- 2026-11-30 (friend's clips): map 'ดูทั้งประเทศ' moved to bottom-right (was on top of the page's down arrow); phone name tag cream + square (was dark navy, unreadable); failed competition logo hides its bubble (title spilled out); iframe title → aria-label (no hover tooltip); map top fade 36→72px.

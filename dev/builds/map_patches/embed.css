@@ -88,3 +88,12 @@ html[data-embed] body *::-webkit-scrollbar{display:none!important;width:0!import
    nickname reads as plain text, not a dark pill */
 html[data-embed] .province-recipients__search-wrap{display:none!important}
 html[data-embed] .student-preview__fullname{background:none!important;border:0!important;border-radius:0!important;padding:0!important;color:#6b5a4c!important;font-size:14px!important;font-weight:600!important;text-shadow:none!important}
+/* owner 30 พ.ย. (friend's phone + laptop clips) */
+/* "ดูทั้งประเทศ" sat right on top of the page's down arrow: move it to the bottom-right corner */
+.map-home{left:auto!important;right:20px;bottom:24px;translate:0 0!important;animation-name:map-home-in2!important}
+@keyframes map-home-in2{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:700px){.map-home{right:12px;bottom:16px;padding:10px 14px;font-size:14px}}
+/* phone: the name tag above a kid's card was a dark navy box with dark text; make it the page's cream */
+html[data-embed] .student-preview__name{background:#fffaf3!important;border:0!important;border-radius:0!important;box-shadow:0 10px 24px -12px #3c230f80!important}
+/* competition logo that fails to load showed its title spilling out of the round bubble: hide the bubble instead */
+.competition-bubble:has(.pin-card__placeholder){display:none!important}
