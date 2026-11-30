@@ -196,3 +196,4 @@ html[data-embed] .presentation-speech .student-preview__description{position:sta
 /* the scrolling part starts under the photo + name header, so text never slides beneath them; it fades softly at that edge */
 @media (max-width:900px){html[data-embed] .student-preview__content{margin-top:96px!important;height:calc(100% - 96px)!important;padding-top:10px!important;-webkit-mask-image:linear-gradient(transparent,#000 14px);mask-image:linear-gradient(transparent,#000 14px)}}
 @media (min-width:901px){html[data-embed] .student-preview__content{margin-top:138px!important;height:calc(100% - 138px)!important;padding-top:10px!important;-webkit-mask-image:linear-gradient(transparent,#000 14px);mask-image:linear-gradient(transparent,#000 14px)}}
+@media (max-width:900px){html[data-embed] .student-preview,html[data-embed] .province-recipients{top:32%!important;height:68%!important}}
