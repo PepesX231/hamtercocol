@@ -357,3 +357,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - 2026-11-30: map edge fade now driven by real geometry: ThailandMap projects sampled land points each frame and sets <html data-edge> when land crosses the frame top/bottom; embed.css fades canvas only then; page arrow hides on data-edge too.
 - 2026-11-30 (friend: display แคบมาก): kid card is now a docked sheet (Apple/Google Maps, Airbnb, Material pattern): desktop = full-height right side sheet min(620px,46vw), portrait+name inline at top-left; phone = full-width bottom sheet. embed.css only.
 - 2026-11-30: phone kid sheet = 85% of map frame (AwardDiscovery patch y=15%), portrait+name inside sheet top; clips/posters always full 16:9 (no squeeze), sheet content scrolls.
+- 2026-11-30: poster slides shown whole at their own shape (no 16:9 crop, max 62vh); sheet button follows the text (no pinned gap); wandering hamster hidden while a sheet is open.

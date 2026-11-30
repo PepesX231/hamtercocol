@@ -143,3 +143,11 @@ html[data-embed] .student-preview{top:15%!important;height:85%!important;max-hei
 html[data-embed] .student-preview__name,html[data-embed] .student-preview[data-stage] .student-preview__name,html[data-embed] .student-preview[data-side-portrait=true] .student-preview__name{left:104px!important;top:22px!important;bottom:auto!important;width:calc(100% - 170px)!important;transform:none!important;text-align:left!important;background:none!important;box-shadow:none!important;padding:0!important;border:0!important}
 html[data-embed] .student-preview__content{padding:106px 20px 16px!important}
 }
+/* owner 30 พ.ย. ("ขอบตัด", "เว้นช่องเยอะ"): slides are posters of any shape; show each whole at its own shape (no 16:9
+   crop), and let the button follow the text instead of being pinned to the sheet's bottom with a big empty gap */
+html[data-embed] .presentation-media:has(img){aspect-ratio:auto!important;background:transparent!important;border:0!important}
+html[data-embed] .presentation-media img{height:auto!important;max-height:min(62vh,560px);object-fit:contain!important;background:transparent!important;width:100%!important}
+html[data-embed] .student-preview__body{flex:0 1 auto!important}
+html[data-embed] .student-preview__footer{margin-top:18px!important}
+/* the wandering hamster walked over the kid's photo while a sheet was open; it steps aside until the sheet closes */
+html[data-embed] .map-preview:has(.student-preview,.province-recipients) .explainer-roam{opacity:0!important;pointer-events:none!important}
