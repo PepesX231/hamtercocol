@@ -209,3 +209,6 @@ html[data-embed] .student-preview__footer{margin-top:14px!important;padding-top:
 html[data-embed] .student-preview[data-more]::after{content:"เลื่อนดูต่อ  ↓";position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:6;padding:8px 14px;background:#1d1712;color:#fff;font:600 13px/1 inherit;pointer-events:none;box-shadow:0 8px 18px -8px #1d171299;animation:hh-more 2.4s ease-in-out infinite}
 @keyframes hh-more{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){html[data-embed] .student-preview[data-more]::after{animation:none}}
+/* friend 1 ธ.ค. ("ออกหน้านี้ไม่ได้"): after closing a sheet the map stayed zoomed with no way back. "ดูทั้งประเทศ" returns
+   whenever the map is zoomed and no sheet is open; bottom centre (the page's down arrow is hidden at that moment) */
+html[data-embed] .map-preview:not(:has(.student-preview,.province-recipients:not([hidden]))) .map-home{display:inline-flex!important;left:50%!important;right:auto!important;translate:-50% 0!important;bottom:22px!important;z-index:30;padding:12px 18px!important;font-size:15px!important;background:#1d1712!important;color:#fff!important;border:0!important;border-radius:0!important;box-shadow:0 10px 24px -10px #1d1712aa!important}
