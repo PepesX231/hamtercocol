@@ -107,3 +107,7 @@ html[data-embed] .presentation-media :is(video,img){border-radius:0!important;ba
 .hh-snd svg path:first-child{fill:currentColor;stroke:none}
 .hh-snd[data-on="1"]{background:#e07a1f}
 html[data-embed] .student-project-link{border-radius:0!important}
+/* พี่อุ้ย via friend (30 พ.ย.): drop "ดูทั้งประเทศ" (the card's back button already returns), and on phones let the clip
+   run full 16:9 width instead of a 112–190px strip */
+.map-home{display:none!important}
+@media (max-width:700px){html[data-embed] .presentation-media{max-height:none!important}}
