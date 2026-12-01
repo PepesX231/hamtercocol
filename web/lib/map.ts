@@ -52,7 +52,9 @@ export const CAMP = {
   // 29 พ.ย. (พี่'s review): each track is told by a hamster who is that kind of student; the result is what the camp gives
   tracks: [
     { name: "Portfolio Track", grades: ["Dek 70"], does: "ทำพอร์ต ซ้อมสัมภาษณ์ โชว์ผลงาน", makes: [] as string[], bg: img("camp-portfolio-board2.webp"),
-      stats: [["พอร์ต 1 เล่ม", "พร้อมยื่น"], ["ซ้อม", "สัมภาษณ์"], ["บูธ", "โชว์ผลงาน"]], logos: [img("st-tcas70.webp")], who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "ได้พอร์ต 1 เล่ม", tag: "ภาพตัวอย่าง",
+      stats: [["พอร์ต 1 เล่ม", "พร้อมยื่น"], ["ซ้อม", "สัมภาษณ์"], ["บูธ", "โชว์ผลงาน"]], logos: [img("st-tcas70.webp")],
+      // callouts on the picture (x, y in % of the 16:10 picture; owner 1 ธ.ค.)
+      points: [{ x: 40, y: 42, t: "ซ้อมสัมภาษณ์กับกรรมการ" }, { x: 63, y: 30, t: "จัดหน้าพอร์ต" }, { x: 76, y: 50, t: "เขียน SOP" }], who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "ได้พอร์ต 1 เล่ม", tag: "ภาพตัวอย่าง",
       // พี่เก้น 1 ธ.ค. ("ภาพขายกิจกรรมไม่รู้เรื่อง"): say what the 3 days are; steps are the camp page's own (PortfolioCamp index.html)
       steps: ["เล่าเรื่องผลงาน", "เขียน SOP", "จัดหน้าพอร์ต"],
       // owner 1 ธ.ค.: content first — a few lines the reader can picture (facts: the camp page's Portfolio Track)
@@ -62,7 +64,8 @@ export const CAMP = {
       // owner 29 พ.ย.: logos (as die-cut stickers, img/st-*.webp) stand in for "จบค่าย" in the heading, each with one plain line for people who don't know them (facts: PortfolioCamp page)
       tools: [{ logo: img("st-tcas70.webp"), name: "TCAS 70", say: "", wide: true }] },
     { name: "Project Track", grades: ["Dek 71", "Dek 72"], does: "ออกแบบผลงาน นำเสนอไอเดีย", makes: ["เกม Roblox Unity", "เว็บไซต์ แอปพลิเคชัน"], bg: img("concept-board.webp"),
-      stats: [["เว็บ แอป", "ออกแบบเอง"], ["ไอเดีย", "นำเสนอ"]], logos: [img("st-roblox-studio.webp"), img("st-unity.webp")], who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากเริ่มคิดเกม", get: "ได้คอนเซ็ปเกม", tag: "ภาพตัวอย่างคอนเซ็ปเกม",
+      stats: [["เว็บ แอป", "ออกแบบเอง"], ["ไอเดีย", "นำเสนอ"]], logos: [img("st-roblox-studio.webp"), img("st-unity.webp")],
+      points: [{ x: 28, y: 38, t: "ออกแบบด่าน" }, { x: 74, y: 24, t: "ออกแบบฉาก" }, { x: 36, y: 72, t: "ออกแบบตัวละคร" }], who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากเริ่มคิดเกม", get: "ได้คอนเซ็ปเกม", tag: "ภาพตัวอย่างคอนเซ็ปเกม",
       steps: ["คิดไอเดียเกม", "ออกแบบวิธีเล่น", "ฝึกนำเสนอ"],
       story: "เกมที่น้องเคยคิดเล่นๆ อยู่ในหัว จะถูกเล่าออกมาให้ชัด ตัวละครเป็นใคร เล่นยังไง สนุกตรงไหน จนเป็นคอนเซ็ปที่เล่าให้คนอื่นฟังแล้วเห็นภาพตาม",
       // owner 1 ธ.ค.: concept sheets (level, character, environment, town) show what "คอนเซ็ปเกม" means better than a finished game;

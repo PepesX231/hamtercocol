@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CAMP } from "@/lib/map";
 
 type Track = (typeof CAMP)["tracks"][number];
@@ -11,8 +11,17 @@ type Track = (typeof CAMP)["tracks"][number];
 export function CampCards({ tracks, apply }: { tracks: readonly Track[]; apply: string }) {
   const [sel, setSel] = useState(0);
   const x0 = useRef<number | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <div className="hhb-wrap" data-sel={sel}>
+    <div className="hhb-wrap" data-sel={sel} data-seen={seen || undefined} ref={box}>
       <div className="hhb-seg" role="tablist" aria-label="เลือกแบบค่าย">
         {tracks.map((t, k) => (
           <button key={t.name} type="button" role="tab" aria-selected={sel === k} onClick={() => setSel(k)}>
@@ -33,12 +42,17 @@ export function CampCards({ tracks, apply }: { tracks: readonly Track[]; apply: 
       >
         {tracks.map((t, k) => (
           <a key={t.name} className={`hhb-card c${k}`} data-on={sel === k || undefined} href={apply} target="_blank" rel="noopener" aria-label={`${t.name} ${t.does}`}>
-            <img className="hhb-bg" src={t.bg} alt="" loading="lazy" />
+            <div className="hhb-art">
+              <img className="hhb-bg" src={t.bg} alt="" loading="lazy" />
+              {t.points.map((q, i) => (
+                <span key={q.t} className="hhb-pt" data-l={q.x > 55 || undefined} style={{ left: `${q.x}%`, top: `${q.y}%`, ["--i" as string]: i }}><i /><b>{q.t}</b></span>
+              ))}
+            </div>
             <div className="hhb-top">
               <h3 className="hhb-name">{t.name}<small>{t.does}</small></h3>
             </div>
             <span className="hhb-who"><span className="hhb-say">{t.say}?</span><img src={t.who} alt="" /></span>
-            <div className="hhb-stats">{t.logos.map((u) => <img key={u} className="hhb-logo" src={u} alt="" />)}{t.stats.map(([v, l]) => <div key={v}><b>{v}</b><span>{l}</span></div>)}</div>
+            <div className="hhb-stats">{t.logos.map((u) => <img key={u} className="hhb-logo" src={u} alt="" />)}</div>
           </a>
         )).flatMap((el, k) => (k ? [<span key="or" className="hhb-or" aria-hidden="true">หรือ</span>, el] : [el]))}
       </div>
