@@ -787,3 +787,20 @@
 .hhb-get img { height: 1.1em; width: auto; }
 .hhb-card.c1 .hhb-name { background: #1d1712; } .hhb-card.c1 .hhb-get { color: #fff; } .hhb-card.c1 .hhb-name small { color: #a89a8e; }
 @media (max-width: 820px) { .hhb-get { font-size: 26px; gap: 8px; } .hhb-name { padding: 12px 14px; } .hhb-name small { font-size: 12px; } }
+/* owner 1 ธ.ค. ("รก", "ไม่รู้จะโฟกัสตรงไหน"): one calm order — headline first (on the picture, no boxes), then the picture,
+   callouts quiet and small, hamster last */
+.hhb-card::before { background: linear-gradient(180deg, #1d1712d9 0%, #1d171280 22%, #1d171200 42%); }
+.hhb-name, .hhb-card.c1 .hhb-name { padding: 0; background: none; }
+.hhb-top { top: clamp(20px, 2.2vw, 32px); left: clamp(20px, 2.4vw, 36px) !important; }
+.hhb-card.c0 .hhb-top { left: clamp(28px, 4vw, 60px) !important; }
+.hhb-get, .hhb-card.c1 .hhb-get { color: #fff; text-shadow: 0 2px 16px #0006; }
+.hhb-name small, .hhb-card.c1 .hhb-name small { color: #ffffffb3; }
+.hhb-get img { height: 1em; background: #fff; padding: 3px 5px; }
+.hhb-pt i { width: 10px; height: 10px; box-shadow: 0 0 0 2px #fff; }
+.hhb-pt i::after { display: none; }
+.hhb-pt { translate: -5px -5px; }
+.hhb-pt[data-l] { translate: calc(-100% + 5px) -5px; }
+.hhb-pt b { margin-left: 14px; padding: 5px 8px; background: #fffaf3; color: #1d1712; font-size: clamp(12px, .95vw, 14px); font-weight: 600; box-shadow: 0 4px 12px -6px #0006; }
+.hhb-pt[data-l] b { margin: 0 14px 0 0; }
+.hhb-pt b::before { width: 14px; height: 1px; background: #fffaf3; }
+@media (max-width: 820px) { .hhb-top, .hhb-card.c0 .hhb-top { top: 16px; left: 16px !important; } }
