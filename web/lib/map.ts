@@ -51,7 +51,7 @@ export const CAMP = {
   // and COMMAND SELECT as real work, so the tiles do too.
   // 29 พ.ย. (พี่'s review): each track is told by a hamster who is that kind of student; the result is what the camp gives
   tracks: [
-    { name: "Portfolio Track", grades: ["Dek 70", "เด็กใน"], does: "ทำพอร์ต ซ้อมสัมภาษณ์ โชว์ผลงาน", makes: [] as string[], bg: img("camp-portfolio.webp"),
+    { name: "Portfolio Track", grades: ["Dek 70"], does: "ทำพอร์ต ซ้อมสัมภาษณ์ โชว์ผลงาน", makes: [] as string[], bg: img("camp-portfolio-board.webp"),
       stats: [["พอร์ต 1 เล่ม", "พร้อมยื่น"], ["ซ้อม", "สัมภาษณ์"], ["บูธ", "โชว์ผลงาน"]], who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "ได้พอร์ต 1 เล่ม", tag: "ภาพตัวอย่าง",
       // พี่เก้น 1 ธ.ค. ("ภาพขายกิจกรรมไม่รู้เรื่อง"): say what the 3 days are; steps are the camp page's own (PortfolioCamp index.html)
       steps: ["เล่าเรื่องผลงาน", "เขียน SOP", "จัดหน้าพอร์ต"],

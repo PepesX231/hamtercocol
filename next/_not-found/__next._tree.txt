@@ -4,4 +4,4 @@
 :HL["/hamtercocol/next/legacy/manifest.json","fetch",{"crossOrigin":"anonymous"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"TyRaVU6V7HAuvI_0U3Jke","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"dpDGK-7dPhaqmCG76MOKd","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
