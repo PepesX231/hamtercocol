@@ -383,3 +383,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - 2026-12-01: hover hint chip removed; camp card pictures = img/folio.webp (open portfolio book by a laptop) and img/g-quest.webp (game level map on a tablet), both already on the site; the composed boards kept unused.
 - 2026-12-01: camp cards back to the owner's pictures (portfolio board, concept board); grade pills removed; cards separated by a gap with 'หรือ' in it (no touching seam); logos in the bottom row (TCAS70 on Portfolio, Roblox Studio + Unity on Project). Waiting on owner for icon pictures to replace the remaining stat words.
 - 2026-12-01: camp cards taller (desktop clamp(560px,78vh,820px), phones 4/5.4); bg object-position tuned.
+- 2026-12-01: camp cards run edge to edge (.hhb width 100%), desktop height clamp(520px,72vh,760px).
