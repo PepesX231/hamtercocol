@@ -39,6 +39,8 @@ export const CAMP = {
   where: "ออนไลน์ผ่าน Discord",
   price: "190 บาท",
   apply: "https://www.hamsterhub.co/portcamp",
+  // camp page: "รุ่นพี่มหาลัย คุยกับน้องทุกคืน" (4–6 ธ.ค., evenings)
+  nights: "ทุกคืน คุยกับรุ่นพี่มหาลัย",
   // words checked against the camp page (PortfolioCamp, 29 พ.ย.): Portfolio "มีผลงานแล้ว … พอร์ต 1 เล่ม พร้อมยื่น",
   // Project: the owner (29 พ.ย.) says the camp gives a game concept and ideas, not a game or a finished work (the camp page
   // still says "เกม 1 เกม"; the team should fix it there); the page marks the portfolio picture as an example
@@ -46,11 +48,14 @@ export const CAMP = {
   // 29 พ.ย. (พี่'s review): each track is told by a hamster who is that kind of student; the result is what the camp gives
   tracks: [
     { name: "Portfolio Track", who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "ได้พอร์ต 1 เล่ม", tag: "ภาพตัวอย่าง",
+      // พี่เก้น 1 ธ.ค. ("ภาพขายกิจกรรมไม่รู้เรื่อง"): say what the 3 days are; steps are the camp page's own (PortfolioCamp index.html)
+      steps: ["เล่าเรื่องผลงาน", "เขียน SOP", "จัดหน้าพอร์ต"],
       // the portfolio pages cut out of their coral background (img/camp-portfolio-cut.webp, from camp-portfolio.webp)
       media: { img: img("camp-portfolio-cut.webp") },
       // owner 29 พ.ย.: logos (as die-cut stickers, img/st-*.webp) stand in for "จบค่าย" in the heading, each with one plain line for people who don't know them (facts: PortfolioCamp page)
       tools: [{ logo: img("st-tcas70.webp"), name: "TCAS 70", say: "", wide: true }] },
     { name: "Project Track", who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากเริ่มคิดเกม", get: "ได้คอนเซ็ปเกม", tag: "ตัวอย่างเกม: COMMAND SELECT",
+      steps: ["คิดไอเดียเกม", "ออกแบบวิธีเล่น", "ฝึกนำเสนอ"],
       media: { clip: img("camp-command-select.mp4"), img: img("camp-command-select.webp") },
       tools: [
         { logo: img("st-unity.webp"), name: "Unity", say: "บริษัทเกมใช้จริง" },

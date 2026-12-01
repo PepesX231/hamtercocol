@@ -40,6 +40,7 @@ export function HomeMap() {
                     : <span className="cp-st">{t.tools.map((o) => <img key={o.name} src={o.logo} alt={o.name} />)}</span>}
                   {t.get}
                 </h3>
+                <ol className="cp-steps" aria-label="ใน 3 วันทำอะไร">{t.steps.map((x) => <li key={x}>{x}</li>)}</ol>
                 <div className="cp-who">
                   <p className="cp-say">{t.say}</p>
                   <img className="cp-ham" src={t.who} alt="" />
@@ -54,7 +55,7 @@ export function HomeMap() {
             ))}
           </div>
           <div className="cp-strip">
-            <p className="cp-name">{CAMP.name} for {CAMP.for}<span>{CAMP.when} {CAMP.where}</span></p>
+            <p className="cp-name">{CAMP.name} for {CAMP.for}<span>{CAMP.when} {CAMP.where}</span><span className="cp-nights">{CAMP.nights}</span></p>
             {/* พี่เก้น 1 ธ.ค.: people not ready to apply won't press "สมัคร"; give them a way to read first */}
             <a className="cp-more" href={CAMP.apply} target="_blank" rel="noopener">อ่านรายละเอียดค่าย</a>
             <a className="cp-btn" href={CAMP.apply} target="_blank" rel="noopener">
