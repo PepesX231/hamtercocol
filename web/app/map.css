@@ -712,7 +712,7 @@
 @media (max-width: 820px) { .hhb-or { margin: 12px 0; } .hhb-logo { height: 40px; } .hhb-stats { gap: 14px; flex-wrap: wrap; } }
 @media (max-width: 820px) { .hhb-stats { flex-wrap: nowrap; gap: 12px; } .hhb-stats b { font-size: 15px; } .hhb-stats span { font-size: 11px; } .hhb-logo { height: 34px; } .hhb-who { bottom: 84px; } .hhb-who img { width: 54px; } .hhb-say { font-size: 13px; margin-bottom: 18px; } }
 
-.hhb-card.c0 > img.hhb-bg { object-position: 34% 50%; } .hhb-card.c1 > img.hhb-bg { object-position: 40% 50%; }
+.hhb-card.c0 > img.hhb-bg { object-position: 55% 60%; } .hhb-card.c1 > img.hhb-bg { object-position: 40% 50%; }
 
 /* owner 1 ธ.ค.: the two cards run to the screen's edges (left card to the left edge, right card to the right edge) */
 .hhb { width: 100%; }
