@@ -38,7 +38,6 @@ export function HomeMap() {
               </div>
               {/* owner 1 ธ.ค.: the hamster asks the question this kid has (the hook); pointing at the card shows what they get */}
               <span className="hhb-who"><span className="hhb-say">{t.say}?</span><img src={t.who} alt="" /></span>
-              <span className="hhb-hint">ชี้ดูว่า 3 วันได้อะไร</span>
               <div className="hhb-stats">{t.stats.map(([v, l]) => <div key={v}><b>{v}</b><span>{l}</span></div>)}</div>
             </a>
           )).flatMap((el, k) => (k ? [<span key="or" className="hhb-or" aria-hidden="true">หรือ</span>, el] : [el]))}
