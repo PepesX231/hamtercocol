@@ -65,7 +65,7 @@ export const CAMP = {
       tools: [{ logo: img("st-tcas70.webp"), name: "TCAS 70", say: "", wide: true }] },
     { name: "Project Track", grades: ["Dek 71", "Dek 72"], does: "ออกแบบผลงาน นำเสนอไอเดีย", makes: ["เกม Roblox Unity", "เว็บไซต์ แอปพลิเคชัน"], bg: img("concept-board2.webp"),
       stats: [["เว็บ แอป", "ออกแบบเอง"], ["ไอเดีย", "นำเสนอ"]], logos: [img("st-roblox-studio.webp"), img("st-unity.webp")],
-      points: [{ x: 60, y: 32, t: "คิดไอเดียเกม" }, { x: 20, y: 44, t: "ออกแบบด่าน" }, { x: 30, y: 70, t: "ออกแบบตัวละคร" }], who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากเริ่มคิดเกม", get: "ได้คอนเซ็ปเกม", tag: "ภาพตัวอย่างคอนเซ็ปเกม",
+      points: [{ x: 60, y: 32, t: "คิดไอเดียเกม" }, { x: 20, y: 44, t: "ออกแบบด่าน" }, { x: 22, y: 66, t: "ออกแบบตัวละคร" }], who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากเริ่มคิดเกม", get: "ได้คอนเซ็ปเกม", tag: "ภาพตัวอย่างคอนเซ็ปเกม",
       steps: ["คิดไอเดียเกม", "ออกแบบวิธีเล่น", "ฝึกนำเสนอ"],
       story: "เกมที่น้องเคยคิดเล่นๆ อยู่ในหัว จะถูกเล่าออกมาให้ชัด ตัวละครเป็นใคร เล่นยังไง สนุกตรงไหน จนเป็นคอนเซ็ปที่เล่าให้คนอื่นฟังแล้วเห็นภาพตาม",
       // owner 1 ธ.ค.: concept sheets (level, character, environment, town) show what "คอนเซ็ปเกม" means better than a finished game;
