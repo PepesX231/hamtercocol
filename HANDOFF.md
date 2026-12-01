@@ -394,3 +394,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - 2026-12-01: TCAS logo = owner's clean file (img/st-tcas70-clean.webp, white bg removed); Portfolio card top uses a cream wash + dark headline so the navy logo reads; Project board = img/concept-board3.webp with the owner's game loop chart (callout วางระบบเกม); 'คิดไอเดียเกม' callout removed.
 - 2026-12-01: all map speech bubbles / captions / chat bubbles / chat bar white with dark text, orange highlights (embed.css override).
 - 2026-12-01: menu 'ผลงาน' (top nav + phone drawer) opens https://www.hamsterhub.co/nest in a new tab (legacy_next.py NEST); other in-page #works links unchanged.
+- 2026-12-01: SwapWord no longer measures widths (stale after returning to home left a gap); inactive words are absolute, so the box always fits the current word.

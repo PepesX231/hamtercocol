@@ -844,3 +844,6 @@
 .hhb-card.c0 .hhb-get { color: #1d1712; text-shadow: none; }
 .hhb-card.c0 .hhb-name small { color: #8a786a; }
 .hhb-card.c0 .hhb-get img { filter: none; image-rendering: auto; }
+.cp-swap { display: inline-block; position: relative; width: auto !important; transition: none; }
+.cp-swap > span { display: inline-block; }
+.cp-swap > span:not([data-on]) { position: absolute; left: 0.04em; top: 0.1em; }
