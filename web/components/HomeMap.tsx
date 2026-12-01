@@ -55,6 +55,8 @@ export function HomeMap() {
           </div>
           <div className="cp-strip">
             <p className="cp-name">{CAMP.name} for {CAMP.for}<span>{CAMP.when} {CAMP.where}</span></p>
+            {/* พี่เก้น 1 ธ.ค.: people not ready to apply won't press "สมัคร"; give them a way to read first */}
+            <a className="cp-more" href={CAMP.apply} target="_blank" rel="noopener">อ่านรายละเอียดค่าย</a>
             <a className="cp-btn" href={CAMP.apply} target="_blank" rel="noopener">
               <span className="cp-btn-t">สมัครค่าย</span>
               <span className="cp-btn-p">{CAMP.price}</span>

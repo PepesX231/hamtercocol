@@ -106,6 +106,8 @@ body = body.replace('<a class="v nv-c" href="' + R + '"><span>Hams Route</span><
 body = body.replace('<nav class="drawer" id="drawer" hidden aria-label="เมนู"><a href="' + R + '">Hams Route</a>', '<nav class="drawer" id="drawer" hidden aria-label="เมนู">')
 body = body.replace('<span class="roll"><span>กิจกรรม</span><span class="nx" id="nvNext">ถัดไป 14 พ.ย.</span></span>', '<span class="roll"><span>กิจกรรมทั้งปี</span><span class="nx" id="nvNext">ดูทั้งหมด</span></span>')
 body = body.replace('<a href="#activity">กิจกรรม</a><a href="#works">', '<a href="#activity">กิจกรรมทั้งปี</a><a href="#works">')
+# พี่เก้น 1 ธ.ค.: the menu's second line said "เพิ่งจบ 14 พ.ย." (old news); keep it a plain "ดูทั้งหมด" the scripts can't rewrite
+body = body.replace('id="nvNext"', 'id="nvNextStatic"')
 # owner 30 พ.ย.: back to the original heading "ปี 2569 เราจัดไปแล้ว 17 งาน"; keep "เราจัดไปแล้ว" on one line on phones
 body = body.replace('<h2>ปี 2569 เราจัดไปแล้ว <span id="avCount">', '<h2>ปี 2569 <span style="white-space:nowrap">เราจัดไปแล้ว</span> <span id="avCount">')
 # owner 29 พ.ย.: drop the closing "สร้างอนาคตไปด้วยกัน" block (Hams Route + LINE buttons)
