@@ -49,10 +49,13 @@ export function CampCards({ tracks, apply }: { tracks: readonly Track[]; apply: 
               ))}
             </div>
             <div className="hhb-top">
-              <h3 className="hhb-name">{t.name}<small>{t.does}</small></h3>
+              <h3 className="hhb-name">
+                <small>{t.name}</small>
+                <span className="hhb-get">{k === 0 && t.logos.map((u) => <img key={u} src={u} alt="TCAS 70" />)}{t.get}</span>
+              </h3>
             </div>
             <span className="hhb-who"><span className="hhb-say">{t.say}?</span><img src={t.who} alt="" /></span>
-            <div className="hhb-stats">{t.logos.map((u) => <img key={u} className="hhb-logo" src={u} alt="" />)}</div>
+            <div className="hhb-stats">{(k === 0 ? [] : t.logos).map((u) => <img key={u} className="hhb-logo" src={u} alt="" />)}</div>
           </a>
         )).flatMap((el, k) => (k ? [<span key="or" className="hhb-or" aria-hidden="true">หรือ</span>, el] : [el]))}
       </div>
