@@ -292,3 +292,13 @@ html[data-embed] .map-home{box-shadow:none!important;animation:none!important;ou
    only when land reaches it */
 @media (min-width:901px){html[data-embed] .map-canvas canvas{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 150px),rgba(0,0,0,.6) calc(100% - 90px),rgba(0,0,0,.2) calc(100% - 40px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 150px),rgba(0,0,0,.6) calc(100% - 90px),rgba(0,0,0,.2) calc(100% - 40px),transparent 100%)}}
 html[data-embed][data-edge] .map-canvas canvas{-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18px,rgba(0,0,0,.75) 42px,#000 72px,#000 calc(100% - 150px),rgba(0,0,0,.6) calc(100% - 90px),rgba(0,0,0,.2) calc(100% - 40px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18px,rgba(0,0,0,.75) 42px,#000 72px,#000 calc(100% - 150px),rgba(0,0,0,.6) calc(100% - 90px),rgba(0,0,0,.2) calc(100% - 40px),transparent 100%)}
+/* owner 1 ธ.ค. ("สีเข้มเกิน ส้มไม่ก็ขาว"): every hamster speech bubble / caption / chat bubble on the map is white with dark
+   text and an orange highlight; tails match */
+html[data-embed] :is(.guide-intro-bubble,.guide-hover-bubble,.explainer__caption,.student-presenter__speech,.student-presenter__name,.guide-chat__turn,.guide-chat__bar){background:#fff!important;color:#1d1712!important;border:0!important;border-radius:0!important;box-shadow:0 10px 26px -12px #3c230f66,0 0 0 1px #1d171214!important}
+html[data-embed] :is(.guide-intro-bubble,.guide-hover-bubble,.explainer__caption,.student-presenter__speech,.guide-chat__bar)::after{background:#fff!important;border-color:transparent!important;border-right:0!important;border-bottom:0!important}
+html[data-embed] :is(.guide-intro-bubble,.guide-hover-bubble,.explainer__caption,.student-presenter__speech,.student-presenter__name,.guide-chat__turn) *{color:inherit}
+html[data-embed] :is(.guide-intro-bubble,.guide-hover-bubble) :is(strong,b,em,span[class*=highlight]),html[data-embed] .guide-chat__turn strong{color:#e07a1f!important}
+html[data-embed] .guide-chat__bar :is(input,textarea){color:#1d1712!important;background:transparent!important}
+html[data-embed] .guide-chat__bar :is(input,textarea)::placeholder{color:#8a786a!important}
+html[data-embed] .guide-chat .guide-chat__send{background:#ff7a1a!important;color:#fff!important}
+html[data-embed] .typing-dot{background:#e07a1f!important}
