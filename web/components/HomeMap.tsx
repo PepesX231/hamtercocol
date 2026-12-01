@@ -5,6 +5,7 @@ import { img } from "@/lib/site";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Guide } from "@/components/map/Guide";
 import { SwapWord } from "@/components/map/SwapWord";
+import { CampCards } from "@/components/map/CampCards";
 import { ALL_FOR_ONE, CAMP, GAME_SHOW, SECTIONS } from "@/lib/map";
 
 // Top of the home page (28 พ.ย., owner after พี่อุ้ย's review): the 3D map under "2026 every Ham's Projects", then the current activity
@@ -28,19 +29,7 @@ export function HomeMap() {
       <section id="join" className="mp-sec" aria-labelledby="join-h">
         <h2 id="join-h" className="mp-h cp-h"><span className="nw"><span className="cp-camp"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M16 2 2 26h28L16 2Z" /><path d="M16 12l-6 14h12l-6-14Z" /><path d="M11 2l5 0" /></svg>ค่าย</span> 3 วัน</span> <span className="nw">ได้<SwapWord words={["พอร์ต", "คอนเซ็ปเกม"]} />สุดเจ๋ง</span></h2>
         {/* owner 1 ธ.ค.: picture-led, about 10% words (ref card: title on top, a stat row along the bottom) */}
-        <div className="hhb">
-          {CAMP.tracks.map((t, k) => (
-            <a key={t.name} className={`hhb-card c${k}`} href={CAMP.apply} target="_blank" rel="noopener" aria-label={`${t.name} ${t.does}`}>
-              <img className="hhb-bg" src={t.bg} alt="" loading="lazy" />
-              <div className="hhb-top">
-                <h3 className="hhb-name">{t.name}<small>{t.does}</small></h3>
-              </div>
-              {/* owner 1 ธ.ค.: the hamster asks the question this kid has (the hook); pointing at the card shows what they get */}
-              <span className="hhb-who"><span className="hhb-say">{t.say}?</span><img src={t.who} alt="" /></span>
-              <div className="hhb-stats">{t.logos.map((u) => <img key={u} className="hhb-logo" src={u} alt="" />)}{t.stats.map(([v, l]) => <div key={v}><b>{v}</b><span>{l}</span></div>)}</div>
-            </a>
-          )).flatMap((el, k) => (k ? [<span key="or" className="hhb-or" aria-hidden="true">หรือ</span>, el] : [el]))}
-        </div>
+        <CampCards tracks={CAMP.tracks} apply={CAMP.apply} />
         <div className="hhb-foot">
           <p className="hhb-camp">{CAMP.name} for TCAS-1<span>{CAMP.when} {CAMP.where}</span></p>
           <a className="cp-more" href={CAMP.apply} target="_blank" rel="noopener">อ่านรายละเอียดค่าย</a>
