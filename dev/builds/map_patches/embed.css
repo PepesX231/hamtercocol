@@ -281,3 +281,10 @@ html[data-embed] .discovery-back{display:none!important}
 .hh-back:focus-visible{outline:2px solid #e07a1f;outline-offset:2px}
 .hh-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square}
 html[data-embed] .student-competition__bg{display:none!important}
+/* the dark box was on the intro block inside the panel (owner 1 ธ.ค.: "ดาร์กจัด") */
+html[data-embed] .guide-chat__intro{background:transparent!important;color:#1d1712!important;border:0!important;box-shadow:none!important}
+html[data-embed] .guide-chat__intro *{color:#1d1712!important}
+html[data-embed] .guide-chat__intro .guide-chat__intro-highlight{color:#c25e0c!important}
+html[data-embed] .guide-chat__intro > :first-child{color:#c25e0c!important}
+html[data-embed] .guide-panel{background:#fffaf3!important}
+html[data-embed] .map-home{box-shadow:none!important;animation:none!important;outline:0}
