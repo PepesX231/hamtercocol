@@ -35,24 +35,24 @@ export function HomeMap() {
             {CAMP.tracks.map((t, k) => (
               <article key={t.name} className={`cq-t q${k}`} aria-label={t.name}>
                 <div className="cq-txt">
-                  <p className="cq-tr"><b>แบบที่ {k + 1}</b>{t.name}</p>
+                  <p className="cq-tr">{t.name}</p>
                   <div className="cq-who"><img src={t.who} alt="" /><p>{t.say}</p></div>
                   <h3 className="cq-get">
                     {t.tools.map((o) => <img key={o.name} className="cq-logo" src={o.logo} alt={o.name} />)}
                     {t.get}
                   </h3>
+                  <p className="cq-story">{t.story}</p>
                 </div>
                 <div className="cq-media">
-                  {"concept" in t.media
-                    ? <div className="cq-grid">{(t.media.concept ?? []).map((u) => <img key={u} src={u} alt="" loading="lazy" />)}</div>
-                    : <img src={t.media.img} alt={`ตัวอย่างพอร์ต ${t.name}`} />}
+                  <img src={t.media.img} alt={k ? "ตัวอย่างแผ่นคอนเซ็ปเกม" : `ตัวอย่างพอร์ต ${t.name}`} loading="lazy" />
                   <span className="cq-tag">{t.tag}</span>
                 </div>
               </article>
             )).flatMap((el, k) => (k ? [<span key={`or${k}`} className="cq-or" aria-hidden="true">หรือ</span>, el] : [el]))}
           </div>
+          <p className="cq-together">{CAMP.together}</p>
           <div className="cp-strip">
-            <p className="cp-name">{CAMP.name} for {CAMP.for}<span>{CAMP.when} {CAMP.where}</span><span className="cp-nights">{CAMP.nights}</span></p>
+            <p className="cp-name">{CAMP.name} for {CAMP.for}<span>{CAMP.when} {CAMP.where}</span></p>
             {/* พี่เก้น 1 ธ.ค.: people not ready to apply won't press "สมัคร"; give them a way to read first */}
             <a className="cp-more" href={CAMP.apply} target="_blank" rel="noopener">อ่านรายละเอียดค่าย</a>
             <a className="cp-btn" href={CAMP.apply} target="_blank" rel="noopener">

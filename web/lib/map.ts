@@ -41,6 +41,8 @@ export const CAMP = {
   apply: "https://www.hamsterhub.co/portcamp",
   // camp page: "รุ่นพี่มหาลัย คุยกับน้องทุกคืน" (4–6 ธ.ค., evenings)
   nights: "ทุกคืน คุยกับรุ่นพี่มหาลัย",
+  // shared part of the camp (camp page: HamsVillage, รุ่นพี่มหาลัย คุยกับน้องทุกคืน, บูธโชว์ผลงาน วันสุดท้ายของค่าย)
+  together: "ทั้งสองแบบอยู่ในหมู่บ้านออนไลน์ HamsVillage เดียวกัน ทุกคืนรุ่นพี่มหาลัยเข้ามาคุยด้วย และวันสุดท้ายน้องได้เปิดบูธโชว์ผลงานให้เพื่อนเดินดู",
   // words checked against the camp page (PortfolioCamp, 29 พ.ย.): Portfolio "มีผลงานแล้ว … พอร์ต 1 เล่ม พร้อมยื่น",
   // Project: the owner (29 พ.ย.) says the camp gives a game concept and ideas, not a game or a finished work (the camp page
   // still says "เกม 1 เกม"; the team should fix it there); the page marks the portfolio picture as an example
@@ -50,15 +52,18 @@ export const CAMP = {
     { name: "Portfolio Track", who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "ได้พอร์ต 1 เล่ม", tag: "ภาพตัวอย่าง",
       // พี่เก้น 1 ธ.ค. ("ภาพขายกิจกรรมไม่รู้เรื่อง"): say what the 3 days are; steps are the camp page's own (PortfolioCamp index.html)
       steps: ["เล่าเรื่องผลงาน", "เขียน SOP", "จัดหน้าพอร์ต"],
+      // owner 1 ธ.ค.: content first — a few lines the reader can picture (facts: the camp page's Portfolio Track)
+      story: "ผลงานที่ทำมาทั้งหมดยังกระจายอยู่หลายโฟลเดอร์ 3 วันนี้น้องจะเรียงมันเป็นเรื่องเดียว เขียนว่าทำไมอยากเข้าคณะนี้ แล้วจัดออกมาเป็นเล่มที่พร้อมยื่น TCAS รอบ 1",
       // the portfolio pages cut out of their coral background (img/camp-portfolio-cut.webp, from camp-portfolio.webp)
       media: { img: img("camp-portfolio-cut.webp") },
       // owner 29 พ.ย.: logos (as die-cut stickers, img/st-*.webp) stand in for "จบค่าย" in the heading, each with one plain line for people who don't know them (facts: PortfolioCamp page)
       tools: [{ logo: img("st-tcas70.webp"), name: "TCAS 70", say: "", wide: true }] },
     { name: "Project Track", who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากเริ่มคิดเกม", get: "ได้คอนเซ็ปเกม", tag: "ภาพตัวอย่างคอนเซ็ปเกม",
       steps: ["คิดไอเดียเกม", "ออกแบบวิธีเล่น", "ฝึกนำเสนอ"],
+      story: "เกมที่น้องเคยคิดเล่นๆ อยู่ในหัว จะถูกเล่าออกมาให้ชัด ตัวละครเป็นใคร เล่นยังไง สนุกตรงไหน จนเป็นคอนเซ็ปที่เล่าให้คนอื่นฟังแล้วเห็นภาพตาม",
       // owner 1 ธ.ค.: concept sheets (level, character, environment, town) show what "คอนเซ็ปเกม" means better than a finished game;
       // pictures the owner found and sent, shown as examples
-      media: { concept: [img("concept-level.webp"), img("concept-character.webp"), img("concept-environment.webp"), img("concept-town.webp")] },
+      media: { img: img("concept-board.webp") },
       // owner 1 ธ.ค.: only an idea/concept comes out of this track, so no game-engine logos
       tools: [] as { logo: string; name: string; say: string }[] },
   ],
