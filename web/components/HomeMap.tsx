@@ -1,4 +1,3 @@
-import { AutoVideo } from "@/components/AutoVideo";
 import { MapFrame } from "@/components/MapFrame";
 import { DownArrow } from "@/components/map/DownArrow";
 import { BookShelf } from "@/components/map/BookShelf";
@@ -37,19 +36,17 @@ export function HomeMap() {
               <article key={t.name} className={`cq-t q${k}`} aria-label={t.name}>
                 <div className="cq-txt">
                   <p className="cq-tr"><b>แบบที่ {k + 1}</b>{t.name}</p>
-                  <p className="cq-for">{t.say}</p>
+                  <div className="cq-who"><img src={t.who} alt="" /><p>{t.say}</p></div>
                   <h3 className="cq-get">
                     {t.tools.map((o) => <img key={o.name} className="cq-logo" src={o.logo} alt={o.name} />)}
                     {t.get}
                   </h3>
-                  <ol className="cq-steps">{t.steps.map((x) => <li key={x}>{x}</li>)}</ol>
                 </div>
                 <div className="cq-media">
-                  {"clip" in t.media
-                    ? <AutoVideo src={t.media.clip} poster={t.media.img} aria-label={`ตัวอย่างเกม ${t.name}`} />
+                  {"concept" in t.media
+                    ? <div className="cq-grid">{(t.media.concept ?? []).map((u) => <img key={u} src={u} alt="" loading="lazy" />)}</div>
                     : <img src={t.media.img} alt={`ตัวอย่างพอร์ต ${t.name}`} />}
                   <span className="cq-tag">{t.tag}</span>
-                  <img className="cq-ham" src={t.who} alt="" />
                 </div>
               </article>
             )).flatMap((el, k) => (k ? [<span key={`or${k}`} className="cq-or" aria-hidden="true">หรือ</span>, el] : [el]))}

@@ -54,9 +54,11 @@ export const CAMP = {
       media: { img: img("camp-portfolio-cut.webp") },
       // owner 29 พ.ย.: logos (as die-cut stickers, img/st-*.webp) stand in for "จบค่าย" in the heading, each with one plain line for people who don't know them (facts: PortfolioCamp page)
       tools: [{ logo: img("st-tcas70.webp"), name: "TCAS 70", say: "", wide: true }] },
-    { name: "Project Track", who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากเริ่มคิดเกม", get: "ได้คอนเซ็ปเกม", tag: "ตัวอย่างเกม: COMMAND SELECT",
+    { name: "Project Track", who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากเริ่มคิดเกม", get: "ได้คอนเซ็ปเกม", tag: "ภาพตัวอย่างคอนเซ็ปเกม",
       steps: ["คิดไอเดียเกม", "ออกแบบวิธีเล่น", "ฝึกนำเสนอ"],
-      media: { clip: img("camp-command-select.mp4"), img: img("camp-command-select.webp") },
+      // owner 1 ธ.ค.: concept sheets (level, character, environment, town) show what "คอนเซ็ปเกม" means better than a finished game;
+      // pictures the owner found and sent, shown as examples
+      media: { concept: [img("concept-level.webp"), img("concept-character.webp"), img("concept-environment.webp"), img("concept-town.webp")] },
       // owner 1 ธ.ค.: only an idea/concept comes out of this track, so no game-engine logos
       tools: [] as { logo: string; name: string; say: string }[] },
   ],
