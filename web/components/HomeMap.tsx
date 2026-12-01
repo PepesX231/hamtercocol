@@ -5,7 +5,6 @@ import { BookShelf } from "@/components/map/BookShelf";
 import { img } from "@/lib/site";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Guide } from "@/components/map/Guide";
-import { ToolStickers } from "@/components/map/ToolStickers";
 import { SwapWord } from "@/components/map/SwapWord";
 import { ALL_FOR_ONE, CAMP, GAME_SHOW, SECTIONS } from "@/lib/map";
 
@@ -30,26 +29,26 @@ export function HomeMap() {
       <section id="join" className="mp-sec" aria-labelledby="join-h">
         <h2 id="join-h" className="mp-h cp-h"><span className="nw"><span className="cp-camp"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M16 2 2 26h28L16 2Z" /><path d="M16 12l-6 14h12l-6-14Z" /><path d="M11 2l5 0" /></svg>ค่าย</span> 3 วัน</span> <span className="nw">ได้<SwapWord words={["พอร์ต", "คอนเซ็ปเกม"]} />สุดเจ๋ง</span></h2>
         <div className="cp">
-          <div className="cp-tracks">
+          {/* owner 1 ธ.ค.: redrawn plainly — per track, top to bottom: who it is for, what you leave with, the 3 steps, then
+              the picture. Nothing floats over anything; Project Track is only an idea/concept, so no Unity/Roblox logos */}
+          <div className="cq">
             {CAMP.tracks.map((t, k) => (
-              <article key={t.name} className={`cp-t t${k}`} aria-label={t.name}>
-                <p className="cp-tr">{t.name}</p>
-                <h3 className="cp-get">
-                  {t.tools.some((o) => o.say)
-                    ? <ToolStickers tools={t.tools} />
-                    : <span className="cp-st">{t.tools.map((o) => <img key={o.name} src={o.logo} alt={o.name} />)}</span>}
-                  {t.get}
-                </h3>
-                <ol className="cp-steps" aria-label="ใน 3 วันทำอะไร">{t.steps.map((x) => <li key={x}>{x}</li>)}</ol>
-                <div className="cp-who">
-                  <p className="cp-say">{t.say}</p>
-                  <img className="cp-ham" src={t.who} alt="" />
+              <article key={t.name} className={`cq-t q${k}`} aria-label={t.name}>
+                <div className="cq-txt">
+                  <p className="cq-tr">{t.name}</p>
+                  <p className="cq-for">{t.say}</p>
+                  <h3 className="cq-get">
+                    {t.tools.map((o) => <img key={o.name} className="cq-logo" src={o.logo} alt={o.name} />)}
+                    {t.get}
+                  </h3>
+                  <ol className="cq-steps">{t.steps.map((x) => <li key={x}>{x}</li>)}</ol>
                 </div>
-                <div className="cp-media">
+                <div className="cq-media">
                   {"clip" in t.media
                     ? <AutoVideo src={t.media.clip} poster={t.media.img} aria-label={`ตัวอย่างเกม ${t.name}`} />
                     : <img src={t.media.img} alt={`ตัวอย่างพอร์ต ${t.name}`} />}
-                  {"tag" in t && <span className="cp-tag">{t.tag}</span>}
+                  <span className="cq-tag">{t.tag}</span>
+                  <img className="cq-ham" src={t.who} alt="" />
                 </div>
               </article>
             ))}

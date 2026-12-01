@@ -57,9 +57,7 @@ export const CAMP = {
     { name: "Project Track", who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากเริ่มคิดเกม", get: "ได้คอนเซ็ปเกม", tag: "ตัวอย่างเกม: COMMAND SELECT",
       steps: ["คิดไอเดียเกม", "ออกแบบวิธีเล่น", "ฝึกนำเสนอ"],
       media: { clip: img("camp-command-select.mp4"), img: img("camp-command-select.webp") },
-      tools: [
-        { logo: img("st-unity.webp"), name: "Unity", say: "บริษัทเกมใช้จริง" },
-        { logo: img("st-roblox-studio.webp"), name: "Roblox Studio", say: "ทำเกมให้เพื่อนเล่น" },
-      ] },
+      // owner 1 ธ.ค.: only an idea/concept comes out of this track, so no game-engine logos
+      tools: [] as { logo: string; name: string; say: string }[] },
   ],
 };

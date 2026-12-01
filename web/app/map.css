@@ -533,3 +533,37 @@
 .cp-t.t1 .cp-steps { margin-top: 58px; }
 @media (max-width: 820px) { .cp-t.t1 .cp-steps { margin-top: 0; } }
 @media (max-width: 720px) { .cp-t.t1 .cp-steps { margin-top: 46px; } }
+
+/* ===== camp tracks, redrawn (owner 1 ธ.ค.) ===== */
+.cq { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 24px); }
+.cq-t { display: flex; flex-direction: column; background: #fff; box-shadow: 0 0 0 1px #1d171212; }
+.cq-t.q1 { background: #1d1712; color: #fff; }
+.cq-txt { padding: clamp(22px, 2.4vw, 36px) clamp(22px, 2.6vw, 40px) clamp(20px, 2vw, 28px); }
+.cq-tr { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 14px; color: #c25e0c; }
+.cq-t.q1 .cq-tr { color: #ff9a4a; }
+.cq-for { margin: 6px 0 0; font-size: 16px; color: #6b5a4c; }
+.cq-t.q1 .cq-for { color: #cfc4ba; }
+.cq-get { display: flex; align-items: center; gap: 14px; margin: 14px 0 0; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(30px, 3.2vw, 46px); line-height: 1.1; letter-spacing: -0.01em; }
+.cq-logo { height: 1.15em; width: auto; }
+.cq-steps { display: grid; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; counter-reset: q; }
+.cq-steps li { counter-increment: q; display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 500; }
+.cq-steps li::before { content: counter(q); flex: none; display: grid; place-items: center; width: 26px; height: 26px; background: #ff7a1a;
+  color: #fff; font: 700 14px/1 var(--font-display); }
+.cq-media { position: relative; margin-top: auto; aspect-ratio: 16 / 10; overflow: hidden; background: #f4e7d6; }
+.cq-t.q1 .cq-media { background: #000; }
+.cq-media > img:first-child, .cq-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cq-t.q0 .cq-media > img:first-child { object-fit: contain; object-position: 50% 100%; }
+.cq-tag { position: absolute; left: 12px; bottom: 12px; padding: 5px 9px; background: #1d1712cc; color: #fff; font-size: 12px; }
+.cq-ham { position: absolute; right: 10px; bottom: 0; width: clamp(72px, 8vw, 110px); height: auto; pointer-events: none; }
+@media (max-width: 720px) {
+  .cq { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 16px; scrollbar-width: none; }
+  .cq-t { flex: 0 0 86%; scroll-snap-align: center; }
+  .cq-txt { padding: 18px 18px 16px; }
+  .cq-for { font-size: 14px; }
+  .cq-get { font-size: 28px; margin-top: 10px; }
+  .cq-steps { gap: 8px; margin-top: 14px; }
+  .cq-steps li { font-size: 15px; }
+  .cq-steps li::before { width: 22px; height: 22px; font-size: 12px; }
+  .cq-ham { width: 72px; }
+}
