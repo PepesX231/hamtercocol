@@ -567,3 +567,19 @@
   .cq-steps li::before { width: 22px; height: 22px; font-size: 12px; }
   .cq-ham { width: 72px; }
 }
+
+/* one camp, two choices (owner 1 ธ.ค.) */
+.cq-lead { margin: -6px auto clamp(18px, 2vw, 28px); text-align: center; font-size: clamp(16px, 1.4vw, 19px); color: #6b5a4c; }
+.cq { grid-template-columns: 1fr auto 1fr; align-items: stretch; }
+.cq-or { align-self: center; display: grid; place-items: center; width: 64px; height: 64px; background: #1d1712; color: #fff;
+  font-family: var(--font-display); font-weight: 700; font-size: 18px; }
+.cq-tr { display: flex; align-items: center; gap: 10px; color: #8a786a; font-weight: 600; }
+.cq-tr b { padding: 6px 10px; background: #ff7a1a; color: #fff; font-size: 15px; }
+.cq-t.q1 .cq-tr { color: #a89a8e; }
+@media (max-width: 720px) {
+  .cq { display: flex; flex-direction: column; overflow: visible; padding: 0 16px; gap: 0; }
+  .cq-t { flex: none; }
+  .cq-or { align-self: center; width: 52px; height: 40px; margin: 10px 0; font-size: 16px; }
+  .cq-media { aspect-ratio: 16 / 8; }
+  .cq-lead { padding: 0 20px; }
+}
