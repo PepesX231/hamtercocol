@@ -51,7 +51,7 @@ export const CAMP = {
   // and COMMAND SELECT as real work, so the tiles do too.
   // 29 พ.ย. (พี่'s review): each track is told by a hamster who is that kind of student; the result is what the camp gives
   tracks: [
-    { name: "Portfolio Track", grades: ["Dek 70"], does: "ทำพอร์ต ซ้อมสัมภาษณ์ โชว์ผลงาน", makes: [] as string[], bg: img("camp-portfolio-board.webp"),
+    { name: "Portfolio Track", grades: ["Dek 70"], does: "ทำพอร์ต ซ้อมสัมภาษณ์ โชว์ผลงาน", makes: [] as string[], bg: img("folio.webp"),
       stats: [["พอร์ต 1 เล่ม", "พร้อมยื่น"], ["ซ้อม", "สัมภาษณ์"], ["บูธ", "โชว์ผลงาน"]], who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "ได้พอร์ต 1 เล่ม", tag: "ภาพตัวอย่าง",
       // พี่เก้น 1 ธ.ค. ("ภาพขายกิจกรรมไม่รู้เรื่อง"): say what the 3 days are; steps are the camp page's own (PortfolioCamp index.html)
       steps: ["เล่าเรื่องผลงาน", "เขียน SOP", "จัดหน้าพอร์ต"],
@@ -61,7 +61,7 @@ export const CAMP = {
       media: { img: img("camp-portfolio-cut.webp") },
       // owner 29 พ.ย.: logos (as die-cut stickers, img/st-*.webp) stand in for "จบค่าย" in the heading, each with one plain line for people who don't know them (facts: PortfolioCamp page)
       tools: [{ logo: img("st-tcas70.webp"), name: "TCAS 70", say: "", wide: true }] },
-    { name: "Project Track", grades: ["Dek 71", "Dek 72"], does: "ออกแบบผลงาน นำเสนอไอเดีย", makes: ["เกม Roblox Unity", "เว็บไซต์ แอปพลิเคชัน"], bg: img("concept-board.webp"),
+    { name: "Project Track", grades: ["Dek 71", "Dek 72"], does: "ออกแบบผลงาน นำเสนอไอเดีย", makes: ["เกม Roblox Unity", "เว็บไซต์ แอปพลิเคชัน"], bg: img("g-quest.webp"),
       stats: [["เกม", "Roblox Unity"], ["เว็บ แอป", "ออกแบบเอง"], ["ไอเดีย", "นำเสนอ"]], who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากเริ่มคิดเกม", get: "ได้คอนเซ็ปเกม", tag: "ภาพตัวอย่างคอนเซ็ปเกม",
       steps: ["คิดไอเดียเกม", "ออกแบบวิธีเล่น", "ฝึกนำเสนอ"],
       story: "เกมที่น้องเคยคิดเล่นๆ อยู่ในหัว จะถูกเล่าออกมาให้ชัด ตัวละครเป็นใคร เล่นยังไง สนุกตรงไหน จนเป็นคอนเซ็ปที่เล่าให้คนอื่นฟังแล้วเห็นภาพตาม",
