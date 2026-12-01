@@ -64,7 +64,35 @@ if (embedded) {
   document.addEventListener("load", more, true);
   document.addEventListener("loadedmetadata", more, true);
   window.addEventListener("resize", more);
+  // owner 1 ธ.ค.: no "A · B" dots; the part after the dot becomes a small line of its own
+  const undot = () => {
+    document.querySelectorAll<HTMLElement>(".student-competition strong, .student-preview h3").forEach((el) => {
+      const node = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent?.includes(" · "));
+      if (!node) return;
+      const [a, ...b] = node.textContent!.split(" · ");
+      const sub = document.createElement("small");
+      sub.className = "hh-sub"; sub.textContent = b.join(" ");
+      node.textContent = a;
+      node.parentNode!.insertBefore(sub, node.nextSibling);
+    });
+  };
+  const backBtn = () => {
+    const sheet = document.querySelector<HTMLElement>(".student-preview");
+    const real = sheet?.querySelector<HTMLButtonElement>(".discovery-back");
+    if (!sheet || !real) return;
+    let b = sheet.querySelector<HTMLButtonElement>(":scope > .hh-back");
+    if (!b) {
+      b = document.createElement("button");
+      b.type = "button"; b.className = "hh-back";
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+      b.addEventListener("click", () => sheet.querySelector<HTMLButtonElement>(".discovery-back")?.click());
+      sheet.appendChild(b);
+    }
+    b.setAttribute("aria-label", real.getAttribute("aria-label") || "กลับ");
+  };
   const scan = () => {
+    backBtn();
+    undot();
     more();
     document.querySelectorAll<HTMLVideoElement>("video.presentation-video").forEach(tune);
     const now = document.documentElement.hasAttribute("data-edge") || !!document.querySelector(".map-home, .student-preview, .province-recipients, .guide-panel, .pin-card");

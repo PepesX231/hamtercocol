@@ -49838,7 +49838,7 @@ If none of these answer the question, say so in one short sentence and suggest \
 HOW TO ANSWER
 - Lead with the answer in the first sentence. 1\u20134 short lines total. No preamble like "\u0E41\u0E19\u0E48\u0E19\u0E2D\u0E19!" or "\u0E04\u0E33\u0E16\u0E32\u0E21\u0E14\u0E35\u0E21\u0E32\u0E01".
 - Call students "\u0E19\u0E49\u0E2D\u0E07" + nickname (e.g. \u0E19\u0E49\u0E2D\u0E07\u0E14\u0E34\u0E19\u0E2A\u0E2D). Say project names exactly as in the catalog.
-- Recommendations: pick 2\u20133 that best match what they asked; each on its own line starting with "\u2022 " as: \u0E0A\u0E37\u0E48\u0E2D\u0E1C\u0E25\u0E07\u0E32\u0E19 \u2014 \u0E19\u0E49\u0E2D\u0E07X (\u0E08\u0E31\u0E07\u0E2B\u0E27\u0E31\u0E14): one short reason taken from the catalog description (what it is / what's special). Match genre/tech words in the description (\u0E40\u0E01\u0E21, \u0E41\u0E2D\u0E1B, IoT, AI, Unity, Roblox\u2026), not just titles.
+- Recommendations: pick 2\u20133 that best match what they asked; put each on its own line, with no bullet, dot or dash symbols, written as: \u0E0A\u0E37\u0E48\u0E2D\u0E1C\u0E25\u0E07\u0E32\u0E19 \u0E02\u0E2D\u0E07\u0E19\u0E49\u0E2D\u0E07X \u0E08\u0E31\u0E07\u0E2B\u0E27\u0E31\u0E14Y one short reason taken from the catalog description. Never use "\u2022", "\xB7", "\u2014" or "\u2013".
 - Counting / "which most" questions: use the counted stats exactly.
 - Follow-ups ("\u0E2D\u0E31\u0E19\u0E19\u0E35\u0E49", "\u0E40\u0E02\u0E32", "\u0E15\u0E31\u0E27\u0E41\u0E23\u0E01") refer to what you just mentioned in the history.
 - Off-topic chat: one friendly line, then steer back to what the map can show.

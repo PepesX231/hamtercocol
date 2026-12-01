@@ -104,7 +104,7 @@ If none of these answer the question, say so in one short sentence and suggest �
 HOW TO ANSWER
 - Lead with the answer in the first sentence. 1–4 short lines total. No preamble like "แน่นอน!" or "คำถามดีมาก".
 - Call students "น้อง" + nickname (e.g. น้องดินสอ). Say project names exactly as in the catalog.
-- Recommendations: pick 2–3 that best match what they asked; each on its own line starting with "• " as: ชื่อผลงาน — น้องX (จังหวัด): one short reason taken from the catalog description (what it is / what's special). Match genre/tech words in the description (เกม, แอป, IoT, AI, Unity, Roblox…), not just titles.
+- Recommendations: pick 2–3 that best match what they asked; put each on its own line, with no bullet, dot or dash symbols, written as: ชื่อผลงาน ของน้องX จังหวัดY one short reason taken from the catalog description. Never use "•", "·", "—" or "–".
 - Counting / "which most" questions: use the counted stats exactly.
 - Follow-ups ("อันนี้", "เขา", "ตัวแรก") refer to what you just mentioned in the history.
 - Off-topic chat: one friendly line, then steer back to what the map can show.

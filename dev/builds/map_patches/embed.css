@@ -250,3 +250,34 @@ html[data-embed] .guide-panel__close{background:#f1e6d8!important;color:#1d1712!
 html[data-embed] .province-recipients{top:auto!important;bottom:0!important;height:auto!important;max-height:68%!important;display:flex;flex-direction:column}
 html[data-embed] .province-recipients__list{flex:0 1 auto;min-height:0;overflow-y:auto;padding:4px 16px 20px!important}
 }
+/* ===== owner 1 ธ.ค. ("ทุกอย่างดูสำคัญเท่ากัน", cut what isn't needed, no dots) — one thing leads on each level:
+   list: the province · kid sheet: the kid's nickname, then the competition · everything else small and muted ===== */
+html[data-embed] .province-recipients__header h2{display:flex!important;flex-direction:column-reverse;gap:2px}
+html[data-embed] .province-recipients__where{margin:0!important;font-size:24px!important;font-weight:700!important;color:#1d1712!important;line-height:1.15}
+html[data-embed] .province-recipients__header h2 strong{font-size:13px!important;font-weight:500!important;color:#8a786a!important}
+html[data-embed] .province-recipient strong,html[data-embed] .province-recipient b{font-size:16px!important}
+html[data-embed] .province-recipient :is(small,span:not(:first-child)){font-size:13px!important;color:#8a786a!important}
+html[data-embed] .province-recipient .recipient-award,html[data-embed] .province-recipient__award{display:none!important}
+/* kid: nickname leads, full name is a quiet line under it */
+html[data-embed] .student-preview__nickname{font-size:26px!important}
+html[data-embed] .student-preview__fullname{font-size:13px!important;color:#8a786a!important}
+/* competition list: no heading and no instruction line (the rows say it), no star, plain chevron */
+html[data-embed] .competition-list>h3,html[data-embed] .competition-list>.discovery-muted,html[data-embed] .competition-featured{display:none!important}
+html[data-embed] .student-competition{background:#fff!important;border:0!important;box-shadow:0 0 0 1px #1d171212!important;padding:14px 16px!important}
+html[data-embed] .student-competition strong{display:block;font-size:16px!important;line-height:1.3!important;color:#1d1712}
+html[data-embed] .student-competition__project{font-size:13px!important;color:#8a786a!important;margin-top:4px}
+html[data-embed] .student-competition__arrow{background:none!important;color:#c25e0c!important}
+html[data-embed] .hh-sub{display:block;margin-top:3px;font-size:13px;font-weight:500;color:#8a786a;letter-spacing:0}
+/* inside a competition: its name is the heading, the project name a small orange line, then the work */
+html[data-embed] .student-preview h3{font-size:20px!important;line-height:1.25!important}
+html[data-embed] .student-preview__project-heading p,html[data-embed] .student-preview .discovery-muted{font-size:14px!important;color:#c25e0c!important;font-weight:600!important}
+html[data-embed] .student-preview__description{color:#3d3229!important}
+html[data-embed] .student-profile-link:not(.student-preview__home-link){font-size:14px!important}
+html[data-embed] .province-recipient__badge{display:none!important}
+/* the back button lives in the sheet's header (embed.ts adds .hh-back, which presses the app's own button) */
+html[data-embed] .discovery-back{display:none!important}
+.hh-back{position:absolute;top:22px;right:16px;z-index:9;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:0;background:#f1e6d8;color:#1d1712;cursor:pointer}
+.hh-back:hover{background:#1d1712;color:#fff}
+.hh-back:focus-visible{outline:2px solid #e07a1f;outline-offset:2px}
+.hh-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:square}
+html[data-embed] .student-competition__bg{display:none!important}
