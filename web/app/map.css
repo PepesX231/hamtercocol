@@ -847,3 +847,11 @@
 .cp-swap { display: inline-block; position: relative; width: auto !important; transition: none; }
 .cp-swap > span { display: inline-block; }
 .cp-swap > span:not([data-on]) { position: absolute; left: 0.04em; top: 0.1em; }
+/* owner 1 ธ.ค.: no hamsters on the cards; the outcome headline is the loudest thing */
+.hhb-get { font-size: clamp(38px, 3.9vw, 60px); gap: 16px; letter-spacing: -.02em; }
+.hhb-get img { height: 1.45em; }
+.hhb-name small { display: inline-block; align-self: flex-start; padding: 5px 10px; background: #ff7a1a; color: #fff !important; font-size: clamp(13px, 1vw, 15px); font-weight: 700; }
+.hhb-card.c0::before { background: linear-gradient(180deg, #fffaf3 0%, #fffaf3e6 20%, #fffaf300 42%); }
+.hhb-card.c1::before { background: linear-gradient(180deg, #1d1712 0%, #1d1712e6 20%, #1d171200 42%); }
+.hhb-card.c1 .hhb-get { text-shadow: none; }
+@media (max-width: 820px) { .hhb-get { font-size: 30px; gap: 10px; } .hhb-get img { height: 1.35em; } .hhb-name small { font-size: 12px; padding: 4px 8px; } }

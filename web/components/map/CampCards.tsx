@@ -54,7 +54,7 @@ export function CampCards({ tracks, apply }: { tracks: readonly Track[]; apply: 
                 <span className="hhb-get">{k === 0 && t.logos.map((u) => <img key={u} src={u} alt="TCAS 70" />)}{t.get}</span>
               </h3>
             </div>
-            <span className="hhb-who"><span className="hhb-say">{t.say}?</span><img src={t.who} alt="" /></span>
+            <span className="hhb-who"><span className="hhb-say">{t.say}?</span></span>
             
           </a>
         )).flatMap((el, k) => (k ? [<span key="or" className="hhb-or" aria-hidden="true">หรือ</span>, el] : [el]))}

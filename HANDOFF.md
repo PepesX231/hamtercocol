@@ -395,3 +395,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - 2026-12-01: all map speech bubbles / captions / chat bubbles / chat bar white with dark text, orange highlights (embed.css override).
 - 2026-12-01: menu 'ผลงาน' (top nav + phone drawer) opens https://www.hamsterhub.co/nest in a new tab (legacy_next.py NEST); other in-page #works links unchanged.
 - 2026-12-01: SwapWord no longer measures widths (stale after returning to home left a gap); inactive words are absolute, so the box always fits the current word.
+- 2026-12-01: hamsters removed from camp cards (question strip stays); outcome headline bigger (clamp 38–60px), TCAS logo 1.45em, track name as small orange tag, stronger top wash.
