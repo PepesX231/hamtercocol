@@ -838,3 +838,9 @@
 .hhb-who img { position: absolute; right: clamp(12px, 1.6vw, 24px); bottom: 6px; width: clamp(72px, 6vw, 92px); }
 .hhb-card.c0 .hhb-say { padding-left: clamp(28px, 4vw, 60px); }
 @media (max-width: 820px) { .hhb-say { padding: 11px 14px !important; font-size: 15px; } .hhb-who img { width: 58px; right: 10px; bottom: 4px; } }
+
+/* owner 1 ธ.ค.: TCAS logo crisp — the Portfolio card's top is light (cream wash, dark text) so the navy logo reads */
+.hhb-card.c0::before { background: linear-gradient(180deg, #fffaf3f2 0%, #fffaf3b3 22%, #fffaf300 40%); }
+.hhb-card.c0 .hhb-get { color: #1d1712; text-shadow: none; }
+.hhb-card.c0 .hhb-name small { color: #8a786a; }
+.hhb-card.c0 .hhb-get img { filter: none; image-rendering: auto; }
