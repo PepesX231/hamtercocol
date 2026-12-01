@@ -4,6 +4,7 @@ import { BookShelf } from "@/components/map/BookShelf";
 import { img } from "@/lib/site";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Guide } from "@/components/map/Guide";
+import { SwapWord } from "@/components/map/SwapWord";
 import { ALL_FOR_ONE, CAMP, GAME_SHOW, SECTIONS } from "@/lib/map";
 
 // Top of the home page (28 พ.ย., owner after พี่อุ้ย's review): the 3D map under "2026 every Ham's Projects", then the current activity
@@ -25,34 +26,30 @@ export function HomeMap() {
       {/* 29 พ.ย. (พี่'s review): the heading sells (not "กิจกรรม"); two hamsters say who each track is for, each track its own
           panel so they don't blend; the camp's name, date and place sit small in a strip at the bottom with the price and button */}
       <section id="join" className="mp-sec" aria-labelledby="join-h">
-        <h2 id="join-h" className="mp-h cp-h"><span className="nw"><span className="cp-camp"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M16 2 2 26h28L16 2Z" /><path d="M16 12l-6 14h12l-6-14Z" /><path d="M11 2l5 0" /></svg>ค่าย</span> 3 วัน</span> <span className="nw">เลือกได้ 2 แบบ</span></h2>
-        {/* owner 1 ธ.ค.: one box, two halves split by "หรือ", a shared footer; few words (team brief 1 ธ.ค.) */}
-        <div className="hhc">
-          <div className="hhc-row">
-            {CAMP.tracks.map((t, k) => (
-              <article key={t.name} className={`hhc-half h${k}`} aria-label={t.name}>
-                <p className="hhc-for">{t.grades.map((g) => <span key={g}>{g}</span>)}</p>
-                <h3 className="hhc-name">{t.name}</h3>
-                <p className="hhc-does">{t.does}</p>
-                {t.makes.length > 0 && <p className="hhc-makes">{t.makes.map((m) => <span key={m}>{m}</span>)}</p>}
-                <div className="hhc-media">
-                  <img src={t.media.img} alt={k ? "ตัวอย่างแผ่นคอนเซ็ปเกม" : "ตัวอย่างพอร์ต"} loading="lazy" />
-                  <span className="hhc-tag">{t.tag}</span>
-                  <img className="hhc-ham" src={t.who} alt="" />
-                </div>
-              </article>
-            )).flatMap((el, k) => (k ? [<div key="or" className="hhc-seam" aria-hidden="true"><span>หรือ</span></div>, el] : [el]))}
-          </div>
-          <div className="hhc-foot">
-            <p className="hhc-camp">{CAMP.name} for TCAS-1<span>{CAMP.when} {CAMP.where}</span><span>{CAMP.booth}</span></p>
-            {/* พี่เก้น 1 ธ.ค.: a way to read first, before the apply button */}
-            <a className="cp-more" href={CAMP.apply} target="_blank" rel="noopener">อ่านรายละเอียดค่าย</a>
-            <a className="cp-btn" href={CAMP.apply} target="_blank" rel="noopener">
-              <span className="cp-btn-t">สมัครค่าย</span>
-              <span className="cp-btn-p">{CAMP.price}</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+        <h2 id="join-h" className="mp-h cp-h"><span className="nw"><span className="cp-camp"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M16 2 2 26h28L16 2Z" /><path d="M16 12l-6 14h12l-6-14Z" /><path d="M11 2l5 0" /></svg>ค่าย</span> 3 วัน</span> <span className="nw">ได้<SwapWord words={["พอร์ต", "คอนเซ็ปเกม"]} />สุดเจ๋ง</span></h2>
+        {/* owner 1 ธ.ค.: picture-led, about 10% words (ref card: title on top, a stat row along the bottom) */}
+        <div className="hhb">
+          {CAMP.tracks.map((t, k) => (
+            <a key={t.name} className={`hhb-card c${k}`} href={CAMP.apply} target="_blank" rel="noopener" aria-label={`${t.name} ${t.does}`}>
+              <img className="hhb-bg" src={t.bg} alt="" loading="lazy" />
+              <div className="hhb-top">
+                <h3 className="hhb-name">{t.name}<small>{t.does}</small></h3>
+                <span className="hhb-for">{t.grades.join(" / ")}</span>
+              </div>
+              <span className="hhb-tag">{k ? "ภาพตัวอย่างคอนเซ็ปเกม" : "ภาพตัวอย่าง"}</span>
+              <img className="hhb-ham" src={t.who} alt="" />
+              <div className="hhb-stats">{t.stats.map(([v, l]) => <div key={v}><b>{v}</b><span>{l}</span></div>)}</div>
             </a>
-          </div>
+          )).flatMap((el, k) => (k ? [<span key="or" className="hhb-or" aria-hidden="true">หรือ</span>, el] : [el]))}
+        </div>
+        <div className="hhb-foot">
+          <p className="hhb-camp">{CAMP.name} for TCAS-1<span>{CAMP.when} {CAMP.where}</span></p>
+          <a className="cp-more" href={CAMP.apply} target="_blank" rel="noopener">อ่านรายละเอียดค่าย</a>
+          <a className="cp-btn" href={CAMP.apply} target="_blank" rel="noopener">
+            <span className="cp-btn-t">สมัครค่าย</span>
+            <span className="cp-btn-p">{CAMP.price}</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+          </a>
         </div>
       </section>
       <section id="tgs" className="mp-sec" aria-labelledby="tgs-h">
