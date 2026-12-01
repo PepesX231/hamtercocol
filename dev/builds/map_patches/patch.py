@@ -103,6 +103,16 @@ def apply(src):
          "      const band = props.preview && width > 900 && new URLSearchParams(window.location.search).has(\"embed\") ? Math.min(150, height * 0.16) : 0;\n"
          "      const extent = (2 * halfHeight) / (1 - band / height);\n"
          "      camera.left = (-extent / 2) * aspect;\n      camera.right = (extent / 2) * aspect;\n      camera.top = halfHeight;\n      camera.bottom = halfHeight - extent;\n")
+    # owner 1 ธ.ค. ("ทำไมมันฟ้า น้ำเงิน ไม่เข้ากับเว็บ ไล่ดูทั้งหมด"): the map app's navy/blue UI (guide bubbles, chat, captions,
+    # speech, buttons) takes the site's colours: dark brown, cream, orange; bubbles square like the rest of the site
+    swap = [("#0d1b30", "#1d1712"), ("rgba(13, 27, 48", "rgba(29, 23, 18"), ("rgba(3, 10, 22", "rgba(29, 23, 18"),
+            ("rgba(6, 19, 38", "rgba(29, 23, 18"), ("#93c5fd", "#ff9a4a"), ("#e2e8f0", "#f1e6d8"), ("#f1f5f9", "#fffaf3"),
+            ("rgba(186, 214, 240", "rgba(255, 246, 232"), ("rgba(184, 235, 217", "rgba(255, 186, 120")]
+    for css in ["src/ui/guides.css", "src/ui/discovery.css", "src/styles.css"]:
+        fp = os.path.join(src, css); t = open(fp, encoding="utf-8").read()
+        for a, b in swap: t = t.replace(a, b)
+        if css.endswith("guides.css"): t = t.replace("border-radius: 12px", "border-radius: 0").replace("border-radius: 14px", "border-radius: 0").replace("border-radius: 10px", "border-radius: 0")
+        open(fp, "w", encoding="utf-8").write(t)
     # phones use the same tilted view as the computer (owner, 30 พ.ย.: "แผนที่ไทยเอียงแบบในคอม เท่ดี")
     edit(src, tm, "            material.color.setHex(0xdcfff0);\n            material.emissive.setHex(0x28795d);",
          "            material.color.setHex(light ? 0xffd9a3 : 0xdcfff0);\n            material.emissive.setHex(light ? 0x7a3a06 : 0x28795d);")

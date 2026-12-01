@@ -8,7 +8,7 @@ import { AFO_WORKS } from "./afo";
 // RE//SLASH is the newer name of SLASH//SPEED (same game by น้องดินสอ), so it is listed once.
 
 // &v= changes with every map build so browsers drop their cached copy of the map page (GitHub Pages caches 10 min)
-export const MAP_APP = "/hamtercocol/map-app/?embed&v=NOLZvMvg";
+export const MAP_APP = "/hamtercocol/map-app/?embed&v=XS4W_6ah";
 
 // mapProject: the same work's id in the 3D map's data, so a student card on the map can jump here.
 // mock: a stand-in until the team sends the work (the owner, 28 พ.ย.); shown as a plain All for One card, no clip.
@@ -42,6 +42,8 @@ export const CAMP = {
   // camp page: "รุ่นพี่มหาลัย คุยกับน้องทุกคืน" (4–6 ธ.ค., evenings)
   nights: "ทุกคืน คุยกับรุ่นพี่มหาลัย",
   // shared part of the camp (camp page: HamsVillage, รุ่นพี่มหาลัย คุยกับน้องทุกคืน, บูธโชว์ผลงาน วันสุดท้ายของค่าย)
+  // owner 1 ธ.ค. (team brief): both tracks end at an online booth in HamsVillage
+  booth: "วันสุดท้าย เปิดบูธนำเสนอผลงานออนไลน์",
   together: "ทั้งสองแบบอยู่ในหมู่บ้านออนไลน์ HamsVillage เดียวกัน ทุกคืนรุ่นพี่มหาลัยเข้ามาคุยด้วย และวันสุดท้ายน้องได้เปิดบูธโชว์ผลงานให้เพื่อนเดินดู",
   // words checked against the camp page (PortfolioCamp, 29 พ.ย.): Portfolio "มีผลงานแล้ว … พอร์ต 1 เล่ม พร้อมยื่น",
   // Project: the owner (29 พ.ย.) says the camp gives a game concept and ideas, not a game or a finished work (the camp page
@@ -49,7 +51,7 @@ export const CAMP = {
   // and COMMAND SELECT as real work, so the tiles do too.
   // 29 พ.ย. (พี่'s review): each track is told by a hamster who is that kind of student; the result is what the camp gives
   tracks: [
-    { name: "Portfolio Track", who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "ได้พอร์ต 1 เล่ม", tag: "ภาพตัวอย่าง",
+    { name: "Portfolio Track", grades: ["Dek 70", "เด็กใน"], does: "ทำพอร์ต ซ้อมสัมภาษณ์ โชว์ผลงาน", makes: [] as string[], who: img("why-cheek.webp"), say: "มีผลงานแล้ว แต่ยังไม่มีพอร์ต", get: "ได้พอร์ต 1 เล่ม", tag: "ภาพตัวอย่าง",
       // พี่เก้น 1 ธ.ค. ("ภาพขายกิจกรรมไม่รู้เรื่อง"): say what the 3 days are; steps are the camp page's own (PortfolioCamp index.html)
       steps: ["เล่าเรื่องผลงาน", "เขียน SOP", "จัดหน้าพอร์ต"],
       // owner 1 ธ.ค.: content first — a few lines the reader can picture (facts: the camp page's Portfolio Track)
@@ -58,7 +60,7 @@ export const CAMP = {
       media: { img: img("camp-portfolio-cut.webp") },
       // owner 29 พ.ย.: logos (as die-cut stickers, img/st-*.webp) stand in for "จบค่าย" in the heading, each with one plain line for people who don't know them (facts: PortfolioCamp page)
       tools: [{ logo: img("st-tcas70.webp"), name: "TCAS 70", say: "", wide: true }] },
-    { name: "Project Track", who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากเริ่มคิดเกม", get: "ได้คอนเซ็ปเกม", tag: "ภาพตัวอย่างคอนเซ็ปเกม",
+    { name: "Project Track", grades: ["Dek 71", "Dek 72"], does: "ออกแบบผลงาน นำเสนอไอเดีย", makes: ["เกม Roblox Unity", "เว็บไซต์ แอปพลิเคชัน"], who: img("n-gamer.webp"), say: "ยังไม่มีผลงาน อยากเริ่มคิดเกม", get: "ได้คอนเซ็ปเกม", tag: "ภาพตัวอย่างคอนเซ็ปเกม",
       steps: ["คิดไอเดียเกม", "ออกแบบวิธีเล่น", "ฝึกนำเสนอ"],
       story: "เกมที่น้องเคยคิดเล่นๆ อยู่ในหัว จะถูกเล่าออกมาให้ชัด ตัวละครเป็นใคร เล่นยังไง สนุกตรงไหน จนเป็นคอนเซ็ปที่เล่าให้คนอื่นฟังแล้วเห็นภาพตาม",
       // owner 1 ธ.ค.: concept sheets (level, character, environment, town) show what "คอนเซ็ปเกม" means better than a finished game;

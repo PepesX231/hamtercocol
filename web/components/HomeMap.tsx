@@ -26,34 +26,26 @@ export function HomeMap() {
           panel so they don't blend; the camp's name, date and place sit small in a strip at the bottom with the price and button */}
       <section id="join" className="mp-sec" aria-labelledby="join-h">
         <h2 id="join-h" className="mp-h cp-h"><span className="nw"><span className="cp-camp"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M16 2 2 26h28L16 2Z" /><path d="M16 12l-6 14h12l-6-14Z" /><path d="M11 2l5 0" /></svg>ค่าย</span> 3 วัน</span> <span className="nw">เลือกได้ 2 แบบ</span></h2>
-        {/* owner 1 ธ.ค.: people read it 4–5 times before seeing it is ONE camp with TWO choices; say so plainly */}
-        <p className="cq-lead">ค่ายเดียว ราคาเดียว เลือกแบบที่ตรงกับน้อง</p>
-        <div className="cp">
-          {/* owner 1 ธ.ค.: redrawn plainly — per track, top to bottom: who it is for, what you leave with, the 3 steps, then
-              the picture. Nothing floats over anything; Project Track is only an idea/concept, so no Unity/Roblox logos */}
-          <div className="cq">
+        {/* owner 1 ธ.ค.: one box, two halves split by "หรือ", a shared footer; few words (team brief 1 ธ.ค.) */}
+        <div className="hhc">
+          <div className="hhc-row">
             {CAMP.tracks.map((t, k) => (
-              <article key={t.name} className={`cq-t q${k}`} aria-label={t.name}>
-                <div className="cq-txt">
-                  <p className="cq-tr">{t.name}</p>
-                  <div className="cq-who"><img src={t.who} alt="" /><p>{t.say}</p></div>
-                  <h3 className="cq-get">
-                    {t.tools.map((o) => <img key={o.name} className="cq-logo" src={o.logo} alt={o.name} />)}
-                    {t.get}
-                  </h3>
-                  <p className="cq-story">{t.story}</p>
-                </div>
-                <div className="cq-media">
-                  <img src={t.media.img} alt={k ? "ตัวอย่างแผ่นคอนเซ็ปเกม" : `ตัวอย่างพอร์ต ${t.name}`} loading="lazy" />
-                  <span className="cq-tag">{t.tag}</span>
+              <article key={t.name} className={`hhc-half h${k}`} aria-label={t.name}>
+                <p className="hhc-for">{t.grades.map((g) => <span key={g}>{g}</span>)}</p>
+                <h3 className="hhc-name">{t.name}</h3>
+                <p className="hhc-does">{t.does}</p>
+                {t.makes.length > 0 && <p className="hhc-makes">{t.makes.map((m) => <span key={m}>{m}</span>)}</p>}
+                <div className="hhc-media">
+                  <img src={t.media.img} alt={k ? "ตัวอย่างแผ่นคอนเซ็ปเกม" : "ตัวอย่างพอร์ต"} loading="lazy" />
+                  <span className="hhc-tag">{t.tag}</span>
+                  <img className="hhc-ham" src={t.who} alt="" />
                 </div>
               </article>
-            )).flatMap((el, k) => (k ? [<span key={`or${k}`} className="cq-or" aria-hidden="true">หรือ</span>, el] : [el]))}
+            )).flatMap((el, k) => (k ? [<div key="or" className="hhc-seam" aria-hidden="true"><span>หรือ</span></div>, el] : [el]))}
           </div>
-          <p className="cq-together">{CAMP.together}</p>
-          <div className="cp-strip">
-            <p className="cp-name">{CAMP.name} for {CAMP.for}<span>{CAMP.when} {CAMP.where}</span></p>
-            {/* พี่เก้น 1 ธ.ค.: people not ready to apply won't press "สมัคร"; give them a way to read first */}
+          <div className="hhc-foot">
+            <p className="hhc-camp">{CAMP.name} for TCAS-1<span>{CAMP.when} {CAMP.where}</span><span>{CAMP.booth}</span></p>
+            {/* พี่เก้น 1 ธ.ค.: a way to read first, before the apply button */}
             <a className="cp-more" href={CAMP.apply} target="_blank" rel="noopener">อ่านรายละเอียดค่าย</a>
             <a className="cp-btn" href={CAMP.apply} target="_blank" rel="noopener">
               <span className="cp-btn-t">สมัครค่าย</span>
