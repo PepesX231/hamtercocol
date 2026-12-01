@@ -96,6 +96,13 @@ def apply(src):
     edit(src, pr, '<span className="province-back-pill__label" aria-hidden="true">Back</span>', '<span className="province-back-pill__label" aria-hidden="true">ปิด</span>')
     edit(src, pr, 'import { provinceNames } from "../geo/provinces";', 'import { provinceNames, provinceNamesTh } from "../geo/provinces";')
     edit(src, "src/ui/StudentPreview.tsx", '<span className="discovery-back__label" aria-hidden="true">Back</span>', '<span className="discovery-back__label" aria-hidden="true">กลับ</span>')
+    # owner 1 ธ.ค. (straight cut at the map's bottom edge, again): inside the site on a computer, keep an empty band at the
+    # bottom of the frame (the camera shows the land in the upper part); the canvas fades out over that band, so land that
+    # runs past it after zooming melts away instead of stopping on a line
+    edit(src, tm, "      camera.left = -halfHeight * aspect;\n      camera.right = halfHeight * aspect;\n      camera.top = halfHeight;\n      camera.bottom = -halfHeight;\n",
+         "      const band = props.preview && width > 900 && new URLSearchParams(window.location.search).has(\"embed\") ? Math.min(150, height * 0.16) : 0;\n"
+         "      const extent = (2 * halfHeight) / (1 - band / height);\n"
+         "      camera.left = (-extent / 2) * aspect;\n      camera.right = (extent / 2) * aspect;\n      camera.top = halfHeight;\n      camera.bottom = halfHeight - extent;\n")
     # phones use the same tilted view as the computer (owner, 30 พ.ย.: "แผนที่ไทยเอียงแบบในคอม เท่ดี")
     edit(src, tm, "            material.color.setHex(0xdcfff0);\n            material.emissive.setHex(0x28795d);",
          "            material.color.setHex(light ? 0xffd9a3 : 0xdcfff0);\n            material.emissive.setHex(light ? 0x7a3a06 : 0x28795d);")

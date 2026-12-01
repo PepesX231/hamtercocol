@@ -288,3 +288,7 @@ html[data-embed] .guide-chat__intro .guide-chat__intro-highlight{color:#c25e0c!i
 html[data-embed] .guide-chat__intro > :first-child{color:#c25e0c!important}
 html[data-embed] .guide-panel{background:#fffaf3!important}
 html[data-embed] .map-home{box-shadow:none!important;animation:none!important;outline:0}
+/* owner 1 ธ.ค.: the bottom of the map drawing always fades (the camera keeps an empty band there on computers), the top
+   only when land reaches it */
+@media (min-width:901px){html[data-embed] .map-canvas canvas{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 150px),rgba(0,0,0,.6) calc(100% - 90px),rgba(0,0,0,.2) calc(100% - 40px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 150px),rgba(0,0,0,.6) calc(100% - 90px),rgba(0,0,0,.2) calc(100% - 40px),transparent 100%)}}
+html[data-embed][data-edge] .map-canvas canvas{-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18px,rgba(0,0,0,.75) 42px,#000 72px,#000 calc(100% - 150px),rgba(0,0,0,.6) calc(100% - 90px),rgba(0,0,0,.2) calc(100% - 40px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 18px,rgba(0,0,0,.75) 42px,#000 72px,#000 calc(100% - 150px),rgba(0,0,0,.6) calc(100% - 90px),rgba(0,0,0,.2) calc(100% - 40px),transparent 100%)}
