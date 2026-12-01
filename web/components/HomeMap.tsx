@@ -34,11 +34,10 @@ export function HomeMap() {
               <img className="hhb-bg" src={t.bg} alt="" loading="lazy" />
               <div className="hhb-top">
                 <h3 className="hhb-name">{t.name}<small>{t.does}</small></h3>
-                <span className="hhb-for">{t.grades.join(" / ")}</span>
               </div>
               {/* owner 1 ธ.ค.: the hamster asks the question this kid has (the hook); pointing at the card shows what they get */}
               <span className="hhb-who"><span className="hhb-say">{t.say}?</span><img src={t.who} alt="" /></span>
-              <div className="hhb-stats">{t.stats.map(([v, l]) => <div key={v}><b>{v}</b><span>{l}</span></div>)}</div>
+              <div className="hhb-stats">{t.logos.map((u) => <img key={u} className="hhb-logo" src={u} alt="" />)}{t.stats.map(([v, l]) => <div key={v}><b>{v}</b><span>{l}</span></div>)}</div>
             </a>
           )).flatMap((el, k) => (k ? [<span key="or" className="hhb-or" aria-hidden="true">หรือ</span>, el] : [el]))}
         </div>

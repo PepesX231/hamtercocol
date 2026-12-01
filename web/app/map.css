@@ -702,3 +702,12 @@
   .hhb-stats { transform: none; opacity: 1; }
   .hhb-who { bottom: calc(clamp(16px, 1.8vw, 24px) + 58px); }
 }
+
+/* owner 1 ธ.ค.: the two cards don't touch (the seam read as a cut); "หรือ" sits in the gap; logos speak instead of words */
+.hhb { column-gap: 0; }
+.hhb-or { margin: 0 14px; box-shadow: none; }
+.hhb-stats { display: flex; align-items: flex-end; gap: 22px; }
+.hhb-stats > div { padding: 0; }
+.hhb-logo { height: clamp(42px, 3.6vw, 54px); width: auto; filter: drop-shadow(0 4px 8px #0007); }
+@media (max-width: 820px) { .hhb-or { margin: 12px 0; } .hhb-logo { height: 40px; } .hhb-stats { gap: 14px; flex-wrap: wrap; } }
+@media (max-width: 820px) { .hhb-stats { flex-wrap: nowrap; gap: 12px; } .hhb-stats b { font-size: 15px; } .hhb-stats span { font-size: 11px; } .hhb-logo { height: 34px; } .hhb-who { bottom: 84px; } .hhb-who img { width: 54px; } .hhb-say { font-size: 13px; margin-bottom: 18px; } }
