@@ -393,3 +393,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - 2026-12-01: callout dots placed on their subjects (coords measured from the 1600x1000 boards); TCAS logo 1.7em; hamster question = orange strip along each card's bottom with the hamster at its right (checked: no label/strip/headline overlap at 1280/1440/1920/390).
 - 2026-12-01: TCAS logo = owner's clean file (img/st-tcas70-clean.webp, white bg removed); Portfolio card top uses a cream wash + dark headline so the navy logo reads; Project board = img/concept-board3.webp with the owner's game loop chart (callout วางระบบเกม); 'คิดไอเดียเกม' callout removed.
 - 2026-12-01: all map speech bubbles / captions / chat bubbles / chat bar white with dark text, orange highlights (embed.css override).
+- 2026-12-01: menu 'ผลงาน' (top nav + phone drawer) opens https://www.hamsterhub.co/nest in a new tab (legacy_next.py NEST); other in-page #works links unchanged.

@@ -108,6 +108,9 @@ body = body.replace('<span class="roll"><span>กิจกรรม</span><span 
 body = body.replace('<a href="#activity">กิจกรรม</a><a href="#works">', '<a href="#activity">กิจกรรมทั้งปี</a><a href="#works">')
 # พี่เก้น 1 ธ.ค.: the menu's second line said "เพิ่งจบ 14 พ.ย." (old news); keep it a plain "ดูทั้งหมด" the scripts can't rewrite
 body = body.replace('id="nvNext"', 'id="nvNextStatic"')
+# owner 1 ธ.ค.: the menu's "ผลงาน" opens the works site (Nest)
+NEST = 'href="https://www.hamsterhub.co/nest" target="_blank" rel="noopener"'
+body = body.replace('<a class="v nv-w" href="#works">', '<a class="v nv-w" ' + NEST + '>').replace('<a href="#works">ผลงาน', '<a ' + NEST + '>ผลงาน')
 # owner 30 พ.ย.: back to the original heading "ปี 2569 เราจัดไปแล้ว 17 งาน"; keep "เราจัดไปแล้ว" on one line on phones
 body = body.replace('<h2>ปี 2569 เราจัดไปแล้ว <span id="avCount">', '<h2>ปี 2569 <span style="white-space:nowrap">เราจัดไปแล้ว</span> <span id="avCount">')
 # owner 29 พ.ย.: drop the closing "สร้างอนาคตไปด้วยกัน" block (Hams Route + LINE buttons)
