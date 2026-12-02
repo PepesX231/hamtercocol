@@ -20,7 +20,6 @@ const LIGHT = new Set(["#ffd84d", "#7aa7f0", "#e8dccb", "#f29a4a", "#f4ead9"]);
 const TALL = [0.96, 0.86, 1.04, 0.9, 1, 0.82, 0.94, 1.08, 0.88, 0.98];
 const THICK = [1, 0.8, 1.25, 0.9, 1.1, 0.75, 1, 1.35, 0.85, 1.05];
 const EVENT = "All for One University 2026";
-const FILL = 6; // plain books on each end so the shelf runs from edge to edge (owner, 28 พ.ย.: "เต็มซ้ายขวา")
 
 export function BookShelf({ works }: { works: Work[] }) {
   const n = works.length;
@@ -62,24 +61,29 @@ export function BookShelf({ works }: { works: Work[] }) {
     }
   }, [seen, paused, at, w, n, go]);
 
-  // the shelf: plain books, the works, plain books; positions count spine thicknesses out from the book in the middle
-  const items: (Work | null)[] = [...Array(FILL).fill(null), ...works, ...Array(FILL).fill(null)];
-  const mid = at + FILL;
+  // the shelf wraps around (owner 2 ธ.ค.: plain "All for One" filler books looked broken): R real books on each side of the
+  // open one, taken round the list, so both edges are always full of works
+  const R = 24;
+  const mod = (x: number) => ((x % n) + n) % n;
+  const items = Array.from({ length: 2 * R + 1 }, (_, i) => ({ d: i - R, k: mod(at + i - R), lap: Math.floor((at + i - R) / n) }));
+  const mid = R;
+  const thick = (v: number) => THICK[items[v].k % THICK.length];
   const off = (v: number) => {
     let x = 0;
-    if (v < mid) for (let j = v + 1; j < mid; j++) x += THICK[j % THICK.length];
-    else for (let j = mid + 1; j < v; j++) x += THICK[j % THICK.length];
+    if (v < mid) for (let j = v + 1; j < mid; j++) x += thick(j);
+    else for (let j = mid + 1; j < v; j++) x += thick(j);
     return x;
   };
 
   return (
     <div ref={box} className="bs">
       <div className="bs-shelf">
-        {items.map((item, v) => {
-          const c = SPINE[v % SPINE.length];
-          if (v === mid && item) {
+        {items.map(({ k, lap }, v) => {
+          const item = works[k];
+          const c = SPINE[k % SPINE.length];
+          if (v === mid) {
             return (
-              <div key={item.id} className="bs-book">
+              <div key={`${item.id}~${lap}`} className="bs-book">
                 <div className="bs-cover" data-mock={item.mock || undefined}>
                   {item.clip ? (
                     <video
@@ -103,12 +107,10 @@ export function BookShelf({ works }: { works: Work[] }) {
           }
           const style = {
             "--side": v < mid ? -1 : 1, "--neg": v < mid ? 1 : 0, "--x": off(v),
-            "--c": c, "--h": TALL[v % TALL.length], "--t": THICK[v % THICK.length],
+            "--c": c, "--h": TALL[k % TALL.length], "--t": THICK[k % THICK.length],
           } as React.CSSProperties;
-          if (!item) return <span key={`f${v}`} className="bs-spine bs-fill" aria-hidden="true" data-light={LIGHT.has(c) || undefined} style={style}><span>All for One</span></span>;
-          const k = v - FILL;
           return (
-            <button key={item.id} type="button" className="bs-spine" onClick={() => go(k)} aria-label={`ดู ${item.name}`}
+            <button key={`${item.id}~${lap}`} type="button" className="bs-spine" onClick={() => go(k)} aria-label={`ดู ${item.name}`}
               data-light={LIGHT.has(c) || undefined} data-img={item.poster && near ? "" : undefined}
               style={item.poster && near ? { ...style, "--img": `url("${thumb(item.poster, "s")}")` } as React.CSSProperties : style}>
               <span>{item.mock ? "All for One" : item.name}</span>

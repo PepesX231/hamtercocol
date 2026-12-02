@@ -206,3 +206,7 @@ body *::-webkit-scrollbar { display: none !important; width: 0 !important; heigh
 html.nv-top .nav-in > a.v, html.nv-top .nav-in > a.v:hover { background: transparent !important; }
 html { scrollbar-width: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+/* owner 2 ธ.ค. (about page: a tall dark empty area): legacy CSS sets body{overflow-x:hidden}, which made <body> its own
+   scroll box once <html> clips, so every sticky stage (the TV story) stopped sticking. clip hides overflow without that */
+body { overflow-x: clip !important; overflow-y: visible !important; }
