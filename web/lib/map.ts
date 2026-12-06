@@ -9,7 +9,7 @@ import { AFO_WORKS } from "./afo";
 // RE//SLASH is the newer name of SLASH//SPEED (same game by น้องดินสอ), so it is listed once.
 
 // &v= changes with every map build so browsers drop their cached copy of the map page (GitHub Pages caches 10 min)
-export const MAP_APP = "/hamtercocol/map-app/?embed&v=DXqMrmO1";
+export const MAP_APP = "/hamtercocol/map-app/?embed&v=uQpAPKMF";
 
 // mapProject: the same work's id in the 3D map's data, so a student card on the map can jump here.
 // mock: a stand-in until the team sends the work (the owner, 28 พ.ย.); shown as a plain All for One card, no clip.
@@ -40,7 +40,8 @@ export const KICK = {
   when: "11–13 ธ.ค. 2569",
   where: "ออนไลน์ผ่าน Discord",
   price: "190 บาท",
-  page: "https://pepesx231.github.io/AIKICKKK-3/",
+  // the team's own camp page (the hamster's promo on the map links here too, Hamster Studio 6 ธ.ค.)
+  page: "https://www.hamsterhub.co/aikick3",
   // the camp page FAQ: "190 บาท สมัครโดยทัก LINE ทีมงาน", so the button opens the team's LINE
   apply: "https://page.line.me/jkm4247u?openQrModal=true",
 };

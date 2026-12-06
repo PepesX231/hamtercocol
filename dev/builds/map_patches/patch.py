@@ -150,6 +150,25 @@ def apply(src):
     # data (owner, 29 พ.ย.): the team sheet, as served by น้องไอดิน's /api/hall-of-fame, not the 10-student review set.
     # GitHub Pages has no server, so map_app.py saves a snapshot to hall-of-fame.json and VITE_HOF_URL points at it.
     edit(src, "src/ui/MapPreview.tsx", "fetch('/api/hall-of-fame',", "fetch(import.meta.env.VITE_HOF_URL || '/api/hall-of-fame',")
+    apply_2026_12_06(src)
+
+def apply_2026_12_06(src):
+    # น้องไอดิน's map, 6 ธ.ค. (Hamster Studio, promo events): GitHub Pages has no /api, so the hamster's script comes from the
+    # snapshot map_app.py saves (VITE_MASCOT_URL), not the default words
+    edit(src, "src/mascot/useMascotScript.ts", 'await fetch("/api/mascot-script", {',
+         'await fetch(import.meta.env.VITE_MASCOT_URL || "/api/mascot-script", {')
+    # owner 1 ธ.ค. ("อ่านยาก", Thai words on the map): the label over a chosen pin said "Kanchanaburi has 2 projects."
+    tm = "src/scene/ThailandMap.tsx"
+    edit(src, tm, 'import { generateProvincePins, provinceNames } from "../geo/provinces";',
+         'import { generateProvincePins, provinceNames, provinceNamesTh } from "../geo/provinces";')
+    edit(src, tm, '          const provinceName = provinceCode ? provinceNames[provinceCode] ?? "" : "";',
+         '          const provinceName = provinceCode ? (new URLSearchParams(window.location.search).has("embed") ? provinceNamesTh[provinceCode] : undefined) ?? provinceNames[provinceCode] ?? "" : "";')
+    edit(src, tm, "                    `${provinceName} has `,\n                    countSpan,\n                    ` ${projectCount === 1 ? \"project\" : \"projects\"}.`,",
+         "                    ...(new URLSearchParams(window.location.search).has(\"embed\")\n"
+         "                      ? [`${provinceName} มีผลงาน `, countSpan, \" ชิ้น\"]\n"
+         "                      : [`${provinceName} has `, countSpan, ` ${projectCount === 1 ? \"project\" : \"projects\"}.`]),")
+    # the Studio editor saves through น้องไอดิน's server, which this copy does not have; editing stays on his site
+    edit(src, "src/App.tsx", 'if (params.get("studio") === "mascot") {', 'if (params.get("studio") === "mascot" && !import.meta.env.VITE_MASCOT_URL) {')
 
 if __name__ == "__main__":
     apply(os.path.abspath(sys.argv[1]))

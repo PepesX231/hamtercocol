@@ -302,3 +302,17 @@ html[data-embed] .guide-chat__bar :is(input,textarea){color:#1d1712!important;ba
 html[data-embed] .guide-chat__bar :is(input,textarea)::placeholder{color:#8a786a!important}
 html[data-embed] .guide-chat .guide-chat__send{background:#ff7a1a!important;color:#fff!important}
 html[data-embed] .typing-dot{background:#e07a1f!important}
+/* น้องไอดิน's promo pitch (6 ธ.ค., e.g. AI Kickstarter 3): in the site's look, white boxes and dark words like the other
+   hamster bubbles, an orange square tag, the link as a solid orange block so it reads as the thing to press; square corners */
+html[data-embed] :is(.guide-promo__text-box,.guide-promo__link-card){background:#fff!important;color:#1d1712!important;border:0!important;border-radius:0!important;box-shadow:0 10px 26px -12px #3c230f66,0 0 0 1px #1d171214!important}
+html[data-embed] .guide-promo[data-placement=above] .guide-promo__link-card::after,html[data-embed] .guide-promo[data-placement=below] .guide-promo__text-box::after{background:#fff!important;border:0!important}
+html[data-embed] .guide-promo__text{color:#1d1712!important}
+html[data-embed] .guide-promo__text :is(strong,b){color:#e07a1f!important}
+html[data-embed] .guide-promo__category{border:0!important;border-radius:0!important;background:#1d1712!important;color:#fff!important;padding:3px 8px!important}
+html[data-embed] .guide-promo__close{border:0!important;border-radius:0!important;color:#5e4e42!important;background:transparent!important}
+html[data-embed] .guide-promo__close:hover{background:#f1e6d8!important;color:#1d1712!important}
+html[data-embed] :is(.guide-promo__card-link,.guide-promo__card-static){border:0!important;border-radius:0!important;background:#ff7a1a!important;color:#fff!important}
+html[data-embed] .guide-promo__card-link:hover{background:#e8650c!important}
+html[data-embed] :is(.guide-promo__card-title,.guide-promo__card-cta){color:#fff!important}
+html[data-embed] .guide-promo__card-cta--muted{color:#fff3e6!important}
+html[data-embed] :is(.guide-promo__close,.guide-promo__card-link):focus-visible{outline:2px solid #1d1712!important}

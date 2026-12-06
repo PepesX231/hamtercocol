@@ -18,7 +18,7 @@ OUT = os.path.join(ROOT, "map-app")
 
 # The map's code and data use absolute paths like "/demo/x.png". Vite's base only fixes imported
 # files, so prefix every public-folder path that sits right after a quote, backtick or "(".
-PUBLIC = r"(?:demo|audio|projects|review|__local-preview|data)/|(?:hamster-official\.webp|hamsterhub-logo\.png|credits\.txt|hamster-icon\.png|footer-icon\.webp|favicon\.(?:ico|svg))\b"
+PUBLIC = r"(?:demo|audio|projects|review|__local-preview|data|portraits|logos)/|(?:mascot-script\.json|hamster-official\.webp|hamsterhub-logo\.png|credits\.txt|hamster-icon\.png|footer-icon\.webp|favicon\.(?:ico|svg))\b"
 PATH_RE = re.compile(r"""(["'`(])/(""" + PUBLIC + ")")
 
 
@@ -36,6 +36,8 @@ def main():
     # Students come from the team sheet (snapshot below), the same data as น้องไอดิน's live map.
     env.setdefault("VITE_HOF_URL", BASE + "hall-of-fame.json")
     env.setdefault("VITE_GUIDE_URL", "https://hamsterhub-guide.netlify.app/api/guide")
+    # The hamster's words and promos (Hamster Studio, 6 ธ.ค.) come from น้องไอดิน's /api/mascot-script; snapshot below
+    env.setdefault("VITE_MASCOT_URL", BASE + "mascot-script-api.json")
     subprocess.run(["npx", "vite", "build", f"--base={BASE}", f"--outDir={tmp}", "--emptyOutDir"],
                    cwd=src, env=env, check=True)
 
@@ -46,6 +48,11 @@ def main():
     if _json.loads(snap).get("source") != "sheets":
         sys.exit("hall-of-fame snapshot: unexpected reply")
     open(os.path.join(tmp, "hall-of-fame.json"), "w", encoding="utf-8").write(snap)
+    # the hamster's script as the team last saved it in Hamster Studio (text, poses, promo events such as a camp)
+    ms = urllib.request.urlopen("https://hamsterhub-map-review.vercel.app/api/mascot-script", timeout=60).read().decode("utf-8")
+    if "script" not in _json.loads(ms):
+        sys.exit("mascot-script snapshot: unexpected reply")
+    open(os.path.join(tmp, "mascot-script-api.json"), "w", encoding="utf-8").write(ms)
 
     changed = 0
     for folder, _, files in os.walk(tmp):
@@ -62,6 +69,11 @@ def main():
 
     # Clips nobody links to stay out of the site (links live in the review data and in the map's own code).
     refs = ""
+    # the home page's own shelves play these clips too (web/lib/afo.ts, web/lib/map.ts); since 6 ธ.ค. the map's data takes
+    # media from Hamster Nest, so without this the shelf's clips were deleted
+    for name in os.listdir(os.path.join(ROOT, "web", "lib")):
+        if name.endswith(".ts"):
+            refs += open(os.path.join(ROOT, "web", "lib", name), encoding="utf-8").read()
     for folder, _, files in os.walk(tmp):
         for name in files:
             if name.endswith((".js", ".json")):

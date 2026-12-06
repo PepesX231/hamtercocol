@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "events": {
+    "intro": {
+      "text": "หวัดดีจ้า! **น้อง Hammy มาอวดผลงานเพื่อนๆ**",
+      "pose": "talk"
+    },
+    "hover": {
+      "text": "",
+      "pose": "auto"
+    },
+    "drag": {
+      "text": "",
+      "pose": "auto"
+    },
+    "province": {
+      "text": "{province} มีน้องที่ได้รับรางวัลถึง {count} คนเลยนะ!\nเลือกคนที่สนใจได้เลย",
+      "pose": "auto"
+    },
+    "provinceEmpty": {
+      "text": "{province} ยังไม่มีข้อมูลผู้ได้รับรางวัล",
+      "pose": "auto"
+    },
+    "viewAll": {
+      "text": "เลือกคนที่สนใจได้เลย",
+      "pose": "auto"
+    },
+    "student": {
+      "text": "นี่คือ {name}! เจ้าของผลงาน \"{project}\"",
+      "pose": "auto"
+    },
+    "studentCompetition": {
+      "text": "นี่คือ {name}! จากรายการ {competition}",
+      "pose": "auto"
+    },
+    "studentNoWork": {
+      "text": "นี่คือ {name}! เลือกดูผลงานได้เลย",
+      "pose": "auto"
+    },
+    "presentation": {
+      "text": "เลื่อนดูสไลด์หรือเปิด PDF ได้เลย",
+      "pose": "auto"
+    }
+  },
+  "promos": {
+    "enabled": true,
+    "startAfterIntroSeconds": 2,
+    "intervalSeconds": 18,
+    "displaySeconds": 10,
+    "order": "sequential",
+    "items": [
+      {
+        "id": "promo-ai-kickstarter-3",
+        "name": "AI Kickstarter Camp 3",
+        "category": "ค่าย",
+        "enabled": true,
+        "ctaLabel": "ดูรายละเอียดค่าย",
+        "linkUrl": "",
+        "expiresAt": "2026-12-13T23:59:00+07:00",
+        "pose": "point",
+        "messageOrder": "sequential",
+        "messages": [
+          {
+            "id": "msg-1",
+            "text": "เห้ย นายรู้ไหมว่า **Hamster Hub** มีค่ายใหม่ด้วยนะ !",
+            "pose": "point"
+          },
+          {
+            "id": "msg-2",
+            "text": "จัดเต็ม 3 วัน ปูพื้นฐานตั้งแต่ 0 ทำได้ทั้ง **AI, เกม และเว็บ** เลยนะ",
+            "pose": "talk"
+          },
+          {
+            "id": "msg-3",
+            "text": "มากับเพื่อน 3 คน เหลือแค่ **90 บาท** เอง กดดูรายละเอียดได้เลย!",
+            "pose": "jump"
+          }
+        ]
+      }
+    ]
+  }
+}
