@@ -14,7 +14,7 @@ export const MAP_APP = "/hamtercocol/map-app/?embed&v=DXqMrmO1";
 // mock: a stand-in until the team sends the work (the owner, 28 พ.ย.); shown as a plain All for One card, no clip.
 // tone: the game's own colours for the Thailand Game Show stage (bg: the pale page wash, card: the strong card colour),
 // picked from each clip's footage (RE//SLASH purple, Apocalypis fire, Potatogame desert, TripOra sky, The Last Host night blue).
-export type Work = { id: string; name: string; by: string; award?: string; clip?: string; poster?: string; mapProject?: string; mock?: boolean;
+export type Work = { id: string; name: string; by: string; award?: string; clip?: string; poster?: string; mapProject?: string; mock?: boolean; star?: string;
   tone?: { bg: string; card: string } };
 
 // Thailand Game Show (the owner, 27 พ.ย.: this row is the Game Show works)
@@ -32,6 +32,18 @@ export const ALL_FOR_ONE: Work[] = AFO_WORKS;
 // Sections of the home page the map can send visitors to (see components/MapFrame.tsx).
 export const SECTIONS = { tgs: "Thailand Game Show", afo: "All for One" } as const;
 
+// AI KICKSTARTER 3 (owner 6 ธ.ค.: the newest activity; facts from the camp page github.com/PepesX231/AIKICKKK-3 and
+// hamsterhub.co: 11–13 ธ.ค. 2569, online on Discord, สายเกม และ สายเว็บ, 190 บาท)
+export const KICK = {
+  name: "AI KICKSTARTER 3",
+  when: "11–13 ธ.ค. 2569",
+  where: "ออนไลน์ผ่าน Discord",
+  price: "190 บาท",
+  page: "https://pepesx231.github.io/AIKICKKK-3/",
+  apply: "https://pepesx231.github.io/AIKICKKK-3/#register",
+};
+
+// Portfolio Camp (4–6 ธ.ค. 2569, ended); kept for components/map/CampCards.tsx
 export const CAMP = {
   name: "Portfolio Camp",
   for: "TCAS 1",

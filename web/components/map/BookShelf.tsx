@@ -67,7 +67,7 @@ export function BookShelf({ works }: { works: Work[] }) {
   const mod = (x: number) => ((x % n) + n) % n;
   const items = Array.from({ length: 2 * R + 1 }, (_, i) => ({ d: i - R, k: mod(at + i - R), lap: Math.floor((at + i - R) / n) }));
   const mid = R;
-  const thick = (v: number) => THICK[items[v].k % THICK.length];
+  const thick = (v: number) => (works[items[v].k].star ? 1.5 : THICK[items[v].k % THICK.length]);
   const off = (v: number) => {
     let x = 0;
     if (v < mid) for (let j = v + 1; j < mid; j++) x += thick(j);
@@ -84,7 +84,7 @@ export function BookShelf({ works }: { works: Work[] }) {
           if (v === mid) {
             return (
               <div key={`${item.id}~${lap}`} className="bs-book">
-                <div className="bs-cover" data-mock={item.mock || undefined}>
+                <div className="bs-cover" data-mock={item.mock || undefined} data-star={item.star ? "" : undefined}>
                   {item.clip ? (
                     <video
                       ref={video}
@@ -101,18 +101,26 @@ export function BookShelf({ works }: { works: Work[] }) {
                     <img className="bs-logo" src={img("k-afo-logo.webp")} alt="" />
                   )}
                   <span className="bs-bind" aria-hidden="true" />
+                  {item.star && (
+                    <>
+                      <span className="bs-foil" aria-hidden="true" />
+                      <span className="bs-seal"><Cup />{item.star}</span>
+                      <span className="bs-spark" aria-hidden="true">{Array.from({ length: 14 }, (_, j) => <i key={j} style={{ "--j": j } as React.CSSProperties} />)}</span>
+                    </>
+                  )}
                 </div>
               </div>
             );
           }
           const style = {
             "--side": v < mid ? -1 : 1, "--neg": v < mid ? 1 : 0, "--x": off(v),
-            "--c": c, "--h": TALL[k % TALL.length], "--t": THICK[k % THICK.length],
+            "--c": item.star ? "#241a12" : c, "--h": item.star ? 1.12 : TALL[k % TALL.length], "--t": item.star ? 1.5 : THICK[k % THICK.length],
           } as React.CSSProperties;
           return (
             <button key={`${item.id}~${lap}`} type="button" className="bs-spine" onClick={() => go(k)} aria-label={`ดู ${item.name}`}
-              data-light={LIGHT.has(c) || undefined} data-img={item.poster && near ? "" : undefined}
+              data-light={(!item.star && LIGHT.has(c)) || undefined} data-star={item.star ? "" : undefined} data-img={item.poster && near ? "" : undefined}
               style={item.poster && near ? { ...style, "--img": `url("${thumb(item.poster, "s")}")` } as React.CSSProperties : style}>
+              {item.star && <Cup />}
               <span>{item.mock ? "All for One" : item.name}</span>
             </button>
           );
@@ -122,7 +130,9 @@ export function BookShelf({ works }: { works: Work[] }) {
       <div className="afo-cap" aria-live="polite">
         <div key={w.id} className="afo-cap-in">
           <p className="afo-name">{w.name}</p>
-          <p className="afo-by">{w.by}{w.award ? <> · <b>{w.award}</b></> : null}</p>
+          {w.star
+            ? <p className="afo-by afo-star"><Cup />{w.star} · {w.by}</p>
+            : <p className="afo-by">{w.by}{w.award ? <> · <b>{w.award}</b></> : null}</p>}
         </div>
       </div>
 
@@ -142,5 +152,14 @@ export function BookShelf({ works }: { works: Work[] }) {
         </div>
       )}
     </div>
+  );
+}
+
+// a small trophy, drawn square to match the site (no rounded icon set)
+function Cup() {
+  return (
+    <svg className="bs-cup" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M4 2h8v4.2A4 4 0 0 1 8 10.2 4 4 0 0 1 4 6.2zM2 3h2v3H3a1 1 0 0 1-1-1zM12 3h2v2a1 1 0 0 1-1 1h-1zM7 10h2v2.5h2.5V14h-7v-1.5H7z" fill="currentColor" />
+    </svg>
   );
 }

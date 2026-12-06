@@ -4,9 +4,8 @@ import { BookShelf } from "@/components/map/BookShelf";
 import { img } from "@/lib/site";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Guide } from "@/components/map/Guide";
-import { SwapWord } from "@/components/map/SwapWord";
-import { CampCards } from "@/components/map/CampCards";
-import { ALL_FOR_ONE, CAMP, GAME_SHOW, SECTIONS } from "@/lib/map";
+import { KickBanner } from "@/components/map/KickBanner";
+import { ALL_FOR_ONE, GAME_SHOW, SECTIONS } from "@/lib/map";
 
 // Top of the home page (28 พ.ย., owner after พี่อุ้ย's review): the 3D map under "2026 every Ham's Projects", then the current activity
 // under "กิจกรรม" (Portfolio Camp for TCAS 1, which replaces All for One now that it has ended), then
@@ -24,21 +23,10 @@ export function HomeMap() {
             downward, like product pages do; no box, no words */}
         <DownArrow />      </section>
 
-      {/* 29 พ.ย. (พี่'s review): the heading sells (not "กิจกรรม"); two hamsters say who each track is for, each track its own
-          panel so they don't blend; the camp's name, date and place sit small in a strip at the bottom with the price and button */}
-      <section id="join" className="mp-sec" aria-labelledby="join-h">
-        <h2 id="join-h" className="mp-h cp-h"><span className="nw"><span className="cp-camp"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M16 2 2 26h28L16 2Z" /><path d="M16 12l-6 14h12l-6-14Z" /><path d="M11 2l5 0" /></svg>ค่าย</span> 3 วัน</span> <span className="nw">ได้<SwapWord words={["พอร์ต", "คอนเซ็ปเกม"]} />สุดเจ๋ง</span></h2>
-        {/* owner 1 ธ.ค.: picture-led, about 10% words (ref card: title on top, a stat row along the bottom) */}
-        <CampCards tracks={CAMP.tracks} apply={CAMP.apply} />
-        <div className="hhb-foot">
-          <p className="hhb-camp">{CAMP.name} for TCAS-1<span>{CAMP.when} {CAMP.where}</span></p>
-          <a className="cp-more" href={CAMP.apply} target="_blank" rel="noopener">อ่านรายละเอียดค่าย</a>
-          <a className="cp-btn" href={CAMP.apply} target="_blank" rel="noopener">
-            <span className="cp-btn-t">สมัครค่าย</span>
-            <span className="cp-btn-p">{CAMP.price}</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
-          </a>
-        </div>
+      {/* owner 6 ธ.ค.: the newest activity, AI KICKSTARTER 3, as one banner (Portfolio Camp ended 6 ธ.ค.; its cards live on
+          in components/map/CampCards.tsx) */}
+      <section id="join" className="mp-sec mp-kk" aria-labelledby="join-h">
+        <KickBanner />
       </section>
       <section id="tgs" className="mp-sec" aria-labelledby="tgs-h">
         <h2 id="tgs-h" className="mp-h" aria-label={SECTIONS.tgs}>

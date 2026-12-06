@@ -2,9 +2,11 @@
 // Works whose award is "All for One University 2026" or "IoTE KMITL 2026 Showcase" (the final, held at IoTE KMITL) with a
 // poster and a clip; files are the map build's copies (map-app/projects). Regenerate with dev/builds/afo_from_sheet.py.
 import type { Work } from "./map";
+// star: a work that won a prize gets the gold foil book on the shelf (owner, 6 ธ.ค.). Only prizes on the team sheet: so far
+// SmartParkin' is the one All for One University 2026 trophy; the rest are the IoTE KMITL Showcase finalists.
 
 export const AFO_WORKS: Work[] = [
-  {"id": "afo-tripora", "name": "TripOra", "by": "น้องเตอร์", "award": "All for One University 2026", "clip": "/hamtercocol/map-app/projects/tripora/video.mp4", "poster": "/hamtercocol/map-app/projects/tripora/poster.jpg", "mapProject": "project-tripora"},
+  {"id": "afo-tripora", "name": "TripOra", "by": "น้องเตอร์", "award": "IoTE KMITL 2026", "clip": "/hamtercocol/map-app/projects/tripora/video.mp4", "poster": "/hamtercocol/map-app/projects/tripora/poster.jpg", "mapProject": "project-tripora"},
   {"id": "afo-trust-me-im-an-engineer", "name": "Trust Me, I'm An Engineer", "by": "น้องโฟโต้", "award": "IoTE KMITL 2026 · Game", "clip": "/hamtercocol/map-app/projects/trust-me-im-an-engineer/video.mp4", "poster": "/hamtercocol/map-app/projects/trust-me-im-an-engineer/poster.jpg", "mapProject": "project-trust-me-im-an-engineer"},
   {"id": "afo-stories-unfold", "name": "Stories Unfold", "by": "น้องเป๊ป", "award": "IoTE KMITL 2026 · Game", "clip": "/hamtercocol/map-app/projects/stories-unfold/video.mp4", "poster": "/hamtercocol/map-app/projects/stories-unfold/poster.jpg", "mapProject": "project-stories-unfold"},
   {"id": "afo-iot-startup", "name": "IOT Startup", "by": "น้องไท", "award": "IoTE KMITL 2026 · Game", "clip": "/hamtercocol/map-app/projects/iot-startup/video.mp4", "poster": "/hamtercocol/map-app/projects/iot-startup/poster.jpg", "mapProject": "project-iot-startup"},
@@ -22,7 +24,7 @@ export const AFO_WORKS: Work[] = [
   {"id": "afo-growa", "name": "Growa", "by": "น้องพีท", "award": "IoTE KMITL 2026 · Software", "clip": "/hamtercocol/map-app/projects/growa/video.mp4", "poster": "/hamtercocol/map-app/projects/growa/poster.jpg", "mapProject": "project-growa"},
   {"id": "afo-kepmud", "name": "Kepmud - เก็บหมุด", "by": "น้องแทน", "award": "IoTE KMITL 2026 · Software", "clip": "/hamtercocol/map-app/projects/kepmud/video.mp4", "poster": "/hamtercocol/map-app/projects/kepmud/poster.jpg", "mapProject": "project-kepmud"},
   {"id": "afo-smartexit", "name": "SmartExit ป้ายทางออกอัจฉริยะ", "by": "น้องโบนัส", "award": "IoTE KMITL 2026 · IoT", "clip": "/hamtercocol/map-app/projects/smartexit/video.mp4", "poster": "/hamtercocol/map-app/projects/smartexit/poster.jpg", "mapProject": "project-smartexit"},
-  {"id": "afo-smartparkin", "name": "SmartParkin'", "by": "น้องปันปัน", "award": "All for One University 2026", "clip": "/hamtercocol/map-app/projects/smartparkin/video.mp4", "poster": "/hamtercocol/map-app/projects/smartparkin/poster.jpg", "mapProject": "project-smartparkin"},
+  {"id": "afo-smartparkin", "name": "SmartParkin'", "by": "น้องปันปัน", "award": "All for One University 2026", "star": "รางวัล All for One University 2026", "clip": "/hamtercocol/map-app/projects/smartparkin/video.mp4", "poster": "/hamtercocol/map-app/projects/smartparkin/poster.jpg", "mapProject": "project-smartparkin"},
   {"id": "afo-durian-sniffer", "name": "เครื่องดมทุเรียนอัจฉริยะ", "by": "น้องซีโน่", "award": "IoTE KMITL 2026 · IoT", "clip": "/hamtercocol/map-app/projects/durian-sniffer/video.mp4", "poster": "/hamtercocol/map-app/projects/durian-sniffer/poster.jpg", "mapProject": "project-durian-sniffer"},
   {"id": "afo-notify-me-my-air", "name": "Notify me, My Air.", "by": "น้องก้อง", "award": "IoTE KMITL 2026 · IoT", "clip": "/hamtercocol/map-app/projects/notify-me-my-air/video.mp4", "poster": "/hamtercocol/map-app/projects/notify-me-my-air/poster.jpg", "mapProject": "project-notify-me-my-air"},
   {"id": "afo-third-eye", "name": "Third Eye", "by": "น้องพิกกี้", "award": "IoTE KMITL 2026 · IoT", "clip": "/hamtercocol/map-app/projects/third-eye/video.mp4", "poster": "/hamtercocol/map-app/projects/third-eye/poster.jpg", "mapProject": "project-third-eye"},
