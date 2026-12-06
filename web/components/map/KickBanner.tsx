@@ -10,7 +10,7 @@ import { KICK } from "@/lib/map";
  * real work as proof, then the button), few words, the button says what happens and uses the camp page's own words, and it
  * is drawn in the camp's paper-collage look so it reads as part of the page rather than an ad (NN/g banner blindness).
  * One moving idea only: the word in the headline and the matching picture swap together (เกม ⇄ เว็บ).
- * Pictures are real work from the camp page (COMMAND SELECT and friends' games, Hamster Hub camp sites).
+ * Pictures are the camp page's own "ผลงานจริง" (COMMAND SELECT screens; Hamster Hub camp sites), baked shadows removed.
  */
 const WORDS = ["เกม", "เว็บ"] as const;
 
@@ -39,10 +39,9 @@ export function KickBanner() {
           <b className="kk-3" aria-hidden="true">3</b>
         </p>
         <h2 id="join-h" className="kk-h">
-          ทำผลงาน
-          <span className="kk-w" aria-label="เกม หรือ เว็บ">
+          <span className="kk-nw">ทำผลงาน<span className="kk-w" aria-label="เกม หรือ เว็บ">
             {WORDS.map((w, k) => <span key={w} aria-hidden="true" data-on={k === i || undefined}>{w}</span>)}
-          </span>
+          </span></span>
           <br />ใน 3 วัน
         </h2>
         <p className="kk-when"><span>{KICK.when}</span><span>{KICK.where}</span></p>
@@ -57,14 +56,20 @@ export function KickBanner() {
       </div>
 
       <div className="kk-art" onMouseEnter={() => setHeld(true)} onMouseLeave={() => setHeld(false)}>
+        {/* phones: one picture at a time, picked with this switch (owner 6 ธ.ค.: two pictures stacked made the section long) */}
+        <div className="kk-seg" role="group" aria-label="เลือกสาย">
+          <button type="button" onClick={() => { setI(0); setHeld(true); }} aria-pressed={i === 0}>สายเกม</button>
+          <span aria-hidden="true">หรือ</span>
+          <button type="button" onClick={() => { setI(1); setHeld(true); }} aria-pressed={i === 1}>สายเว็บ</button>
+        </div>
         <button type="button" className="kk-pic kk-game" onClick={() => setI(0)} aria-pressed={i === 0}>
           <span className="kk-tag">สายเกม</span>
-          <img src={img("kk-game.webp")} alt="ผลงานเกมจริงของน้อง เช่น COMMAND SELECT และ DRACO ORBIS" />
+          <img src={img("kk-game.webp")} alt="ภาพจากเกม COMMAND SELECT ผลงานจริง" />
         </button>
         <span className="kk-or" aria-hidden="true">หรือ</span>
         <button type="button" className="kk-pic kk-web" onClick={() => setI(1)} aria-pressed={i === 1}>
           <span className="kk-tag">สายเว็บ</span>
-          <img src={img("kk-web.webp")} alt="ผลงานเว็บจริง เช่น เว็บค่ายของ Hamster Hub" />
+          <img src={img("kk-web.webp")} alt="ผลงานเว็บจริง: เว็บค่ายของ Hamster Hub" />
         </button>
       </div>
     </div>

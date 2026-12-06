@@ -16,4 +16,4 @@
 :HL["/hamtercocol/next/legacy/manifest.json","fetch",{"crossOrigin":"anonymous"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"about","h":64,"c":"$Q2"}]]
-0:{"b":"XvRLA0dZLp_XTkK81pcom","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"_Ez8Jd0zgu3n_CwENgZEm","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

@@ -3,7 +3,8 @@ import { AFO_WORKS } from "./afo";
 
 // Data for the top of the home page (map, กิจกรรม, Thailand Game Show, All for One). Only facts we can point to:
 // - names and makers: the map's review data (hamsterhub-hall-of-fame-map, public/__local-preview/data.json)
-// - awards: the team sheet (TGGS 2026 Top 12 for RE//SLASH) and the owner (depa 2026 winner for Apocalypis Building)
+// - awards: the team sheet (TGGS 2026 Top 12 for RE//SLASH) and the owner (depa 2026 winner for Apocalypis Building);
+//   Potatogame and The Last Host from the live Hall of Fame sheet (6 ธ.ค.)
 // - camp: the Portfolio Camp page (github.com/PepesX231/PortfolioCamp)
 // RE//SLASH is the newer name of SLASH//SPEED (same game by น้องดินสอ), so it is listed once.
 
@@ -21,9 +22,9 @@ export type Work = { id: string; name: string; by: string; award?: string; clip?
 export const GAME_SHOW: Work[] = [
   { id: "reslash", name: "RE//SLASH", by: "น้องดินสอ", award: "TGGS 2026 Top 12", clip: img("afo-reslash.mp4"), poster: img("afo-reslash.webp"), mapProject: "project-reslash", tone: { bg: "#efe5f8", card: "#6a3d8f" } },
   { id: "apocalypis", name: "Apocalypis Building", by: "น้องฟาร์", award: "ชนะเลิศ depa 2026", clip: img("afo-apocalypis.mp4"), poster: img("afo-apocalypis.webp"), tone: { bg: "#fbe3d6", card: "#a9361c" } },
-  { id: "potato", name: "Potatogame", by: "น้องธาม", clip: img("afo-potato.mp4"), poster: img("afo-potato.webp"), mapProject: "project-potatogame", tone: { bg: "#f6ebd3", card: "#a8742a" } },
+  { id: "potato", name: "Potatogame", by: "น้องธาม", award: "Roblox Creative Challenge 2026", clip: img("afo-potato.mp4"), poster: img("afo-potato.webp"), mapProject: "project-potatogame", tone: { bg: "#f6ebd3", card: "#a8742a" } },
   { id: "tripora", name: "TripOra", by: "น้องเตอร์", clip: img("afo-tripora.mp4"), poster: img("afo-tripora.webp"), mapProject: "project-tripora", tone: { bg: "#ddeff4", card: "#2e7c93" } },
-  { id: "lasthost", name: "The Last Host", by: "น้องปัณณ์", clip: img("afo-lasthost.mp4"), poster: img("afo-lasthost.webp"), mapProject: "project-the-last-host", tone: { bg: "#e0e8f5", card: "#1f4a7c" } },
+  { id: "lasthost", name: "The Last Host", by: "น้องปัณณ์", award: "NSC 2026", clip: img("afo-lasthost.mp4"), poster: img("afo-lasthost.webp"), mapProject: "project-the-last-host", tone: { bg: "#e0e8f5", card: "#1f4a7c" } },
 ];
 
 // All for One University: the real works from the team sheet (lib/afo.ts), SmartParkin' in the middle.
@@ -40,7 +41,8 @@ export const KICK = {
   where: "ออนไลน์ผ่าน Discord",
   price: "190 บาท",
   page: "https://pepesx231.github.io/AIKICKKK-3/",
-  apply: "https://pepesx231.github.io/AIKICKKK-3/#register",
+  // the camp page FAQ: "190 บาท สมัครโดยทัก LINE ทีมงาน", so the button opens the team's LINE
+  apply: "https://page.line.me/jkm4247u?openQrModal=true",
 };
 
 // Portfolio Camp (4–6 ธ.ค. 2569, ended); kept for components/map/CampCards.tsx
