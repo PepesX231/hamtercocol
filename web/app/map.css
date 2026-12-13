@@ -1002,16 +1002,16 @@
    the square-corner script in legacy/js/042.js leaves them alone), live copy
    on its painted-out left side; phones: scene on top, copy below on the same snowy blue */
 .mp-kk { padding-top: clamp(40px, 6vw, 96px); }
-.ko { position: relative; display: flex; align-items: center; width: 100%; aspect-ratio: 2 / 1; min-height: 560px; max-height: 920px; overflow: hidden;
+.ko { position: relative; display: flex; align-items: center; width: 100%; aspect-ratio: 12 / 5; min-height: 520px; max-height: 680px; overflow: hidden;
   background: linear-gradient(180deg, #eef3fb, #e6e9f8); color: #1b2a5c; isolation: isolate; }
-.ko-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.ko-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 70% 62%; }
 .ko-copy { width: min(46%, 700px); margin-left: clamp(24px, 7vw, 140px); }
 .ko-pill { display: inline-flex; align-items: center; gap: 12px; margin: 0; padding: 10px 22px; background: #fff; border-radius: max(999px, 50%);
   color: #c8203a; font: 700 clamp(15px, 1.25vw, 20px) / 1.2 var(--font-display); box-shadow: 0 6px 20px rgba(27, 42, 92, 0.08); }
 .ko-pill i { font-style: normal; color: #f4b12e; font-size: 0.9em; }
 .ko-h { margin: clamp(10px, 1.4vw, 22px) 0 0; }
-.ko-logo { display: block; width: min(100%, 600px); height: auto; margin-left: -8px; filter: drop-shadow(0 6px 10px rgba(27, 42, 92, 0.12)); }
-.ko-hook { display: block; margin-top: clamp(4px, 0.6vw, 10px); font: 800 clamp(30px, 3vw, 50px) / 1.15 var(--font-display); color: #1b2a5c; letter-spacing: -0.01em; }
+.ko-logo { display: block; width: min(100%, clamp(380px, 34vw, 540px)); height: auto; margin-left: -8px; filter: drop-shadow(0 6px 10px rgba(27, 42, 92, 0.12)); }
+.ko-hook { display: block; margin-top: clamp(4px, 0.6vw, 10px); font: 800 clamp(28px, 2.7vw, 44px) / 1.15 var(--font-display); color: #1b2a5c; letter-spacing: -0.01em; }
 .ko-hook b { color: #d6283e; }
 .ko-card { position: relative; width: fit-content; max-width: 100%; margin-top: clamp(18px, 2vw, 28px); padding: 12px 6px; background: #fff;
   border-radius: min(18px, 50%); box-shadow: 0 8px 0 #dfe5f6, 0 12px 30px rgba(27, 42, 92, 0.12); border: 1.5px solid #d9e0f3; }
@@ -1023,25 +1023,30 @@
 .ko-facts dd { margin: 2px 0 0; font: 800 clamp(16px, 1.4vw, 22px) / 1.25 var(--font-display); color: #1b2a5c; white-space: nowrap; }
 .ko-facts [data-free] dd { color: #d6283e; }
 .ko-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: clamp(26px, 3vw, 44px); }
-/* the button is the team banner's own red pill with its snow (img/ko-btn.webp, baked words painted out); live words on top */
-.ko-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 14px; width: clamp(270px, 22vw, 340px);
-  aspect-ratio: 351 / 128; padding: 2% 0 7%; background: url("/hamtercocol/img/ko-btn.webp") 0 0 / 100% 100% no-repeat; color: #fff;
-  font: 800 clamp(19px, 1.55vw, 25px) / 1 var(--font-display); white-space: nowrap; text-shadow: 0 1px 0 rgba(120, 10, 25, 0.35);
-  transition: transform 0.2s, filter 0.2s; }
+/* the button: a crisp CSS red pill in the team banner's colours, with the banner's own snow on top (img/ko-snowcap.webp,
+   cut from the banner and scaled up; owner 13 ธ.ค.: drawn snow looked fake, the whole-button picture had a cut edge and was soft) */
+.ko-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 14px; height: clamp(62px, 5vw, 76px);
+  padding: 4px clamp(30px, 2.6vw, 42px) 0; border-radius: max(999px, 50%); color: #fff; white-space: nowrap;
+  background: linear-gradient(180deg, #ea4b5f 0%, #dc3a4f 55%, #cb2a40 100%);
+  box-shadow: inset 0 -3px 0 rgba(120, 10, 25, 0.18), 0 7px 0 #9a1a2c, 0 16px 26px rgba(201, 38, 58, 0.28);
+  font: 800 clamp(19px, 1.55vw, 25px) / 1 var(--font-display); text-shadow: 0 1px 0 rgba(120, 10, 25, 0.3); transition: transform 0.2s, box-shadow 0.2s; }
+.ko-btn::before { content: ""; position: absolute; left: 8.5%; width: 83%; top: -9px; height: 18px; pointer-events: none;
+  background: url("/hamtercocol/img/ko-snowcap.webp") 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 1px 0 rgba(27, 42, 92, 0.12)); }
+.ko-btn:hover { transform: translateY(-2px); box-shadow: inset 0 -3px 0 rgba(120, 10, 25, 0.18), 0 9px 0 #9a1a2c, 0 20px 30px rgba(201, 38, 58, 0.32); }
+.ko-btn:active { transform: translateY(5px); box-shadow: inset 0 -3px 0 rgba(120, 10, 25, 0.18), 0 2px 0 #9a1a2c, 0 8px 14px rgba(201, 38, 58, 0.25); }
 .ko-btn svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s; }
-.ko-btn:hover { transform: translateY(-2px); filter: brightness(1.06) saturate(1.05); }
 .ko-btn:hover svg { transform: translateX(5px); }
-.ko-btn:active { transform: translateY(3px); filter: brightness(0.96); }
 .ko-btn:focus-visible, .ko-more:focus-visible { outline: 3px solid #1b2a5c; outline-offset: 4px; }
 .ko-more { color: #1b2a5c; font: 700 clamp(16px, 1.25vw, 19px) / 1.3 var(--font-display); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 @media (max-width: 900px) {
   .ko { flex-direction: column; align-items: stretch; aspect-ratio: auto; min-height: 0; max-height: none; }
   .ko-bg { position: relative; inset: auto; z-index: 0; height: auto; aspect-ratio: 4 / 3; object-position: 82% 50%; }
-  .ko-copy { width: auto; margin: -36px 0 0; padding: 0 20px 44px; position: relative; }
+  .ko-copy { width: auto; margin: -36px 0 0; padding: 0 20px clamp(110px, 30vw, 150px); position: relative;
+    background: url("/hamtercocol/img/ko-snow.webp") 50% 100% / 100% auto no-repeat; }
   .ko-pill { font-size: 14px; padding: 8px 16px; }
   .ko-facts { grid-template-columns: repeat(2, auto); row-gap: 12px; }
   .ko-facts > div:nth-child(3) { border-left: 0; }
   .ko-cta { gap: 16px 22px; }
-  .ko-btn { width: 270px; }
+  .ko-btn { height: 60px; }
 }
 @media (prefers-reduced-motion: reduce) { .ko-btn, .ko-btn svg { transition: none; } }
