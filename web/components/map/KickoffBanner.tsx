@@ -16,15 +16,15 @@ export function KickoffBanner() {
   ];
   return (
     <div className="ko">
-      <img className="ko-bg" src={img("ko-scene.webp")} alt="" width={1920} height={960} loading="lazy" />
+      <img className="ko-bg" src={img("ko-scene.webp")} alt="" width={3200} height={1600} loading="lazy" />
       <div className="ko-copy">
         <p className="ko-pill"><i aria-hidden="true">✦</i>{KICKOFF.gift}<i aria-hidden="true">✦</i></p>
         <h2 id="join-h" className="ko-h">
-          <img className="ko-logo" src={img("ko-logo.webp")} alt={KICKOFF.name} width={648} height={183} />
+          <img className="ko-logo" src={img("ko-logo.webp")} alt={KICKOFF.name} width={1300} height={369} />
           <span className="ko-hook">ใช้ AI เป็นใน <b>2 ชั่วโมง</b></span>
         </h2>
         <div className="ko-card">
-          <img className="ko-holly" src={img("ko-holly.webp")} alt="" width={50} height={34} />
+          <img className="ko-holly" src={img("ko-holly.webp")} alt="" width={225} height={212} />
           <dl className="ko-facts">
             {facts.map(([k, v], i) => (
               <div key={k} data-free={i === 3 || undefined}>

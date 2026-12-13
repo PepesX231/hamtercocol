@@ -1017,7 +1017,7 @@
 .ko-hook b { color: #d6283e; }
 .ko-card { position: relative; width: fit-content; max-width: 100%; margin-top: clamp(18px, 2vw, 28px); padding: 12px 6px; background: #fff;
   border-radius: min(18px, 50%); box-shadow: 0 8px 0 #dfe5f6, 0 12px 30px rgba(27, 42, 92, 0.12); border: 1.5px solid #d9e0f3; }
-.ko-holly { position: absolute; right: -14px; top: -22px; width: 56px; height: auto; rotate: 10deg; }
+.ko-holly { position: absolute; right: -18px; top: -30px; width: 58px; height: auto; rotate: 10deg; }
 .ko-facts { display: grid; grid-template-columns: repeat(4, auto); margin: 0; }
 .ko-facts > div { padding: 2px clamp(12px, 1.4vw, 24px); text-align: center; }
 .ko-facts > div + div { border-left: 1.5px dashed #c8d1ea; }
