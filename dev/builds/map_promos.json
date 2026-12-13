@@ -1,0 +1,18 @@
+[
+  {
+    "id": "promo-ai-kickoff",
+    "name": "AI Kickoff",
+    "category": "กิจกรรม",
+    "enabled": true,
+    "ctaLabel": "ดูรายละเอียดกิจกรรม",
+    "linkUrl": "https://www.hamsterhub.co/kickoff",
+    "expiresAt": "2026-12-18T21:00:00+07:00",
+    "pose": "point",
+    "messageOrder": "sequential",
+    "messages": [
+      {"id": "msg-1", "text": "เห้ย! **Hamster Hub** มีกิจกรรมใหม่ **AI Kickoff** นะ", "pose": "point"},
+      {"id": "msg-2", "text": "ใช้ AI เป็นใน **2 ชั่วโมง** 18 ธ.ค. 19:00–21:00 ทาง Discord", "pose": "talk"},
+      {"id": "msg-3", "text": "เข้าร่วม **ฟรี!** กดดูรายละเอียดได้เลย", "pose": "jump"}
+    ]
+  }
+]

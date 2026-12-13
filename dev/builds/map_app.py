@@ -52,6 +52,13 @@ def main():
     ms = urllib.request.urlopen("https://hamsterhub-map-review.vercel.app/api/mascot-script", timeout=60).read().decode("utf-8")
     if "script" not in _json.loads(ms):
         sys.exit("mascot-script snapshot: unexpected reply")
+    # our own promo events win over the snapshot's (dev/builds/map_promos.json): the team swaps the hamster's pitch
+    # here when an event ends (13 ธ.ค.: AI Kickstarter 3 ended, AI Kickoff 18 ธ.ค. replaces it)
+    own = os.path.join(os.path.dirname(os.path.abspath(__file__)), "map_promos.json")
+    if os.path.exists(own):
+        msd = _json.loads(ms)
+        msd["script"]["promos"]["items"] = _json.load(open(own, encoding="utf-8"))
+        ms = _json.dumps(msd, ensure_ascii=False)
     open(os.path.join(tmp, "mascot-script-api.json"), "w", encoding="utf-8").write(ms)
 
     changed = 0

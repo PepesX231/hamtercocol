@@ -9,7 +9,7 @@ import { AFO_WORKS } from "./afo";
 // RE//SLASH is the newer name of SLASH//SPEED (same game by น้องดินสอ), so it is listed once.
 
 // &v= changes with every map build so browsers drop their cached copy of the map page (GitHub Pages caches 10 min)
-export const MAP_APP = "/hamtercocol/map-app/?embed&v=uQpAPKMF";
+export const MAP_APP = "/hamtercocol/map-app/?embed&v=BZTx-YHx";
 
 // mapProject: the same work's id in the 3D map's data, so a student card on the map can jump here.
 // mock: a stand-in until the team sends the work (the owner, 28 พ.ย.); shown as a plain All for One card, no clip.
@@ -32,6 +32,20 @@ export const ALL_FOR_ONE: Work[] = AFO_WORKS;
 
 // Sections of the home page the map can send visitors to (see components/MapFrame.tsx).
 export const SECTIONS = { tgs: "Thailand Game Show", afo: "All for One" } as const;
+
+// AI Kickoff (owner 13 ธ.ค.: AI KICKSTARTER 3 ended, this is the newest activity; facts from hamsterhub.co/kickoff:
+// "AI Kickoff ใช้ AI เป็นใน 2 ชั่วโมง", 18 ธ.ค. 2569, 19:00–21:00 น., Discord, ฟรี)
+export const KICKOFF = {
+  name: "AI Kickoff",
+  hook: "ใช้ AI เป็นใน 2 ชั่วโมง",
+  // the team banner's own line
+  gift: "ของขวัญวันปีใหม่ ให้เด็กไทยทุกคน",
+  date: "18 ธ.ค. 2569",
+  time: "19:00–21:00 น.",
+  where: "Discord",
+  price: "ฟรี",
+  page: "https://www.hamsterhub.co/kickoff",
+};
 
 // AI KICKSTARTER 3 (owner 6 ธ.ค.: the newest activity; facts from the camp page github.com/PepesX231/AIKICKKK-3 and
 // hamsterhub.co: 11–13 ธ.ค. 2569, online on Discord, สายเกม และ สายเว็บ, 190 บาท)

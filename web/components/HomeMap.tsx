@@ -4,7 +4,7 @@ import { BookShelf } from "@/components/map/BookShelf";
 import { img } from "@/lib/site";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Guide } from "@/components/map/Guide";
-import { KickBanner } from "@/components/map/KickBanner";
+import { KickoffBanner } from "@/components/map/KickoffBanner";
 import { ALL_FOR_ONE, GAME_SHOW, SECTIONS } from "@/lib/map";
 
 // Top of the home page (28 พ.ย., owner after พี่อุ้ย's review): the 3D map under "2026 every Ham's Projects", then the current activity
@@ -23,10 +23,10 @@ export function HomeMap() {
             downward, like product pages do; no box, no words */}
         <DownArrow />      </section>
 
-      {/* owner 6 ธ.ค.: the newest activity, AI KICKSTARTER 3, as one banner (Portfolio Camp ended 6 ธ.ค.; its cards live on
-          in components/map/CampCards.tsx) */}
+      {/* owner 13 ธ.ค.: the newest activity, AI Kickoff (AI KICKSTARTER 3 ended; its banner lives on in
+          components/map/KickBanner.tsx, Portfolio Camp's cards in components/map/CampCards.tsx) */}
       <section id="join" className="mp-sec mp-kk" aria-labelledby="join-h">
-        <KickBanner />
+        <KickoffBanner />
       </section>
       <section id="tgs" className="mp-sec" aria-labelledby="tgs-h">
         <h2 id="tgs-h" className="mp-h" aria-label={SECTIONS.tgs}>
