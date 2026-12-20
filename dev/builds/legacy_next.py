@@ -162,6 +162,26 @@ for sc in scripts:
     if 'code' in sc and '"escape-rolling"],ACT=[' in sc['code']:
         sc['code'] = sc['code'].replace('"escape-rolling"],ACT=[', '"escape-rolling"],ACT=window.HH_ACT=[', 1)
 assert hit == 1, 'activity card() not found'
+# owner 20 ธ.ค.: the activity page follows one list (parts/events.js) and the visitor's date: the big card, its tag and
+# countdown, the year, the count and the list all come from it, so a new event is one entry, not a page edit
+import re as _re2
+ev_hit = 0
+for sc in scripts:
+    if 'code' in sc and 'ACT=window.HH_ACT=[' in sc['code']:
+        c = sc['code']
+        i = c.index('ACT=window.HH_ACT=[') + len('ACT=window.HH_ACT=')
+        j = c.index(']];', i) + 2
+        c = c[:i] + 'window.HH_actList()' + c[j:]
+        sc['code'] = c; ev_hit += 1
+    if 'code' in sc and "var IMG=window.HH_AIMG={" in sc['code']:
+        c = sc['code']; i = c.index("var IMG=window.HH_AIMG={") + len("var IMG=window.HH_AIMG="); j = c.index('};', i) + 1
+        c = c[:i] + 'window.HH_EV_IMG' + c[j:]
+        c = c.replace("new Date('2026-11-14T09:00:00+07:00')", "new Date(window.HH_FEAT.at)").replace("$('#avnTag').textContent='จัดไปแล้ว'", "$('#avnTag').textContent=window.HH_FEAT.tag")
+        assert 'HH_FEAT.at' in c and 'HH_FEAT.tag' in c, 'activity countdown not found'
+        sc['code'] = c; ev_hit += 1
+assert ev_hit == 2, ev_hit
+scripts.insert(0, {'code': open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'events.js')).read()})
+
 scripts.append({'code': open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'activity_detail.js')).read()})
 scripts.append({'code': open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'lazy_media.js')).read()})
 scripts.append({'code': open(os.path.join(ROOT, 'dev', 'builds', 'parts', 'to_top.js')).read()})

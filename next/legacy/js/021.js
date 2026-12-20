@@ -1,143 +1,88 @@
 
 (function(){
-  'use strict';
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
-  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var LINE='https://page.line.me/jkm4247u?openQrModal=true';
-  var LOGO='<svg class="cl2-li" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>';
-  var ARW={l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-           r:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
   var raf=window.requestAnimationFrame||function(f){return setTimeout(f,16)};
-  function onView(){var v=$('[data-view].on');return v?v.dataset.view:'home'}
-  function txt(el){return el?el.textContent.replace(/\s+/g,' ').trim():''}
 
-  /* ---------- 1. home courses: one quiet "next round" line under Port Express ---------- */
-  function nextLine(){var fx=$('[data-view="home"] .ft .fx');if(!fx||$('.cl2-next',fx))return;
-    /* names come from the page's own course list (the cards that are not open yet) */
-    var names=$$('#zqC .qv:not(.on) .qv-tx b').map(txt).filter(function(n,i,a){return n&&a.indexOf(n)===i});
-    if(!names.length)return;
-    var d=document.createElement('div');d.className='cl2-next';
-    d.innerHTML='<div class="cl2-next-t"><b>คอร์สที่จะเปิดรอบถัดไป</b><p></p></div><div class="cl2-next-a"><a class="cl2-bell" href="'+LINE+'" target="_blank" rel="noopener">'+LOGO+'แจ้งเตือนเมื่อเปิด</a><a class="cl2-all" href="#courses">ดูคอร์สทั้งหมด</a></div>';
-    $('p',d).textContent=names.length>1?names.slice(0,-1).join(', ')+' และ '+names[names.length-1]:names[0];
-    fx.appendChild(d)}
+  /* ---------- 1. search panel fades ---------- */
+  var res=$('#zqRes');
+  if(res){
+    var q=0;
+    var edge=function(){q=0;var more=res.scrollHeight-res.clientHeight>4,b=more&&res.scrollTop+res.clientHeight<res.scrollHeight-6,t=more&&res.scrollTop>6;
+      if(res.classList.contains('rv-fb')!==b)res.classList.toggle('rv-fb',b);if(res.classList.contains('rv-ft')!==t)res.classList.toggle('rv-ft',t)};
+    var later=function(){if(!q)q=raf(edge)};
+    res.addEventListener('scroll',later,{passive:true});
+    new MutationObserver(later).observe(res,{childList:true,subtree:true});
+    if(window.ResizeObserver)new ResizeObserver(later).observe(res);
+    var z=$('[data-view="home"] .zq');if(z)new MutationObserver(function(){setTimeout(later,60);setTimeout(later,500)}).observe(z,{attributes:true,attributeFilter:['class']});
+  }
 
-  /* ---------- 3. flat fills for the few gradient chips built in page code ---------- */
-  function flat(){
-    $$('[data-view="about"] small,[data-view="about"] li,[data-view="works"] button,[data-view="activity"] h2 span,[data-view="activity"] h1 span').forEach(function(e){
-      if(e.classList.contains('cl2-flat')||e.closest('.h5f,.t-afo,.yt-side'))return;var bi=getComputedStyle(e).backgroundImage;
-      if(bi&&/linear-gradient|radial-gradient/.test(bi)&&!/url\(/.test(bi)){e.classList.add('cl2-flat');e.style.setProperty('background','#F7A23E','important')}})}
+  /* ---------- 2 + 4. focus: reveal anything hidden, pick ring colour from the surface ---------- */
+  function rgb(c){var m=c&&c.match(/[\d.]+/g);return m?{r:+m[0],g:+m[1],b:+m[2],a:m[3]==null?1:+m[3]}:null}
+  function dark(el){var n=el;while(n&&n.nodeType===1){var s=getComputedStyle(n),c=rgb(s.backgroundColor);
+      if(s.backgroundImage&&s.backgroundImage!=='none'&&/gradient/.test(s.backgroundImage)){var g=rgb(s.backgroundImage);if(g)c=g}
+      if(c&&c.a>.5){return (.2126*c.r+.7152*c.g+.0722*c.b)<110}n=n.parentElement}
+    return false}
+  document.addEventListener('focusin',function(e){var t=e.target;if(!t||!t.closest)return;
+    for(var n=t;n&&n!==document.body;n=n.parentElement){var c=n.classList;if(!c)continue;
+      if((c.contains('mo-goo')||c.contains('mo-rise')||c.contains('mo-kids'))&&!c.contains('mo-in')){c.add('mo-in');c.add('mo-done')}
+      if(c.contains('rv')&&!c.contains('in'))c.add('in')}
+    var d=dark(t.parentElement||t);if(t.classList.contains('rv-on-dk')!==d)t.classList.toggle('rv-on-dk',d)},true);
 
-  /* ---------- 7. rails ---------- */
-  var RAILS=[];
-  function stops(r){var cs=[].slice.call(r.children).filter(function(c){return !c.hidden&&c.offsetWidth&&getComputedStyle(c).display!=='none'});
-    var max=r.scrollWidth-r.clientWidth;if(!cs.length||max<=4)return [];
-    var pl=parseFloat(getComputedStyle(r).scrollPaddingLeft)||0,rl=r.getBoundingClientRect().left,out=[];
-    cs.forEach(function(c){var x=Math.round(c.getBoundingClientRect().left-rl+r.scrollLeft-pl);x=Math.max(0,Math.min(max,x));if(!out.length||x-out[out.length-1]>4)out.push(x)});
-    if(max-out[out.length-1]>4)out.push(max);return out}
-  function Rail(r,dotsHost,opt){var o={r:r,s:[],d:document.createElement('div'),opt:opt||{}};o.d.className='cl2-dots';o.d.setAttribute('role','group');o.d.setAttribute('aria-label','เลื่อนดูการ์ด');
-    dotsHost(o.d);r.classList.add(o.opt.own?'cl2-own':'cl2-r');
-    function go(x){r.scrollTo({left:x,behavior:RM?'auto':'smooth'})}
-    o.go=go;
-    o.bleed=function(){if(!o.opt.bleed||!r.offsetParent)return;var p=r.parentElement,pr=p.getBoundingClientRect(),W=document.documentElement.clientWidth;
-      var l=Math.max(0,Math.round(pr.left)),rt=Math.max(0,Math.round(W-pr.right));
-      /* cards line up with the section heading; the scroll area reaches the screen edges */
-      var hd=r.closest('.mr'),hh=hd&&hd.querySelector('.mr-l h2,.mr-l h3'),c0=hh?Math.round(hh.getBoundingClientRect().left):l;
-      var col=hh&&hh.offsetWidth?c0:l+4;col=Math.max(12,col);
-      var S=function(k,v){r.style.setProperty(k,v,'important')};S('margin-left',-l+'px');S('margin-right',-rt+'px');S('padding-left',col+'px');S('padding-right',col+'px');S('scroll-padding-left',col+'px');S('scroll-padding-right',col+'px');
-      r.style.setProperty('--cl2-f',Math.max(28,Math.min(72,l+24))+'px')};
-    o.build=function(){o.bleed();o.s=stops(r);var n=o.s.length;
-      if(o.d.childElementCount!==n){o.d.innerHTML='';for(var i=0;i<n;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','ไปหน้าที่ '+(i+1)+' จาก '+n);
-          (function(i){b.addEventListener('click',function(){go(o.s[i])})})(i);o.d.appendChild(b)}}
-      o.d.hidden=n<2;o.upd()};
-    o.upd=function(){var x=r.scrollLeft,max=r.scrollWidth-r.clientWidth,a=0,best=1e9;o.s.forEach(function(s,i){var d=Math.abs(s-x);if(d<best){best=d;a=i}});
-      [].forEach.call(o.d.children,function(b,i){var on=i===a;if(b.classList.contains('on')!==on)b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
-      var fl=x>4,fr=x<max-4;if(r.classList.contains('cl2-fl')!==fl)r.classList.toggle('cl2-fl',fl);if(r.classList.contains('cl2-fr')!==fr)r.classList.toggle('cl2-fr',fr);
-      if(o.opt.onUpd)o.opt.onUpd(x,max)};
-    var q=0;r.addEventListener('scroll',function(){if(!q)q=raf(function(){q=0;o.upd()})},{passive:true});
-    new MutationObserver(function(){raf(o.build)}).observe(r,{childList:true});
-    if(window.ResizeObserver)new ResizeObserver(function(){raf(o.build)}).observe(r);
-    RAILS.push(o);o.build();return o}
-  function rails(){
-    $$('.mr-r').forEach(function(r){if(r.dataset.cl2)return;r.dataset.cl2='1';
-      var old=r.closest('.mr-rw');old=old&&old.nextElementSibling&&old.nextElementSibling.classList.contains('ak-dots')?old.nextElementSibling:null;
-      if(old)old.classList.add('cl2-off');
-      Rail(r,function(d){var host=old||r.closest('.mr-rw')||r;host.parentNode.insertBefore(d,host.nextSibling)},{bleed:!!r.closest('.mr-rw')})});
-    /* the course grid on phones scrolls sideways too */
-    $$('#zqC2').forEach(function(r){if(r.dataset.cl2)return;var s=getComputedStyle(r);if(s.overflowX!=='auto'&&s.overflowX!=='scroll')return;r.dataset.cl2='1';
-      Rail(r,function(d){r.parentNode.insertBefore(d,r.nextSibling)},{})})}
-  function relayout(){RAILS.forEach(function(o){o.build()})}
+  /* ---------- 5. LINE green buttons: ink text ---------- */
+  function line(){$$('a,button').forEach(function(e){if(e.classList.contains('rv-ln'))return;var c=rgb(getComputedStyle(e).backgroundColor);
+    if(c&&c.a>.9&&c.g>150&&c.r<90&&c.b<140)e.classList.add('rv-ln')})}
 
-  /* ---------- 8. home activity cards open their activity ---------- */
-  var pend=null;
-  function actCards(){$$('#zqN .qv').forEach(function(a){if(a.dataset.cl2t)return;var t=txt($('.qv-tx b',a));if(!t)return;
-      a.dataset.cl2t=t;a.setAttribute('href','#activity');a.removeAttribute('target');a.removeAttribute('rel');a.setAttribute('aria-label',t+' ดูรายละเอียดกิจกรรม');
-      var b=$('.qv-btn',a);if(b){b.title='ดูกิจกรรม';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}})}
-  function findAct(t){var hit=null;$$('[data-view="activity"] .avc').some(function(c){if(txt($('h3',c))===t){hit=c;return true}});return hit}
-  function land(){if(!pend)return;var p=pend,t0=Date.now();
-    (function wait(){if(pend!==p)return;var v=$('[data-view="'+p.view+'"].on');
-      if(!v){if(Date.now()-t0<4000)setTimeout(wait,80);else pend=null;return}
-      var el=p.id?document.getElementById(p.id):findAct(p.title);pend=null;if(!el)return;
-      setTimeout(function(){var y=el.getBoundingClientRect().top+scrollY-(p.title?Math.max(80,(innerHeight-el.offsetHeight)/2):76);
-        window.scrollTo({top:Math.max(0,y),behavior:RM?'auto':'smooth'});
-        if(p.title){el.classList.remove('cl2-hl');void el.offsetWidth;el.classList.add('cl2-hl');setTimeout(function(){el.classList.remove('cl2-hl')},2000)}},120)})()}
-  /* ---------- 6. in-page links land on their section, not on a page top ---------- */
-  var VIEWS=['home','courses','portex','activity','works','about'];
-  document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href').slice(1);
-    var act=a.dataset.cl2t,id=null;
-    if(act){e.preventDefault();pend={view:'activity',title:act};if(onView()==='activity')land();else location.hash='#activity';return}
-    if(h==='about'&&(a.closest('.oc-big')||a.classList.contains('oc-lk')))id='about-real';
-    else if(h&&VIEWS.indexOf(h)<0){var t=document.getElementById(h);if(t&&t.closest('[data-view]'))id=h}
-    if(!id)return;var tv=document.getElementById(id),v=tv&&tv.closest('[data-view]');if(!v)return;
-    e.preventDefault();pend={view:v.dataset.view,id:id};
-    if(onView()===v.dataset.view)land();else location.hash='#'+v.dataset.view},true);
-  addEventListener('hashchange',function(){if(pend)land()});
+  /* ---------- 7. course covers ---------- */
+  function f1(n){return Math.round(n*10)/10}
+  function rng(seed){var s=seed>>>0||1;return function(){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+  function hash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  var PAT={
+    grid:function(r){var o='',ox=r()*18,oy=r()*18;for(var x=ox;x<320;x+=18)o+='<path d="M'+f1(x)+' 0V240"/>';for(var y=oy;y<240;y+=18)o+='<path d="M0 '+f1(y)+'H320"/>';
+      var ax=ox+18*(9+Math.floor(r()*4)),ay=oy+18*2,R=72;return o+'<path class="a" d="M'+f1(ax)+' '+f1(ay+R)+'A'+R+' '+R+' 0 0 0 '+f1(ax+R)+' '+f1(ay)+'"/>'},
+    speed:function(r){var o='';for(var k=0;k<16;k++){var y=k*15+r()*6,x0=120+r()*90,len=60+r()*140;o+='<path'+(k===5?' class="a"':'')+' d="M'+f1(x0)+' '+f1(y)+'h'+f1(len)+'"/>'}return o},
+    orbit:function(r){var cx=250+r()*40,cy=20+r()*30,o='<g transform="rotate(-18 '+f1(cx)+' '+f1(cy)+')">';for(var k=0;k<6;k++){var rx=40+k*42;o+='<ellipse cx="'+f1(cx)+'" cy="'+f1(cy)+'" rx="'+rx+'" ry="'+f1(rx*.5)+'"'+(k===2?' class="a"':'')+'/>'}return o+'</g>'},
+    steps:function(r){var o='',x=150,y=210;for(var k=0;k<6;k++){var w=26,h=18+r()*8;o+='<path'+(k===5?' class="a"':'')+' d="M'+f1(x)+' '+f1(y)+'v'+f1(-h)+'h'+w+'"/>';x+=w;y-=h}
+      for(var j=0;j<8;j++)o+='<path d="M0 '+(30+j*26)+'H320"/>';return o},
+    dots:function(r){var o='',cx=250+r()*30,cy=40+r()*30;for(var y=8;y<240;y+=13)for(var x=8;x<320;x+=13){var d=Math.hypot(x-cx,y-cy),rr=Math.max(0,3.2-d/62);if(rr>.45)o+='<circle class="d" cx="'+x+'" cy="'+y+'" r="'+f1(rr)+'"/>'}return o},
+    contour:function(r){var cx=240+r()*40,cy=60+r()*30,o='';for(var k=0;k<9;k++){var rx=14+k*22,ry=rx*.66;o+='<ellipse cx="'+f1(cx)+'" cy="'+f1(cy)+'" rx="'+rx+'" ry="'+f1(ry)+'" transform="rotate('+f1(-12+k*2.4)+' '+f1(cx)+' '+f1(cy)+')"'+(k===3?' class="a"':'')+'/>'}return o}
+  };
+  /* tagline: a few words taken from the card's own line */
+  var COURSE={
+    'Port70':['ink','grid','คอร์สทำพอร์ต DEK70'],
+    'Project Express':['orange','speed','ทำโปรเจกต์ให้เสร็จไว'],
+    'National Project':['sky','orbit','ส่งเวทีระดับประเทศ'],
+    'Business Project':['mint','steps','ต่อยอดเป็นธุรกิจ'],
+    'Python Pro Pack':['lilac','dots','เรียนเขียน Python'],
+    'Hamstarter':['sand','contour','คอร์สเริ่มต้น']
+  },CYC=[['pink','contour'],['sky','dots'],['mint','grid'],['lilac','orbit']];
+  function covers(){var k=0;
+    $$('.qv').forEach(function(q){var im=q.querySelector('.qv-im'),img=im&&im.querySelector('img');if(!img||im.classList.contains('rv-has'))return;
+      if(!/dek69-/.test(img.getAttribute('src')||''))return;
+      var nm=(q.querySelector('.qv-tx b')||{}).textContent||'',d=(q.querySelector('.qv-d')||{}).textContent||'';nm=nm.trim();
+      var c=COURSE[nm]||(function(){var x=CYC[k++%CYC.length];return [x[0],x[1],d.trim().split(/\s+/).slice(0,3).join(' ')]})();
+      var cv=document.createElement('span');cv.className='rv-cv c-'+c[0];cv.setAttribute('aria-hidden','true');
+      cv.innerHTML='<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice">'+PAT[c[1]](rng(hash(nm)))+'</svg><b></b><span></span>';
+      cv.querySelector('b').textContent=nm;cv.querySelector('span').textContent=c[2];
+      im.insertBefore(cv,im.firstChild);im.classList.add('rv-has')})}
 
-  /* ---------- 9. LINE mark ---------- */
-  function lineMark(root){$$('a.rv-ln,button.rv-ln',root).forEach(function(a){if(a.querySelector('.cl2-li'))return;a.insertAdjacentHTML('afterbegin',LOGO);a.classList.add('cl2-hasli')})}
+  /* ---------- 10. about: the card with no picture ---------- */
+  function about(){var f=$('.aw-g figure.nopic');if(!f||f.querySelector('.rv-ph'))return;
+    var ph=document.createElement('span');ph.className='rv-ph';ph.setAttribute('aria-hidden','true');
+    var o='';for(var x=-20;x<340;x+=34)o+='<path d="M'+x+' 0L'+(x+60)+' 240"/>';for(var y=10;y<240;y+=30)o+='<path d="M0 '+y+'L320 '+(y-26)+'"/>';
+    o+='<path class="a" d="M30 190C90 170 110 120 160 110S250 70 290 40"/><circle class="d" cx="290" cy="40" r="6"/><circle class="d" cx="30" cy="190" r="4"/>';
+    ph.innerHTML='<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice">'+o+'</svg><small>เกมเดินเที่ยวสงขลา</small><b>Mr. City</b>';
+    var pz=f.querySelector('.pz-sold');if(pz)pz.remove();
+    f.classList.remove('nopic');f.insertBefore(ph,f.firstChild)}
 
-  /* ---------- 11. seniors: universities line + flat row ---------- */
-  function seniors(){var mc=$('[data-view="home"] .mc');if(!mc||$('.cl2-sen',mc))return;
-    var src=$$('#sgrid figure');if(!src.length)return;
-    /* universities and counts read from the page's own filter buttons */
-    var parts=$$('.mc-u button',mc).filter(function(b){return b.dataset.u}).map(function(b){var n=txt($('b',b)),u=txt(b).replace(n,'').trim();return u+' '+n+' คน'});
-    var h2=$('h2',mc),tot=h2?txt($('span',h2)):'';
-    if(parts.length){var p=document.createElement('p');p.className='cl2-uni';
-      p.textContent='ติด '+(parts.length>1?parts.slice(0,-1).join(' ')+' และ'+parts[parts.length-1]:parts[0]);
-      var u=$('.mc-u',mc);u.parentNode.insertBefore(p,u)}
-    var w=document.createElement('div');w.className='cl2-sen';
-    w.innerHTML='<div class="cl2-sr" aria-label="รุ่นพี่ที่ลงโปสเตอร์แล้ว"></div><div class="cl2-ctl"><button type="button" class="cl2-arw" data-d="-1" aria-label="เลื่อนไปทางซ้าย">'+ARW.l+'</button><button type="button" class="cl2-arw" data-d="1" aria-label="เลื่อนไปทางขวา">'+ARW.r+'</button></div>';
-    var sr=$('.cl2-sr',w);
-    src.forEach(function(f){var c=document.createElement('figure');c.dataset.u=f.dataset.u||'';var im=$('img',f),cap=$('figcaption',f);
-      var i2=document.createElement('img');i2.src=im.getAttribute('src');i2.alt=im.alt||'';i2.loading='lazy';i2.decoding='async';c.appendChild(i2);
-      if(cap){var fc=document.createElement('figcaption');fc.innerHTML=cap.innerHTML.replace(/<br\s*\/?>/gi,' ').replace(/ · /g,' ');c.appendChild(fc)}
-      sr.appendChild(c)});
-    var st=$('#mcSt',mc);(st||$('.mc-cap',mc)).parentNode.insertBefore(w,st||$('.mc-cap',mc));
-    var ctl=$('.cl2-ctl',w),A=$$('.cl2-arw',w);
-    var o=Rail(sr,function(d){ctl.insertBefore(d,A[1])},{own:1,onUpd:function(x,max){A[0].disabled=x<=4;A[1].disabled=x>=max-4}});
-    A.forEach(function(b){b.addEventListener('click',function(){var d=+b.dataset.d,x=sr.scrollLeft,t=null;
-      o.s.forEach(function(s){if(d>0&&s>x+4&&t==null)t=s;if(d<0&&s<x-4)t=s});if(t!=null)o.go(t)})});
-    $$('.mc-u button',mc).forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.u||'';
-      $$('figure',sr).forEach(function(f){f.hidden=!!k&&f.dataset.u!==k});sr.scrollLeft=0;raf(o.build)})})}
+  /* ---------- 12. highlighter on the first heading of each page only ---------- */
+  function heads(){$$('[data-view]').forEach(function(v){
+    $$('.ft-hd h2,.mr-l h2,.mr-l h3,.oc-hd h2,.nw2-h,.ct-h h1',v).forEach(function(h,i){var off=i>0;if(h.classList.contains('rv-nohl')!==off)h.classList.toggle('rv-nohl',off)})})}
 
-  /* ---------- 12. the pink activity type goes warm ---------- */
-  function warm(){$$('[data-view="activity"] .avc').forEach(function(c){var v=(c.style.getPropertyValue('--pz-chip')||'').trim().toUpperCase();if(v!=='#FFD3E3')return;
-    c.style.setProperty('--pz-chip','#F1E2CF');c.style.setProperty('--pz-l','#FBF3E8');c.style.setProperty('--pz-bg','#F2DFC6');c.style.setProperty('--tc','#A8551A')})}
-
-  /* ---------- 4. search answers: no IoT / robot chips on the home search ---------- */
-  function noIot(){var res=$('#zqRes');if(!res)return;
-    $$('button,[data-q]',res).forEach(function(b){if(b.hidden)return;var t=txt(b);if(/IoT|หุ่นยนต์/.test(t)&&!/IoT|หุ่นยนต์|iot|robot/i.test(($('#zqIn')||{}).value||''))b.hidden=true});
-    var w=document.createTreeWalker(res,NodeFilter.SHOW_TEXT,null),n;while((n=w.nextNode())){if(n.nodeValue.indexOf('เกม เว็บ และ IoT')>-1)n.nodeValue=n.nodeValue.replace(/เกม เว็บ และ IoT/g,'เกม เว็บ และแอป')}}
-
-  /* ---------- 14. closing panel: signed by the team ---------- */
-  function sign(){var p=$('[data-view="home"] .end-in > p');if(!p||$('.cl2-sig',p))return;var s=document.createElement('span');s.className='cl2-sig';s.textContent='ทีม Hamster Hub';p.appendChild(s)}
-
-  function all(){flat();rails();actCards();lineMark();warm()}
+  function all(){line();covers();about();heads()}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
-  addEventListener('load',function(){all();setTimeout(all,700)});
-  addEventListener('resize',function(){raf(relayout)});
-  addEventListener('hashchange',function(){setTimeout(function(){all();relayout()},250);setTimeout(function(){all();relayout()},1300)});
-  /* script-built lists: watch only them, act only when something is missing (no loops) */
-  ['#zqN','#zqRes'].forEach(function(s){var el=$(s);if(!el)return;var p=0;
-    new MutationObserver(function(){if(p)return;p=raf(function(){p=0;if(s==='#zqN')actCards();if(s==='#zqRes'){lineMark(el);noIot()}})}).observe(el,{childList:true,subtree:true})});
+  addEventListener('load',function(){all();setTimeout(all,800)});
+  addEventListener('hashchange',function(){setTimeout(all,300);setTimeout(all,1200)});
+  /* rails and search results are built by script: watch only their lists */
+  ['#zqC','#zqN','#zqRes'].forEach(function(s){var el=$(s);if(!el)return;var p=0;new MutationObserver(function(){if(p)return;p=raf(function(){p=0;line();covers()})}).observe(el,{childList:true,subtree:true})});
+  $$('[data-view="courses"] .mr-r,[data-view="courses"] .ctg').forEach(function(el){var p=0;new MutationObserver(function(){if(p)return;p=raf(function(){p=0;covers()})}).observe(el,{childList:true})});
 })();

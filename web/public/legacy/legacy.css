@@ -85,3 +85,6 @@ html body .nav-in>a.nv-q:is(:hover,:focus-visible) .nq-t::after{transform:scaleX
 @keyframes nq-march{to{background-position:8px 0}}
 @media (prefers-reduced-motion:reduce){html body .nav-in>a.nv-q:is(:hover,:focus-visible) :is(.nq-t b,.nq-mk),html body .nav-in>a.nv-q .nq-t::after{animation:none!important}}
 /* the phone drawer keeps the plain word */
+/* owner 20 ธ.ค.: the big activity card takes the colour of the event it shows (parts/events.js sets --avn) */
+html body [data-view="activity"] .avn,html body [data-view="activity"] .avn-m{background:var(--avn,#1068DC)!important}
+html body [data-view="activity"] .avn{box-shadow:0 40px 70px -40px color-mix(in srgb,var(--avn,#1068DC) 75%,transparent)!important}
