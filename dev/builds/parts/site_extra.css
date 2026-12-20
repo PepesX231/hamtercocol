@@ -19,3 +19,26 @@ html body header.nav .brand img{width:60px;height:60px;margin:-10px 0}
 @media (max-width:420px){html body header.nav .brand{font-size:1.1rem}html body header.nav .brand img{width:42px;height:42px}}
 /* owner 20 ธ.ค.: HamsQuest joins the same pill as the other menu links (it was a separate box after a gap) */
 html body .nav-in>a.nv-q{margin-left:-30px!important;padding-right:22px!important}
+/* owner 20 ธ.ค.: HamsQuest gets its own hover like the other menu links (roll, scrub, hand-drawn circle). A game one:
+   the letters hop once left to right in 8-bit steps, a gold "!" quest marker pops above the word and bobs, and the
+   underline becomes a pixel path that marches toward the end, like the way to the next quest */
+html body .nav-in>a.nv-q{overflow:visible}
+html body .nav-in>a.nv-q .nq-t{display:inline-flex}
+html body .nav-in>a.nv-q .nq-t b{font-weight:inherit;display:inline-block}
+html body .nav-in>a.nv-q:is(:hover,:focus-visible) .nq-t b{animation:nq-hop .42s steps(3,end) calc(var(--i)*45ms) 1 both;color:#1D1712}
+@keyframes nq-hop{0%,100%{transform:none}50%{transform:translateY(-5px)}}
+html body .nav-in>a.nv-q .nq-mk{position:absolute;left:calc(50% - 8px);top:-21px;width:16px;height:18px;display:grid;place-items:center;
+  font:900 13px/1 var(--font-display,system-ui);font-style:normal;color:#1D1712;background:#FFB81C;
+  clip-path:polygon(0 3px,3px 3px,3px 0,calc(100% - 3px) 0,calc(100% - 3px) 3px,100% 3px,100% calc(100% - 3px),calc(100% - 3px) calc(100% - 3px),calc(100% - 3px) 100%,3px 100%,3px calc(100% - 3px),0 calc(100% - 3px));
+  opacity:0;transform:translateY(8px) scale(.2);transition:opacity .15s,transform .3s cubic-bezier(.3,1.8,.5,1);pointer-events:none}
+html body .nav-in>a.nv-q:is(:hover,:focus-visible) .nq-mk{opacity:1;transform:none;animation:nq-bob .8s steps(2,jump-none) .35s infinite}
+@keyframes nq-bob{0%{translate:0 0}100%{translate:0 -3px}}
+html body .nav-in>a.nv-q::after{opacity:0!important}
+html body .nav-in>a.nv-q .nq-t{position:relative}
+html body .nav-in>a.nv-q .nq-t::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:3px;
+  background:repeating-linear-gradient(90deg,#E8833A 0 4px,transparent 4px 8px);background-size:8px 3px;
+  transform:scaleX(0);transform-origin:left;transition:transform .35s steps(6,end)}
+html body .nav-in>a.nv-q:is(:hover,:focus-visible) .nq-t::after{transform:scaleX(1);animation:nq-march .5s steps(2) .35s infinite}
+@keyframes nq-march{to{background-position:8px 0}}
+@media (prefers-reduced-motion:reduce){html body .nav-in>a.nv-q:is(:hover,:focus-visible) :is(.nq-t b,.nq-mk),html body .nav-in>a.nv-q .nq-t::after{animation:none!important}}
+/* the phone drawer keeps the plain word */
