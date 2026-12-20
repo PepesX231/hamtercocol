@@ -17,3 +17,5 @@ html body header.nav .brand{gap:12px;font-size:1.42rem;font-weight:800;letter-sp
 html body header.nav .brand img{width:60px;height:60px;margin:-10px 0}
 @media (max-width:720px){html body header.nav .brand{font-size:1.2rem;gap:9px}html body header.nav .brand img{width:46px;height:46px;margin:-6px 0}}
 @media (max-width:420px){html body header.nav .brand{font-size:1.1rem}html body header.nav .brand img{width:42px;height:42px}}
+/* owner 20 ธ.ค.: HamsQuest joins the same pill as the other menu links (it was a separate box after a gap) */
+html body .nav-in>a.nv-q{margin-left:-30px!important;padding-right:22px!important}

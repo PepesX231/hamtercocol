@@ -111,6 +111,10 @@ body = body.replace('id="nvNext"', 'id="nvNextStatic"')
 # owner 1 ธ.ค.: the menu's "ผลงาน" opens the works site (Nest)
 NEST = 'href="https://www.hamsterhub.co/nest" target="_blank" rel="noopener"'
 body = body.replace('<a class="v nv-w" href="#works">', '<a class="v nv-w" ' + NEST + '>').replace('<a href="#works">ผลงาน', '<a ' + NEST + '>ผลงาน')
+# owner 20 ธ.ค.: HamsQuest (the team's HD-2D quest hotel, sign-in with Discord) as one more menu item, opening in a new tab
+HQ = 'href="https://village.hamsterquest.com/" target="_blank" rel="noopener"'
+body = body.replace('<a class="v nv-b" href="#about"><span>เกี่ยวกับเรา</span></a>', '<a class="v nv-b" href="#about"><span>เกี่ยวกับเรา</span></a><a class="v nv-q" ' + HQ + '><span>HamsQuest</span></a>', 1)
+body = body.replace('<a href="#about">เกี่ยวกับเรา</a><a href="https://page.line.me', '<a href="#about">เกี่ยวกับเรา</a><a ' + HQ + '>HamsQuest</a><a href="https://page.line.me', 1)
 # owner 30 พ.ย.: back to the original heading "ปี 2569 เราจัดไปแล้ว 17 งาน"; keep "เราจัดไปแล้ว" on one line on phones
 body = body.replace('<h2>ปี 2569 เราจัดไปแล้ว <span id="avCount">', '<h2>ปี 2569 <span style="white-space:nowrap">เราจัดไปแล้ว</span> <span id="avCount">')
 # owner 29 พ.ย.: drop the closing "สร้างอนาคตไปด้วยกัน" block (Hams Route + LINE buttons)
