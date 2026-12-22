@@ -29,7 +29,7 @@ export function NextPin() {
           {PROVINCES.map(([c, nm]) => <option key={c} value={c}>{nm}</option>)}
         </select>
         <p className="h26-found" aria-live="polite">{!name || !kids ? "ทุกคนบนแผนที่นี้ก็เริ่มจากชิ้นแรกเหมือนกัน" : n ? `${name} มีน้องทำผลงานแล้ว ${n} คน มาเป็นคนต่อไปกัน` : `${name} ยังไม่มีใครเลย น้องเป็นคนแรกได้`}</p>
-        <div className="h26-go"><a className="h26-btn" href={START("free")}>ลองทำชิ้นแรก ฟรี</a><button className="h26-btn h26-alt" type="button" onClick={() => goTo("h26-courses")}>ดูคอร์สทั้งหมด</button></div>
+        <div className="h26-go"><a className="h26-btn" href={START("free")}>ลองทำชิ้นแรก ฟรี</a><button className="h26-btn h26-alt" type="button" onClick={() => goTo("h26-courses")}>ดู Path ทั้งหมด</button></div>
         <a className="h26-link" href={LINE_URL} target="_blank" rel="noopener">ยังไม่แน่ใจ ทัก LINE ถามทีมก่อน</a>
       </div>
       <div className="h26-pins">

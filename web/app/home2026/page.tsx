@@ -6,10 +6,10 @@ import { Guide } from "@/components/map/Guide";
 import { HeroStage } from "@/components/home26/HeroStage";
 import { ClipStage } from "@/components/map/ClipStage";
 import { NextPin } from "@/components/home26/NextPin";
+import { Paths } from "@/components/home26/Paths";
 import { Panels } from "@/components/home26/Panels";
 import { Story } from "@/components/home26/Story";
 import { GAME_SHOW, SECTIONS } from "@/lib/map";
-import { COURSES, START } from "@/lib/pathway";
 import { img, ROUTE } from "@/lib/site";
 import { winCount } from "@/lib/works";
 import "../map.css";
@@ -18,7 +18,7 @@ import "../home26.css";
 export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hub", description: "พาน้องฝึกทีละขั้น ไปกับเพื่อน จนมีผลงานไว้แข่ง ยื่นมหาลัย หรือทำขาย" };
 
 // Home 2026, a trial beside the current home (app/page.tsx is untouched). Order from พี่ไอดิน's outline:
-// banner and shortcuts > four ways to start > results (competitions, universities, works in real use) > how kids grow here > hope.
+// banner and shortcuts > Paths to pick > results (competitions, universities, works in real use) > how kids grow here > hope.
 // Facts: lib/works.ts, HANDOFF section 6. Sample values are marked in lib/pathway.ts.
 const UNI: [string, number][] = [["สจล.", 24], ["มหิดล", 9], ["จุฬาฯ", 8], ["เกษตรฯ", 7]];
 const PRINTS: [string, string, string][] = [
@@ -40,20 +40,9 @@ export default function Home2026() {
       <HeroStage />
 
       <section id="h26-courses" className="h26-sec">
-        <h2>เริ่มเล็กๆ แล้วทำใหญ่ขึ้น</h2>
-        <div className="h26-ladder">
-          {COURSES.map((c) => (
-            <a key={c.id} data-id={c.id} href={START(c.id)}>
-              <img src={c.pic} alt={c.picNote} loading="lazy" style={c.contain ? { background: c.bg } : undefined} />
-              <span style={{ background: c.bg }}>
-                <strong>{c.name}</strong>
-                <em>{c.makes}</em>
-                <b className={c.price.sample ? "smp" : undefined}>{c.price.v}</b>
-              </span>
-            </a>
-          ))}
-        </div>
-        <p className="h26-ladnote">รูปบอกขนาดงานที่จะได้ทำ เป็นผลงานจริงของน้องๆ แต่ไม่ได้มาจากคอร์สเหล่านี้</p>
+        <h2>อยากทำอันไหนก่อน</h2>
+        <p className="h26-lead">1 Path ได้ผลงาน 1 ชิ้น เลือกอันไหนก่อนก็ได้</p>
+        <Paths />
       </section>
 
       <section id="h26-compete" className="h26-sec">

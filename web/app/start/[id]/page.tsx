@@ -22,11 +22,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     <main className="h26 h26-tp">
       <section className="h26-tph" style={{ background: c.bg }}>
         <div>
-          <a className="h26-back" href={`${HOME26}?to=h26-courses`}>กลับไปดูทั้ง 4 แบบ</a>
+          <a className="h26-back" href={`${HOME26}?to=h26-courses`}>กลับไปดู Path ทั้งหมด</a>
           <h1>{c.name}</h1>
           <p className="h26-tphook">{c.hook}</p>
           <p>{c.line}</p>
-          <p className="h26-price"><strong><V f={c.price} /></strong> เรียนออนไลน์</p>
+          <p className="h26-price"><strong><V f={c.price} /></strong> เรียนออนไลน์{c.when && <> <V f={c.when} /></>}</p>
+          {c.mentor && <p>อยากมีเมนเทอร์ช่วยดูงานด้วย เลือก Starways <V f={c.mentor} /></p>}
           <a className="h26-btn" href={LINE_URL} target="_blank" rel="noopener">{c.cta}</a>
         </div>
         <div className="h26-c-m" data-contain={c.contain || undefined}>
@@ -39,8 +40,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <ol className="h26-do">{c.steps.map((s, i) => <li key={s.t}><i>{i + 1}</i><strong>{s.t}</strong><span>{s.d}</span></li>)}</ol></section>
       <section className="h26-sec"><h2>ผลงานที่น้องๆ เคยทำ</h2>
         <div className="h26-works">{c.works.map((w) => <figure key={w.name}><img src={w.img} alt={`ภาพผลงาน ${w.name}`} loading="lazy" /><figcaption><strong>{w.name}</strong><span>{w.by}</span></figcaption></figure>)}</div></section>
-      <section className="h26-sec h26-other"><h2><span>ยังไม่ใช่แบบนี้</span> <span>ลองดูแบบอื่น</span></h2>
-        <ul>{COURSES.filter((x) => x.id !== c.id).map((x) => <li key={x.id}><a href={START(x.id)} style={{ background: x.bg }}><strong>{x.name}</strong><span>{x.hook}</span></a></li>)}</ul></section>
+      <section className="h26-sec h26-other"><h2>ดู Path อื่น</h2>
+        <ul>{COURSES.filter((x) => x.id !== c.id).map((x) => <li key={x.id}><a href={START(x.id)} style={{ background: x.bg }}><em>{x.kind ?? "ทดลอง"}</em><strong>{x.name}</strong></a></li>)}</ul></section>
       <p className="h26-note"><span className="smp">ขีดเส้นประ</span> คือข้อมูลตัวอย่าง รอทีมยืนยัน</p>
       <LegacyRuntime view="shell" current="nv-none" />
     </main>
