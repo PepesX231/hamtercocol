@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { AutoVideo } from "@/components/AutoVideo";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
 import { Credit } from "@/components/home26/Credit";
-import { Hook } from "@/components/home26/Hook";
+import { Banner } from "@/components/home26/Banner";
 import { MapStage } from "@/components/home26/MapStage";
 import { Menu } from "@/components/home26/Menu";
 import { Shelf } from "@/components/home26/Shelf";
 import { Arrow, Slides } from "@/components/home26/Slides";
-import { Stage } from "@/components/home26/Stage";
+import { Voice } from "@/components/home26/Voice";
+import { Wins } from "@/components/home26/Wins";
 import { FREE, PATHS, START } from "@/lib/pathway";
 import { img } from "@/lib/site";
 import "../map.css";
@@ -15,27 +16,24 @@ import "../home26.css";
 
 export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hub", description: "เกม เว็บ แอป IoT ฝีมือเด็กไทย เรียนออนไลน์ เริ่มจากศูนย์ได้" };
 
-// Home 2026, a trial beside the current home (app/page.tsx is untouched). Order from พี่ไอดิน's outline:
-// hook > map of works > Paths to pick > results (competitions, universities, works in real use) > how kids grow here > hope.
-// Facts: lib/works.ts, HANDOFF section 6. Sample values are marked in lib/pathway.ts.
-// Layout: wire/ (the grey wireframe). Every section fits one screen; what does not fit is behind the row's next button.
-const PRINTS: [string, string, string][] = [
-  ["photo-desk", "คอมเครื่องเดียว มุงกันหมด", "น้องๆ มุงดูหน้าจอแล้วหัวเราะ"], ["photo-camp", "แก๊งหน้ากากถุงขนม", "น้องๆ ใส่หน้ากากเล่นด้วยกัน"],
-  ["photo-group", "ถ่ายรวมสักรูป", "น้องๆ ถ่ายรูปรวมกันบนเวที"], ["h26-ggj2", "แข่งทำเกม เสบียงพร้อม", "น้องๆ นั่งทำเกมในงาน Global Game Jam 2026"],
+// Home 2026, a trial beside the current home (app/page.tsx is untouched). Order = พี่ไอดิน's outline, line by line:
+// shortcut banner > Paths to pick > results 2026 (the map, competitions, universities, works sold and used) > how kids grow here > hope.
+// Headings are plain sentences a grandmother understands. The ground is the site's cream everywhere; colour comes from the pictures.
+// Facts: lib/works.ts, HANDOFF section 6.
+// real photos; the booth one is the only large file, so it leads (the others are 450-540px wide)
+const PLACE: [string, string][] = [
+  ["win-booth", "น้องๆ เปิดบูทให้คนลองเล่นเกม RE//SLASH ที่ทำเอง"], ["photo-class", "น้องๆ นั่งล้อมวงฟังพี่ในห้องกิจกรรม"], ["photo-desk", "น้องๆ มุงดูหน้าจอแล้วหัวเราะ"],
+  ["photo-camp", "น้องๆ เล่นกันในค่าย"], ["photo-group", "น้องๆ ถ่ายรูปรวมกันบนเวที"],
 ];
-const STEPS: [string, string][] = [["cs-play", "ลอง"], ["cs-make", "ทำ"], ["cs-web", "ตรวจ"], ["cs-trophy", "โชว์"]];
+// one work growing up: the first piece of Overblend, a real quest in HamsQuest, the check, the finished game
+const STEPS: [string, string][] = [["ลองทำชิ้นแรก", "ฟรี"], ["ทำตามเควส", "ทีละด่าน"], ["มีคนตรวจงาน", "ไม่ผ่าน ก็แก้แล้วส่งใหม่"], ["ได้ผลงานของตัวเอง", "เกม Overblend ของน้องออกัส"]];
 const MR_CITY = "https://www.facebook.com/reel/2101813246917551";
 
 export default function Home2026() {
   return (
     <main className="h26 h26-home">
       <Menu />
-      <Hook />
-
-      <section id="h26-map" className="h26-mapsec">
-        <h2><span>เด็กทำ</span><span>ทั้งนั้น</span></h2>
-        <MapStage />
-      </section>
+      <Banner />
 
       <section id="h26-courses" className="h26-sec">
         <Slides kind="path" title="เลือกเส้นทางของน้อง">
@@ -49,33 +47,47 @@ export default function Home2026() {
         </Slides>
       </section>
 
-      <section id="h26-compete" className="h26-dark"><Stage /></section>
+      {/* results 2026 */}
+      <MapStage />
 
-      <section id="h26-uni" className="h26-blue">
-        <h2>มหาลัยของทุกคน</h2>
+      <section id="h26-compete" className="h26-sec"><Wins /></section>
+
+      <section id="h26-uni" className="h26-sec">
+        <h2>น้องก็ติดมหาลัยได้</h2>
+        <p className="h26-lead">รุ่นพี่ติดแล้ว 48 คน จุฬาฯ มหิดล ลาดกระบัง เกษตรฯ</p>
         <Shelf />
-        <p>ติดแล้ว 48 คน</p>
       </section>
 
-      <section id="h26-real" className="h26-real">
-        <h2>นี่ไม่ใช่การบ้าน</h2>
-        <div>
-          <a href={MR_CITY} target="_blank" rel="noopener"><strong>สวนสัตว์ซื้อ</strong><img src={img("real-0.webp")} alt="แฮมสเตอร์ถือมือถือเปิดเกม Mr. City" loading="lazy" /><span>เกม Mr. City</span></a>
-          <figure><strong>ได้ 2 แสน</strong><div className="h26-tv"><AutoVideo src={img("h26-apocalypis.mp4")} poster={img("h26-apocalypis.webp")} aria-label="คลิปเกม Apocalypis Building ของน้องฟาร์" /></div><figcaption>รางวัล depa</figcaption></figure>
-          <figure><strong>1,000 คนใช้</strong><div className="h26-lap"><AutoVideo src={img("h26-phcmap.mp4")} poster={img("w-hmap.webp")} aria-label="คลิป PHC Map" /></div><figcaption>เกม PHC Map</figcaption></figure>
+      <section id="h26-real" className="h26-sec">
+        <h2><span className="nw">ผลงานเด็ก</span> <span className="nw">มีคนซื้อ มีคนใช้จริง</span></h2>
+        <div className="h26-sold">
+          <figure><AutoVideo src={img("h26-apocalypis.mp4")} poster={img("h26-apocalypis.webp")} aria-label="คลิปเกม Apocalypis Building ของน้องฟาร์" /><figcaption><strong>ได้เงินรางวัล 200,000 บาท</strong><span>เกมของน้องฟาร์ เวที depa 2026</span></figcaption></figure>
+          <a href={MR_CITY} target="_blank" rel="noopener"><img src={img("real-0.webp")} alt="แฮมสเตอร์ถือมือถือเปิดเกม Mr. City หน้าสวนสัตว์" loading="lazy" /><strong>สวนสัตว์สงขลาซื้อไปใช้</strong><span>เกมพาเที่ยวสงขลา Mr. City</span></a>
+          <figure><AutoVideo src={img("h26-phcmap.mp4")} poster={img("w-hmap.webp")} aria-label="คลิป PHC Map" /><figcaption><strong>เด็ก 1,000 กว่าคนใช้เรียน</strong><span>เกมสอนเขียนโปรแกรม PHC Map</span></figcaption></figure>
         </div>
       </section>
 
-      {/* how kids grow here: the place in pictures, then the process, one word per step */}
+      {/* how kids grow here: the place in pictures, then the process, step by step */}
       <section id="h26-how" className="h26-sec">
-        <h2>เรียนกันแบบนี้แหละ</h2>
-        <div className="h26-prints">
-          {PRINTS.map(([pic, t, alt]) => <figure key={pic}><img src={img(`${pic}.webp`)} alt={alt} loading="lazy" /><figcaption>{t}</figcaption></figure>)}
-        </div>
-        <ol className="h26-four">{STEPS.map(([pic, w]) => <li key={w}><img src={img(`${pic}.webp`)} alt="" loading="lazy" /><strong>{w}</strong></li>)}</ol>
+        <h2><span className="nw">มีเพื่อน มีพี่สอน</span> <span className="nw">มีเวทีให้โชว์</span></h2>
+        <div className="h26-place">{PLACE.map(([pic, alt]) => <img key={pic} data-pic={pic} src={img(`${pic}.webp`)} alt={alt} loading="lazy" />)}</div>
       </section>
 
-      <Credit />
+      <section id="h26-steps" className="h26-sec">
+        <h2><span className="nw">เริ่มจากศูนย์</span> <span className="nw">จนมีผลงานของตัวเอง</span></h2>
+        <ol className="h26-grow">{STEPS.map(([t, d], i) => (
+          <li key={t}>
+            <div>{i === 1 ? <AutoVideo src={img("h26-quest.mp4")} poster={img("h26-quest.webp")} aria-label="คลิปทำเควสใน HamsQuest" />
+              : <img src={i === 0 ? img("h26-piece.webp") : i === 2 ? img("cs-web.webp") : "/hamtercocol/map-app/projects/overblend/slide-1.jpg"} alt={i === 0 ? "ชิ้นส่วนแรกของเกม เครื่องปั่น" : i === 2 ? "แฮมสเตอร์ใส่แว่นตรวจงาน" : "หน้าจอเกม Overblend ที่เสร็จแล้ว"} loading="lazy" />}</div>
+            <strong>{t}</strong><span>{d}</span>
+          </li>
+        ))}</ol>
+      </section>
+
+      <section className="h26-sec"><Voice /></section>
+
+      {/* hope */}
+      <section className="h26-sec h26-last"><Credit /></section>
       <LegacyRuntime view="shell" current="nv-none" />
     </main>
   );

@@ -5,7 +5,7 @@ import { KINDS, PINS, mid, type Pin } from "@/lib/pins";
 import { img } from "@/lib/site";
 
 /*
- * The map of works, under the hook (owner, 24 ธ.ค.). It plays once: the map lands, the works stand up, then every work folds into a
+ * The map of works, opening the results of 2026 (owner, 24 ธ.ค.). It plays once: the map lands, the works stand up, then every work folds into a
  * 3D pin (colour and icon = kind) and stays a pin. Pointing at a pin shows its work above it, at one size, without moving the pin.
  * The pins live inside the map's own marker buttons (same origin), so clicks, keyboard and positions stay the map's own.
  * The map (heavy) is only loaded when the visitor comes near it.
@@ -35,7 +35,6 @@ const PIN_CSS = `
 [data-pins] .map-marker:is(:hover,:focus-visible) .pp-p{translate:0 -6px}
 [data-pins] .map-marker:is(:hover,:focus-visible) .pp-v{opacity:1;visibility:visible;translate:none;transition-delay:0s}}
 .map-markers:not([data-up]) .pp{visibility:hidden}
-html[data-calm] :is(.explainer,.explainer__trigger,.explainer-roam,.explainer__caption,.guide-intro-bubble,.guide-hover-bubble,.guide-promo,.guide-launcher){visibility:hidden!important}
 @media (max-width:699px){.pp-p{left:-17px;width:34px;height:44px}.pp-s{left:-12px;width:24px;height:9px}.pp-n{left:7px;bottom:32px;font-size:11px;padding:0 4px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}}
 @media (prefers-reduced-motion:reduce){.pp *{transition:none!important}}`;
 
@@ -56,7 +55,7 @@ function holdFrames(win: Frames, wait4: () => boolean) {
 }
 
 export function MapStage() {
-  const root = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
   const [near, setNear] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -148,7 +147,7 @@ export function MapStage() {
       file.then(() => { if (dead) return; loaded = true; all().forEach(dress); tick(); });
       mo = new MutationObserver(() => { if (loaded) { all().forEach(dress); tick(); } }); mo.observe(box, { childList: true });
       lay = window.setInterval(() => { tick(); if (box.hasAttribute("data-pins")) clearInterval(lay); }, 120);
-      const look = () => { const o = !!doc.querySelector(".map-home, .student-preview, .province-recipients:not([hidden])"); setOpen(o); doc.documentElement.toggleAttribute("data-calm", !o); };
+      const look = () => { const o = !!doc.querySelector(".map-home, .student-preview, .province-recipients:not([hidden])"); setOpen(o); };
       look(); mo2 = new MutationObserver(look); mo2.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
       doc.addEventListener("keydown", esc);
     };
@@ -162,9 +161,11 @@ export function MapStage() {
     return () => { dead = true; clearInterval(wait); clearInterval(lay); clearTimeout(fold); mo?.disconnect(); mo2?.disconnect(); window.removeEventListener("keydown", esc); };
   }, [near]);
 
+  // laid out as on the current home (owner, 24 ธ.ค.): the title above, the map in the middle under it
   return (
-    <div className="h26-mapbox" ref={root} data-open={open || undefined}>
-      <div className="h26-map mp-map" id="map">{near && <MapFrame photo />}</div>
-    </div>
+    <section className="mp-map h26-mapsec" id="map" ref={root} data-open={open || undefined}>
+      {near ? <MapFrame photo /> : <span className="h26-wait" />}
+      <div className="mp-title"><h2>2026 <i>Ham<span>&apos;s</span></i> Projects</h2></div>
+    </section>
   );
 }
