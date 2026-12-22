@@ -7,6 +7,7 @@ import { HeroStage } from "@/components/home26/HeroStage";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Cuts, type Cut } from "@/components/home26/Cuts";
 import { NextPin } from "@/components/home26/NextPin";
+import { Steps } from "@/components/home26/Steps";
 import { Story } from "@/components/home26/Story";
 import { GAME_SHOW, SECTIONS } from "@/lib/map";
 import { COURSES, START } from "@/lib/pathway";
@@ -26,9 +27,10 @@ const SHORTCUTS: Cut[] = [
   { pic: "cs-shop", label: "ผลงานที่ขายได้", to: "h26-real" }, { pic: "cs-play", label: "เรียนยังไง", to: "h26-how" },
 ];
 const UNI: [string, number][] = [["สจล.", 24], ["มหิดล", 9], ["จุฬาฯ", 8], ["เกษตรฯ", 7]];
-const PRINTS: [string, string, string][] = [
-  ["photo-desk", "คอมเครื่องเดียว มุงกันหมด", "น้องๆ มุงดูหน้าจอแล้วหัวเราะ"], ["photo-camp", "แก๊งหน้ากากถุงขนม", "น้องๆ ใส่หน้ากากเล่นด้วยกัน"],
-  ["photo-group", "ถ่ายรวมสักรูป", "น้องๆ ถ่ายรูปรวมกันบนเวที"], ["h26-ggj2", "แข่งทำเกม เสบียงพร้อม", "น้องๆ นั่งทำเกมในงาน Global Game Jam 2026"],
+const PLACE: [string, string, string][] = [
+  ["h26-town", "เดินรับภารกิจในเมือง HamsQuest", "ตัวละครเดินอยู่หน้าร้านในเมืองของ HamsQuest"],
+  ["h26-ggj2", "แข่งทำเกมข้างๆ กัน", "น้องๆ นั่งทำเกมในงาน Global Game Jam 2026"], ["photo-desk", "ทำงานไป ขำไป", "น้องๆ มุงดูหน้าจอแล้วหัวเราะ"],
+  ["photo-camp", "พักแล้วก็เล่นด้วยกัน", "น้องๆ ใส่หน้ากากถุงขนมเล่นกัน"], ["photo-group", "ได้เพื่อนที่ชอบเรื่องเดียวกัน", "น้องๆ ถ่ายรูปรวมกันบนเวที"],
 ];
 const MR_CITY = "https://www.facebook.com/reel/2101813246917551";
 
@@ -102,24 +104,19 @@ export default function Home2026() {
         </div>
       </section>
 
+      {/* how kids grow here, in two parts (owner, 22 ธ.ค.): the place, told by pictures; then the process, step by step */}
       <section id="h26-how" className="h26-sec">
-        <h2>เรียนกันแบบนี้แหละ</h2>
-        <p className="h26-lead">ทำด้วยกัน ขำด้วยกัน แล้วไปแข่งด้วยกัน</p>
-        <div className="h26-prints">
-          {PRINTS.map(([pic, t, alt]) => <figure key={pic}><img src={img(`${pic}.webp`)} alt={alt} loading="lazy" /><figcaption>{t}</figcaption></figure>)}
+        <h2><span>ที่นี่ตั้งใจทำมา</span><span>เพื่อเด็ก</span></h2>
+        <p className="h26-lead">บทเรียนเป็นเกม มีเพื่อนทำไปด้วยกัน แล้วก็มีวันมาเจอกันจริง</p>
+        <div className="h26-place">
+          {PLACE.map(([pic, t, alt]) => <figure key={pic}><img src={img(`${pic}.webp`)} alt={alt} loading="lazy" /><figcaption>{t}</figcaption></figure>)}
         </div>
       </section>
 
-      <section className="h26-sec">
-        <h2><span>เริ่มจากไม่เคยทำ</span> <span>จนมีผลงานยื่นมหาลัย</span></h2>
-        <ol className="h26-rise">
-          <li><figure><img src={img("photo-class.webp")} alt="รุ่นพี่นั่งคุยกับน้องๆ ในห้อง" loading="lazy" /></figure>
-            <strong>3 วันแรก ลองทำก่อน</strong><span>ทำชิ้นเล็กๆ ให้รู้ว่าชอบเกม เว็บ แอป หรือ IoT</span></li>
-          <li><figure><img src="/hamtercocol/map-app/projects/overblend/slide-1.jpg" alt="ภาพจากเกม Overblend" loading="lazy" /></figure>
-            <strong>ทำงานของตัวเอง 1 ชิ้น</strong><span>มีภารกิจบอกทีละขั้น ตรวจแล้วแก้จนผ่านเกณฑ์</span><small>ภาพจากเกม Overblend ของน้องออกัส</small></li>
-          <li><figure><img src={img("camp-portfolio.webp")} alt="ตัวอย่างหน้าพอร์ตที่มีเกม StressStrike" loading="lazy" /></figure>
-            <strong>เอางานชิ้นนั้นไปต่อ</strong><span>ส่งแข่ง ใส่พอร์ตยื่นมหาลัย หรือทำขาย</span><small>ตัวอย่างหน้าพอร์ต</small></li>
-        </ol>
+      <section id="h26-steps" className="h26-sec">
+        <h2><span>จากไม่เคยทำ</span> <span>จนมีผลงานของตัวเอง</span></h2>
+        <p className="h26-lead">5 ขั้น มีเกณฑ์ตรวจงาน ไม่ผ่านก็แก้จนผ่าน</p>
+        <Steps />
       </section>
 
       <section className="h26-sec h26-end"><NextPin /></section>
