@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { AutoVideo } from "@/components/AutoVideo";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
-import { MapFrame } from "@/components/MapFrame";
+import { D20 } from "@/components/HomeMap";
+import { Guide } from "@/components/map/Guide";
+import { HeroStage } from "@/components/home26/HeroStage";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Cuts, type Cut } from "@/components/home26/Cuts";
 import { NextPin } from "@/components/home26/NextPin";
-import { FirstGame } from "@/components/home26/FirstGame";
 import { Story } from "@/components/home26/Story";
-import { GAME_SHOW } from "@/lib/map";
+import { GAME_SHOW, SECTIONS } from "@/lib/map";
 import { COURSES, START } from "@/lib/pathway";
 import { img, ROUTE } from "@/lib/site";
 import { winCount } from "@/lib/works";
@@ -22,36 +23,19 @@ export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hu
 const SHORTCUTS: Cut[] = [
   { pic: "cs-make", label: "ลองฟรี", href: START("free") }, { pic: "cs-web", label: "เลือกคอร์ส", to: "h26-courses" },
   { pic: "cs-trophy", label: "งานแข่ง", to: "h26-compete" }, { pic: "cs-uni", label: "ติดมหาลัย", to: "h26-uni" },
-  { pic: "cs-shop", label: "ผลงานที่ขายได้", to: "h26-real" }, { pic: "cs-play", label: "ลองทำเกม", to: "h26-try" },
+  { pic: "cs-shop", label: "ผลงานที่ขายได้", to: "h26-real" }, { pic: "cs-play", label: "เรียนยังไง", to: "h26-how" },
 ];
 const UNI: [string, number][] = [["สจล.", 24], ["มหิดล", 9], ["จุฬาฯ", 8], ["เกษตรฯ", 7]];
 const PRINTS: [string, string, string][] = [
   ["photo-desk", "คอมเครื่องเดียว มุงกันหมด", "น้องๆ มุงดูหน้าจอแล้วหัวเราะ"], ["photo-camp", "แก๊งหน้ากากถุงขนม", "น้องๆ ใส่หน้ากากเล่นด้วยกัน"],
-  ["photo-class", "ล้อมวงฟังพี่", "รุ่นพี่นั่งคุยกับน้องๆ ในห้อง"], ["photo-group", "ถ่ายรวมสักรูป", "น้องๆ ถ่ายรูปรวมกันบนเวที"], ["h26-ggj2", "แข่งทำเกม เสบียงพร้อม", "น้องๆ นั่งทำเกมในงาน Global Game Jam 2026"],
-];
-const STEPS = [
-  ["กิจกรรม 3 วัน", "ลองทำ และรู้พื้นฐาน"], ["ทำผลงานตัวเอง", "มีภารกิจบอกทีละขั้น"],
-  ["ตรวจให้ผ่านเกณฑ์", "รู้ว่าต้องแก้ตรงไหน"], ["เอาไปใช้จริง", "แข่ง ยื่นมหาลัย หรือขาย"],
+  ["photo-group", "ถ่ายรวมสักรูป", "น้องๆ ถ่ายรูปรวมกันบนเวที"], ["h26-ggj2", "แข่งทำเกม เสบียงพร้อม", "น้องๆ นั่งทำเกมในงาน Global Game Jam 2026"],
 ];
 const MR_CITY = "https://www.facebook.com/reel/2101813246917551";
 
 export default function Home2026() {
   return (
     <main className="h26">
-      <section className="h26-hero">
-        <div className="h26-say">
-          <h1><span>เด็กไทยทำเกม</span> <span>เว็บ แอปเองได้</span> <i>น้องก็ทำได้</i></h1>
-          <p>Hamster Hub พาน้องฝึกทีละขั้น ไปกับเพื่อน จนมีผลงานไว้แข่ง ยื่นมหาลัย หรือทำขาย</p>
-          <a className="h26-btn" href={START("free")}>ลองทำชิ้นแรก ฟรี</a>
-          <small>เรียนออนไลน์ ไม่เคยเขียนโปรแกรมก็เริ่มได้</small>
-        </div>
-        <div className="h26-map mp-map" id="map">
-          <p className="h26-maptip">แตะหมุด ดูผลงานน้องในจังหวัดคุณ</p>
-          <MapFrame />
-        </div>
-      </section>
-
-      <Cuts items={SHORTCUTS} />
+      <HeroStage><Cuts items={SHORTCUTS} /></HeroStage>
 
       <section id="h26-courses" className="h26-sec">
         <h2>อยากสร้างอะไร เริ่มได้ 4 แบบ</h2>
@@ -86,7 +70,12 @@ export default function Home2026() {
             <figcaption><strong>ที่ 3 NSC 2025</strong><span>เกม Time Keeper ของพี่มิคกี้</span></figcaption></figure>
         </div>
         <p className="h26-more">รวมแล้ว {winCount} ผลงาน ติดอันดับ เข้ารอบชิง หรือได้รางวัล <a className="h26-link" href={ROUTE.works}>ดูรางวัลของน้องๆ</a></p>
-        <h3 id="tgs">เกมที่น้องพาไปโชว์ใน Thailand Game Show</h3>
+      </section>
+
+      {/* the current home's own Thailand Game Show block, logo and all (owner, 22 ธ.ค.) */}
+      <section id="tgs" className="mp-sec h26-tgs" aria-labelledby="tgs-h">
+        <h2 id="tgs-h" className="mp-h" aria-label={SECTIONS.tgs}><span aria-hidden="true">Thailand Game Sh<D20 />w</span></h2>
+        <Guide at="tgs" label={SECTIONS.tgs} text={"งานเกมระดับนานาชาติ คนมากว่า 2\u00a0แสน\u2060คน เกมของน้องๆ เราก็ได้ไปโชว์!"} />
         <ClipStage works={GAME_SHOW} />
       </section>
 
@@ -115,18 +104,22 @@ export default function Home2026() {
 
       <section id="h26-how" className="h26-sec">
         <h2>เรียนกันแบบนี้แหละ</h2>
-        <p className="h26-lead">งานพังก็หัวเราะ แล้วแก้ใหม่ ไม่มีใครดุ</p>
+        <p className="h26-lead">ทำด้วยกัน ขำด้วยกัน แล้วไปแข่งด้วยกัน</p>
         <div className="h26-prints">
           {PRINTS.map(([pic, t, alt]) => <figure key={pic}><img src={img(`${pic}.webp`)} alt={alt} loading="lazy" /><figcaption>{t}</figcaption></figure>)}
         </div>
       </section>
 
-      <section id="h26-try" className="h26-sec">
-        <h2>ลองทำเกมแรก ตรงนี้เลย</h2>
-        <p className="h26-lead">ไม่ต้องเขียนโปรแกรมเป็น แค่แตะ</p>
-        <FirstGame />
-        <h3><span>ในคอร์สก็ทำแบบนี้</span> <span>แค่งานใหญ่ขึ้นเรื่อยๆ</span></h3>
-        <ol className="h26-path">{STEPS.map(([t, d], i) => <li key={t}><i>{i + 1}</i><strong>{t}</strong><span>{d}</span></li>)}</ol>
+      <section className="h26-sec">
+        <h2><span>เริ่มจากไม่เคยทำ</span> <span>จนมีผลงานยื่นมหาลัย</span></h2>
+        <ol className="h26-rise">
+          <li><figure><img src={img("photo-class.webp")} alt="รุ่นพี่นั่งคุยกับน้องๆ ในห้อง" loading="lazy" /></figure>
+            <strong>3 วันแรก ลองทำก่อน</strong><span>ทำชิ้นเล็กๆ ให้รู้ว่าชอบเกม เว็บ แอป หรือ IoT</span></li>
+          <li><figure><img src="/hamtercocol/map-app/projects/overblend/slide-1.jpg" alt="ภาพจากเกม Overblend" loading="lazy" /></figure>
+            <strong>ทำงานของตัวเอง 1 ชิ้น</strong><span>มีภารกิจบอกทีละขั้น ตรวจแล้วแก้จนผ่านเกณฑ์</span><small>ภาพจากเกม Overblend ของน้องออกัส</small></li>
+          <li><figure><img src={img("camp-portfolio.webp")} alt="ตัวอย่างหน้าพอร์ตที่มีเกม StressStrike" loading="lazy" /></figure>
+            <strong>เอางานชิ้นนั้นไปต่อ</strong><span>ส่งแข่ง ใส่พอร์ตยื่นมหาลัย หรือทำขาย</span><small>ตัวอย่างหน้าพอร์ต</small></li>
+        </ol>
       </section>
 
       <section className="h26-sec h26-end"><NextPin /></section>

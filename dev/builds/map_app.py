@@ -74,6 +74,16 @@ def main():
                 changed += 1
     print(f"prefixed public paths in {changed} files")
 
+    # the 2026 home shows kids' works as photo pins (web/components/home26/HeroStage.tsx): ?photo hides the 3D number pins
+    for name in os.listdir(os.path.join(tmp, "assets")):
+        if name.startswith("ThailandMap-") and name.endswith(".js"):
+            path = os.path.join(tmp, "assets", name)
+            text = open(path, encoding="utf-8").read()
+            new = re.sub(r"(\w+)\.name=`province-map-pins`,", r"\g<0>\g<1>.visible=!new URLSearchParams(window.location.search).has(`photo`),", text)
+            if new == text:
+                sys.exit("photo pins: the map's pin code changed, update this step")
+            open(path, "w", encoding="utf-8").write(new)
+
     # Clips nobody links to stay out of the site (links live in the review data and in the map's own code).
     refs = ""
     # the home page's own shelves play these clips too (web/lib/afo.ts, web/lib/map.ts); since 6 ธ.ค. the map's data takes

@@ -410,6 +410,9 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 ## 22 ธ.ค. 2569: หน้าทดลอง Home 2026 (ลิงก์แยก ยังไม่แทน Home เดิม)
 - `/next/home2026/` = Home ตามโครงพี่ไอดิน (app/home2026/page.tsx, components/home26/, app/home26.css) และ `/next/start/<id>/` = หน้าคอร์สแบบเดียวใช้ทุกคอร์ส ข้อมูลอยู่ที่ lib/pathway.ts
 - ค่าที่ครอบด้วย `S(...)` ใน lib/pathway.ts เป็นตัวอย่าง (ขีดเส้นประบนหน้าเว็บ) รอทีมยืนยัน ก่อนใช้จริงต้องแก้ และเอา `robots: { index: false }` ออก
-- ส่วนที่คนดูลองทำเกมเอง = components/home26/FirstGame.tsx (canvas ไม่มี library) เรื่องไอดิน = Story.tsx ข้อมูลมาจากคลิป story-nsc และสไลด์ s-showcase1
+- จอแรก (22 ธ.ค. รอบ 2) = components/home26/HeroStage.tsx: คำบนพาดหัวสลับ เกม/เว็บ/แอป/IoT และรูปผลงานประเภทนั้นสว่างบนแผนที่ หมุดเป็นรูปผลงาน (lib/pins.ts) แตะแล้วข้อความหาย แผนที่เต็มจอ
+- แผนที่เปิดด้วย ?photo เพื่อซ่อนหมุดตัวเลข 3D (แก้ใน map-app/assets/ThailandMap-*.js และ dev/builds/map_app.py) หน้า Home เดิมไม่ใช้
+- เจ้าของไม่ชอบคำว่า "ไม่มีใครดุ" และไม่เอาเกมให้ลองทำบนหน้า (คนงงว่าเกี่ยวกับยื่นมหาลัยยังไง)
+- เรื่องไอดิน = Story.tsx ข้อมูลมาจากคลิป story-nsc และสไลด์ s-showcase1
 - ห้ามใช้ลิงก์ #courses, #works ในหน้านี้ ระบบเมนูเก่าจะพาไปหน้าอื่น ใช้ปุ่มใน Cuts.tsx แทน
 - ใน next/ รอบนี้เพิ่มเฉพาะไฟล์ของหน้าใหม่ หน้าเดิมไม่ได้ build ทับ

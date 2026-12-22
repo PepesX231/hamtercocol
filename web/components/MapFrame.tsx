@@ -11,7 +11,8 @@ const sections: Record<string, { label: string; target: string }> = {};
 for (const w of GAME_SHOW) if (w.mapProject) sections[w.mapProject] = { label: SECTIONS.tgs, target: "tgs" };
 for (const w of ALL_FOR_ONE) if (w.mapProject) sections[w.mapProject] = { label: SECTIONS.afo, target: "afo" };
 
-export function MapFrame() {
+/** photo: the home of 2026 draws the works as photo pins itself (home26/HeroStage.tsx), so the 3D number pins are off. */
+export function MapFrame({ photo }: { photo?: boolean } = {}) {
   const frame = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
@@ -45,5 +46,5 @@ export function MapFrame() {
     return () => { io.disconnect(); window.removeEventListener("message", onMessage); el.removeEventListener("load", onLoad); };
   }, []);
 
-  return <iframe ref={frame} src={MAP_APP} aria-label="แผนที่ผลงานน้อง Hamster Hub ทั่วประเทศ" loading="eager" allow="autoplay; fullscreen" />;
+  return <iframe ref={frame} src={photo ? `${MAP_APP}&photo` : MAP_APP} aria-label="แผนที่ผลงานน้อง Hamster Hub ทั่วประเทศ" loading="eager" allow="autoplay; fullscreen" />;
 }
