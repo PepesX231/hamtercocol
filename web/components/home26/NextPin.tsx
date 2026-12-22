@@ -4,7 +4,6 @@ import { PROVINCES } from "@/lib/provinces";
 import { START } from "@/lib/pathway";
 import { PINS, mid, type Pin } from "@/lib/pins";
 import { LINE_URL, img } from "@/lib/site";
-import { goTo } from "./goTo";
 
 // The closing: the photo pins of the first screen come back, and the biggest frame is still empty, waiting for the visitor's work.
 // Pick a province: its name goes on the empty frame and works from there (if any) stand beside it.
@@ -22,15 +21,14 @@ export function NextPin() {
   return (
     <div className="h26-pin">
       <div>
-        <h2><span>รูปต่อไปบนแผนที่</span> <span>อาจเป็นงานของน้อง</span></h2>
-        <label htmlFor="h26-prov">น้องอยู่จังหวัดไหน</label>
-        <select id="h26-prov" value={code} onChange={(e) => setCode(e.target.value)}>
-          <option value="">เลือกจังหวัด</option>
+        <h2><span>ชิ้นต่อไป</span> <span>ของน้อง</span></h2>
+                <select id="h26-prov" aria-label="น้องอยู่จังหวัดไหน" value={code} onChange={(e) => setCode(e.target.value)}>
+          <option value="">น้องอยู่จังหวัดไหน</option>
           {PROVINCES.map(([c, nm]) => <option key={c} value={c}>{nm}</option>)}
         </select>
-        <p className="h26-found" aria-live="polite">{!name || !kids ? "ทุกคนบนแผนที่นี้ก็เริ่มจากชิ้นแรกเหมือนกัน" : n ? `${name} มีน้องทำผลงานแล้ว ${n} คน มาเป็นคนต่อไปกัน` : `${name} ยังไม่มีใครเลย น้องเป็นคนแรกได้`}</p>
-        <div className="h26-go"><a className="h26-btn" href={START("free")}>ลองทำชิ้นแรก ฟรี</a><button className="h26-btn h26-alt" type="button" onClick={() => goTo("h26-courses")}>ดู Path ทั้งหมด</button></div>
-        <a className="h26-link" href={LINE_URL} target="_blank" rel="noopener">ยังไม่แน่ใจ ทัก LINE ถามทีมก่อน</a>
+        <p className="h26-found" aria-live="polite">{!name || !kids ? "" : n ? `${name} มีน้องทำผลงานแล้ว ${n} คน` : `${name} ยังว่าง น้องเป็นคนแรกได้`}</p>
+        <div className="h26-go"><a className="h26-btn" href={START("free")}>ลองฟรี</a></div>
+        <a className="h26-link" href={LINE_URL} target="_blank" rel="noopener">ถามทีมใน LINE</a>
       </div>
       <div className="h26-pins">
         {show.map((p, i) => <figure key={p.pic} data-i={i}><span><img src={mid(p)} alt={`ผลงาน ${p.name}`} loading="lazy" /></span></figure>)}

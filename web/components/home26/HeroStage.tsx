@@ -3,20 +3,23 @@ import { useEffect, useRef, useState } from "react";
 import { MapFrame } from "@/components/MapFrame";
 import { KINDS, PINS, type Pin } from "@/lib/pins";
 import { START } from "@/lib/pathway";
+import { img } from "@/lib/site";
 import { goTo } from "./goTo";
+
+const REST = 2, at16 = (n: number) => `${((((n % 16) + 16) % 16) / 15) * 100}% 0`;
 
 /*
  * The first screen (owner, 22 ธ.ค.): the words and the map say the same thing. The word in the headline changes
- * (เกม, เว็บ, แอป, IoT) and the works of that kind light up on the map, in the same colour.
+ * (เกม, เว็บ, แอป, เครื่อง) and the works of that kind light up on the map, in the same colour.
  * - The map lies under the whole first screen, moved to the right at rest. Tap a pin and the words leave, the map slides to
  *   the middle at full size; its own "ดูทั้งประเทศ" button (or Esc) brings the words back. The iframe never changes size, so nothing is cut or jumps.
  * - Pins are pictures of real works. They are added inside the map's own marker buttons (same origin), so the map's clicks,
  *   keyboard and positions stay its own. The map lands first; then the works stand up out of the ground, from the middle outwards,
  *   and only then the word starts to change: works of that kind rise and grow, the others shrink, pictures turn over like cards.
- * - After every kind has been shown once, the pictures fold into pins (colour and icon = kind) and the map can be read; the word goes on
- *   and pins of its kind hop. Pointing at a pin opens its picture again; so does opening the map.
+ * - All the works stand for a moment, then fold into 3D pins (colour and icon = kind). From then on the word opens the works of its kind,
+ *   and they fold back into pins when the word moves on. Pointing at a pin opens its picture; so does opening the map.
  */
-const STEP = 3000, BIG = 1.4, SMALL = 0.56;
+const STEP = 3400, BIG = 1.4, SMALL = 0.56;
 const size = (w: number) => (w < 700 ? [54, 38] : [74, 50]); // card size on phones and on wider screens
 const PIN_CSS = `
 .map-marker :is(.award-decoration,.marker-core,.marker-ribbon,.building-label){opacity:0!important;visibility:hidden!important}
@@ -32,33 +35,27 @@ const PIN_CSS = `
 .pp[data-on] .pp-c{background:var(--k);scale:var(--z,${BIG})}
 .pp[data-off] .pp-c{scale:${SMALL}}
 .pp[data-off] .pp-n{opacity:0}
-.pp-p{position:absolute;left:-17px;bottom:0;width:34px;height:44px;scale:0;transform-origin:50% 100%;transition:scale .5s cubic-bezier(.3,1.5,.5,1) var(--d,0s);pointer-events:auto;filter:drop-shadow(0 5px 4px rgba(60,35,10,.35))}
-.pp-p svg{display:block;width:100%;height:100%;overflow:visible}
-[data-pins] .pp{height:0}
-[data-pins] .pp::before,[data-pins] .pp::after{opacity:0}
-[data-pins] .pp .pp-c{scale:0}
-[data-pins] .pp .pp-p{scale:.92}
-[data-pins] .pp[data-on] .pp-p{scale:1.35}
-[data-pins] .pp[data-off] .pp-p{scale:.74}
+.pp-p{position:absolute;left:-23px;bottom:-2px;width:46px;height:60px;background-size:1600% 100%;background-position:${(REST / 15) * 100}% 0;scale:0;transform-origin:50% 100%;transition:scale .45s cubic-bezier(.3,1.5,.5,1) var(--d,0s);pointer-events:auto}
+.pp-s{position:absolute;left:-15px;bottom:-5px;width:30px;height:11px;border-radius:50%;background:rgba(70,35,8,.34);filter:blur(2.5px);scale:0;transition:scale .4s var(--d,0s)}
+[data-pins] .pp[data-off]{height:0}
+[data-pins] .pp[data-off]::before,[data-pins] .pp[data-off]::after{opacity:0}
+[data-pins] .pp[data-off] .pp-c{scale:0}
+[data-pins] .pp[data-off] :is(.pp-p,.pp-s){scale:1}
 .map-marker:has(.pp[data-on]){z-index:20}
 @media (hover:hover){.map-marker:is(:hover,:focus-visible){z-index:60!important}
 .map-marker:is(:hover,:focus-visible) .pp-c{scale:1.5;transition-delay:0s}
 .map-marker:is(:hover,:focus-visible) .pp-t{opacity:1}
-[data-pins] .map-marker:is(:hover,:focus-visible) .pp{height:46px;transition-delay:0s}
-[data-pins] .map-marker:is(:hover,:focus-visible) .pp .pp-c{scale:1.5}}
+[data-pins] .map-marker:is(:hover,:focus-visible) .pp[data-off]{height:62px;transition-delay:0s}
+[data-pins] .map-marker:is(:hover,:focus-visible) .pp[data-off] .pp-c{scale:1.5}}
 .map-marker:focus-visible{outline:0!important}.map-marker:focus-visible .pp-c{outline:3px solid #b8460c}
 .map-markers:not([data-up]) .pp{visibility:hidden}
 html[data-calm] :is(.explainer,.explainer__trigger,.explainer-roam,.explainer__caption,.guide-intro-bubble,.guide-hover-bubble,.guide-promo,.guide-launcher){visibility:hidden!important}
-@media (max-width:699px){.pp-p{left:-13px;width:26px;height:34px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}.pp-n{font-size:11px;padding:1px 5px}}
-@media (prefers-reduced-motion:reduce){.pp,.pp-c,.pp-p{transition:none}}`;
+@media (max-width:699px){.pp-p{left:-16px;width:32px;height:41px}.pp-s{left:-10px;width:20px;height:7px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}.pp-n{font-size:11px;padding:1px 5px}}
+@media (prefers-reduced-motion:reduce){.pp,.pp-c,.pp-p,.pp-s{transition:none}}`;
 
-const ICON: Record<string, string> = { // drawn on a 24-unit box
-  game: '<path d="M7 7h10a5 5 0 0 1 0 10c-2 0-2.500-2-5-2s-3 2-5 2A5 5 0 0 1 7 7zM8 10v4M6 12h4M16 11v.1M17.500 13v.1"/>',
-  web: '<path d="M3 5h18v14H3zM3 9.500h18M6 7.300v.1M9 7.300v.1"/>',
-  app: '<path d="M7 2.500h10v19H7zM11 18.500h2"/>',
-  iot: '<path d="M7 7h10v10H7zM10 7V3M14 7V3M10 21v-4M14 21v-4M7 10H3M7 14H3M21 10h-4M21 14h-4"/>',
-};
-const PIN_SVG = (id: string, c: string) => `<svg viewBox="0 0 34 44"><path d="M17 43C12 33 2 27 2 16.500a15 15 0 0 1 30 0C32 27 22 33 17 43z" fill="${c}" stroke="#1d1712" stroke-width="2"/><g transform="translate(7.400 6.900) scale(.8)" fill="none" stroke="#1d1712" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</g></svg>`;
+// The pins are pictures of a real 3D pin turning half a round (img/pin3d-*.webp, 16 frames of 170x220; both faces carry the icon, so it
+// can turn for ever). At rest it stands a little turned (frame 2), so its thickness shows.
+const SPIN = Array.from({ length: 33 }, (_, i) => ({ backgroundPosition: at16(REST + i), easing: "steps(1)" }));
 
 // The map falls into place on its first frames, but the loading screen used to cover that. Its frames are held until the
 // loading screen starts to open (or 9 seconds at most), so the fall is the first thing people see.
@@ -122,7 +119,7 @@ export function HeroStage() {
     const file = fetch("/hamtercocol/map-app/hall-of-fame.json").then((r) => r.json())
       .then((d: { kids: { id: string; province: string }[] }) => d.kids.forEach((k) => provOf.set(k.id, k.province))).catch(() => {});
     let loaded = false, turnOf = 0, turnSeen = 0;
-    let mo: MutationObserver | null = null, mo2: MutationObserver | null = null, lay = 0, dead = false, up = false, settled = false, calmed = 0, kind: number | null = null, turn = 0, sig = "";
+    let mo: MutationObserver | null = null, mo2: MutationObserver | null = null, lay = 0, dead = false, up = false, calmed = 0, kind: number | null = null, turn = 0, sig = "";
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") root.current?.querySelector("iframe")?.contentDocument?.querySelector<HTMLButtonElement>(".map-home")?.click(); };
 
     const setup = (doc: Document, box: HTMLElement, canvas: HTMLElement) => {
@@ -140,7 +137,7 @@ export function HeroStage() {
         let pp = m.querySelector<HTMLElement>(":scope > .pp");
         if (!pp) {
           pp = doc.createElement("span"); pp.className = "pp"; pp.setAttribute("aria-hidden", "true");
-          pp.innerHTML = '<i class="pp-r"></i><span class="pp-c"><img alt=""><span class="pp-n"></span><span class="pp-t"></span></span><span class="pp-p"></span>';
+          pp.innerHTML = '<i class="pp-r"></i><span class="pp-c"><img alt=""><span class="pp-n"></span><span class="pp-t"></span></span><i class="pp-s"></i><i class="pp-p"></i>';
           m.append(pp);
           if (up && !calm) pp.animate([{ opacity: 0 }, { opacity: 1 }], 220);
         }
@@ -149,7 +146,7 @@ export function HeroStage() {
         const w = match.length ? match[turn % match.length] : list[0];
         pp.hidden = !w; if (!w) return;
         const kd = KINDS.find((x) => x.id === w.kind)!, pin = pp.querySelector<HTMLElement>(".pp-p")!;
-        if (pin.dataset.k !== kd.id) { pin.dataset.k = kd.id; pin.innerHTML = PIN_SVG(kd.id, kd.c); }
+        if (pin.dataset.k !== kd.id) { pin.dataset.k = kd.id; pin.style.backgroundImage = `url(${img(`pin3d-${kd.id}.webp`)})`; }
         const im = pp.querySelector("img")!, card = pp.querySelector<HTMLElement>(".pp-c")!, d = parseFloat(pp.style.getPropertyValue("--d")) * 1000 || 0;
         if (m.dataset.pic !== w.pic) {
           const first = !m.dataset.pic; m.dataset.pic = w.pic;
@@ -165,11 +162,12 @@ export function HeroStage() {
         const label = m.getAttribute("aria-label") ?? "", n = Number(label.match(/\((\d+)/)?.[1] ?? 1), group = m.classList.contains("cluster-marker");
         const chip = pp.querySelector<HTMLElement>(".pp-n")!; chip.hidden = n < 2; chip.style.display = n < 2 ? "none" : ""; chip.textContent = `${n} คน`;
         pp.querySelector(".pp-t")!.textContent = group ? `แตะดูน้อง ${n} คน` : `${w.name} ของ${/^[A-Za-z]/.test(w.by) ? " " : "น้อง"}${w.by}`;
+        const folds = !!k && !match.length && !pp.hasAttribute("data-off");
         pp.toggleAttribute("data-on", !!k && match.length > 0); pp.toggleAttribute("data-off", !!k && !match.length);
         if (k) pp.style.setProperty("--k", k.c);
+        if (folds && up && !calm) pin.animate(SPIN, { duration: 1100, delay: d, easing: "cubic-bezier(.15,.6,.3,1)" }); // a work folds back: its pin turns once
         if (k && match.length && turnOf !== turnSeen && !calm) {
           ring(pp, d);
-          if (box.hasAttribute("data-pins")) pin.animate([{ translate: "0 0" }, { translate: "0 -16px", offset: 0.4, easing: "ease-in" }, { translate: "0 0", offset: 0.75 }, { translate: "0 -4px", offset: 0.87 }, { translate: "0 0" }], { duration: 620, delay: d, easing: "ease-out" });
         }
       };
       // cards that would cover each other stand on a longer pole; the ones in front stay low
@@ -208,13 +206,12 @@ export function HeroStage() {
           pp.animate([{ height: "0px", opacity: 0 }, { opacity: 1, offset: 0.1 }, { height: getComputedStyle(pp).height, opacity: 1 }], { duration: 420, delay, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
           pp.querySelector(".pp-c")!.animate([{ rotate: "x 95deg", scale: 0.2 }, { rotate: "x -22deg", scale: 1.16, offset: 0.55 }, { rotate: "x 9deg", scale: 0.97, offset: 0.78 }, { rotate: "x 0deg", scale: 1 }], { duration: 720, delay: delay + 130, easing: "ease-out", fill: "backwards" });
         });
-        window.setTimeout(() => { if (!dead) { since.current = Date.now(); paint.current(now.current); } }, calm ? 0 : 150 + ms.length * 75 + 1150);
+        window.setTimeout(() => { if (!dead) { since.current = Date.now(); paint.current(now.current); } }, calm ? 0 : 150 + ms.length * 75 + 2300);
       };
       const tick = () => { all().forEach((m) => { if (!m.querySelector(":scope > .pp")) dress(m); }); layout(); if (!up && loaded && canvas.dataset.landing === "settled" && all().length) rise(); };
       paint.current = (k) => {
-        if (k !== null && kind !== null && kind > k) settled = true; // every kind has been shown
         if (k === 0 && k !== kind) turn++;
-        kind = k; box.toggleAttribute("data-pins", settled && k !== null);
+        kind = k; box.toggleAttribute("data-pins", k !== null);
         // the change runs across the map from left to right
         const ms = all().sort((a, b) => parseFloat(a.style.left) - parseFloat(b.style.left));
         ms.forEach((m, i) => m.querySelector<HTMLElement>(".pp")?.style.setProperty("--d", k === null ? "0s" : `${(i * 0.045).toFixed(3)}s`));
@@ -241,20 +238,18 @@ export function HeroStage() {
   return (
     <div className="h26-top" ref={root} data-focus={focus || undefined}>
       <div className="h26-say" inert={focus || undefined}>
-        <h1 aria-label="เด็กไทยทำเกม เว็บ แอป IoT เองได้ น้องก็ทำได้">
-          <span aria-hidden="true">เด็กไทย</span>
-          <span aria-hidden="true">ทำ<span className="h26-word" ref={word} style={{ background: KINDS[at].c }}>
+        <h1 aria-label="เกม เว็บ แอป เครื่องพวกนี้ เด็กทำ ชิ้นต่อไปของน้อง">
+          <span aria-hidden="true"><span className="h26-word" ref={word} style={{ background: KINDS[at].c }}>
             {KINDS.map((k, i) => <b key={k.id} data-s={i === at ? "on" : i === (at + KINDS.length - 1) % KINDS.length ? "up" : undefined}>{k.word}</b>)}
-          </span>เองได้</span>
-          <i aria-hidden="true">น้องก็ทำได้</i>
+          </span>นี้</span>
+          <span aria-hidden="true">เด็กทำ</span>
+          <i aria-hidden="true">ชิ้นต่อไป ของน้อง</i>
         </h1>
-        <p>Hamster Hub พาน้องฝึกทีละขั้น ไปกับเพื่อน จนมีผลงานไว้แข่ง ยื่นมหาลัย หรือทำขาย</p>
-        <div className="h26-go"><a className="h26-btn" href={START("free")}>ลองทำชิ้นแรก ฟรี</a><button className="h26-btn h26-alt" type="button" onClick={() => goTo("h26-courses")}>ดู Path ทั้งหมด</button></div>
-        <small>เรียนออนไลน์ ไม่เคยเขียนโปรแกรมก็เริ่มได้</small>
+        <div className="h26-go"><a className="h26-btn" href={START("free")}>ลองฟรี</a><small>เรียนออนไลน์ เริ่มจากศูนย์ได้</small></div>
       </div>
       <div className="h26-map mp-map" id="map">
         <MapFrame photo />
-        <p className="h26-maptip">ผลงานจริงของน้อง แตะดูได้</p>
+        <p className="h26-maptip">แตะหมุด ดูผลงานจริง</p>
       </div>
     </div>
   );

@@ -12,12 +12,9 @@ export function Told() {
       <span className="h26-told" data-on={on || undefined}>
         <img src={img("win-idin.webp")} alt="น้องไอดินถือถ้วยและเกียรติบัตรพระราชทาน ชนะเลิศ NSC 2025" />
         <video ref={v} src={img("story-nsc.mp4")} preload="none" playsInline controls={on} aria-label="คลิปน้องไอดินเล่าเรื่องตัวเอง" onEnded={() => setOn(false)} />
+        {!on && <button className="h26-play" type="button" onClick={() => { setOn(true); v.current?.play().catch(() => {}); }}>ฟังไอดินเล่า</button>}
       </span>
-      <figcaption>
-        <strong>จากตัวถ่วง สู่ที่ 1 ของประเทศ</strong>
-        <span>น้องไอดิน ทำแอปช่วยคนพูดลำบากฝึกพูด ชนะเลิศ NSC 2025</span>
-        <button className="h26-btn" type="button" onClick={() => { setOn(true); v.current?.play().catch(() => {}); }}>ฟังไอดินเล่าเอง</button>
-      </figcaption>
+      <figcaption><strong>ที่ 1 ของประเทศ</strong><span>น้องไอดิน NSC 2025</span></figcaption>
     </figure>
   );
 }

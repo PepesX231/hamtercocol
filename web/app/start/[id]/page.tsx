@@ -27,7 +27,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <a className="h26-back" href={`${HOME26}?to=h26-courses`}>กลับไปดู Path ทั้งหมด</a>
           <h1>{c.name}</h1>
           <p className="h26-tphook">{c.hook}</p>
-          <p>{c.line}</p>
+          {c.line && <p>{c.line}</p>}
           <p className="h26-price"><strong><V f={c.price} /></strong> เรียนออนไลน์{c.when && <> <V f={c.when} /></>}</p>
           {c.mentor && <p>อยากมีเมนเทอร์ช่วยดูงานด้วย เลือก Starways <V f={c.mentor} /></p>}
           <a className="h26-btn" href={LINE_URL} target="_blank" rel="noopener">{c.cta}</a>

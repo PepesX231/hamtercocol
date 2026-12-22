@@ -2,7 +2,7 @@
 // [province, picture folder, work, maker, kind]. Only works with a clear picture.
 export const KINDS = [
   { id: "game", word: "เกม", c: "#ffc93c" }, { id: "web", word: "เว็บ", c: "#8fd0f2" },
-  { id: "app", word: "แอป", c: "#a9dc8f" }, { id: "iot", word: "IoT", c: "#ffae85" },
+  { id: "app", word: "แอป", c: "#a9dc8f" }, { id: "iot", word: "เครื่อง", c: "#ffae85" },
 ] as const;
 export type Kind = (typeof KINDS)[number]["id"];
 export type Pin = { prov: string; pic: string; name: string; by: string; kind: Kind };
