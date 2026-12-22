@@ -1,0 +1,33 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { START } from "@/lib/pathway";
+import { img } from "@/lib/site";
+import { Arrow } from "./Slides";
+
+// Universities: seniors' covers standing like portfolios, and the one in the middle is still blank: the visitor's own.
+// posters in an order that mixes the universities
+const WALL = [6, 13, 1, 11, 9, 14, 5, 7, 0, 16, 2, 12, 8, 15, 4, 10, 17, 3];
+export function Shelf() {
+  const [at, setAt] = useState(8), drag = useRef(0), box = useRef<HTMLDivElement>(null);
+  const go = (n: number) => setAt(Math.max(0, Math.min(WALL.length - 1, n)));
+  useEffect(() => { // the covers open out from the middle when they come into view
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { box.current!.dataset.go = ""; io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(box.current!); return () => io.disconnect();
+  }, []);
+  return (
+    <>
+      <div className="h26-shelf" ref={box} onPointerDown={(e) => { drag.current = e.clientX; }} onPointerUp={(e) => { const d = e.clientX - drag.current; if (Math.abs(d) > 40) go(at - Math.sign(d) * Math.max(1, Math.round(Math.abs(d) / 120))); }}>
+        {WALL.map((n, i) => {
+          const d = i - at, s = { "--d": d, "--s": Math.sign(d), "--a": Math.abs(d), zIndex: 30 - Math.abs(d) } as React.CSSProperties;
+          return n
+            ? <button key={n} type="button" className="h26-book" style={s} aria-label={`รุ่นพี่ที่ติดมหาลัย คนที่ ${n}`} aria-current={!d || undefined} onClick={() => go(i)}><img src={img(`dek69-${n}.webp`)} alt="" loading="lazy" draggable={false} /></button>
+            : <a key="own" className="h26-book h26-own" style={s} href={START("free")} aria-current={!d || undefined} draggable={false} onClick={(e) => { if (d) { e.preventDefault(); go(i); } }}><b>PORTFOLIO</b><img src={img("cs-uni.webp")} alt="" draggable={false} /><strong>ของน้อง</strong></a>;
+        })}
+      </div>
+      <div className="h26-arrows">
+        <button type="button" aria-label="ก่อนหน้า" disabled={!at} onClick={() => go(at - 1)}><Arrow back /></button>
+        <button type="button" aria-label="ถัดไป" disabled={at === WALL.length - 1} onClick={() => go(at + 1)}><Arrow /></button>
+      </div>
+    </>
+  );
+}
