@@ -15,7 +15,7 @@ export function Story() {
         {!on && <button className="h26-btn" type="button" onClick={() => { setOn(true); v.current?.play().catch(() => {}); }}>ฟังไอดินเล่าเอง</button>}
       </div>
       <div className="h26-story-m" data-on={on || undefined}>
-        <img src={img("w-revoice.webp")} alt="น้องไอดินกับแอป REVOICE" loading="lazy" />
+        <img src={img("win-idin.webp")} alt="น้องไอดินถือถ้วยและเกียรติบัตรพระราชทาน ชนะเลิศ NSC 2025" loading="lazy" />
         <video ref={v} src={img("story-nsc.mp4")} preload="none" playsInline controls={on} aria-label="คลิปน้องไอดินเล่าเรื่องตัวเอง" onEnded={() => setOn(false)} />
       </div>
     </div>

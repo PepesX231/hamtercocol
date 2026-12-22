@@ -26,7 +26,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <h1>{c.name}</h1>
           <p className="h26-tphook">{c.hook}</p>
           <p>{c.line}</p>
-          <p className="h26-price"><strong><V f={c.price} /></strong> <V f={c.length} /> เรียนออนไลน์</p>
+          <p className="h26-price"><strong><V f={c.price} /></strong> เรียนออนไลน์</p>
           <a className="h26-btn" href={LINE_URL} target="_blank" rel="noopener">{c.cta}</a>
         </div>
         <div className="h26-c-m" data-contain={c.contain || undefined}>

@@ -4,7 +4,7 @@ import { PROVINCES } from "@/lib/provinces";
 import { START } from "@/lib/pathway";
 import { PINS, mid, type Pin } from "@/lib/pins";
 import { LINE_URL, img } from "@/lib/site";
-import { goTo } from "./Cuts";
+import { goTo } from "./goTo";
 
 // The closing: the photo pins of the first screen come back, and the biggest frame is still empty, waiting for the visitor's work.
 // Pick a province: its name goes on the empty frame and works from there (if any) stand beside it.
