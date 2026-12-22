@@ -5,8 +5,8 @@ import { MapFrame } from "@/components/MapFrame";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Cuts, type Cut } from "@/components/home26/Cuts";
 import { NextPin } from "@/components/home26/NextPin";
-import { SoundClip } from "@/components/home26/SoundClip";
-import { Steps } from "@/components/home26/Steps";
+import { FirstGame } from "@/components/home26/FirstGame";
+import { Story } from "@/components/home26/Story";
 import { GAME_SHOW } from "@/lib/map";
 import { COURSES, START } from "@/lib/pathway";
 import { img, ROUTE } from "@/lib/site";
@@ -22,14 +22,16 @@ export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hu
 const SHORTCUTS: Cut[] = [
   { pic: "cs-make", label: "ลองฟรี", href: START("free") }, { pic: "cs-web", label: "เลือกคอร์ส", to: "h26-courses" },
   { pic: "cs-trophy", label: "งานแข่ง", to: "h26-compete" }, { pic: "cs-uni", label: "ติดมหาลัย", to: "h26-uni" },
-  { pic: "cs-shop", label: "ผลงานที่ขายได้", to: "h26-real" }, { pic: "cs-play", label: "วิธีเรียน", to: "h26-how" },
+  { pic: "cs-shop", label: "ผลงานที่ขายได้", to: "h26-real" }, { pic: "cs-play", label: "ลองทำเกม", to: "h26-try" },
 ];
 const UNI: [string, number][] = [["สจล.", 24], ["มหิดล", 9], ["จุฬาฯ", 8], ["เกษตรฯ", 7]];
-const WINNERS = [
-  ["อันดับ 1", "NSC 2025", "แอป REVOICE", "น้องไอดิน"],
-  ["ชนะเลิศ", "depa 2026", "เกม Apocalypis Building", "น้องฟาร์"],
-  ["อันดับ 1", "Global Game Jam 2026", "เกม Windy", "น้องวินดี้"],
-  ["ชนะเลิศ", "OBEC Robotics Playground", "เกมต่อยมวย", "น้องวิน"],
+const PRINTS: [string, string, string][] = [
+  ["photo-desk", "คอมเครื่องเดียว มุงกันหมด", "น้องๆ มุงดูหน้าจอแล้วหัวเราะ"], ["photo-camp", "แก๊งหน้ากากถุงขนม", "น้องๆ ใส่หน้ากากเล่นด้วยกัน"],
+  ["photo-class", "ล้อมวงฟังพี่", "รุ่นพี่นั่งคุยกับน้องๆ ในห้อง"], ["photo-group", "ถ่ายรวมสักรูป", "น้องๆ ถ่ายรูปรวมกันบนเวที"], ["h26-ggj2", "แข่งทำเกม เสบียงพร้อม", "น้องๆ นั่งทำเกมในงาน Global Game Jam 2026"],
+];
+const STEPS = [
+  ["กิจกรรม 3 วัน", "ลองทำ และรู้พื้นฐาน"], ["ทำผลงานตัวเอง", "มีภารกิจบอกทีละขั้น"],
+  ["ตรวจให้ผ่านเกณฑ์", "รู้ว่าต้องแก้ตรงไหน"], ["เอาไปใช้จริง", "แข่ง ยื่นมหาลัย หรือขาย"],
 ];
 const MR_CITY = "https://www.facebook.com/reel/2101813246917551";
 
@@ -73,16 +75,17 @@ export default function Home2026() {
       </section>
 
       <section id="h26-compete" className="h26-sec">
-        <h2>แข่งกับเพื่อน แล้วเก่งขึ้นไว</h2>
-        <p className="h26-lead">ผลงานน้อง {winCount} ชิ้น ติดอันดับ เข้ารอบชิง หรือได้รางวัลแล้ว</p>
-        <div className="h26-people">
-          <figure><img src={img("w-revoice.webp")} alt="น้องไอดินกับแอป REVOICE" loading="lazy" /><figcaption>น้องไอดิน อันดับ 1 NSC 2025</figcaption></figure>
-          <figure><img src={img("photo-group.webp")} alt="น้องๆ ถ่ายรูปรวมกันบนเวที" loading="lazy" /><figcaption>ได้เพื่อนที่ชอบเรื่องเดียวกัน</figcaption></figure>
+        <Story />
+        <h3>เพื่อนๆ ของไอดินก็ไม่แพ้กัน</h3>
+        <div className="h26-won">
+          <figure><AutoVideo src={img("hole-stressstrike.mp4")} poster={img("work-stressstrike.webp")} aria-label="คลิปเกม StressStrike" />
+            <figcaption><strong>ชนะเลิศ OBEC</strong><span>เกมต่อยมวยของน้องวิน</span></figcaption></figure>
+          <figure><img src={img("h26-ggj.webp")} alt="คนที่มาแข่งทำเกมในงาน Global Game Jam 2026 ถ่ายรูปรวมกัน" loading="lazy" />
+            <figcaption><strong>ที่ 1 Global Game Jam 2026</strong><span>เกม Windy ของน้องวินดี้</span></figcaption></figure>
+          <figure><img src={img("h26-timekeeper.webp")} alt="พี่มิคกี้กับภาพจากเกม Time Keeper" loading="lazy" />
+            <figcaption><strong>ที่ 3 NSC 2025</strong><span>เกม Time Keeper ของพี่มิคกี้</span></figcaption></figure>
         </div>
-        <ul className="h26-wins">
-          {WINNERS.map(([r, ev, w, who]) => <li key={ev}><strong>{r}</strong><span>{ev}</span><span>{w} ของ{who}</span></li>)}
-        </ul>
-        <a className="h26-link" href={ROUTE.works}>ดูรางวัลของน้องๆ</a>
+        <p className="h26-more">รวมแล้ว {winCount} ผลงาน ติดอันดับ เข้ารอบชิง หรือได้รางวัล <a className="h26-link" href={ROUTE.works}>ดูรางวัลของน้องๆ</a></p>
         <h3 id="tgs">เกมที่น้องพาไปโชว์ใน Thailand Game Show</h3>
         <ClipStage works={GAME_SHOW} />
       </section>
@@ -111,17 +114,19 @@ export default function Home2026() {
       </section>
 
       <section id="h26-how" className="h26-sec">
-        <h2><span>ลองผิดได้ ไม่มีใครดุ</span> <span>แถมได้เล่นกับเพื่อน</span></h2>
-        <div className="h26-env">
-          <img src={img("photo-camp.webp")} alt="น้องๆ เล่นเกมด้วยกันในกิจกรรม" loading="lazy" />
-          <img src={img("photo-class.webp")} alt="รุ่นพี่นั่งคุยกับน้องๆ ในห้อง" loading="lazy" />
+        <h2>เรียนกันแบบนี้แหละ</h2>
+        <p className="h26-lead">งานพังก็หัวเราะ แล้วแก้ใหม่ ไม่มีใครดุ</p>
+        <div className="h26-prints">
+          {PRINTS.map(([pic, t, alt]) => <figure key={pic}><img src={img(`${pic}.webp`)} alt={alt} loading="lazy" /><figcaption>{t}</figcaption></figure>)}
         </div>
-        <h3>ทำทีละขั้น จนมีผลงานของตัวเอง</h3>
-        <Steps />
-        <div className="h26-voice">
-          <SoundClip src={img("story-nsc.mp4")} poster={img("h26-aidin.webp")} label="คลิปน้องไอดินเล่าเรื่องตัวเอง" />
-          <blockquote><p>“ผมเคยเป็นตัวถ่วงมาก่อน”</p><div>น้องไอดิน ตอนนี้ชนะอันดับ 1 NSC 2025</div></blockquote>
-        </div>
+      </section>
+
+      <section id="h26-try" className="h26-sec">
+        <h2>ลองทำเกมแรก ตรงนี้เลย</h2>
+        <p className="h26-lead">ไม่ต้องเขียนโปรแกรมเป็น แค่แตะ</p>
+        <FirstGame />
+        <h3><span>ในคอร์สก็ทำแบบนี้</span> <span>แค่งานใหญ่ขึ้นเรื่อยๆ</span></h3>
+        <ol className="h26-path">{STEPS.map(([t, d], i) => <li key={t}><i>{i + 1}</i><strong>{t}</strong><span>{d}</span></li>)}</ol>
       </section>
 
       <section className="h26-sec h26-end"><NextPin /></section>
