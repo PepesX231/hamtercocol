@@ -30,7 +30,7 @@ const WALL = [6, 13, 1, 11, 9, 14, 5, 7, 16, 2, 12, 8, 15, 4, 10, 17, 3];
 const WON: [string, string, string, string][] = [
   ["win-bbl-1", "ชนะเลิศ", "แข่งทำเกมด้วย AI งาน AI & Robotics Hackathon 2026 ของธนาคารกรุงเทพ และ MIT Media Lab", "น้องๆ ขึ้นเวทีรับป้าย Winner"],
   ["win-bbl-3", "ที่ 3", "อีกทีมของเรา ในงานเดียวกัน", "น้องๆ ขึ้นเวทีรับป้าย 2nd Runner-up"],
-  ["win-depa", "Rising Star", "รางวัลนักเรียน งาน Game Talent Showcase 2026 ของ depa", "น้องๆ รับรางวัล Rising Star Student บนเวที"],
+  ["win-depa", "Rising Star", "รางวัลนักเรียน งาน Game Talent Showcase 5 ของ depa", "น้องๆ รับรางวัล Rising Star Student บนเวที"],
 ];
 const MR_CITY = "https://www.facebook.com/reel/2101813246917551";
 
