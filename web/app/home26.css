@@ -216,3 +216,4 @@
   .h26-rise li:nth-child(1) figure { width: 60%; } .h26-rise li:nth-child(2) figure { width: 80%; }
   .h26-prints figure:first-child { width: 88%; } .h26-prints figure { width: 60%; }
 }
+.h26-top:not([data-up]) .h26-maptip { opacity: 0; }

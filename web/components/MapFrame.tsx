@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ALL_FOR_ONE, GAME_SHOW, MAP_APP, SECTIONS } from "@/lib/map";
 
 // The 3D map (น้องไอดิน's app) in an iframe, and the messages between it and the page (see src/embed.ts in the map repo):
@@ -14,6 +14,8 @@ for (const w of ALL_FOR_ONE) if (w.mapProject) sections[w.mapProject] = { label:
 /** photo: the home of 2026 draws the works as photo pins itself (home26/HeroStage.tsx), so the 3D number pins are off. */
 export function MapFrame({ photo }: { photo?: boolean } = {}) {
   const frame = useRef<HTMLIFrameElement>(null);
+  const [ready, setReady] = useState(!photo); // HeroStage has to be there before the map starts
+  useEffect(() => setReady(true), []);
 
   useEffect(() => {
     const el = frame.current;
@@ -46,5 +48,5 @@ export function MapFrame({ photo }: { photo?: boolean } = {}) {
     return () => { io.disconnect(); window.removeEventListener("message", onMessage); el.removeEventListener("load", onLoad); };
   }, []);
 
-  return <iframe ref={frame} src={photo ? `${MAP_APP}&photo` : MAP_APP} aria-label="แผนที่ผลงานน้อง Hamster Hub ทั่วประเทศ" loading="eager" allow="autoplay; fullscreen" />;
+  return <iframe ref={frame} src={ready ? (photo ? `${MAP_APP}&photo` : MAP_APP) : undefined} aria-label="แผนที่ผลงานน้อง Hamster Hub ทั่วประเทศ" loading="eager" allow="autoplay; fullscreen" />;
 }
