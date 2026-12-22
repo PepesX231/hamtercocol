@@ -433,3 +433,8 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - แทนแถบ 4 แถบ: การ์ดใหญ่เลื่อนเองแบบไฮไลต์ของ Apple (`web/components/home26/Paths.tsx`), แถบล่างเป็นชื่อประเภท เกม เว็บ แอป IoT ให้เห็นครบ 4 อันทีเดียว, มีปุ่มหยุด, จบใน 1 จอ
 - ข้อมูลอยู่ที่ `PATHS` ใน `web/lib/pathway.ts` หน้ารายละเอียด `/start/<id>` ใช้ template เดียว. ชื่อ Path ทั้ง 4 เป็นชื่อที่เราเสนอ ทีมยังไม่ยืนยันว่าเปิดจริง และยังไม่มีวันเรียน
 - หน้า start/pathway, starways, starup เอาออกแล้ว: Pathway 990 กับ Starways 1,990 เป็นราคาในหน้า Path, Star_up รอทีม
+
+### หน้า Home 2026 ลงตาม wireframe แล้ว (23 ธ.ค. 2569)
+- ทุกช่วงเหลือประมาณ 1 จอ, ของที่เกินอยู่หลังปุ่มลูกศร (`web/components/home26/Slides.tsx` ใช้กับงานแข่ง มหาลัย ผลงานเด่น). ปุ่มหายเองถ้าของพอดีจอ
+- ช่วง Thailand Game Show เต็มจอ ยุบเป็นสไลด์หนึ่งใน "งานแข่ง" (ของเดิมยังอยู่หน้า Home เก่า)
+- เมนูของหน้าทดลอง: Activity, Award, About, HamsQuest และไม่มี LINE (`Menu.tsx`). หน้าเดิมทุกหน้าไม่เปลี่ยน

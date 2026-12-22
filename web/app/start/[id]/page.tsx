@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AutoVideo } from "@/components/AutoVideo";
+import { Menu } from "@/components/home26/Menu";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
 import { COURSES, HOME26, START, type Fact } from "@/lib/pathway";
 import { LINE_URL } from "@/lib/site";
@@ -20,6 +21,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   if (!c) notFound();
   return (
     <main className="h26 h26-tp">
+      <Menu />
       <section className="h26-tph" style={{ background: c.bg }}>
         <div>
           <a className="h26-back" href={`${HOME26}?to=h26-courses`}>กลับไปดู Path ทั้งหมด</a>

@@ -1,15 +1,12 @@
 import type { Metadata } from "next";
 import { AutoVideo } from "@/components/AutoVideo";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
-import { D20 } from "@/components/HomeMap";
-import { Guide } from "@/components/map/Guide";
 import { HeroStage } from "@/components/home26/HeroStage";
-import { ClipStage } from "@/components/map/ClipStage";
+import { Menu } from "@/components/home26/Menu";
 import { NextPin } from "@/components/home26/NextPin";
 import { Paths } from "@/components/home26/Paths";
-import { Panels } from "@/components/home26/Panels";
-import { Story } from "@/components/home26/Story";
-import { GAME_SHOW, SECTIONS } from "@/lib/map";
+import { Slides } from "@/components/home26/Slides";
+import { Told } from "@/components/home26/Told";
 import { img, ROUTE } from "@/lib/site";
 import { winCount } from "@/lib/works";
 import "../map.css";
@@ -20,7 +17,7 @@ export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hu
 // Home 2026, a trial beside the current home (app/page.tsx is untouched). Order from พี่ไอดิน's outline:
 // banner and shortcuts > Paths to pick > results (competitions, universities, works in real use) > how kids grow here > hope.
 // Facts: lib/works.ts, HANDOFF section 6. Sample values are marked in lib/pathway.ts.
-const UNI: [string, number][] = [["สจล.", 24], ["มหิดล", 9], ["จุฬาฯ", 8], ["เกษตรฯ", 7]];
+// Layout: wire/ (the grey wireframe). Every section fits one screen; what does not fit is behind the row's next button.
 const PRINTS: [string, string, string][] = [
   ["photo-desk", "คอมเครื่องเดียว มุงกันหมด", "น้องๆ มุงดูหน้าจอแล้วหัวเราะ"], ["photo-camp", "แก๊งหน้ากากถุงขนม", "น้องๆ ใส่หน้ากากเล่นด้วยกัน"],
   ["photo-group", "ถ่ายรวมสักรูป", "น้องๆ ถ่ายรูปรวมกันบนเวที"], ["h26-ggj2", "แข่งทำเกม เสบียงพร้อม", "น้องๆ นั่งทำเกมในงาน Global Game Jam 2026"],
@@ -28,15 +25,20 @@ const PRINTS: [string, string, string][] = [
 // posters in an order that mixes the universities
 const WALL = [6, 13, 1, 11, 9, 14, 5, 7, 16, 2, 12, 8, 15, 4, 10, 17, 3];
 const WON: [string, string, string, string][] = [
-  ["win-bbl-1", "ชนะเลิศ", "แข่งทำเกมด้วย AI งาน AI & Robotics Hackathon 2026 ของธนาคารกรุงเทพ และ MIT Media Lab", "น้องๆ ขึ้นเวทีรับป้าย Winner"],
-  ["win-bbl-3", "ที่ 3", "อีกทีมของเรา ในงานเดียวกัน", "น้องๆ ขึ้นเวทีรับป้าย 2nd Runner-up"],
-  ["win-depa", "Rising Star", "รางวัลนักเรียน งาน Game Talent Showcase 5 ของ depa", "น้องๆ รับรางวัล Rising Star Student บนเวที"],
+  ["win-bbl-1", "ชนะเลิศแข่งทำเกมด้วย AI", "งาน AI & Robotics Hackathon 2026 ของธนาคารกรุงเทพ และ MIT Media Lab", "น้องๆ ขึ้นเวทีรับป้าย Winner"],
+  ["win-bbl-3", "ที่ 3 ในงานเดียวกัน", "อีกทีมของเรา ก็ได้ขึ้นเวทีด้วย", "น้องๆ ขึ้นเวทีรับป้าย 2nd Runner-up"],
+  ["win-depa", "รางวัล Rising Star Student", "งาน Game Talent Showcase 5 ของ depa", "น้องๆ รับรางวัล Rising Star Student บนเวที"],
+];
+const STEPS: [string, string, string][] = [
+  ["cs-play", "ลอง", "เริ่มจาก Path ทดลอง เรียนฟรี"], ["cs-make", "ทำ", "รับเควสทีละด่าน ติดตรงไหนถามเทรนเนอร์ได้"],
+  ["cs-web", "ตรวจ", "คนที่สร้าง Path ตรวจให้ ยังไม่ผ่านก็แก้แล้วส่งใหม่"], ["cs-trophy", "โชว์", "เอาผลงานไปแข่ง ยื่นมหาลัย หรือทำขาย"],
 ];
 const MR_CITY = "https://www.facebook.com/reel/2101813246917551";
 
 export default function Home2026() {
   return (
-    <main className="h26">
+    <main className="h26 h26-home">
+      <Menu />
       <HeroStage />
 
       <section id="h26-courses" className="h26-sec">
@@ -46,56 +48,39 @@ export default function Home2026() {
       </section>
 
       <section id="h26-compete" className="h26-sec">
-        <Story />
-        <div className="h26-won">
+        <Slides kind="won" title="งานแข่ง" lead={<>{winCount} ผลงาน ติดอันดับ เข้ารอบชิง หรือได้รางวัล <a className="h26-link" href={ROUTE.works}>ดูรางวัลของน้องๆ</a></>}>
+          <Told />
           {WON.map(([pic, t, d, alt]) => <figure key={pic}><img src={img(`${pic}.webp`)} alt={alt} loading="lazy" /><figcaption><strong>{t}</strong><span>{d}</span></figcaption></figure>)}
-        </div>
-        <p className="h26-more">รวมแล้ว {winCount} ผลงาน ติดอันดับ เข้ารอบชิง หรือได้รางวัล <a className="h26-link" href={ROUTE.works}>ดูรางวัลของน้องๆ</a></p>
-      </section>
-
-      {/* the current home's own Thailand Game Show block, logo and all (owner, 22 ธ.ค.) */}
-      <section id="tgs" className="mp-sec h26-tgs" aria-labelledby="tgs-h">
-        <h2 id="tgs-h" className="mp-h" aria-label={SECTIONS.tgs}><span aria-hidden="true">Thailand Game Sh<D20 />w</span></h2>
-        <Guide at="tgs" label={SECTIONS.tgs} text={"งานเกมระดับนานาชาติ คนมากว่า 2\u00a0แสน\u2060คน เกมของน้องๆ เราก็ได้ไปโชว์!"} />
-        <ClipStage works={GAME_SHOW} />
+          <figure><AutoVideo src={img("afo-potato.mp4")} poster={img("afo-potato.webp")} aria-label="คลิปเกม Potatogame ของน้องธาม" />
+            <figcaption><strong>ไปโชว์ที่ Thailand Game Show</strong><span>งานเกมที่คนมากว่า 2 แสนคน มีเกม Potatogame ของน้องธามด้วย</span></figcaption></figure>
+        </Slides>
       </section>
 
       <section id="h26-uni" className="h26-sec">
-        <h2 className="h26-one">ติดมหาลัย</h2>
-        <p className="h26-onesub">48 คน ยื่นด้วยผลงานที่ทำกับเรา</p>
-        <div className="h26-wall" tabIndex={0} role="group" aria-label="รูปรุ่นพี่ที่ติดมหาลัย เลื่อนดูได้">
-          {WALL.map((n) => <img key={n} src={img(`dek69-${n}.webp`)} alt={`รุ่นพี่ที่ติดมหาลัย คนที่ ${n}`} loading="lazy" />)}
-          <a href={ROUTE.works}><strong>อีก 31 คน</strong><span>ดูรุ่นพี่</span></a>
-        </div>
-        <ul className="h26-uni">{UNI.map(([n, c]) => <li key={n}><strong>{n}</strong> {c} คน</li>)}</ul>
+        <Slides kind="uni" title="ติดมหาลัยแล้ว 48 คน" lead={"สจล.\u00a024\u00a0คน มหิดล\u00a09\u00a0คน จุฬาฯ\u00a08\u00a0คน เกษตรฯ\u00a07\u00a0คน"}>
+          {[...WALL.map((n) => <img key={n} src={img(`dek69-${n}.webp`)} alt={`รุ่นพี่ที่ติดมหาลัย คนที่ ${n}`} loading="lazy" />),
+            <a key="more" href={ROUTE.works}><strong>อีก 31 คน</strong><span>ดูรุ่นพี่</span></a>]}
+        </Slides>
       </section>
 
-      <section id="h26-real" className="h26-sec h26-real">
-        <h2><span>งานของน้อง</span> <span>มีคนใช้จริง ได้เงินจริง</span></h2>
-        <a className="h26-city" href={MR_CITY} target="_blank" rel="noopener">
-          <span><em>เกม Mr. City</em><strong>สวนสัตว์สงขลา ซื้อไปแล้ว</strong><b>ดูคลิปเกมนี้</b></span>
-          <img src={img("real-0.webp")} alt="" loading="lazy" />
-        </a>
-        <div className="h26-two">
+      <section id="h26-real" className="h26-sec">
+        <Slides kind="big" title="มีคนใช้จริง ได้เงินจริง">
+          <figure><span className="h26-city"><img src={img("real-0.webp")} alt="" loading="lazy" /></span>
+            <figcaption><strong>สวนสัตว์สงขลา ซื้อไปแล้ว</strong><span>เกม Mr. City</span><a className="h26-btn" href={MR_CITY} target="_blank" rel="noopener">ดูคลิปเกมนี้</a></figcaption></figure>
           <figure><AutoVideo src={img("h26-apocalypis.mp4")} poster={img("h26-apocalypis.webp")} aria-label="คลิปเกม Apocalypis Building" />
-            <figcaption><strong>200,000 บาท</strong><span>เงินรางวัลจาก depa 2026 เกม Apocalypis Building ของน้องฟาร์</span></figcaption></figure>
+            <figcaption><strong>เงินรางวัล 200,000 บาท</strong><span>เกม Apocalypis Building ของน้องฟาร์ จากงาน depa 2026</span></figcaption></figure>
           <figure><AutoVideo src={img("h26-phcmap.mp4")} poster={img("w-hmap.webp")} aria-label="คลิป PHC Map" />
-            <figcaption><strong>1,000 กว่าคน</strong><span>เด็กที่ได้เรียนเขียนโปรแกรมจาก PHC Map</span></figcaption></figure>
-        </div>
+            <figcaption><strong>เด็กใช้เรียนแล้ว 1,000 กว่าคน</strong><span>PHC Map เกมสอนเขียนโปรแกรม</span></figcaption></figure>
+        </Slides>
       </section>
 
-      {/* how kids grow here (owner, 22 ธ.ค.): the place in pictures, then the process, one word per step */}
+      {/* how kids grow here: the place in pictures, then the process, one word per step */}
       <section id="h26-how" className="h26-sec">
         <h2>เรียนกันแบบนี้แหละ</h2>
-        <p className="h26-lead">ทำด้วยกัน ขำด้วยกัน แล้วไปแข่งด้วยกัน</p>
         <div className="h26-prints">
           {PRINTS.map(([pic, t, alt]) => <figure key={pic}><img src={img(`${pic}.webp`)} alt={alt} loading="lazy" /><figcaption>{t}</figcaption></figure>)}
         </div>
-      </section>
-
-      <section id="h26-steps" className="h26-sec">
-        <h2><span>4 ขั้น</span> <span>จนมีผลงานของตัวเอง</span></h2>
-        <Panels />
+        <ol className="h26-four">{STEPS.map(([pic, w, d]) => <li key={w}><img src={img(`${pic}.webp`)} alt="" loading="lazy" /><strong>{w}</strong><span>{d}</span></li>)}</ol>
       </section>
 
       <section className="h26-sec h26-end"><NextPin /></section>

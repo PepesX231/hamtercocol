@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AutoVideo } from "@/components/AutoVideo";
 import { PATHS, START } from "@/lib/pathway";
+import { Arrow, calm } from "./Slides";
 
 // The Paths as a carousel in the way of Apple's highlights: big card, next one peeking in, a bar that fills and then moves on, a pause button.
 // The bar's CSS animation is the clock (animationend = next card); it waits while the section is off screen. With reduced motion there is no
@@ -18,7 +19,7 @@ export function Paths() {
   const go = (i: number) => {
     const c = cards();
     aim.current = i; setAt(i);
-    track.current!.scrollTo({ left: c[i].offsetLeft - c[0].offsetLeft, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    track.current!.scrollTo({ left: c[i].offsetLeft - c[0].offsetLeft, behavior: calm() });
   };
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => setAway(!e.isIntersecting), { threshold: 0.5 });
@@ -49,9 +50,11 @@ export function Paths() {
         ))}
       </ul>
       <div className="h26-dots" data-stop={stop || undefined} data-wait={away || undefined}>
+        <button type="button" aria-label="ก่อนหน้า" onClick={() => go((at + PATHS.length - 1) % PATHS.length)}><Arrow back /></button>
         <div role="group" aria-label="เลือกดู Path">
           {PATHS.map((p, i) => <button key={p.id} type="button" aria-current={i === at || undefined} onClick={() => go(i)}>{p.kind}<i onAnimationEnd={() => go((i + 1) % PATHS.length)} /></button>)}
         </div>
+        <button type="button" aria-label="ถัดไป" onClick={() => go((at + 1) % PATHS.length)}><Arrow /></button>
         <button type="button" aria-label={stop ? "เล่นต่อ" : "หยุดเลื่อน"} onClick={() => setStop(!stop)}>
           <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{stop ? <path d="M5 3l12 7-12 7z" /> : <path d="M4 3h4v14H4zM12 3h4v14h-4z" />}</svg>
         </button>
