@@ -406,3 +406,9 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - 2026-12-20: HamsQuest in the menu (desktop pill + phone drawer), opens village.hamsterquest.com in a new tab (owner: just the tab bar)
 - 2026-12-20: HamsQuest menu hover: letters hop once (8-bit steps), gold pixel '!' quest marker pops and bobs, pixel underline marches (site_extra.css nq-*)
 - 2026-12-20: activity page is driven by one list, dev/builds/parts/events.js (ISO dates). Runtime picks the big card (ongoing > next > latest), its tag/countdown/colour, the year, the count and filters from the visitor's date. Added Portfolio Camp (4–6 ธ.ค.), AI Kickstarter 3 (11–13 ธ.ค.), AI Kickoff (18 ธ.ค.) with img/ev-*.webp. New event = one entry in events.js.
+
+## 22 ธ.ค. 2569: หน้าทดลอง Home 2026 (ลิงก์แยก ยังไม่แทน Home เดิม)
+- `/next/home2026/` = Home ตามโครงพี่ไอดิน (app/home2026/page.tsx, components/home26/, app/home26.css) และ `/next/start/<id>/` = หน้าคอร์สแบบเดียวใช้ทุกคอร์ส ข้อมูลอยู่ที่ lib/pathway.ts
+- ค่าที่ครอบด้วย `S(...)` ใน lib/pathway.ts เป็นตัวอย่าง (ขีดเส้นประบนหน้าเว็บ) รอทีมยืนยัน ก่อนใช้จริงต้องแก้ และเอา `robots: { index: false }` ออก
+- ห้ามใช้ลิงก์ #courses, #works ในหน้านี้ ระบบเมนูเก่าจะพาไปหน้าอื่น ใช้ปุ่มใน Cuts.tsx แทน
+- ใน next/ รอบนี้เพิ่มเฉพาะไฟล์ของหน้าใหม่ หน้าเดิมไม่ได้ build ทับ
