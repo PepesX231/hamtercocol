@@ -7,7 +7,7 @@ import { img, LINE_URL } from "@/lib/site";
 // comes up behind the torn edge of the ground as the scene scrolls in. A real perspective: z = distance ahead, X = sideways, road half-width 1.
 // The stops are painted on the asphalt, longer the further they lie, as real road markings are, so they can all be read from here.
 const STOPS: [string, number, number][] = [["ชิ้นแรกเสร็จ", 1.72, 0.86], ["ขึ้นเวทีแข่ง", 3, 1.5], ["ติดมหาลัย", 5.1, 2.7], ["ขายได้จริง", 8.8, 5.6]]; // [words, from z, length]
-const BEND: [number, number][] = [[0, 0], [2.7, 0], [4.7, 0.2], [8.4, -0.16], [15.5, 0.34], [34, 0], [2000, 0]], NEAR = 0.7, FAR = 900, HAM = 1.17, HAMX = 0.6;
+const BEND: [number, number][] = [[0, 0], [2.7, 0], [4.7, 0.2], [8.4, -0.16], [15.5, 0.34], [34, 0], [2000, 0]], NEAR = 0.7, FAR = 900, HAM = 1.17, HAMX = 0.66;
 const mid = (z: number) => { for (let i = 1; i < BEND.length; i++) if (z <= BEND[i][0]) { const [a, x] = BEND[i - 1], [b, y] = BEND[i]; return x + ((y - x) * (z - a)) / (b - a); } return 0; };
 const INK = "#1d1712", PAPER = "#fffaf3";
 const rnd = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
@@ -66,14 +66,14 @@ export function Road() {
       STOPS.forEach(([t, z0, l]) => {
         const k = document.createElement("canvas"); k.width = 1400; k.height = 560; const q = k.getContext("2d")!; q.font = `700 200px ${font}`; const m = q.measureText(t).width; q.font = `700 ${Math.min(360, (200 * 1360) / m)}px ${font}`; q.textAlign = "center"; q.fillStyle = PAPER; q.fillText(t, 700, 430);
         // row by row, each row at its own distance
-        const y1 = Math.min(H, Y(z0)), st = 1 / r; for (let y = Math.floor(Y(z0 + l)); y < y1; y += st) { const d = (f * hc) / (y + st / 2 - vy), u = 1 - (d - z0) / l; if (u < 0 || u >= 1) continue; const near = z0 < 2.5, hw = ((near ? 0.66 : 0.8) * f) / d; const tall = Math.min(40, Math.max(1, (560 * d * d * st) / (l * f * hc))); g.drawImage(k, 0, Math.min(559 - tall, u * 559), 1400, tall, X(mid(d) - (near ? 0.22 : 0), d) - hw, y, hw * 2, st * 1.5); }
+        const y1 = Math.min(H, Y(z0)), st = 1 / r; for (let y = Math.floor(Y(z0 + l)); y < y1; y += st) { const d = (f * hc) / (y + st / 2 - vy), u = 1 - (d - z0) / l; if (u < 0 || u >= 1) continue; const [half, left] = z0 < 2.5 ? [0.66, 0.22] : z0 < 4 ? [0.72, 0.17] : [0.8, 0], hw = (half * f) / d; const tall = Math.min(40, Math.max(1, (560 * d * d * st) / (l * f * hc))); g.drawImage(k, 0, Math.min(559 - tall, u * 559), 1400, tall, X(mid(d) - left, d) - hw, y, hw * 2, st * 1.5); }
       });
       // the hamster stands with the sun in front, so its long shadow falls towards us
-      const hx = X(mid(HAM) + HAMX, HAM), hy = Y(HAM), s = (f / HAM) * (wide ? 0.92 : 0.86);
+      const hx = X(mid(HAM) + HAMX - (wide ? 0 : 0.05), HAM), hy = Y(HAM), s = (f / HAM) * (wide ? 1.04 : 0.8);
       const sh = g.createLinearGradient(0, hy - 10, 0, H); sh.addColorStop(0, "rgba(0,0,0,.72)"); sh.addColorStop(1, "rgba(0,0,0,.4)"); g.fillStyle = sh;
-      g.beginPath(); g.moveTo(hx - s * 0.3, hy - s * 0.035); g.lineTo(hx + s * 0.24, hy - s * 0.035); g.bezierCurveTo(hx + s * 0.36, hy + s * 0.2, hx + s * 0.44, H, hx + s * 0.5, H + 20); g.lineTo(hx - s * 0.42, H + 20); g.bezierCurveTo(hx - s * 0.4, H, hx - s * 0.36, hy + s * 0.2, hx - s * 0.3, hy - s * 0.035); g.fill();
+      g.beginPath(); g.moveTo(hx - s * 0.21, hy - s * 0.04); g.lineTo(hx + s * 0.21, hy - s * 0.04); g.bezierCurveTo(hx + s * 0.36, hy + s * 0.2, hx + s * 0.44, H, hx + s * 0.5, H + 20); g.lineTo(hx - s * 0.42, H + 20); g.bezierCurveTo(hx - s * 0.4, H, hx - s * 0.36, hy + s * 0.2, hx - s * 0.21, hy - s * 0.04); g.fill();
       g.restore();
-      h.style.width = `${s}px`; h.style.left = `${hx - s * 0.36}px`; h.style.top = `${hy - (s * h.naturalHeight) / (h.naturalWidth || 1)}px`;
+      h.style.width = `${s}px`; h.style.left = `${hx - s * 0.457}px`; h.style.top = `${hy - (s * h.naturalHeight) / (h.naturalWidth || 1)}px`;
     };
     const draw = () => {
       if (!W || !rays) return; const band = Math.min(c.height, Math.ceil((vy + 24) * r)); /* only the strip with the sun changes */ const cy = vy + R * 1.15 * (1 - sun);
