@@ -3,101 +3,95 @@ import { useEffect, useRef } from "react";
 import { START } from "@/lib/pathway";
 import { img, LINE_URL } from "@/lib/site";
 
-// The ending, one still from a film (owner's reference, 25 ธ.ค.): a small hamster stands on a long road and looks at the sun. Nobody walks; only the sun
-// comes up behind the torn edge of the ground as the scene scrolls in. A real perspective: z = distance ahead, X = sideways, road half-width 1.
-// The stops are painted on the asphalt, longer the further they lie, as real road markings are, so they can all be read from here.
-const STOPS: [string, number, number][] = [["ชิ้นแรกเสร็จ", 1.72, 0.86], ["ขึ้นเวทีแข่ง", 3, 1.5], ["ติดมหาลัย", 5.1, 2.7], ["ขายได้จริง", 8.8, 5.6]]; // [words, from z, length]
-const BEND: [number, number][] = [[0, 0], [2.7, 0], [4.7, 0.2], [8.4, -0.16], [15.5, 0.34], [34, 0], [2000, 0]], NEAR = 0.7, FAR = 900, HAM = 1.17, HAMX = 0.66;
-const mid = (z: number) => { for (let i = 1; i < BEND.length; i++) if (z <= BEND[i][0]) { const [a, x] = BEND[i - 1], [b, y] = BEND[i]; return x + ((y - x) * (z - a)) / (b - a); } return 0; };
-const INK = "#1d1712", PAPER = "#fffaf3";
+// The ending, one still from a film: a small hamster on a long straight road looks at a huge sun. Nobody walks (owner, 25 ธ.ค.). When the scene comes in,
+// the sun bursts up from behind the torn edge of the ground and its rays shoot over the whole sky (owner: "ยิ่งใหญ่"); after that only the rays turn.
+// Layers, back to front: rays (canvas) + sun (svg), both moved by CSS alone > the ground (canvas, drawn once) > hamster > words.
+// The ground is a real perspective: z = distance ahead, X = sideways, road half-width 1. The stops are painted longer the further they lie, as real road markings are.
+const STOPS: [string, number, number][] = [["ชิ้นแรกเสร็จ", 1.62, 0.8], ["ขึ้นเวทีแข่ง", 2.62, 1.25], ["ติดมหาลัย", 4.15, 2.25], ["ขายได้จริง", 6.9, 5.2]]; // [words, from z, length]
+const NEAR = 0.7, FAR = 900, HC = 1.16, HAM = 1.17, INK = "#1d1712", PAPER = "#fffaf3";
 const rnd = (n: number) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
-// strips of torn paper beside the road: [side, inner X, width, from z, length, look]
-const STRIPS: [number, number, number, number, number, number][] = [
-  [-1, 1.45, 0.95, 0.75, 1.5, 0], [-1, 2.9, 0.8, 1.15, 1.7, 2], [-1, 1.5, 0.75, 2.75, 2.2, 3], [-1, 2.7, 0.9, 3.4, 2.6, 4], [-1, 1.5, 0.9, 5.7, 4.2, 0], [-1, 3.2, 1, 6.8, 5, 2],
-  [1, 1.5, 0.9, 0.9, 1.6, 3], [1, 2.8, 0.85, 1.35, 1.6, 0], [1, 1.5, 0.75, 3, 2, 2], [1, 2.65, 0.95, 3.5, 2.8, 4], [1, 4.1, 0.9, 2.6, 2, 3], [1, 1.5, 0.95, 5.8, 4, 0], [1, 3.1, 1.1, 7.2, 5, 3],
-];
+const spikes = (n: number, long: number, short: number, base: number) => Array.from({ length: n * 2 }, (_, i) => { const a = (i / (n * 2)) * 6.2832, q = i % 2 ? base : i % 4 ? short : long; return `${(Math.cos(a) * q).toFixed(1)} ${(Math.sin(a) * q).toFixed(1)}`; }).join("L");
 
 export function Road() {
-  const root = useRef<HTMLElement>(null), cv = useRef<HTMLCanvasElement>(null), ham = useRef<HTMLImageElement>(null);
+  const root = useRef<HTMLElement>(null), cv = useRef<HTMLCanvasElement>(null), ham = useRef<HTMLImageElement>(null), ray = useRef<HTMLCanvasElement>(null), sun = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const el = root.current!, c = cv.current!, out = c.getContext("2d")!, h = ham.current!, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const land = document.createElement("canvas"), g = land.getContext("2d")!; // the ground and all on it, drawn once
-    let W = 0, H = 0, r = 1, raf = 0, sun = 0, to = 0, seen = false, last = 0, vx = 0, vy = 0, R = 0, rays: CanvasPattern;
-    const tile = (n: number, paint: (q: CanvasRenderingContext2D) => void) => { const t = document.createElement("canvas"); t.width = t.height = n; paint(t.getContext("2d")!); return g.createPattern(t, "repeat")!; };
-    const dots = (n: number, rad: number, a: string, b: string) => tile(n, (q) => { q.fillStyle = b; q.fillRect(0, 0, n, n); q.fillStyle = a; q.beginPath(); for (const [x, y] of [[0, 0], [n, 0], [0, n], [n, n], [n / 2, n / 2]]) { q.moveTo(x + rad, y); q.arc(x, y, rad, 0, 6.2832); } q.fill(); });
-    const grain = (many: number, a: number) => tile(512, (q) => { q.fillStyle = `rgba(255,250,243,${a})`; for (let i = 0; i < many; i++) q.fillRect(rnd(i) * 512, rnd(i + 0.5) * 512, 1.5, 1.5); });
-    const build = () => {
-      const wide = W > 860, drop = H - (vy = H * (wide ? 0.34 : 0.47)), f = wide ? drop / 1.16 : Math.min(drop / 1.05, W * 0.6), hc = drop / f, box = el.querySelector<HTMLElement>(":scope > div")!;
-      vx = W * (wide ? 0.63 : 0.5); if (W > 2100) vx = W / 2 + 270;
-      const under = box.offsetTop + box.offsetHeight; R = wide ? Math.min(vy - 84, W * 0.13) / 1.2 : (vy - under - 12) / 1.3;
-      const X = (x: number, z: number) => vx + (f * x) / z, Y = (z: number) => vy + (f * hc) / z;
-      const quad = (pts: [number, number][]) => { g.beginPath(); pts.forEach(([x, z], i) => { const d = Math.max(NEAR, z); if (i) g.lineTo(X(x, d), Y(d)); else g.moveTo(X(x, d), Y(d)); }); g.closePath(); };
-      const skin = (p: CanvasPattern) => { g.save(); g.clip(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = p; g.fillRect(0, 0, land.width, land.height); g.restore(); };
-      g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, W, H); g.lineJoin = "round";
-      // the ground is a sheet of paper with a torn top edge; the sun stands behind it
-      g.beginPath(); g.moveTo(-40, H + 40); g.lineTo(-40, vy + 6);
-      for (let x = -40, i = 0; x < W + 60; x += 26 + rnd(i) * 30, i++) g.lineTo(x, vy - 3 + (rnd(i + 40) - 0.5) * 5); g.lineTo(W + 60, H + 40); g.closePath();
-      g.save(); g.shadowColor = "rgba(60,35,10,.32)"; g.shadowBlur = 14 * r; g.shadowOffsetY = -3 * r; g.fillStyle = "#fff"; g.fill(); g.restore();
-      g.save(); g.clip(); g.translate(0, 7); g.fillStyle = PAPER; g.fillRect(-40, vy, W + 100, H); g.restore();
-      if (wide) { // the edge fades away before it would run through the headline
-        const end = box.offsetLeft + box.offsetWidth, fade = g.createLinearGradient(end, 0, Math.max(end + 80, vx - R * 1.25), 0); fade.addColorStop(0, "#000"); fade.addColorStop(1, "rgba(0,0,0,0)");
-        g.save(); g.globalCompositeOperation = "destination-out"; g.fillStyle = fade; g.fillRect(0, vy - 40, vx - R * 1.25, 80); g.restore();
+    const el = root.current!, c = cv.current!, g = c.getContext("2d")!, h = ham.current!, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W = 0, H = 0;
+    const grain = (many: number, a: number) => { const t = document.createElement("canvas"); t.width = t.height = 512; const q = t.getContext("2d")!; q.fillStyle = `rgba(255,250,243,${a})`; for (let i = 0; i < many; i++) q.fillRect(rnd(i) * 512, rnd(i + 0.5) * 512, 1.5, 1.5); return g.createPattern(t, "repeat")!; };
+    // rays printed in dots that get smaller with the distance, so they end in nothing instead of at an edge
+    const rays = (R: number) => {
+      const t = ray.current!, reach = R * 3.1, k = Math.min(1.5, 1500 / reach), q = t.getContext("2d")!, step = Math.max(8, R * 0.032), n = 30;
+      t.width = t.height = Math.round(reach * 2 * k); t.style.width = t.style.height = `${reach * 2}px`; q.setTransform(k, 0, 0, k, reach * k, reach * k);
+      for (const [turn, col] of [[0, "#ff8a30"], [0.5, "#ffc93c"]] as [number, string][]) {
+        q.fillStyle = col; q.beginPath();
+        for (let y = -reach, j = 0; y < reach; y += step / 2, j++) for (let x = -reach + (j % 2 ? step / 2 : 0); x < reach; x += step) {
+          const d = Math.hypot(x, y); if (d < R * 0.9 || d > reach) continue;
+          const a = (((Math.atan2(y, x) / 6.2832) * n + turn + n) % 1), m = Math.abs(a - 0.5); if (m > 0.235) continue;
+          const s = step * 0.36 * Math.pow(1 - d / reach, 0.75) * (m > 0.2 ? 0.7 : 1); if (s < 0.4) continue; q.moveTo(x + s, y); q.arc(x, y, s, 0, 6.2832);
+        }
+        q.fill();
       }
-      g.save(); g.beginPath(); g.rect(0, vy - 1, W, H); g.clip(); // nothing on the ground may reach over its edge
-      const n = Math.round(11 * r), looks = [dots(n, n * 0.24, INK, PAPER), dots(n, n * 0.29, PAPER, INK), dots(n, n * 0.24, "#ff7a1a", PAPER), dots(n, n * 0.26, "#ffc93c", "#ff7a1a"), dots(n, n * 0.24, INK, "#8fd0f2")]; rays = looks[2];
-      const stop = box.offsetLeft + box.offsetWidth + 40;
-      [...STRIPS].sort((a, b) => b[3] - a[3]).forEach(([s, x, w, z, l, look], i) => {
-        const a = x * s, b = (x + w) * s, pts: [number, number][] = [[a, z + 0.12 * l]], N = 14;
-        for (let k = 1; k < N; k++) pts.push([a + s * (rnd(i * 31 + k) - 0.5) * 0.05, z + l * (0.12 + (0.8 * k) / N)]);
-        pts.push([a + (b - a) * 0.3, z + l], [b, z + l * 0.86], [b + s * 0.08, z + l * 0.35], [a + (b - a) * 0.72, z]);
-        const mv = pts.map(([px, pz]) => [px + mid(pz), pz] as [number, number]), k = Math.min(1, 1.5 / z);
-        if (wide && mv.some(([px, pz]) => X(px, Math.max(NEAR, pz)) < stop && Y(Math.max(NEAR, pz)) < under + 40)) return; // never behind the words and buttons
-        quad(mv); g.save(); g.shadowColor = "rgba(60,35,10,.3)"; g.shadowBlur = 12 * k * r; g.shadowOffsetY = 6 * k * r; g.fillStyle = g.strokeStyle = "#fff"; g.lineWidth = 2 + 14 * k; g.fill(); g.stroke(); g.restore();
-        quad(mv); skin(looks[look]);
-      });
-      const zs: number[] = [NEAR, ...BEND.map((b) => b[0]).filter((z) => z > NEAR && z < FAR), FAR];
-      const lane = (a: number, b: number) => quad([...zs.map((z) => [mid(z) + a, z] as [number, number]), ...[...zs].reverse().map((z) => [mid(z) + b, z] as [number, number])]);
-      lane(-1.075, 1.075); g.save(); g.shadowColor = "rgba(60,35,10,.34)"; g.shadowBlur = 18 * r; g.fillStyle = "#fff"; g.fill(); g.restore();
-      lane(-1, 1); g.fillStyle = INK; g.fill(); skin(grain(17000, 0.4));
-      const more = grain(48000, 0.55); for (const [a, b] of [[-0.8, -0.5], [-0.32, -0.12], [0.2, 0.36], [0.56, 0.86]]) { lane(a, b); skin(more); }
-      g.fillStyle = PAPER; lane(-0.95, -0.92); g.fill(); lane(0.92, 0.95); g.fill();
-      for (let z = 0.8, q = 0; z < 40; z += q * 1.9) { q = z * 0.075; if (STOPS.some(([, a, l]) => z + q > a - l * 0.12 && z < a + l * 1.05)) continue; for (const s of [-0.05, 0.02]) { quad([[mid(z) + s, z], [mid(z + q) + s, z + q], [mid(z + q) + s + 0.03, z + q], [mid(z) + s + 0.03, z]]); g.fill(); } }
+    };
+    const build = () => {
+      const box = el.querySelector<HTMLElement>(":scope > .h26-hope")!, h2 = box.querySelector("h2")!, wide = W > 860, r = Math.min(W > 2200 ? 1.25 : 2, devicePixelRatio || 1);
+      // the horizon runs between the headline and the buttons (on phones: under both)
+      const vy = Math.round(wide ? Math.max(H * 0.5, 96 + h2.offsetHeight) : H * 0.56), drop = H - vy, f = wide ? drop / HC : Math.min(drop / 1.05, W * 0.62), hc = drop / f;
+      box.style.top = wide ? `${vy - 26 - h2.offsetHeight}px` : "";
+      const vx = W > 2100 ? W / 2 + 270 : W * (wide ? 0.65 : 0.5), R = wide ? Math.min((vy - 50) / 1.12, W * 0.21) : Math.min(W * 0.4, (vy - box.offsetTop - box.offsetHeight - 8) / 1.2);
+      sun.current!.style.cssText = `left:${vx}px;top:${vy}px;--R:${R}px`; rays(R);
+      c.width = Math.round(W * r); c.height = Math.round(H * r); g.setTransform(r, 0, 0, r, 0, 0); g.lineJoin = "round";
+      const X = (x: number, z: number) => vx + (f * x) / z, Y = (z: number) => vy + (f * hc) / z;
+      const quad = (pts: [number, number][]) => { g.beginPath(); pts.forEach(([x, z], i) => { if (i) g.lineTo(X(x, z), Y(z)); else g.moveTo(X(x, z), Y(z)); }); g.closePath(); };
+      const skin = (p: CanvasPattern) => { g.save(); g.clip(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = p; g.fillRect(0, 0, c.width, c.height); g.restore(); };
+      const lane = (a: number, b: number) => quad([[a, NEAR], [a, FAR], [b, FAR], [b, NEAR]]);
+      // the ground is a sheet of paper with a torn top edge; the sun stands behind it
+      const edge = (dy: number) => { g.beginPath(); g.moveTo(-40, H + 40); g.lineTo(-40, vy + dy); for (let x = -40, i = 0; x < W + 60; x += 26 + rnd(i) * 30, i++) g.lineTo(x, vy - 3 + dy + (rnd(i + 40 + dy) - 0.5) * 5); g.lineTo(W + 60, H + 40); g.closePath(); };
+      g.save(); g.shadowColor = "rgba(90,40,0,.45)"; g.shadowBlur = 16 * r; g.shadowOffsetY = -3 * r; g.fillStyle = "#fff"; edge(0); g.fill(); g.restore();
+      g.fillStyle = PAPER; edge(8); g.fill();
+      g.save(); g.beginPath(); g.rect(0, vy + 6, W, H); g.clip(); // nothing on the ground may reach over its edge
+      // sunlight lies on the land, in the same dots
+      const light = (cols: [string, number][], reach: number, side: number) => { for (const [col, add] of cols) { const st = 11; g.fillStyle = col; g.beginPath();
+        for (let y = vy + 14, j = 0; y < H; y += st / 2, j++) { const t = (y - vy) / (drop * reach); if (t >= 1) break; const w = R * side + (y - vy) * 1.5; for (let x = (j % 2 ? st / 2 : 0) + vx - Math.ceil(vx / st) * st; x < W + st; x += st) { const s = st * 0.42 * (Math.exp(-(((x - vx) / w) ** 2)) * (1 - t) ** 0.8) + add; if (s > 0.5) { g.moveTo(x + s, y); g.arc(x, y, s, 0, 6.2832); } } } g.fill(); } };
+      light([["#ffc93c", 0], ["#ff8a30", -1.9]], 0.95, 1.7);
+      lane(-1.07, 1.07); g.save(); g.shadowColor = "rgba(60,35,10,.34)"; g.shadowBlur = 18 * r; g.fillStyle = "#fff"; g.fill(); g.restore();
+      lane(-1, 1); g.fillStyle = INK; g.fill(); skin(grain(17000, 0.34));
+      const more = grain(40000, 0.4); for (const [a, b] of [[-0.8, -0.5], [0.5, 0.8]]) { lane(a, b); skin(more); }
+      g.save(); lane(-1, 1); g.clip(); light([["#ffb52e", -0.4]], 0.16, 0.9); g.restore();
+      g.fillStyle = PAPER; lane(-0.95, -0.915); g.fill(); lane(0.915, 0.95); g.fill();
+      for (let z = 0.8, q = 0; z < 60; z += q * 1.9) { q = z * 0.075; if (STOPS.some(([, a, l]) => z + q > a - l * 0.12 && z < a + l * 1.05)) continue; for (const s of [-0.05, 0.02]) { quad([[s, z], [s, z + q], [s + 0.03, z + q], [s + 0.03, z]]); g.fill(); } }
       const font = getComputedStyle(el).getPropertyValue("--font-display") || "sans-serif";
       STOPS.forEach(([t, z0, l]) => {
         const k = document.createElement("canvas"); k.width = 1400; k.height = 560; const q = k.getContext("2d")!; q.font = `700 200px ${font}`; const m = q.measureText(t).width; q.font = `700 ${Math.min(360, (200 * 1360) / m)}px ${font}`; q.textAlign = "center"; q.fillStyle = PAPER; q.fillText(t, 700, 430);
-        // row by row, each row at its own distance
-        const y1 = Math.min(H, Y(z0)), st = 1 / r; for (let y = Math.floor(Y(z0 + l)); y < y1; y += st) { const d = (f * hc) / (y + st / 2 - vy), u = 1 - (d - z0) / l; if (u < 0 || u >= 1) continue; const [half, left] = z0 < 2.5 ? [0.66, 0.22] : z0 < 4 ? [0.72, 0.17] : [0.8, 0], hw = (half * f) / d; const tall = Math.min(40, Math.max(1, (560 * d * d * st) / (l * f * hc))); g.drawImage(k, 0, Math.min(559 - tall, u * 559), 1400, tall, X(mid(d) - left, d) - hw, y, hw * 2, st * 1.5); }
+        // row by row, each row at its own distance; every word sits left of the middle by the same share, so the four stand in one straight line
+        const y1 = Math.min(H, Y(z0)), st = 1 / r, half = wide ? 0.7 : 0.62, left = wide ? 0.2 : 0.3;
+        for (let y = Math.floor(Y(z0 + l)); y < y1; y += st) { const d = (f * hc) / (y + st / 2 - vy), u = 1 - (d - z0) / l; if (u < 0 || u >= 1) continue; const hw = (half * f) / d, tall = Math.min(40, Math.max(1, (560 * d * d * st) / (l * f * hc))); g.drawImage(k, 0, Math.min(559 - tall, u * 559), 1400, tall, X(-left, d) - hw, y, hw * 2, st * 1.5); }
       });
       // the hamster stands with the sun in front, so its long shadow falls towards us
-      const hx = X(mid(HAM) + HAMX - (wide ? 0 : 0.05), HAM), hy = Y(HAM), s = (f / HAM) * (wide ? 1.04 : 0.8);
-      const sh = g.createLinearGradient(0, hy - 10, 0, H); sh.addColorStop(0, "rgba(0,0,0,.72)"); sh.addColorStop(1, "rgba(0,0,0,.4)"); g.fillStyle = sh;
-      g.beginPath(); g.moveTo(hx - s * 0.21, hy - s * 0.04); g.lineTo(hx + s * 0.21, hy - s * 0.04); g.bezierCurveTo(hx + s * 0.36, hy + s * 0.2, hx + s * 0.44, H, hx + s * 0.5, H + 20); g.lineTo(hx - s * 0.42, H + 20); g.bezierCurveTo(hx - s * 0.4, H, hx - s * 0.36, hy + s * 0.2, hx - s * 0.21, hy - s * 0.04); g.fill();
+      const s = wide ? Math.min((f / HAM) * 1.36, W * 0.29) : (f / HAM) * 0.8, hx = vx + s * (wide ? 0.62 : 0.66), hy = Y(HAM);
+      const sh = g.createLinearGradient(0, hy - 10, 0, H); sh.addColorStop(0, "rgba(29,14,4,.78)"); sh.addColorStop(1, "rgba(29,14,4,.42)"); g.fillStyle = sh;
+      const far = (x: number) => vx + ((x - vx) * (H + 20 - vy)) / (hy - vy); g.beginPath(); g.moveTo(hx - s * 0.21, hy - s * 0.04); g.lineTo(hx + s * 0.21, hy - s * 0.04); g.lineTo(far(hx + s * 0.25), H + 20); g.lineTo(far(hx - s * 0.25), H + 20); g.closePath(); g.fill();
       g.restore();
       h.style.width = `${s}px`; h.style.left = `${hx - s * 0.457}px`; h.style.top = `${hy - (s * h.naturalHeight) / (h.naturalWidth || 1)}px`;
     };
-    const draw = () => {
-      if (!W || !rays) return; const band = Math.min(c.height, Math.ceil((vy + 24) * r)); /* only the strip with the sun changes */ const cy = vy + R * 1.15 * (1 - sun);
-      out.setTransform(1, 0, 0, 1, 0, 0); out.save(); out.beginPath(); out.rect(0, 0, c.width, band); out.clip(); out.clearRect(0, 0, c.width, band); out.setTransform(r, 0, 0, r, 0, 0);
-      out.beginPath(); for (let i = 0; i <= 48; i++) { const a = (i / 48) * 6.2832 + (1 - sun) * 0.5, q = R * (i % 2 ? 1.06 : 1.2); out.lineTo(vx + Math.cos(a) * q, cy + Math.sin(a) * q); } out.closePath();
-      out.save(); out.clip(); out.setTransform(1, 0, 0, 1, 0, 0); out.fillStyle = rays; out.fillRect(0, 0, c.width, c.height); out.restore();
-      out.fillStyle = "#ffc93c"; out.beginPath(); out.arc(vx, cy, R * 0.9, 0, 6.2832); out.fill();
-      out.setTransform(1, 0, 0, 1, 0, 0); out.drawImage(land, 0, 0, c.width, band, 0, 0, c.width, band); out.restore();
-    };
-    const all = () => { build(); out.setTransform(1, 0, 0, 1, 0, 0); out.clearRect(0, 0, c.width, c.height); out.drawImage(land, 0, 0); draw(); };
-    const tick = (t: number) => { const dt = Math.min(200, t - last || 16); last = t; sun = calm ? to : sun + (to - sun) * (1 - Math.exp(-dt / 230)); if (Math.abs(to - sun) < 0.002) sun = to; draw(); raf = seen && sun !== to ? requestAnimationFrame(tick) : 0; };
-    const scroll = () => { const t = (innerHeight * 0.75 - el.getBoundingClientRect().top) / (innerHeight * 0.65); to = calm ? 1 : Math.min(1, Math.max(0, t)); if (seen && !raf && W && sun !== to) { last = 0; raf = requestAnimationFrame(tick); } };
-    const size = () => { const w = c.clientWidth, k = c.clientHeight; if (!w || (w === W && k === H)) return; W = w; H = k; r = Math.min(W > 2200 ? 1.25 : 2, devicePixelRatio || 1); c.width = land.width = Math.round(W * r); c.height = land.height = Math.round(H * r); all(); };
-    const again = () => { if (W) { build(); draw(); } };
+    const size = () => { const w = c.clientWidth, k = c.clientHeight; if (!w || (w === W && k === H)) return; W = w; H = k; build(); };
+    const again = () => { if (W) build(); };
     const ro = new ResizeObserver(size); ro.observe(c); document.fonts?.ready.then(again); if (!h.complete || !h.naturalWidth) h.addEventListener("load", again);
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) scroll(); }); io.observe(el);
-    addEventListener("scroll", scroll, { passive: true });
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); h.removeEventListener("load", again); removeEventListener("scroll", scroll); };
+    // the burst plays each time the scene comes in; out of sight everything stands still
+    const io = new IntersectionObserver((all) => { const e = all[all.length - 1]; if (e.intersectionRatio > 0.42 || calm) el.setAttribute("data-rise", ""); else if (!e.isIntersecting) el.removeAttribute("data-rise"); }, { threshold: [0, 0.43] }); io.observe(el);
+    return () => { ro.disconnect(); io.disconnect(); h.removeEventListener("load", again); };
   }, []);
   return (
     <section className="h26-road" ref={root}>
+      <div className="h26-sun" ref={sun} aria-hidden="true">
+        <canvas ref={ray} />
+        <i />
+        <svg viewBox="-140 -140 280 280"><path d={`M${spikes(26, 136, 120, 101)}Z`} fill="#ff6a13" stroke="#fff" strokeWidth="2.4" strokeLinejoin="round" /></svg>
+        <svg viewBox="-140 -140 280 280"><path d={`M${spikes(26, 118, 109, 96)}Z`} fill="#ffa21f" /></svg>
+        <svg viewBox="-140 -140 280 280"><circle r="97" fill="#ffc93c" /><circle r="70" fill="#ffdc6e" /><circle r="42" fill="#fff0b8" /></svg>
+      </div>
       <canvas ref={cv} role="img" aria-label={`ถนนยาวไปถึงพระอาทิตย์ บนถนนเขียนว่า ${STOPS.map((s) => s[0]).join(" ")}`} />
       <img ref={ham} src={img("h26-ham.webp")} alt="แฮมสเตอร์สะพายเป้ ผ้าพันคอปลิวลม ยืนมองพระอาทิตย์" />
-      <div>
+      <div className="h26-hope">
         <h2><span>น้องไปได้ไกล</span> <span>กว่าที่คิด</span></h2>
         <div className="h26-go"><a className="h26-btn" href={START("free")}>เริ่มชิ้นแรก ฟรี</a><a className="h26-btn h26-line" href={LINE_URL} target="_blank" rel="noopener">ทัก LINE ถามทีม</a></div>
       </div>

@@ -19,6 +19,8 @@ const rnd = (n: number) => { const v = Math.sin(n * 91.7) * 43758.5453; return v
 const hole = (grow: number, seed: number) => Array.from({ length: 44 }, (_, i) => { const a = (i / 44) * 6.2832, r = (i % 4 === 0 ? 45 : i % 2 ? 33 : 37) + rnd(i + seed) * 5 + grow; return `${(MX + Math.cos(a) * r * 1.02).toFixed(1)} ${(MY + Math.sin(a) * r * 0.92).toFixed(1)}`; }).join("L");
 const RAYS = Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * 6.2832, b = a + 0.17; return `M${MX} ${MY}L${(MX + Math.cos(a) * 70).toFixed(1)} ${(MY + Math.sin(a) * 70).toFixed(1)}L${(MX + Math.cos(b) * 70).toFixed(1)} ${(MY + Math.sin(b) * 70).toFixed(1)}Z`; }).join("");
 
+const TEAR = (lift: number) => `M0 80V${40 - lift}${Array.from({ length: 110 }, (_, i) => `L${i * 40 + Math.round(rnd(i + 5) * 26)} ${(38 - lift + (rnd(i + 300 + lift) - 0.5) * 9 - 7 * Math.sin(i * 0.23)).toFixed(1)}`).join("")}L4400 ${40 - lift}V80Z`;
+
 export function Hero() {
   const root = useRef<HTMLElement>(null), cv = useRef<HTMLCanvasElement>(null), stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -76,6 +78,7 @@ export function Hero() {
         ))}
         {KIDS.map(([n, x, y, w, alt], i) => <img key={n} className="h26-kid" src={img(`h26-k${n}.webp`)} alt={alt} style={at({ left: `calc(var(--u) * ${x})`, top: `calc(var(--u) * ${y})`, width: `calc(var(--u) * ${w})`, zIndex: 3 + i, "--d": 0.5 + i * 0.35, "--i": i })} />)}
       </div>
+      <svg className="h26-tear" viewBox="0 0 4400 64" aria-hidden="true"><path d={TEAR(9)} fill="#fff" /><path d={TEAR(0)} fill="#fffaf3" /></svg>
       <div className="h26-say">
         <h1><span>เด็กไทยเก่งกว่า</span> <span>ที่ข้อสอบวัดได้</span></h1>
         <div className="h26-go"><a className="h26-btn" href={START("free")}>ลองฟรี</a><button type="button" className="h26-btn h26-alt" onClick={() => goTo("h26-courses")}>ดูเส้นทาง</button></div>

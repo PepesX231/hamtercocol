@@ -22,7 +22,9 @@ export function MapFrame({ photo }: { photo?: boolean } = {}) {
     if (!el) return;
     const send = (msg: object) => el.contentWindow?.postMessage(msg, location.origin);
     let visible = true;
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; send({ type: "hh-visible", visible }); }, { threshold: 0.02 });
+    // a map told that it is off screen skips its fall. On the trial home it loads early and waits (home26/MapStage.tsx), so it is not told before it has fallen
+    const shown = () => visible || (!!photo && el.contentDocument?.querySelector<HTMLElement>(".map-canvas")?.dataset.landing !== "settled");
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; send({ type: "hh-visible", visible: shown() }); }, { threshold: 0.02 });
     io.observe(el);
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== location.origin || event.source !== el.contentWindow) return;
@@ -34,7 +36,7 @@ export function MapFrame({ photo }: { photo?: boolean } = {}) {
         document.documentElement.classList.toggle("hh-sheet-open", open && window.matchMedia("(max-width: 900px)").matches);
       }
       if (data?.type === "hh-busy") el.closest(".mp-map")?.toggleAttribute("data-busy", !!(data as { busy?: boolean }).busy);
-      if (data?.type === "hh-map-ready") { send({ type: "hh-sections", sections }); send({ type: "hh-visible", visible }); }
+      if (data?.type === "hh-map-ready") { send({ type: "hh-sections", sections }); send({ type: "hh-visible", visible: shown() }); }
       if (data?.type === "hh-goto" && data.target) {
         el.closest(".mp-map")?.removeAttribute("data-sheet");
         document.documentElement.classList.remove("hh-sheet-open");
@@ -46,7 +48,7 @@ export function MapFrame({ photo }: { photo?: boolean } = {}) {
     const onLoad = () => send({ type: "hh-sections", sections });
     el.addEventListener("load", onLoad);
     return () => { io.disconnect(); window.removeEventListener("message", onMessage); el.removeEventListener("load", onLoad); };
-  }, []);
+  }, [photo]);
 
   return <iframe ref={frame} src={ready ? (photo ? `${MAP_APP}&photo` : MAP_APP) : undefined} aria-label="แผนที่ผลงานน้อง Hamster Hub ทั่วประเทศ" loading="eager" allow="autoplay; fullscreen" />;
 }
