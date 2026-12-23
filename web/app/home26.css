@@ -152,22 +152,21 @@ body:has(main.h26) > header.nav .lbtn { visibility: hidden; }
 .h26-mapsec { margin-top: clamp(56px, 7vw, 110px); } .h26-mapsec .mp-title { position: absolute; left: 0; right: 0; top: 0; transition: opacity .25s; } .h26-mapsec[data-zoom] .mp-title { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; } .h26-wait { flex: 1; }
 .h26-mapsec h2 i { color: #b4541a; font-style: normal; } .h26-mapsec h2 i span { display: inline; color: #fff; -webkit-text-stroke: 1.5px #b4541a; paint-order: stroke fill; text-shadow: 0 2px 8px rgba(180, 84, 26, .35); }
 
-/* the Paths through a lens (Bend.tsx). --th = how tall the middle card stands; the stage is taller, for the pulled ends */
-.h26-bend { --th: min(118vw, 62svh); position: relative; margin: 0 calc(50% - 50vw); text-align: center; }
-@media (min-width: 861px) { .h26-bend { --th: min(44vw, 59svh); } }
-.h26-stagebox { position: relative; height: calc(var(--th) * 2.6); margin: calc(var(--th) * -.8 + clamp(20px, 2vw, 40px)) 0 calc(var(--th) * -.8); pointer-events: none; user-select: none; -webkit-user-select: none; }
+/* the Paths, Apple's row with glass at the ends (Bend.tsx). --th = how tall a card stands; the stage is taller, for the pulled ends */
+.h26-bend { --th: min(96vw, 62svh); --cw: calc(var(--th) * .8); --gp: max(1.05vw, 10px); --row: var(--cw); position: relative; margin: 0 calc(50% - 50vw); }
+@media (min-width: 861px) { .h26-bend { --th: min(27vw, 62svh); --row: calc(var(--cw) * 3 + var(--gp) * 2); } }
+.h26-stagebox { position: relative; height: calc(var(--th) * 2); margin: calc(var(--th) * -.5 + clamp(24px, 2.6vw, 60px)) 0 calc(var(--th) * -.5); pointer-events: none; user-select: none; -webkit-user-select: none; }
 .h26-stagebox > canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .h26-stagebox[data-drag] * { cursor: grabbing !important; } .h26-th { position: absolute; width: 0; height: var(--th); }
 /* the stage reaches far over its neighbours; only this band in the middle takes the hand */
-.h26-hit { position: absolute; left: 0; right: 0; top: 50%; height: calc(var(--th) * 1.02); translate: 0 -50%; pointer-events: auto; touch-action: pan-y; }
+.h26-hit { position: absolute; left: 0; right: 0; top: 50%; height: var(--th); translate: 0 -50%; pointer-events: auto; touch-action: pan-y; }
 .h26-home #h26-courses { padding-top: clamp(36px, 3vw, 80px); position: relative; z-index: 1; pointer-events: none; } #h26-courses :is(.h26-hit, .h26-arrows, a) { pointer-events: auto; }
-.h26-mid { position: absolute; left: 50%; top: 50%; height: var(--th); translate: -50% -50%; text-align: left; } .h26-mid > span { position: absolute; inset: 0; padding: calc(var(--th) * .055); color: #fff; animation: h26-late .4s ease-out; } .h26-stagebox[data-drag] .h26-mid > span { opacity: 0; transition: opacity .15s; }
-.h26-home .h26-mid :is(small, strong, b) { display: block; color: #fff; } .h26-mid small { font-size: calc(var(--th) * .036); font-weight: 600; opacity: .8; } .h26-mid strong { font: 800 calc(var(--th) * .066)/1.35 var(--font-head), var(--font-display); }
-.h26-mid b { position: absolute; left: calc(var(--th) * .055); bottom: calc(var(--th) * .045); font: 800 calc(var(--th) * .062)/1.3 var(--font-head), var(--font-display); } .h26-mid i { position: absolute; right: calc(var(--th) * .05); bottom: calc(var(--th) * .05); width: calc(var(--th) * .085); aspect-ratio: 1; display: grid; place-items: center; background: #fff; color: #1d1712; } .h26-mid i svg { width: 50%; }
-.h26-bend .h26-arrows { position: relative; z-index: 2; justify-content: center; align-items: center; margin-top: 18px; }
-.h26-names { display: flex; margin: 0 10px; } .h26-home .h26-names button { width: auto; height: 52px; padding: 0 clamp(9px, 1.1vw, 22px); background: none; color: #6f6257; font: 600 clamp(16px, 1.15vw, 22px)/1 var(--font-display); white-space: nowrap; } .h26-home .h26-names button[aria-current] { color: #1d1712; box-shadow: inset 0 -4px 0 #ff7a1a; }
+.h26-mid { position: absolute; left: 50%; top: 0; height: 100%; width: var(--row); translate: -50% 0; display: flex; gap: var(--gp); } .h26-mid a { flex: none; width: var(--cw); border-radius: calc(var(--cw) * .065); } .h26-mid a:focus-visible { outline: 3px solid #1d1712; outline-offset: 3px; }
+.h26-home .h26-bend .h26-arrows { position: relative; z-index: 2; width: var(--row); margin: 20px auto 0; justify-content: flex-end; gap: 14px; } .h26-home .h26-bend .h26-arrows button { width: max(46px, 2.4vw); height: max(46px, 2.4vw); border-radius: 50%; background: #e9e0d4; color: #3a332c; transition: background .2s; } .h26-home .h26-bend .h26-arrows button:hover { background: #dccfbd; } .h26-home .h26-bend .h26-arrows svg { width: 44%; height: 44%; }
+@media (max-width: 860px) { .h26-mid a:not(:nth-child(2)) { display: none; } }
 .h26-list { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); visibility: hidden; } .h26-list img { display: none; }
 .h26-bend[data-flat] :is(.h26-stagebox, .h26-arrows) { display: none; } .h26-bend[data-flat] .h26-list { visibility: visible; position: static !important; width: auto; height: auto; clip-path: none; display: flex; gap: 16px; overflow-x: auto; padding: 30px var(--pad); } .h26-bend[data-flat] .h26-list li { flex: 0 0 260px; font-weight: 700; } .h26-bend[data-flat] .h26-list img { display: block; width: 100%; height: 260px; object-fit: contain; }
 
+.h26-home .h26-yr { display: block; margin: 0 0 .2em; color: #c2571a; font: 800 clamp(20px, 1.8vw, 42px)/1.2 var(--font-head), var(--font-display); }
 /* the road of results (Proof.tsx). --x = where the road runs at a stop, --rw = how wide it is */
 .h26-road { --rw: clamp(92px, 11.5vw, 300px); position: relative; margin: clamp(24px, 3vw, 60px) calc(50% - 50vw) 0 !important; padding: calc(var(--rw) * .5) 0 calc(var(--rw) * 1.6) !important; list-style: none; }
 .h26-road > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .h26-road > svg path:first-child { fill: none; stroke: #ff7a1a; } .h26-road > svg path + path { fill: #ff7a1a; } .h26-road:not([data-live]) > svg { visibility: hidden; }
@@ -180,8 +179,7 @@ body:has(main.h26) > header.nav .lbtn { visibility: hidden; }
 @media (max-width: 860px) {
   .h26-road { --rw: 24vw; } .h26-road > li { --x: 17%; height: 80vw; } .h26-road > li:nth-child(odd) { --x: 83%; }
   .h26-shot { width: 66vw; top: 40%; left: calc(var(--x) + var(--rw) * .46); } .h26-road > li:nth-child(odd) .h26-shot { right: calc(100% - var(--x) + var(--rw) * .46); } .h26-shot[data-cut] img { height: 50vw; object-position: 50% 50%; }
-  .h26-line1 span + span { margin-left: .25em; } .h26-home .h26-num { top: 40%; } .h26-home .h26-line1, .h26-home .h26-road > li:nth-child(odd) .h26-line1 { top: calc(40% + 22vw); translate: none; z-index: 1; width: auto; padding: 1.5vw 3vw 1vw; background: #fffaf3; white-space: nowrap; left: calc(var(--x) + var(--rw) * .46); right: auto; text-align: left; font-size: 4.7vw; } .h26-home .h26-road > li:nth-child(odd) .h26-line1 { left: auto; right: calc(100% - var(--x) + var(--rw) * .46); text-align: right; }
-  .h26-home .h26-names { margin: 0; } .h26-home .h26-names button { padding: 0 7px; } .h26-bend .h26-arrows { gap: 2px; } .h26-bend .h26-arrows > button { width: 44px; height: 44px; }
+  .h26-line1 span + span { margin-left: .25em; } .h26-home .h26-num { top: 40%; } .h26-home .h26-line1, .h26-home .h26-road > li:nth-child(odd) .h26-line1 { top: calc(40% + 22vw); translate: none; z-index: 1; width: auto; padding: 1.5vw 3vw 1vw; background: #fffaf3; white-space: nowrap; left: calc(var(--x) + var(--rw) * .46); right: auto; text-align: left; font-size: 4.3vw; } .h26-home .h26-road > li:nth-child(odd) .h26-line1 { left: auto; right: calc(100% - var(--x) + var(--rw) * .46); text-align: right; }
 }
 @media (prefers-reduced-motion: reduce) { .h26-road * { transition: none !important; } }
 

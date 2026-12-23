@@ -8,7 +8,7 @@ import { img } from "@/lib/site";
 // One more result = one more line here. Facts: HANDOFF section 6, lib/works.ts.
 type Stop = { road: [string, string]; line: string; src: string; clip?: string; cut?: boolean; at?: string; alt: string };
 const STOPS: Stop[] = [
-  { road: ["ที่", "1"], line: "ของประเทศ|แข่งเขียนโปรแกรม", src: "h26-idin-cut.webp", cut: true, alt: "น้องไอดินถือถ้วยและเกียรติบัตร" },
+  { road: ["ที่", "1"], line: "การแข่งขันเทคโนโลยี|ระดับประเทศ", src: "h26-idin-cut.webp", cut: true, alt: "น้องไอดินถือถ้วยและเกียรติบัตร" },
   { road: ["ชนะ", "เลิศ"], line: "แข่งทำเกม|ด้วย AI", src: "win-bbl-1.webp", alt: "น้องๆ รับป้าย Winner บนเวที" },
   { road: ["2", "แสน"], line: "บาท เงินรางวัล|จากเกมเดียว", src: "h26-apocalypis.webp", clip: "h26-apocalypis.mp4", alt: "คลิปเกม Apocalypis Building" },
   { road: ["โชว์", "เกม"], line: "ในงานที่คน|มากว่า 2 แสน", src: "win-booth.webp", at: "50% 70%", alt: "คนลองเล่นเกมของน้องที่บูธ" },

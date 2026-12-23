@@ -33,6 +33,7 @@ export default function Home2026() {
 
       {/* competitions, Thailand Game Show and works sold, as one road; the map's links to the Game Show land here too (#tgs) */}
       <section id="tgs" className="h26-sec h26-proof">
+        <p className="h26-yr">2026</p>
         <h2>เด็ก Hamster Hub ทำได้จริง</h2>
         <Proof />
       </section>
