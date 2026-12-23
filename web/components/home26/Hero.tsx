@@ -32,10 +32,10 @@ export function Hero() {
       const row = Math.max(30, Math.min(40, w / 48)), R = row * 0.33, col = row * 6.6; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 1.2;
       const font = getComputedStyle(el).getPropertyValue("--font-display") || "sans-serif", rows = Math.ceil(h / row);
       for (let x = -row, k = 0; x < w; x += col, k++) for (let j = 0; j < rows; j++) {
-        const y = (j + 0.6) * row, n = k * rows + j + 1; g.fillStyle = g.strokeStyle = "#f6cfae";
+        const y = (j + 0.6) * row, n = k * rows + j + 1; g.fillStyle = g.strokeStyle = "#fbe7d6";
         g.font = `600 ${row * 0.36}px ${font}`; g.fillText(String(n), x + row * 1.2, y);
         const pick = rnd(n) < 0.34 ? Math.floor(rnd(n + 7) * 4) : -1;
-        for (let i = 0; i < 4; i++) { const cx = x + row * (2.2 + i); g.beginPath(); g.arc(cx, y, R, 0, 6.2832); if (i === pick) { g.fillStyle = "#e6dccf"; g.fill(); g.fillStyle = "#f6cfae"; } else { g.stroke(); g.font = `500 ${row * 0.34}px ${font}`; g.fillText("กขคง"[i], cx, y + 1); } }
+        for (let i = 0; i < 4; i++) { const cx = x + row * (2.2 + i); g.beginPath(); g.arc(cx, y, R, 0, 6.2832); if (i === pick) { g.fillStyle = "#f3ece2"; g.fill(); g.fillStyle = "#fbe7d6"; } else { g.stroke(); g.font = `500 ${row * 0.34}px ${font}`; g.fillText("กขคง"[i], cx, y + 1); } }
       }
     };
     print(); const ro = new ResizeObserver(print); ro.observe(c); document.fonts?.ready.then(print);

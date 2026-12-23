@@ -1,0 +1,1 @@
+export const Arrow = ({ back }: { back?: boolean }) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d={back ? "M15 4l-8 8 8 8" : "M9 4l8 8-8 8"} /></svg>;

@@ -23,7 +23,7 @@ void main(){
  float sh=smoothstep(F.z*k+so,F.z*k-so,ax); float gap=smoothstep(F.z*.36*k+so,F.z*.36*k-so*.5,ax)*smoothstep(1.32,1.08,k);
  L*=1.-(sh-gap*.85*sh)*smoothstep(.985,1.02,k)*mix(.95,.72,clamp((k-1.)*.8,0.,1.));
  float reach=max(A,1.)*1.2/z; L*=smoothstep(0.,.35,min(g,1.)*(reach+.35)-r)*(.35+.65*g)*step(.001,g); L+=P.z*exp(-r*1.3)*.5;
- L*=smoothstep(0.,.2,p.y)*mix(1.,smoothstep(1.,.74,p.y),.8+.2*smoothstep(.97,1.,p.y));
+ L*=smoothstep(0.,.2,p.y)*smoothstep(.985,.7,p.y);
  // the sun itself and the first line of light do not wait for the rays
  L+=(1.-fl)*smoothstep(.004,-.004,length(q-vec2(0.,P.y*R0*1.15))-R0)*smoothstep(1.,.97,P.y);
  L+=exp(-abs(d.y)*420.)*smoothstep(P.x,P.x*.15,abs(d.x))*(1.-.8*min(g,1.));

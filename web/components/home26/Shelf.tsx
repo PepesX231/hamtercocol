@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { START } from "@/lib/pathway";
 import { img } from "@/lib/site";
-import { Arrow } from "./Slides";
+import { Arrow } from "./Arrow";
 
 // Universities: seniors' covers standing like portfolios, and the one in the middle is still blank: the visitor's own.
 // posters in an order that mixes the universities
