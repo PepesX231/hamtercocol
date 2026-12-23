@@ -4,7 +4,7 @@ import { AutoVideo } from "@/components/AutoVideo";
 import { img } from "@/lib/site";
 
 // What our kids have proved, as a road (owner's refs, 24 ธ.ค.: a coloured band with the big words in it, photos left and right in turn). The road draws itself
-// as the visitor comes down; a photo gets its colours when the road reaches it. In the road: what they got. Beside it: one line ("|" = where it may break). No names of events.
+// as the visitor comes down; a photo comes out of the road when the road reaches it (always in full colour: the owner hates it black and white). In the road: what they got. Beside it: one line ("|" = where it may break). No names of events.
 // One more result = one more line here. Facts: HANDOFF section 6, lib/works.ts.
 type Stop = { road: [string, string]; line: string; src: string; clip?: string; cut?: boolean; at?: string; alt: string };
 const STOPS: Stop[] = [
@@ -36,7 +36,7 @@ export function Proof() {
       let i = 1; while (i < 240 && ys[i] < now) i++; const f = Math.min(1, Math.max(0, (now - ys[i - 1]) / Math.max(0.01, ys[i] - ys[i - 1]))), len = (long * (i - 1 + f)) / 240;
       p.style.strokeDashoffset = `${long - len}`; const a = p.getPointAtLength(Math.max(0, len - 3)), b = p.getPointAtLength(len);
       head.setAttribute("transform", `translate(${b.x} ${b.y - 1}) rotate(${len < 4 ? 0 : (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI - 90})`);
-      stops.forEach((s, k) => s.toggleAttribute("data-on", now > at[k].y - wide * 0.35)); if (now !== goal) wake();
+      stops.forEach((s, k) => { s.toggleAttribute("data-on", now > at[k].y - wide * 0.35); s.toggleAttribute("data-in", now > at[k].y - wide * 0.9); }); if (now !== goal) wake();
     };
     const wake = () => { if (!raf) raf = requestAnimationFrame(step); };
     const ro = new ResizeObserver(lay); ro.observe(el); addEventListener("scroll", wake, { passive: true }); lay(); el.setAttribute("data-live", "");
