@@ -10,7 +10,17 @@ import { PINS, mid, type Pin } from "@/lib/pins";
  * The map (heavy) is only loaded when the visitor comes near it.
  */
 const HOLD = 1900;
-const FLAG = (n: number) => `<svg viewBox="0 0 48 64"><path d="M7 62L46 74L48 71Z" fill="#46230a" opacity=".3"/><path d="M7 61V4" stroke="#1d1712" stroke-width="3.2" stroke-linecap="round"/><g class="pp-f"><path d="M8 4.500C19 -1 28 10 45 4.500L39.500 15.500L45 27C28 32.500 19 21.500 8 27Z" fill="#ff7a1a" stroke="#1d1712" stroke-width="2.200" stroke-linejoin="round"/>${n > 1 ? `<text x="23" y="21" text-anchor="middle">${n}</text>` : ""}</g></svg>`;
+// The flag: a real cloth on a wooden pole. The cloth is redrawn as it waves (wave(), below); its folds are the dark and light bands.
+const FLAG = (n: number) => `<svg viewBox="0 0 60 78"><ellipse class="pp-r" cx="9" cy="74" rx="9" ry="3.6"/><path d="M9 74L50 86L52 82.500Z" fill="#46230a" opacity=".22"/><g class="pp-k"><path d="M9 74V6" stroke="#7a3f14" stroke-width="3.4" stroke-linecap="round"/><path d="M8.300 72V8" stroke="#c98545" stroke-width="1"/><g class="pp-f"><path class="c" fill="#ff7a1a"/><path class="s" fill="#c94f06" opacity=".5"/><path class="l" fill="#ffb067" opacity=".75"/>${n > 1 ? `<text x="30" y="27.500" text-anchor="middle">${n}</text>` : ""}</g><circle cx="9" cy="5" r="3.6" fill="#ffc93c" stroke="#7a3f14" stroke-width="1.2"/></g></svg>`;
+const COL = 14, LEN = 46, TALL_F = 28;
+function wave(svg: Element, t: number) {
+  const y = (i: number) => 9 + 4.6 * Math.pow(i / COL, 0.8) * Math.sin(i * 0.62 - t) + (i / COL) * 1.5, x = (i: number) => 9 + (LEN * i) / COL - 1.4 * (i / COL) * Math.cos(i * 0.62 - t);
+  let top = "", bot = "", dark = "", light = "";
+  for (let i = 0; i <= COL; i++) { top += `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(i).toFixed(1)}`; bot = `L${x(i).toFixed(1)} ${(y(i) + TALL_F).toFixed(1)}` + bot; }
+  for (let i = 1; i < COL; i++) { const s = Math.cos(i * 0.62 - t), b = `M${x(i).toFixed(1)} ${y(i).toFixed(1)}L${x(i + 1).toFixed(1)} ${y(i + 1).toFixed(1)}v${TALL_F}L${x(i).toFixed(1)} ${(y(i) + TALL_F).toFixed(1)}Z`; if (s > 0.45) dark += b; else if (s < -0.72) light += b; }
+  const [c, d, l] = svg.querySelectorAll(".pp-f > path"); c.setAttribute("d", `${top}${bot}Z`); d.setAttribute("d", dark || "M0 0"); l.setAttribute("d", light || "M0 0");
+  svg.querySelector("text")?.setAttribute("transform", `translate(0 ${(y(6.4) - 9).toFixed(1)}) skewY(${(Math.cos(6.4 * 0.62 - t) * 9).toFixed(1)})`);
+}
 const size = (w: number) => (w < 700 ? [54, 38] : [84, 57]);
 const PIN_CSS = `
 .map-marker :is(.award-decoration,.marker-core,.marker-ribbon,.building-label){opacity:0!important;visibility:hidden!important}
@@ -19,21 +29,21 @@ const PIN_CSS = `
 .pp::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:100%;background:#1d1712;transition:opacity .2s var(--d,0s)}
 .pp-c{position:absolute;left:calc(-42px + var(--dx,0px));bottom:100%;width:84px;height:57px;padding:3px;box-sizing:border-box;background:#fff;box-shadow:0 8px 16px -8px rgba(60,35,10,.7);transform-origin:50% 100%;transition:scale .35s cubic-bezier(.5,0,.8,.4) var(--d,0s),translate .35s cubic-bezier(.5,0,.8,.4) var(--d,0s)}
 .pp-c img,.pp-v img{display:block;width:100%;height:100%;object-fit:cover}
-.pp-p{position:absolute;left:calc(var(--fw) * -.146);bottom:calc(var(--fw) * -.03);width:var(--fw);--fw:calc(46px * var(--n,1));scale:0;transform-origin:14.6% 100%;transition:scale .45s cubic-bezier(.3,1.6,.5,1) calc(var(--d,0s) + .22s)}
-.pp-p svg{display:block;width:100%;overflow:visible}.pp-p text{font:700 15px "IBM Plex Sans Thai",sans-serif;fill:#1d1712}
-.pp-f{transform-origin:8px 16px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.pp-p{position:absolute;left:calc(var(--fw) * -.15);bottom:calc(var(--fw) * -.07);width:var(--fw);--fw:calc(56px * var(--n,1));opacity:0;transition:opacity .1s calc(var(--d,0s) + .2s)}
+.pp-p svg{display:block;width:100%;overflow:visible}.pp-p text{font:700 17px "IBM Plex Sans Thai",sans-serif;fill:#1d1712}
+.pp-r{fill:none;stroke:#ff7a1a;stroke-width:2;opacity:0;transform-origin:9px 74px}.pp-k{transform-origin:9px 74px}.pp-f{transform-origin:9px 20px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .pp-v{position:absolute;left:calc(-100px + var(--vx,0px));bottom:76px;width:200px;box-sizing:border-box;padding:4px;background:#fff;box-shadow:0 18px 30px -14px rgba(60,35,10,.7);opacity:0;visibility:hidden;translate:0 6px;transition:opacity .12s,translate .16s ease-out,visibility 0s .16s}
 .pp-v[data-under]{bottom:auto;top:18px}
 .pp-v img{height:128px}.pp-v b{display:block;padding:5px 6px 3px;color:#1d1712;font:700 16px/1.35 "IBM Plex Sans Thai",sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [data-pins] .pp{height:0}[data-pins] .pp::before{opacity:0}
 [data-pins] .pp-c{scale:0;translate:0 12px}
-[data-pins] .pp-p{scale:1;pointer-events:auto}
+[data-pins] .pp-p{opacity:1;pointer-events:auto}
 .map-marker:focus-visible{outline:0!important}
 @media (hover:hover){[data-pins] .map-marker:is(:hover,:focus-visible){z-index:60!important}
-[data-pins] .map-marker:is(:hover,:focus-visible) .pp-f{transform:scale(1.14) rotate(-5deg)}
+[data-pins] .map-marker:is(:hover,:focus-visible) .pp-f{transform:scale(1.16) rotate(-4deg)}
 [data-pins] .map-marker:is(:hover,:focus-visible) .pp-v{opacity:1;visibility:visible;translate:none;transition-delay:0s}}
 .map-markers:not([data-up]) .pp{visibility:hidden}
-@media (max-width:699px){.pp-p{--fw:calc(32px * var(--n,1))}.pp-p text{font-size:17px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}}
+@media (max-width:699px){.pp-p{--fw:calc(40px * var(--n,1))}.pp-p text{font-size:19px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}}
 @media (prefers-reduced-motion:reduce){.pp *{transition:none!important}}`;
 
 // The map falls into place on its first frames. They are held until the map is really on screen, so people see the fall.
@@ -69,6 +79,7 @@ export function MapStage() {
     if (!near) return;
     const el = root.current!, calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const provOf = new Map<string, string>();
+    let seen = false, wind = 0, blown = 0, eye: IntersectionObserver | null = null;
     let loaded = false, dead = false, up = false, lay = 0, fold = 0, sig = "", mo: MutationObserver | null = null, mo2: MutationObserver | null = null;
     const file = fetch("/hamtercocol/map-app/hall-of-fame.json").then((r) => r.json())
       .then((d: { kids: { id: string; province: string }[] }) => d.kids.forEach((k) => provOf.set(k.id, k.province))).catch(() => {});
@@ -95,7 +106,7 @@ export function MapStage() {
         const n = Number((m.getAttribute("aria-label") ?? "").match(/\((\d+)/)?.[1] ?? 1), f = e.querySelector<HTMLElement>(".pp-p")!;
         f.innerHTML = FLAG(n); f.style.setProperty("--n", String(1 + Math.min(0.35, (n - 1) * 0.03)));
         e.querySelector(".pp-v b")!.textContent = n > 1 ? `น้อง ${n} คน` : w.name;
-        m.append(e);
+        wave(f.firstElementChild!, m.offsetLeft * 0.02); m.append(e);
         m.onpointerenter = () => { // the picture is fetched on the first look, and kept inside the map
           const v = e.querySelector<HTMLElement>(".pp-v")!, im = v.querySelector("img")!, x = parseFloat(m.style.left), W = canvas.clientWidth;
           if (!im.src) im.src = mid(w);
@@ -133,8 +144,12 @@ export function MapStage() {
         });
         fold = window.setTimeout(() => {
           ms.sort((a, b) => a.x - b.x).forEach(({ e }, i) => {
-            e.style.setProperty("--d", `${(i * 0.05).toFixed(2)}s`);
-            e.querySelector(".pp-f")!.animate([{ transform: "scaleX(.05)" }, { transform: "scaleX(1.12) skewY(-6deg)", offset: 0.6 }, { transform: "none" }], { duration: 620, delay: i * 50 + 420, easing: "ease-out", fill: "backwards" }); // the cloth opens
+            e.style.setProperty("--d", `${(i * 0.065).toFixed(2)}s`);
+const at = i * 65 + 260, k = e.querySelector(".pp-k")!;
+            // thrown in from above, bites into the land, the pole shivers, the cloth snaps open
+            k.animate([{ transform: "translateY(-150px) rotate(16deg)", easing: "cubic-bezier(.6,0,.9,.5)" }, { transform: "translateY(3px) rotate(-9deg)", offset: 0.3 }, { transform: "rotate(7deg)", offset: 0.45 }, { transform: "rotate(-4deg)", offset: 0.6 }, { transform: "rotate(2deg)", offset: 0.78 }, { transform: "none" }], { duration: 1050, delay: at, fill: "backwards" });
+            e.querySelector(".pp-f")!.animate([{ transform: "scaleX(.06)" }, { transform: "scaleX(.06)", offset: 0.35 }, { transform: "scaleX(1.2) skewY(-9deg)", offset: 0.7 }, { transform: "none" }], { duration: 950, delay: at, easing: "ease-out", fill: "backwards" });
+            e.querySelector(".pp-r")!.animate([{ transform: "scale(.3)", opacity: 1 }, { transform: "scale(3.4)", opacity: 0 }], { duration: 750, delay: at + 310, easing: "ease-out" });
           });
           box.dataset.pins = "";
           fold = window.setTimeout(() => ms.forEach(({ e }) => e.style.removeProperty("--d")), 2600);
@@ -144,6 +159,9 @@ export function MapStage() {
       file.then(() => { if (dead) return; loaded = true; all().forEach(dress); tick(); });
       mo = new MutationObserver(() => { if (loaded) { all().forEach(dress); tick(); } }); mo.observe(box, { childList: true });
       lay = window.setInterval(() => { tick(); if (box.hasAttribute("data-pins")) clearInterval(lay); }, 120);
+      // the wind: about 25 drawings a second, only while the map is on screen
+      const blow = (t: number) => { if (dead) return; wind = seen ? requestAnimationFrame(blow) : 0; if (t - blown < 38 || !box.hasAttribute("data-pins")) return; blown = t; all().forEach((m) => { const s = m.querySelector(".pp-p > svg"); if (s) wave(s, t * 0.0052 - parseFloat(m.style.left) * 0.018); }); };
+      if (!calm) { eye = new IntersectionObserver(([v]) => { seen = v.isIntersecting; if (seen && !wind) wind = requestAnimationFrame(blow); }); eye.observe(el); }
       const look = () => { const o = !!doc.querySelector(".map-home, .student-preview, .province-recipients:not([hidden])"); setOpen(o); };
       look(); mo2 = new MutationObserver(look); mo2.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
       doc.addEventListener("keydown", esc);
@@ -155,7 +173,7 @@ export function MapStage() {
       if (doc && box && canvas) { clearInterval(wait); setup(doc, box, canvas); }
     }, 25);
     window.addEventListener("keydown", esc);
-    return () => { dead = true; clearInterval(wait); clearInterval(lay); clearTimeout(fold); mo?.disconnect(); mo2?.disconnect(); window.removeEventListener("keydown", esc); };
+    return () => { dead = true; cancelAnimationFrame(wind); eye?.disconnect(); clearInterval(wait); clearInterval(lay); clearTimeout(fold); mo?.disconnect(); mo2?.disconnect(); window.removeEventListener("keydown", esc); };
   }, [near]);
 
   // laid out as on the current home (owner, 24 ธ.ค.): the title above, the map in the middle under it

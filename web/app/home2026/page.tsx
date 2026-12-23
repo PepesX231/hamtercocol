@@ -52,7 +52,7 @@ export default function Home2026() {
       </section>
 
       <section id="h26-real" className="h26-sec">
-        <h2 className="h26-tag"><span><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M8 86C14 40 58 62 62 34C65 12 92 4 112 10" /></svg>ขายได้จริง</span> มีคนซื้อจริง</h2>
+        <h2 className="h26-big"><em>ขายได้จริง</em> <span>มีคนซื้อจริง</span></h2>
         <div className="h26-sold">
           <figure><AutoVideo src={img("h26-apocalypis.mp4")} poster={img("h26-apocalypis.webp")} aria-label="คลิปเกม Apocalypis Building ของน้องฟาร์" /><figcaption><strong>Apocalypis Building</strong><span>เงินรางวัล 200,000 บาท depa 2026</span></figcaption></figure>
           <a href={MR_CITY} target="_blank" rel="noopener"><img src={img("real-0.webp")} alt="แฮมสเตอร์ถือมือถือเปิดเกม Mr. City หน้าสวนสัตว์" loading="lazy" /><strong>Mr. City</strong><span>สวนสัตว์สงขลาซื้อไปใช้</span></a>
