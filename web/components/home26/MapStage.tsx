@@ -38,13 +38,15 @@ body:has(.map-home) .character-guides{opacity:0!important}body:has(.map-home) .c
 .pp-c img,.pp-v img{display:block;width:100%;height:100%;object-fit:cover}
 .pp-v{position:absolute;left:calc(-100px + var(--vx,0px));bottom:calc(var(--h,0px) + var(--ly,0px) + 26px);width:200px;box-sizing:border-box;padding:4px;background:#fff;box-shadow:0 18px 30px -14px rgba(60,35,10,.7);opacity:0;visibility:hidden;translate:0 6px;transition:opacity .12s,translate .16s ease-out,visibility 0s .16s}
 .pp-v[data-under]{bottom:auto;top:18px}
-.pp-v img{height:128px;background:#f3e6d3 center/cover}.pp-v b{display:block;padding:5px 6px 3px;color:#1d1712;font:700 16px/1.35 "IBM Plex Sans Thai",sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-v img{height:128px;background:#f3e6d3 center/cover}.pp-v b{display:block;padding:5px 6px 3px;color:#1d1712;font:700 16px/1.35 "IBM Plex Sans Thai",sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp-v b small{display:block;font-weight:400;font-size:13px;color:#6b5d50}
 [data-pins] .pp{height:0}[data-pins] .pp::before{opacity:0}
 [data-pins] .pp-c{scale:0;translate:0 12px}
 .map-marker:focus-visible{outline:0!important}
 @media (hover:hover){[data-pins] .map-marker:is(:hover,:focus-visible){z-index:60!important}
 [data-pins] .map-marker:is(:hover,:focus-visible) .pp[data-look] .pp-v{opacity:1;visibility:visible;translate:none;transition-delay:0s}}
 .map-markers:not([data-up]) .pp{visibility:hidden}
+.province-recipients__list{display:flex!important;flex-direction:column}.province-recipient[data-26] .province-recipient__identity>span:not(.pr-w):not(.visually-hidden),.province-recipient[data-26="pic"] .recipient-portrait,.province-recipient[data-26] .province-recipient__badge{display:none!important}
+.province-recipient[data-26="pic"]{display:grid!important;grid-template-columns:112px 1fr!important;gap:14px!important;padding:8px!important;min-height:0!important;height:auto!important}.pr-p{display:block;width:112px;height:72px;object-fit:cover;background:#f3e6d3}.pr-w{display:block;font-size:14px;line-height:1.4;color:#6b5d50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.province-recipient[data-26] .province-recipient__identity{min-width:0}.province-recipient[data-26] strong{font-size:17px!important}
 @media (max-width:699px){.pp-n{font-size:15px}[data-zoomed] .pp-n b{font-size:var(--ns,16px)}[data-zoomed] .pp-n em{font-size:13px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}}
 @media (prefers-reduced-motion:reduce){.pp *{transition:none!important}}`;
 
@@ -80,12 +82,12 @@ export function MapStage() {
   useEffect(() => {
     if (!near) return;
     const el = root.current!, calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const provOf = new Map<string, string>(), title = el.querySelector<HTMLElement>(".mp-title")!;
+    const provOf = new Map<string, string>(), kidOf = new Map<string, { nick: string; prov: string; work: string }>(), title = el.querySelector<HTMLElement>(".mp-title")!;
     // the map runs under the title and keeps that much room free; so when the title leaves, nothing has to change size
     const room = () => { const f = el.querySelector("iframe"); if (f) f.dataset.room = String(title.offsetHeight); }; room(); const ro = new ResizeObserver(room); ro.observe(title);
     let loaded = false, dead = false, up = false, lay = 0, fold = 0, sig = "", mo: MutationObserver | null = null, mo2: MutationObserver | null = null;
     const file = fetch("/hamtercocol/map-app/hall-of-fame.json").then((r) => r.json())
-      .then((d: { kids: { id: string; province: string }[] }) => d.kids.forEach((k) => provOf.set(k.id, k.province))).catch(() => {});
+      .then((d: { kids: { id: string; province: string; nickname: string; projects?: { title: string }[] }[] }) => d.kids.forEach((k) => { provOf.set(k.id, k.province); kidOf.set(k.id, { nick: k.nickname, prov: k.province, work: k.projects?.[0]?.title ?? "" }); })).catch(() => {});
     // the fall waits until most of the map is really in view (it was over before slow scrollers got there; owner, 25 ธ.ค.)
     const away = () => { const r = el.getBoundingClientRect(); return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) < Math.min(r.height, innerHeight) * 0.66; };
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") el.querySelector("iframe")?.contentDocument?.querySelector<HTMLButtonElement>(".map-home")?.click(); };
@@ -100,6 +102,8 @@ export function MapStage() {
         const provs = new Set(ids.map((i) => provOf.get(i)));
         return PINS.find((p) => provs.has(p.prov));
       };
+      // a province or a group shows up to four of its works in turn while the pointer rests on it
+      const turnsOf = (m: HTMLElement) => { const id = m.dataset.id ?? "", ids: string[] = id.startsWith("cluster:") ? JSON.parse(id.slice(8)) : [id], provs = new Set(ids.map((i) => provOf.get(i))); return ids.length > 1 ? PINS.filter((p) => provs.has(p.prov)).slice(0, 4) : []; };
       const dress = (m: HTMLElement) => {
         const w = workOf(m), key = `${w?.pic}|${m.getAttribute("aria-label")}`;
         if (m.dataset.key === key && pp(m)) return;
@@ -109,15 +113,17 @@ export function MapStage() {
         e.querySelector<HTMLImageElement>(".pp-c img")!.src = w.pic;
         const label = m.getAttribute("aria-label") ?? "", n = Number(label.match(/\((\d+)/)?.[1] ?? 1);
         e.querySelector(".pp-n b")!.textContent = label.split("(")[0].trim(); e.querySelector(".pp-n em")!.innerHTML = `${n}<i> คน</i>`; e.style.setProperty("--fs", `${Math.min(30, 17 + n * 0.5)}px`);
-        e.querySelector(".pp-v b")!.textContent = n > 1 ? `น้อง ${n} คน` : w.name; m.append(e);
+        const say = (p: Pin) => { const b = e.querySelector(".pp-v b")!; b.textContent = p.name; const by = doc.createElement("small"); by.textContent = `น้อง${p.by}`; b.append(by); }; say(w); m.append(e);
+        let turn = 0;
         const look = () => { // the picture is fetched on the first look, and kept inside the map
           const v = e.querySelector<HTMLElement>(".pp-v")!, im = v.querySelector("img")!, x = parseFloat(m.style.left), W = canvas.clientWidth;
           im.style.backgroundImage = `url("${w.pic}")`; if (!im.src) im.src = mid(w);
           v.style.setProperty("--vx", `${Math.max(0, 108 - x) - Math.max(0, x + 108 - W)}px`);
           v.toggleAttribute("data-under", parseFloat(m.style.top) - (parseFloat(m.style.getPropertyValue("--h")) || 0) < 230);
           hot = m; e.dataset.look = ""; aim();
+          const all = turnsOf(m); let k = 0; clearInterval(turn); if (all.length > 1 && !calm) turn = window.setInterval(() => { if (!e.isConnected || dead) { clearInterval(turn); return; } const p = all[++k % all.length], next = new Image(); next.onload = () => { if (!("look" in e.dataset)) return; im.style.backgroundImage = `url("${p.pic}")`; im.src = next.src; say(p); }; next.src = mid(p); }, 1300);
         };
-        const leave = () => { delete e.dataset.look; if (hot === m) { hot = null; aim(); } };
+        const leave = () => { clearInterval(turn); delete e.dataset.look; if (hot === m) { hot = null; aim(); } };
         // not on the button itself: the map writes its own onpointerenter there on every frame
         e.onpointerenter = look; e.onpointerleave = leave; m.onfocus = look; m.onblur = leave;
       };
@@ -214,7 +220,13 @@ export function MapStage() {
       file.then(() => { if (dead) return; loaded = true; all().forEach(dress); tick(); });
       mo = new MutationObserver(() => { if (loaded) { all().forEach(dress); tick(); } }); mo.observe(box, { childList: true });
       lay = window.setInterval(() => { tick(); }, 120);
-      const look = () => { const o = !!doc.querySelector(".map-home, .student-preview, .province-recipients:not([hidden])"); setOpen(o); el.toggleAttribute("data-zoom", !!doc.querySelector(".map-home")); };
+      // the list of a province (team lead, 24 ธ.ค.: "I don't want to press it"): the work's picture and name instead of a cartoon face and a full legal name; those with a picture come first
+      const list = () => doc.querySelectorAll<HTMLElement>(".province-recipient:not([data-26])").forEach((b) => {
+        b.dataset["26"] = ""; const k = kidOf.get(b.dataset.recipientId ?? ""); if (!k) return; const w = PINS.find((p) => p.prov === k.prov && p.by === k.nick);
+        if (w) { const i = doc.createElement("img"); i.className = "pr-p"; i.alt = ""; i.src = w.pic; b.prepend(i); b.dataset["26"] = "pic"; (b.closest("li") as HTMLElement).style.order = String(PINS.indexOf(w) - 99); }
+        const t = doc.createElement("span"); t.className = "pr-w"; t.textContent = w?.name ?? k.work; b.querySelector(".province-recipient__identity")?.append(t);
+      });
+      const look = () => { list(); const o = !!doc.querySelector(".map-home, .student-preview, .province-recipients:not([hidden])"); setOpen(o); el.toggleAttribute("data-zoom", !!doc.querySelector(".map-home")); };
       look(); mo2 = new MutationObserver(look); mo2.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
       doc.addEventListener("keydown", esc);
     };
