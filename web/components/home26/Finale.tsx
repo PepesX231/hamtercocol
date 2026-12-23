@@ -65,7 +65,7 @@ export function Finale() {
         <div className="h26-hero2" role="img" aria-label="แฮมสเตอร์ยืนหันหลัง ผ้าพันคอปลิว มองไปที่แสง">
           <img src={img("h26-back.webp")} alt="" /><img src={img("h26-back.webp")} alt="" />
         </div>
-        <h2><span><i />โลกรอ</span><span><i />น้องอยู่</span></h2>
+        <h2><span><i />คนต่อไป</span><span><i />คือน้อง</span></h2>
         <div className="h26-go"><a className="h26-btn" href={START("free")}>เริ่มชิ้นแรก ฟรี</a><a className="h26-btn h26-line" href={LINE_URL} target="_blank" rel="noopener">ทัก LINE ถามทีม</a></div>
       </section>
     </>

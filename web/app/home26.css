@@ -154,10 +154,14 @@ body:has(main.h26) > header.nav .lbtn { visibility: hidden; }
 
 /* pictures on a bent wall (Bend.tsx). --th = how tall the middle one stands; the stage is taller, for the ends that come nearer */
 .h26-bend { position: relative; margin: 0 calc(50% - 50vw); text-align: center; }
-.h26-stagebox { position: relative; height: calc(var(--th) * var(--up)); margin: calc(var(--th) * (1 - var(--up)) / 2 + var(--gap)) 0 calc(var(--th) * (1 - var(--up)) / 2); overflow: clip; overflow-clip-margin: 200px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.h26-stagebox { position: relative; height: calc(var(--th) * var(--up)); margin: calc(var(--th) * (1 - var(--up)) / 2 + var(--gap)) 0 calc(var(--th) * (1 - var(--up)) / 2); pointer-events: none; user-select: none; -webkit-user-select: none; }
+/* the stage reaches far over its neighbours (room for the bent ends); only this band in the middle takes the hand */
+.h26-hit { position: absolute; left: 0; right: 0; top: 50%; height: calc(var(--th) * 1.1); translate: 0 -50%; pointer-events: auto; touch-action: pan-y; }
+.h26-home #h26-courses { position: relative; z-index: 1; pointer-events: none; } #h26-courses :is(.h26-hit, .h26-arrows, a) { pointer-events: auto; }
 .h26-stagebox > canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .h26-stagebox[data-drag] * { cursor: grabbing !important; } .h26-th { position: absolute; width: 0; height: var(--th); }
-.h26-lens { --gap: clamp(28px, 3vw, 56px); --up: 1.5; --th: calc(max(66vw, 250px) / .72); } .h26-wall { --hw: clamp(92px, min(7.6vw, 15svh), 200px); --gap: 92px; --up: 1.7; --th: 62vw; }
+.h26-lens { --gap: clamp(28px, 3vw, 56px); --up: 2.3; --th: calc(max(66vw, 250px) / .72); } .h26-wall { --hw: clamp(92px, min(7.6vw, 15svh), 200px); --gap: 92px; --up: 1.7; --th: 62vw; }
 @media (min-width: 861px) { .h26-lens { --th: min(28vw, 58svh); } .h26-wall { --gap: calc(var(--hw) * .8); --th: min(27vw, 41svh); } }
+@media (min-width: 861px) { .h26-home :is(#h26-courses, .h26-proof) > h2 { width: max-content; max-width: 94vw; margin-left: 50%; translate: -50% 0; } }
 .h26-home .h26-sec:is(#h26-courses, .h26-proof) { margin-top: clamp(30px, 4vw, 90px); padding-top: clamp(18px, 1.5vw, 60px); scroll-margin-top: 60px; }
 .h26-mid { position: absolute; left: 50%; top: 50%; height: var(--th); translate: -50% -50%; }
 .h26-bend > :not(.h26-stagebox) { position: relative; z-index: 2; }
@@ -210,8 +214,8 @@ body:has(main.h26) > header.nav .lbtn { visibility: hidden; }
 .h26-fin[data-live] :is(.h26-hero2, .h26-hero2 img) { animation-play-state: running; }
 @keyframes h26-breath { to { transform: scale(1.004, 1.012); } } @keyframes h26-wind { from { transform: skewY(-4deg) scaleX(.98); } to { transform: skewY(5deg) scaleX(1.03); } }
 /* one sentence across the screen, the hamster and the light in the middle of it */
-.h26-home .h26-fin h2 { inset: 0; margin: 0; pointer-events: none; color: #fff3dc; font: 900 var(--fz)/1.3 var(--font-kanit), var(--font-display); letter-spacing: 0; --fz: min(10vw, 21svh); }
-.h26-fin h2 span { position: absolute; top: calc(61% - .75em); white-space: nowrap; } .h26-fin h2 span:first-child { right: 58.5%; } .h26-fin h2 span + span { left: 59.5%; } .h26-fin h2 i { display: inline-block; width: 0; height: 0; }
+.h26-home .h26-fin h2 { inset: 0; margin: 0; pointer-events: none; color: #fff3dc; font: 900 var(--fz)/1.3 var(--font-kanit), var(--font-display); letter-spacing: 0; --fz: min(9.3vw, 20svh); }
+.h26-fin h2 span { position: absolute; top: calc(61% - .75em); white-space: nowrap; } .h26-fin h2 span:first-child { right: calc(50% + max(8.2vw, 16.5svh)); } .h26-fin h2 span + span { left: calc(50% + max(9.8vw, 20svh)); } .h26-fin h2 i { display: inline-block; width: 0; height: 0; }
 .h26-home .h26-fin .h26-go { left: 0; right: 0; bottom: 5.5%; margin: 0; flex-wrap: nowrap; } .h26-fin .h26-btn { white-space: nowrap; padding: 0 max(1.4vw, 16px); font-size: max(20px, 1vw); min-height: max(58px, 2.9vw); }
 /* the words land with the light, as one */
 .h26-fin[data-play] h2 { animation: h26-land .55s cubic-bezier(.16, 1.1, .3, 1) 1.75s backwards; transform-origin: 50% 61%; } .h26-fin[data-play] > .h26-go { animation: h26-late .5s ease-out 2.2s backwards; }
@@ -231,6 +235,6 @@ body:has(.h26-fin) footer { position: relative; z-index: 21; --cream: #0b0710; c
 }
 @media (max-width: 860px) { /* upright: the words above the light, the hamster under it */
   .h26-sunat { top: 46%; } .h26-hero2 { --w: min(50vw, 25svh); top: calc(79% - 1.145 * var(--w)); }
-  .h26-home .h26-fin h2 { --fz: min(25vw, 12.5svh); line-height: 1.22; text-align: center; } .h26-fin h2 span:nth-child(n) { left: 0; right: 0; top: 1.5%; } .h26-fin h2 span:nth-child(2) { top: calc(1.5% + 1.22em); }
+  .h26-home .h26-fin h2 { --fz: min(24vw, 12.5svh); line-height: 1.22; text-align: center; } .h26-fin h2 span:nth-child(n) { left: 0; right: 0; top: 1.5%; } .h26-fin h2 span:nth-child(2) { top: calc(1.5% + 1.22em); }
   .h26-home .h26-fin .h26-go { left: 0; right: 0; top: auto; bottom: max(20px, 3.5%); justify-content: center; } .h26-fin .h26-btn { padding: 0 18px; font-size: 18px; }
 }

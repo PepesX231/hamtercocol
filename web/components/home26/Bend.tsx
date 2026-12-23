@@ -9,7 +9,7 @@ import { Arrow } from "./Arrow";
 export type Card = { kind: string; price: string; tint: string; floor: string; put: [number, number | null, number] }; // put: height %, left % (null = middle), bottom %
 export type Tile = { id: string; label: string; src: string; clip?: string; ratio: number; at?: [number, number]; ground?: string; card?: Card; href?: string; out?: boolean };
 const N = 28; // strips per picture
-const VERT = "attribute vec2 p;attribute vec2 u;varying vec2 v;uniform vec2 R;void main(){v=u;gl_Position=vec4(p.x/R.x*2.-1.,1.-p.y/R.y*2.,0.,1.);}";
+const VERT = "attribute vec3 p;attribute vec2 u;varying vec2 v;uniform vec2 R;void main(){v=u;gl_Position=vec4(p.x/R.x*2.-1.,1.-p.y/R.y*2.,0.,1.)*p.z;}";
 const FRAG = "precision mediump float;varying vec2 v;uniform sampler2D T;uniform float s;void main(){float k=s*(.4+abs(v.x-.5));gl_FragColor=vec4(texture2D(T,v+vec2(k,0.)).r,texture2D(T,v).g,texture2D(T,v-vec2(k,0.)).b,1.);}";
 const wrap = (x: number, t: number) => x - t * Math.round(x / t), soft = (a: number, b: number, x: number) => { const v = Math.min(1, Math.max(0, (x - a) / (b - a))); return v * v * (3 - 2 * v); };
 
@@ -17,13 +17,13 @@ export function Bend({ tiles, kind, auto = 0, top, children }: { tiles: Tile[]; 
   const root = useRef<HTMLDivElement>(null), stage = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), link = useRef<HTMLAnchorElement>(null);
   const [at, setAt] = useState(0), [flat, setFlat] = useState(false), api = useRef<{ go(n: number, near?: boolean): void }>({ go() {} });
   useEffect(() => {
-    const el = stage.current!, c = cv.current!, gl = c.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true });
+    const el = stage.current!, hit = el.querySelector<HTMLElement>(".h26-hit")!, show2d = cv.current!, c = document.createElement("canvas"), paper = show2d.getContext("2d")!, gl = c.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true });
     if (!gl) { setFlat(true); return; }
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, n = tiles.length;
     const sh = (t: number, s: string) => { const o = gl.createShader(t)!; gl.shaderSource(o, s); gl.compileShader(o); return o; }, pr = gl.createProgram()!;
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr); gl.useProgram(pr);
-    const buf = new Float32Array((N + 1) * 8), uR = gl.getUniformLocation(pr, "R"), uS = gl.getUniformLocation(pr, "s"); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, buf.byteLength, gl.DYNAMIC_DRAW);
-    ["p", "u"].forEach((k, i) => { const a = gl.getAttribLocation(pr, k); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 16, i * 8); });
+    const buf = new Float32Array((N + 1) * 10), uR = gl.getUniformLocation(pr, "R"), uS = gl.getUniformLocation(pr, "s"); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, buf.byteLength, gl.DYNAMIC_DRAW);
+    ["p", "u"].forEach((k, i) => { const a = gl.getAttribLocation(pr, k); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, i ? 2 : 3, gl.FLOAT, false, 20, i * 12); });
     const aniso = gl.getExtension("EXT_texture_filter_anisotropic");
     const own = tiles.map((t) => {
       const tex = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([233, 223, 208, 255]));
@@ -39,7 +39,7 @@ export function Bend({ tiles, kind, auto = 0, top, children }: { tiles: Tile[]; 
     const SIZE = 480, map = new Float32Array(SIZE + 1); let reach = 1;
     const scale = (x: number) => {
       const a = Math.abs(x), half = W / 2;
-      if (kind === "lens") { const w = own[0].w, u = Math.max(0, a - w * 0.6) / Math.max(w * 0.8, half - w * 0.6); return 1 - 0.2 * soft(w * 0.49, w * 0.6, a) + 0.5 * Math.min(4, u * u); }
+      if (kind === "lens") { const w = own[0].w, u = Math.max(0, a - w * 0.6) / Math.max(w * 0.8, half - w * 0.6); return 1 - 0.2 * soft(w * 0.49, w * 0.6, a) + 0.5 * Math.min(4, u * u) + 0.22 * Math.min(4, u ** 6); }
       const u = Math.max(0, a - half * 0.4) / half; return 1 + 0.95 * Math.min(1.4, u * u);
     };
     const measure = () => { reach = W * 1.4; let s = 0; for (let i = 1; i <= SIZE; i++) { s += scale(((i - 0.5) / SIZE) * reach) * (reach / SIZE); map[i] = s; } };
@@ -64,7 +64,7 @@ export function Bend({ tiles, kind, auto = 0, top, children }: { tiles: Tile[]; 
     const send = (o: (typeof own)[0], fine: boolean) => { gl.bindTexture(gl.TEXTURE_2D, o.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, o.pad); if (fine) gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, fine ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); };
 
     const size = () => {
-      const w = el.clientWidth, h = el.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; dpr = Math.min(2, devicePixelRatio || 1, 3000 / W); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); gl.viewport(0, 0, c.width, c.height);
+      const w = el.clientWidth, h = el.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; dpr = Math.min(2, devicePixelRatio || 1, 3000 / W); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); show2d.width = c.width; show2d.height = c.height; gl.viewport(0, 0, c.width, c.height);
       th = el.querySelector<HTMLElement>(".h26-th")!.offsetHeight; own.forEach((o, i) => { o.w = th * tiles[i].ratio; });
       let x = 0; const g = gap(); own.forEach((o, i) => { if (i) x += own[i - 1].w / 2 + g + o.w / 2; o.x = x; }); total = x + own[n - 1].w / 2 + g + own[0].w / 2; pos = want = centre(idx); measure(); own.forEach((_, i) => paint(i)); lay(); wake();
     };
@@ -77,11 +77,12 @@ export function Bend({ tiles, kind, auto = 0, top, children }: { tiles: Tile[]; 
       if (vid && !calm) { live = true; if (vid.paused) vid.play().catch(() => {}); if (vid.readyState > 1 && own[mid].im) { const o = own[mid]; cover(o.pad.getContext("2d")!, vid, vid.videoWidth, vid.videoHeight, o.pad.width, o.pad.height, tiles[mid].at); send(o, false); } }
       gl.uniform2f(uR, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); const fast = Math.min(0.02, (Math.abs(pos - was) / W) * 0.35);
       drawn.length = 0;
-      own.forEach((o, m) => { gl.bindTexture(gl.TEXTURE_2D, o.tex); gl.uniform1f(uS, fast); for (const turn of [-total, 0, total]) { // the row goes round, so on a wide screen the same picture may stand at both ends
-        const l = wrap(o.x - pos, total) + turn - o.w / 2, a = W / 2 + place(l), b = W / 2 + place(l + o.w); if (b < 0 || a > W) continue; drawn.push([a, b, m]);
-        for (let i = 0; i <= N; i++) { const x = l + (o.w * i) / N, X = W / 2 + place(x), s = (th * scale(x)) / 2, k = i * 8; buf[k] = X; buf[k + 1] = H / 2 - s; buf[k + 2] = i / N; buf[k + 3] = 0; buf[k + 4] = X; buf[k + 5] = H / 2 + s; buf[k + 6] = i / N; buf[k + 7] = 1; }
+      own.forEach((o, m) => { gl.bindTexture(gl.TEXTURE_2D, o.tex); for (const turn of [-total, 0, total]) { // the row goes round, so on a wide screen the same picture may stand at both ends
+        const l = wrap(o.x - pos, total) + turn - o.w / 2, a = W / 2 + place(l), b = W / 2 + place(l + o.w); if (b < 0 || a > W) continue; drawn.push([a, b, m]); const off = Math.abs((a + b) / W - 1); gl.uniform1f(uS, fast + (kind === "lens" ? 0.006 * soft(0.55, 1.1, off) : 0)); // colours part a little at the edge of the lens
+        for (let i = 0; i <= N; i++) { const x = l + (o.w * i) / N, X = W / 2 + place(x), z = scale(x), y = (th * z) / 2; buf.set([X, H / 2 - y, 1 / z, i / N, 0, X, H / 2 + y, 1 / z, i / N, 1], i * 10); } // 1 / z = real depth, so straight lines stay straight
         gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (N + 1) * 2);
       } });
+      paper.clearRect(0, 0, c.width, c.height); paper.drawImage(c, 0, 0); // drawn off screen and copied: Chrome cuts a webgl canvas that is partly off the screen (see beam.ts)
       if (drag || pos !== want || live || fast > 0) raf = requestAnimationFrame(step);
     };
     const wake = () => { if (!raf && !dead) { last = performance.now(); raf = requestAnimationFrame(step); } };
@@ -93,18 +94,18 @@ export function Bend({ tiles, kind, auto = 0, top, children }: { tiles: Tile[]; 
       if (t.clip && !calm) { const v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "metadata"; v.src = t.clip; own[i].vid = v; }
     })); };
     const down = (e: PointerEvent) => { if (e.button) return; drag = { x: e.clientX, pos, moved: false, v: 0, t: e.timeStamp, lx: e.clientX }; clearTimeout(timer); };
-    const move = (e: PointerEvent) => { if (!drag) { if (e.pointerType === "mouse") el.style.cursor = "pointer"; return; } const d = e.clientX - drag.x; if (Math.abs(d) > 6) { drag.moved = true; held = true; el.setAttribute("data-drag", ""); } if (drag.moved) { drag.v = drag.v * 0.6 + ((e.clientX - drag.lx) / Math.max(1, e.timeStamp - drag.t)) * 0.4; drag.lx = e.clientX; drag.t = e.timeStamp; pos = drag.pos - d; wake(); } };
+    const move = (e: PointerEvent) => { if (!drag) { if (e.pointerType === "mouse") hit.style.cursor = "pointer"; return; } const d = e.clientX - drag.x; if (Math.abs(d) > 6) { drag.moved = true; held = true; el.setAttribute("data-drag", ""); } if (drag.moved) { drag.v = drag.v * 0.6 + ((e.clientX - drag.lx) / Math.max(1, e.timeStamp - drag.t)) * 0.4; drag.lx = e.clientX; drag.t = e.timeStamp; pos = drag.pos - d; wake(); } };
     let moved = false;
     const up = () => { if (!drag) return; moved = drag.moved; const v = drag.v; drag = null; el.removeAttribute("data-drag"); if (moved) { const goal = pos - v * 220; let best = idx, far = 1e9; for (let k = idx - n; k <= idx + n; k++) { const d = Math.abs(centre(k) - goal); if (d < far) { far = d; best = k; } } show(best); } plan(); };
     const click = (e: MouseEvent) => {
       if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; } if (link.current?.contains(e.target as Node)) return;
-      const x = e.clientX - el.getBoundingClientRect().left, hit = drawn.find(([a, b]) => x >= a && x <= b); if (hit) api.current.go(hit[2], true);
+      const x = e.clientX - el.getBoundingClientRect().left, on = drawn.find(([a, b]) => x >= a && x <= b); if (on) api.current.go(on[2], true);
     };
     const ro = new ResizeObserver(size); ro.observe(el);
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { if (first && !calm) { first = false; pos = want - own[0].w * 2.4; } wake(); plan(); } else { clearTimeout(timer); own.forEach((o) => o.vid?.pause()); } }, { threshold: 0.15 }); io.observe(el);
     const io2 = new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(); io2.disconnect(); } }, { rootMargin: "120% 0px" }); io2.observe(el);
-    size(); el.addEventListener("pointerdown", down); addEventListener("pointermove", move, { passive: true }); addEventListener("pointerup", up); addEventListener("pointercancel", up); el.addEventListener("click", click, true);
-    return () => { dead = true; cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect(); io2.disconnect(); own.forEach((o) => { o.vid?.pause(); gl.deleteTexture(o.tex); }); el.removeEventListener("pointerdown", down); removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); el.removeEventListener("click", click, true); };
+    size(); hit.addEventListener("pointerdown", down); addEventListener("pointermove", move, { passive: true }); addEventListener("pointerup", up); addEventListener("pointercancel", up); hit.addEventListener("click", click, true);
+    return () => { dead = true; cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect(); io2.disconnect(); own.forEach((o) => { o.vid?.pause(); gl.deleteTexture(o.tex); }); hit.removeEventListener("pointerdown", down); removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); hit.removeEventListener("click", click, true); };
   }, [tiles, kind, auto]);
   const t = tiles[at], to = (x: Tile) => (x.out ? { href: x.href, target: "_blank", rel: "noopener" } : { href: x.href });
   return (
@@ -112,7 +113,7 @@ export function Bend({ tiles, kind, auto = 0, top, children }: { tiles: Tile[]; 
       <div className="h26-stagebox" ref={stage}>
         <i className="h26-th" aria-hidden="true" />{top}
         <canvas ref={cv} aria-hidden="true" />
-        {t.href && <a className="h26-mid" ref={link} {...to(t)} draggable={false} tabIndex={-1} aria-hidden="true" />}
+        <div className="h26-hit">{t.href && <a className="h26-mid" ref={link} {...to(t)} draggable={false} tabIndex={-1} aria-hidden="true" />}</div>
       </div>
       <ul className="h26-list">{tiles.map((x, i) => <li key={x.id}>{x.href ? <a {...to(x)} onFocus={() => api.current.go(i, true)}><img src={x.src} alt="" loading="lazy" />{x.card?.kind} {x.label} {x.card?.price}</a> : <span><img src={x.src} alt="" loading="lazy" />{x.label}</span>}</li>)}</ul>
       {children?.(at)}
