@@ -1,18 +1,16 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { MapFrame } from "@/components/MapFrame";
-import { KINDS, PINS, mid, type Pin } from "@/lib/pins";
-import { img } from "@/lib/site";
+import { PINS, mid, type Pin } from "@/lib/pins";
 
 /*
  * The map of works, opening the results of 2026 (owner, 24 ธ.ค.). It plays once: the map lands, the works stand up, then every work folds into a
- * 3D pin (colour and icon = kind) and stays a pin. Pointing at a pin shows its work above it, at one size, without moving the pin.
+ * little flag, planted there for good (one kind of flag for all: a province has games, webs, apps and devices together; the number on it = how many kids). Pointing at a flag shows its work above it, at one size, without moving the flag.
  * The pins live inside the map's own marker buttons (same origin), so clicks, keyboard and positions stay the map's own.
  * The map (heavy) is only loaded when the visitor comes near it.
  */
-const REST = 2, HOLD = 1900;
-const at16 = (n: number) => `${((((n % 16) + 16) % 16) / 15) * 100}% 0`;
-const SPIN = Array.from({ length: 33 }, (_, i) => ({ backgroundPosition: at16(REST + i), easing: "steps(1)" }));
+const HOLD = 1900;
+const FLAG = (n: number) => `<svg viewBox="0 0 48 64"><path d="M7 62L46 74L48 71Z" fill="#46230a" opacity=".3"/><path d="M7 61V4" stroke="#1d1712" stroke-width="3.2" stroke-linecap="round"/><g class="pp-f"><path d="M8 4.500C19 -1 28 10 45 4.500L39.500 15.500L45 27C28 32.500 19 21.500 8 27Z" fill="#ff7a1a" stroke="#1d1712" stroke-width="2.200" stroke-linejoin="round"/>${n > 1 ? `<text x="23" y="21" text-anchor="middle">${n}</text>` : ""}</g></svg>`;
 const size = (w: number) => (w < 700 ? [54, 38] : [84, 57]);
 const PIN_CSS = `
 .map-marker :is(.award-decoration,.marker-core,.marker-ribbon,.building-label){opacity:0!important;visibility:hidden!important}
@@ -21,21 +19,21 @@ const PIN_CSS = `
 .pp::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:100%;background:#1d1712;transition:opacity .2s var(--d,0s)}
 .pp-c{position:absolute;left:calc(-42px + var(--dx,0px));bottom:100%;width:84px;height:57px;padding:3px;box-sizing:border-box;background:#fff;box-shadow:0 8px 16px -8px rgba(60,35,10,.7);transform-origin:50% 100%;transition:scale .35s cubic-bezier(.5,0,.8,.4) var(--d,0s),translate .35s cubic-bezier(.5,0,.8,.4) var(--d,0s)}
 .pp-c img,.pp-v img{display:block;width:100%;height:100%;object-fit:cover}
-.pp-p{position:absolute;left:-26px;bottom:-2px;width:52px;height:67px;background-size:1600% 100%;background-position:${at16(REST)};scale:0;transform-origin:50% 100%;transition:scale .45s cubic-bezier(.3,1.5,.5,1) calc(var(--d,0s) + .22s),translate .16s ease-out}
-.pp-s{position:absolute;left:-19px;bottom:-7px;width:38px;height:14px;background:radial-gradient(closest-side,rgba(70,35,8,.42),transparent);scale:0;transition:scale .4s calc(var(--d,0s) + .22s)}
-.pp-n{position:absolute;left:12px;bottom:50px;padding:1px 6px;background:#1d1712;color:#fff;font:700 13px/1.4 "IBM Plex Sans Thai",sans-serif;opacity:0;transition:opacity .2s calc(var(--d,0s) + .5s)}
+.pp-p{position:absolute;left:calc(var(--fw) * -.146);bottom:calc(var(--fw) * -.03);width:var(--fw);--fw:calc(46px * var(--n,1));scale:0;transform-origin:14.6% 100%;transition:scale .45s cubic-bezier(.3,1.6,.5,1) calc(var(--d,0s) + .22s)}
+.pp-p svg{display:block;width:100%;overflow:visible}.pp-p text{font:700 15px "IBM Plex Sans Thai",sans-serif;fill:#1d1712}
+.pp-f{transform-origin:8px 16px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 .pp-v{position:absolute;left:calc(-100px + var(--vx,0px));bottom:76px;width:200px;box-sizing:border-box;padding:4px;background:#fff;box-shadow:0 18px 30px -14px rgba(60,35,10,.7);opacity:0;visibility:hidden;translate:0 6px;transition:opacity .12s,translate .16s ease-out,visibility 0s .16s}
 .pp-v[data-under]{bottom:auto;top:18px}
 .pp-v img{height:128px}.pp-v b{display:block;padding:5px 6px 3px;color:#1d1712;font:700 16px/1.35 "IBM Plex Sans Thai",sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [data-pins] .pp{height:0}[data-pins] .pp::before{opacity:0}
 [data-pins] .pp-c{scale:0;translate:0 12px}
-[data-pins] :is(.pp-p,.pp-s){scale:1}[data-pins] .pp-p{pointer-events:auto}[data-pins] .pp-n{opacity:1}
+[data-pins] .pp-p{scale:1;pointer-events:auto}
 .map-marker:focus-visible{outline:0!important}
 @media (hover:hover){[data-pins] .map-marker:is(:hover,:focus-visible){z-index:60!important}
-[data-pins] .map-marker:is(:hover,:focus-visible) .pp-p{translate:0 -6px}
+[data-pins] .map-marker:is(:hover,:focus-visible) .pp-f{transform:scale(1.14) rotate(-5deg)}
 [data-pins] .map-marker:is(:hover,:focus-visible) .pp-v{opacity:1;visibility:visible;translate:none;transition-delay:0s}}
 .map-markers:not([data-up]) .pp{visibility:hidden}
-@media (max-width:699px){.pp-p{left:-17px;width:34px;height:44px}.pp-s{left:-12px;width:24px;height:9px}.pp-n{left:7px;bottom:32px;font-size:11px;padding:0 4px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}}
+@media (max-width:699px){.pp-p{--fw:calc(32px * var(--n,1))}.pp-p text{font-size:17px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}}
 @media (prefers-reduced-motion:reduce){.pp *{transition:none!important}}`;
 
 // The map falls into place on its first frames. They are held until the map is really on screen, so people see the fall.
@@ -92,11 +90,10 @@ export function MapStage() {
         if (m.dataset.key === key && pp(m)) return;
         m.dataset.key = key; pp(m)?.remove(); if (!w) return;
         const e = doc.createElement("span"); e.className = "pp"; e.setAttribute("aria-hidden", "true");
-        e.innerHTML = '<span class="pp-c"><img alt=""></span><i class="pp-s"></i><i class="pp-p"></i><span class="pp-n"></span><span class="pp-v"><img alt=""><b></b></span>';
+        e.innerHTML = '<span class="pp-c"><img alt=""></span><i class="pp-p"></i><span class="pp-v"><img alt=""><b></b></span>';
         e.querySelector<HTMLImageElement>(".pp-c img")!.src = w.pic;
-        e.querySelector<HTMLElement>(".pp-p")!.style.backgroundImage = `url(${img(`pin3d-${KINDS.find((x) => x.id === w.kind)!.id}.webp`)})`;
-        const n = Number((m.getAttribute("aria-label") ?? "").match(/\((\d+)/)?.[1] ?? 1), chip = e.querySelector<HTMLElement>(".pp-n")!;
-        if (n > 1) chip.textContent = String(n); else chip.remove();
+        const n = Number((m.getAttribute("aria-label") ?? "").match(/\((\d+)/)?.[1] ?? 1), f = e.querySelector<HTMLElement>(".pp-p")!;
+        f.innerHTML = FLAG(n); f.style.setProperty("--n", String(1 + Math.min(0.35, (n - 1) * 0.03)));
         e.querySelector(".pp-v b")!.textContent = n > 1 ? `น้อง ${n} คน` : w.name;
         m.append(e);
         m.onpointerenter = () => { // the picture is fetched on the first look, and kept inside the map
@@ -137,7 +134,7 @@ export function MapStage() {
         fold = window.setTimeout(() => {
           ms.sort((a, b) => a.x - b.x).forEach(({ e }, i) => {
             e.style.setProperty("--d", `${(i * 0.05).toFixed(2)}s`);
-            e.querySelector(".pp-p")!.animate(SPIN, { duration: 1200, delay: i * 50 + 220, easing: "cubic-bezier(.15,.6,.3,1)" });
+            e.querySelector(".pp-f")!.animate([{ transform: "scaleX(.05)" }, { transform: "scaleX(1.12) skewY(-6deg)", offset: 0.6 }, { transform: "none" }], { duration: 620, delay: i * 50 + 420, easing: "ease-out", fill: "backwards" }); // the cloth opens
           });
           box.dataset.pins = "";
           fold = window.setTimeout(() => ms.forEach(({ e }) => e.style.removeProperty("--d")), 2600);
