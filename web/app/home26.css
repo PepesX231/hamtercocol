@@ -153,16 +153,15 @@ body:has(main.h26) > header.nav .lbtn { visibility: hidden; }
 .h26-mapsec h2 i { color: #b4541a; font-style: normal; } .h26-mapsec h2 i span { display: inline; color: #fff; -webkit-text-stroke: 1.5px #b4541a; paint-order: stroke fill; text-shadow: 0 2px 8px rgba(180, 84, 26, .35); }
 
 /* the Paths, Apple's row with glass at the ends (Bend.tsx). --th = how tall a card stands; the stage is taller, for the pulled ends */
-.h26-bend { --th: min(96vw, 62svh); --cw: calc(var(--th) * .8); --gp: max(1.05vw, 10px); --row: var(--cw); position: relative; margin: 0 calc(50% - 50vw); }
-@media (min-width: 861px) { .h26-bend { --th: min(27vw, 62svh); --row: calc(var(--cw) * 3 + var(--gp) * 2); } }
+.h26-bend { --th: min(96vw, 62svh); --cw: calc(var(--th) * .8); --gp: max(1.05vw, 10px); --pd: max(4.2vw, 20px); position: relative; margin: 0 calc(50% - 50vw); }
+@media (min-width: 861px) { .h26-bend { --th: min(27vw, 62svh); } }
 .h26-stagebox { position: relative; height: calc(var(--th) * 2); margin: calc(var(--th) * -.5 + clamp(24px, 2.6vw, 60px)) 0 calc(var(--th) * -.5); pointer-events: none; user-select: none; -webkit-user-select: none; }
-.h26-stagebox > canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .h26-stagebox[data-drag] * { cursor: grabbing !important; } .h26-th { position: absolute; width: 0; height: var(--th); }
+.h26-stagebox > canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .h26-stagebox[data-drag] * { cursor: grabbing !important; } .h26-th { position: absolute; width: var(--pd); height: var(--th); }
 /* the stage reaches far over its neighbours; only this band in the middle takes the hand */
 .h26-hit { position: absolute; left: 0; right: 0; top: 50%; height: var(--th); translate: 0 -50%; pointer-events: auto; touch-action: pan-y; }
 .h26-home #h26-courses { padding-top: clamp(36px, 3vw, 80px); position: relative; z-index: 1; pointer-events: none; } #h26-courses :is(.h26-hit, .h26-arrows, a) { pointer-events: auto; }
-.h26-mid { position: absolute; left: 50%; top: 0; height: 100%; width: var(--row); translate: -50% 0; display: flex; gap: var(--gp); } .h26-mid a { flex: none; width: var(--cw); border-radius: calc(var(--cw) * .065); } .h26-mid a:focus-visible { outline: 3px solid #1d1712; outline-offset: 3px; }
-.h26-home .h26-bend .h26-arrows { position: relative; z-index: 2; width: var(--row); margin: 20px auto 0; justify-content: flex-end; gap: 14px; } .h26-home .h26-bend .h26-arrows button { width: max(46px, 2.4vw); height: max(46px, 2.4vw); border-radius: 50%; background: #e9e0d4; color: #3a332c; transition: background .2s; } .h26-home .h26-bend .h26-arrows button:hover { background: #dccfbd; } .h26-home .h26-bend .h26-arrows svg { width: 44%; height: 44%; }
-@media (max-width: 860px) { .h26-mid a:not(:nth-child(2)) { display: none; } }
+.h26-hit a { position: absolute; left: 0; top: 0; width: 0; height: 100%; overflow: hidden; border-radius: calc(var(--cw) * .065); } .h26-hit a:focus-visible { outline: 3px solid #1d1712; outline-offset: -3px; }
+.h26-home .h26-bend .h26-arrows { position: relative; z-index: 2; margin: 20px var(--pd) 0; justify-content: flex-start; gap: 14px; } .h26-home .h26-bend .h26-arrows button { width: max(46px, 2.4vw); height: max(46px, 2.4vw); border-radius: 50%; background: #e9e0d4; color: #3a332c; transition: background .2s; } .h26-home .h26-bend .h26-arrows button:disabled { background: #f3ece2; color: #c9bdac; } .h26-home .h26-bend .h26-arrows button:not(:disabled):hover { background: #dccfbd; } .h26-home .h26-bend .h26-arrows svg { width: 44%; height: 44%; }
 .h26-list { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); visibility: hidden; } .h26-list img { display: none; }
 .h26-bend[data-flat] :is(.h26-stagebox, .h26-arrows) { display: none; } .h26-bend[data-flat] .h26-list { visibility: visible; position: static !important; width: auto; height: auto; clip-path: none; display: flex; gap: 16px; overflow-x: auto; padding: 30px var(--pad); } .h26-bend[data-flat] .h26-list li { flex: 0 0 260px; font-weight: 700; } .h26-bend[data-flat] .h26-list img { display: block; width: 100%; height: 260px; object-fit: contain; }
 
