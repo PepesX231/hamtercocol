@@ -7,12 +7,11 @@ export const KINDS = [
 export type Kind = (typeof KINDS)[number]["id"];
 export type Pin = { prov: string; pic: string; name: string; by: string; kind: Kind };
 const L: [number, string, string, string, Kind][] = [
-  // the first one of a province is what the map shows first, so the strongest works stand first (team lead, 24 ธ.ค.)
-  [10, "apocalypse-building", "Apocalypse Building", "มิกกี้", "game"], [11, "re-slash", "RE//SLASH", "ดินสอ", "game"], [10, "stories-unfold", "Stories Unfold", "เป๊ป", "game"], [10, "kepmud", "เก็บหมุด", "แทน", "app"],
-  [10, "iot-startup", "IOT Startup", "ไท", "game"], [10, "respira", "Respira", "เจ", "iot"], [10, "smartparkin", "Smart Parkin'", "ปันปัน", "iot"], [10, "chiang-rai-to-kmitl", "Chiang Rai To KMITL", "ทอพ", "game"],
+  [10, "smartparkin", "Smart Parkin'", "ปันปัน", "iot"], [10, "apocalypse-building", "Apocalypse Building", "มิกกี้", "game"], [10, "kepmud", "เก็บหมุด", "แทน", "app"],
+  [10, "iot-startup", "IOT Startup", "ไท", "game"], [10, "respira", "Respira", "เจ", "iot"], [10, "chiang-rai-to-kmitl", "Chiang Rai To KMITL", "ทอพ", "game"],
   [50, "trust-me-im-an-engineer", "Trust Me, I'm An Engineer", "โฟโต้", "game"], [50, "thiew-thai", "เที่ยวไทยท้องถิ่น", "ทีน", "web"],
   [51, "potato-game", "Potatogame", "ธาม", "game"], [12, "overblend", "Overblend", "ออกัส", "game"], [12, "pakkeng", "PakKeng", "ปาล์ม", "iot"],
-  [11, "roomrun", "RoomRun", "ป้อง", "iot"], [11, "ecogreen", "EcoGreen", "ออกัส", "web"], [11, "dealerhub", "DealerHub", "แฟนต้า", "web"],
+  [11, "re-slash", "RE//SLASH", "ดินสอ", "game"], [11, "roomrun", "RoomRun", "ป้อง", "iot"], [11, "ecogreen", "EcoGreen", "ออกัส", "web"], [11, "dealerhub", "DealerHub", "แฟนต้า", "web"],
   [90, "tripora", "TripOra", "เตอร์", "app"], [90, "ban-penguin", "บ้านแพนกวิน", "กีต้าร์", "web"], [80, "the-last-host", "The Last Host", "ปัณณ์", "game"],
   [47, "7-kuen-suad", "7 คืนสวด", "ฟอร์ด", "game"], [71, "fog-fear-of-guilt", "FOG", "ทรอย", "game"], [20, "giggles-map", "Giggles Map", "คริส", "app"],
   [13, "growa", "growa", "พีท", "app"], [93, "smartexit", "SmartExit", "โบนัส", "iot"], [52, "durian-sniffer", "เครื่องดมทุเรียน", "ซีโน่", "iot"],
