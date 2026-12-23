@@ -62,9 +62,9 @@ export function Bend({ tiles }: { tiles: Tile[] }) {
       let x = 0; const g = gap(); own.forEach((o, i) => { if (i) x += own[i - 1].w / 2 + g + o.w / 2; o.x = x; }); total = x + own[n - 1].w / 2 + g + own[0].w / 2; pos = want = centre(idx); measure(); own.forEach((_, i) => paint(i)); wake();
     };
     const step = (now: number) => {
-      raf = 0; if (!seen || !W) return; const was = pos, dt = Math.min(50, now - last || 16); last = now;
+      raf = 0; if (!seen || !W) return; const was = pos, dt = Math.min(120, now - last || 16); last = now;
       if (!drag) { pos += (want - pos) * (calm ? 1 : 1 - Math.exp(-dt / 135)); if (Math.abs(want - pos) < 0.2) pos = want; }
-      gl.uniform2f(uR, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); const fast = Math.min(0.03, (Math.abs(pos - was) / W) * 0.5);
+      gl.uniform2f(uR, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); const fast = Math.min(0.01, (Math.abs(pos - was) / W) * 0.25);
       drawn.length = 0;
       own.forEach((o, m) => { gl.bindTexture(gl.TEXTURE_2D, o.tex); for (const turn of [-total, 0, total]) { // the row goes round, so on a wide screen the same picture may stand at both ends
         const l = wrap(o.x - pos, total) + turn - o.w / 2, a = W / 2 + place(l), b = W / 2 + place(l + o.w); if (b < 0 || a > W) continue; drawn.push([a, b, m]);
