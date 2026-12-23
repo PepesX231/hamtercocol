@@ -10,16 +10,15 @@ import { PINS, mid, type Pin } from "@/lib/pins";
  * The map (heavy) is only loaded when the visitor comes near it.
  */
 const HOLD = 1900;
-// The flag: a real cloth on a wooden pole. The cloth is redrawn as it waves (wave(), below); its folds are the dark and light bands.
-const FLAG = (n: number) => `<svg viewBox="0 0 60 78"><ellipse class="pp-r" cx="9" cy="74" rx="9" ry="3.6"/><path d="M9 74L50 86L52 82.500Z" fill="#46230a" opacity=".22"/><g class="pp-k"><path d="M9 74V6" stroke="#7a3f14" stroke-width="3.4" stroke-linecap="round"/><path d="M8.300 72V8" stroke="#c98545" stroke-width="1"/><g class="pp-f"><path class="c" fill="#ff7a1a"/><path class="s" fill="#c94f06" opacity=".5"/><path class="l" fill="#ffb067" opacity=".75"/>${n > 1 ? `<text x="30" y="27.500" text-anchor="middle">${n}</text>` : ""}</g><circle cx="9" cy="5" r="3.6" fill="#ffc93c" stroke="#7a3f14" stroke-width="1.2"/></g></svg>`;
+// The flag, cut from the same material as the map (owner, 25 ธ.ค.): flat colour, a thin white border, a brown side for its thickness. Only its outline waves (wave()).
+const FLAG = (n: number) => `<svg viewBox="0 0 60 78"><ellipse class="pp-r" cx="9" cy="74" rx="9" ry="3.6"/><path d="M9 74L44 84L46 81Z" fill="#46230a" opacity=".16"/><g class="pp-k"><path d="M10.200 74V6.500" stroke="#7d6a50" stroke-width="3.4" stroke-linecap="round"/><path d="M9 74V6" stroke="#a08a6c" stroke-width="2.6" stroke-linecap="round"/><g class="pp-f"><path class="s" fill="#9a8466" stroke="#9a8466" stroke-width="1.6" stroke-linejoin="round" transform="translate(1.500 3)"/><path class="c" fill="#ff8a30" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>${n > 1 ? `<text x="31" y="28" text-anchor="middle">${n}</text>` : ""}</g></g></svg>`;
 const COL = 14, LEN = 46, TALL_F = 28;
 function wave(svg: Element, t: number) {
-  const y = (i: number) => 9 + 4.6 * Math.pow(i / COL, 0.8) * Math.sin(i * 0.62 - t) + (i / COL) * 1.5, x = (i: number) => 9 + (LEN * i) / COL - 1.4 * (i / COL) * Math.cos(i * 0.62 - t);
-  let top = "", bot = "", dark = "", light = "";
+  const y = (i: number) => 9 + 3.4 * Math.pow(i / COL, 0.8) * Math.sin(i * 0.62 - t) + (i / COL) * 1.5, x = (i: number) => 9 + (LEN * i) / COL - 1.4 * (i / COL) * Math.cos(i * 0.62 - t);
+  let top = "", bot = "";
   for (let i = 0; i <= COL; i++) { top += `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(i).toFixed(1)}`; bot = `L${x(i).toFixed(1)} ${(y(i) + TALL_F).toFixed(1)}` + bot; }
-  for (let i = 1; i < COL; i++) { const s = Math.cos(i * 0.62 - t), b = `M${x(i).toFixed(1)} ${y(i).toFixed(1)}L${x(i + 1).toFixed(1)} ${y(i + 1).toFixed(1)}v${TALL_F}L${x(i).toFixed(1)} ${(y(i) + TALL_F).toFixed(1)}Z`; if (s > 0.45) dark += b; else if (s < -0.72) light += b; }
-  const [c, d, l] = svg.querySelectorAll(".pp-f > path"); c.setAttribute("d", `${top}${bot}Z`); d.setAttribute("d", dark || "M0 0"); l.setAttribute("d", light || "M0 0");
-  svg.querySelector("text")?.setAttribute("transform", `translate(0 ${(y(6.4) - 9).toFixed(1)}) skewY(${(Math.cos(6.4 * 0.62 - t) * 9).toFixed(1)})`);
+  svg.querySelectorAll(".pp-f > path").forEach((p) => p.setAttribute("d", `${top}${bot}Z`));
+  svg.querySelector("text")?.setAttribute("transform", `translate(0 ${(y(6.4) - 9).toFixed(1)}) skewY(${(Math.cos(6.4 * 0.62 - t) * 6).toFixed(1)})`);
 }
 const size = (w: number) => (w < 700 ? [54, 38] : [84, 57]);
 const PIN_CSS = `

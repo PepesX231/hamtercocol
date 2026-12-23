@@ -136,13 +136,29 @@ body:has(main.h26) > header.nav .lbtn { visibility: hidden; }
 .h26-home button.h26-btn { border: 0; cursor: pointer; }
 .h26-home .h26-go { justify-content: center; margin: 0; }
 
-/* first screen: the answer sheet */
-.h26-hero { position: relative; height: clamp(560px, calc(100svh - 72px), 1100px); overflow: clip; }
-.h26-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.h26-hero > div { position: absolute; left: max(var(--pad), calc(50% - 720px)); top: 50%; translate: 0 -54%; padding: 40px 60px 44px 0; }
-.h26-hero h1 { font: 700 clamp(44px, 6.3vw, 118px)/1.16 var(--font-display); letter-spacing: -.035em; } .h26-hero h1 span { display: block; white-space: nowrap; }
-.h26-hero p { margin: 18px 0 28px; font-size: clamp(18px, 1.75vw, 32px); line-height: 1.5; color: #4b4038; }
-.h26-hero .h26-go { justify-content: flex-start !important; }
+/* first screen: the answer sheet bursts */
+.h26-hero { --hh: clamp(560px, calc(100svh - 72px), 1100px); --u: min(.6vw, calc(var(--hh) / 84), 11.2px); position: relative; height: var(--hh); overflow: clip; }
+.h26-hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask: linear-gradient(#000 80%, #0000); mask: linear-gradient(#000 80%, #0000); }
+.h26-stage { pointer-events: none; --mx: 0; --my: 0; --s: 0; position: absolute; right: max(calc(var(--u) * 3), calc(50% - 940px)); bottom: 0; width: calc(var(--u) * 100); height: calc(var(--u) * 84); }
+.h26-stage > * { position: absolute; }
+.h26-stage > svg { inset: 0; width: 100%; height: 100%; overflow: visible; transform-origin: 53% 57%; scale: 0; }
+.h26-bit { transform: translate3d(calc((var(--mx) * var(--d) * -3.2 - var(--s) * var(--d) * var(--x) * .55) * var(--u)), calc((var(--my) * var(--d) * -3.2 - var(--s) * var(--d) * var(--y) * .55) * var(--u)), 0) scale(calc(1 + var(--s) * var(--d) * .28)); filter: drop-shadow(0 calc(var(--u) * .8) calc(var(--u) * .7) rgba(60, 35, 10, .32)); }
+.h26-bit > div { width: 100%; height: 100%; padding: calc(var(--u) * .55); background: #fff; rotate: var(--r); scale: 0; }
+.h26-bit img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.h26-kid { height: auto; max-width: none; transform: translate3d(calc(var(--mx) * var(--d) * -2.4 * var(--u)), calc((var(--my) * var(--d) * -1.2 + var(--s) * 9) * var(--u)), 0); translate: 0 calc(var(--u) * 90); filter: drop-shadow(0 0 calc(var(--u) * 1.1) rgba(60, 25, 0, .35)); }
+.h26-hero[data-burst] .h26-stage > svg { scale: 1; animation: h26-tear .55s cubic-bezier(.2,1.5,.4,1) backwards; }
+.h26-hero[data-burst] .h26-bit > div { scale: 1; animation: h26-fly .8s cubic-bezier(.12,1.05,.3,1) calc(.06s + var(--i) * .018s) backwards, h26-sway calc(4.6s + var(--i) * .37s) ease-in-out calc(1s + var(--i) * -.9s) infinite alternate; }
+.h26-hero[data-burst] .h26-kid { translate: none; animation: h26-pop .75s cubic-bezier(.2,1.35,.35,1) calc(.1s + var(--i) * .1s) backwards; }
+.h26-hero[data-burst] h1 { animation: h26-quake .5s linear; }
+.h26-hero[data-off] .h26-bit > div { animation-play-state: paused; }
+@keyframes h26-tear { from { scale: 0; } }
+@keyframes h26-fly { from { translate: calc(var(--x) * var(--u)) calc(var(--y) * var(--u)); rotate: calc(var(--r) * -9); scale: .05; } }
+@keyframes h26-sway { from { transform: translateY(calc(var(--u) * -.35)) rotate(-1.2deg); } to { transform: translateY(calc(var(--u) * .35)) rotate(1.2deg); } }
+@keyframes h26-pop { from { translate: 0 calc(var(--u) * 70); } }
+@keyframes h26-quake { 0%, 100% { transform: none; } 15% { transform: translate(-10px, 4px) rotate(-.5deg); } 35% { transform: translate(8px, -5px) rotate(.4deg); } 55% { transform: translate(-5px, 2px); } 75% { transform: translate(3px, -1px); } }
+.h26-say { position: absolute; z-index: 7; left: max(var(--pad), calc(50% - 880px)); top: 50%; translate: 0 -54%; }
+.h26-hero h1 { font: 700 clamp(44px, 7.5vw, 143px)/1.14 var(--font-display); letter-spacing: -.04em; paint-order: stroke; -webkit-text-stroke: .16em var(--st-bg); } .h26-hero h1 span { display: block; white-space: nowrap; }
+.h26-hero .h26-go { justify-content: flex-start !important; margin-top: 30px !important; } .h26-hero .h26-alt { background: var(--st-bg); }
 
 .h26-home #h26-courses > h2 { margin-bottom: clamp(24px, 3vw, 44px); }
 .h26-home .nw { white-space: nowrap; }
@@ -199,23 +215,23 @@ body:has(main.h26) > header.nav .lbtn { visibility: hidden; }
 .h26-scrap img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; } .h26-scrap [src*="booth"] { object-position: 50% 78%; }
 .h26-scrap strong { display: block; text-wrap: balance; margin-top: 10px; font: 700 clamp(20px, 1.75vw, 26px)/1.3 var(--font-hand); } .h26-scrap figcaption span { font-size: 16px; line-height: 1.5; color: #5d524a; }
 
-/* the ending: the film. The track is long, the picture stays, scrolling walks */
-.h26-road { position: relative; height: 270svh; margin-top: clamp(80px, 9vw, 140px); }
-.h26-film { position: sticky; top: 0; height: 100svh; overflow: clip; }
-.h26-film > canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .h26-film > svg { position: absolute; left: 0; top: 0; overflow: visible; will-change: transform; }
-.h26-film > div { position: absolute; z-index: 2; left: max(var(--pad), calc(50% - 720px)); top: calc(72px + 6svh); }
-.h26-road h2 { font: 700 clamp(44px, 6vw, 112px)/1.15 var(--font-display); letter-spacing: -.035em; } .h26-road h2 span { display: block; white-space: nowrap; }
+/* the ending: one still from a film */
+.h26-road { position: relative; height: clamp(600px, 100svh, 1100px); margin-top: clamp(80px, 9vw, 140px); overflow: clip; }
+.h26-road > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.h26-road > img { position: absolute; left: 0; top: 0; height: auto; max-width: none; transform-origin: 40% 100%; animation: h26-breath 3.4s ease-in-out infinite alternate; }
+@keyframes h26-breath { to { transform: scale(1.004, 1.012); } }
+.h26-road > div { position: absolute; z-index: 2; left: max(var(--pad), calc(50% - 880px)); top: calc(72px + 7%); }
+.h26-road h2 { font: 700 clamp(44px, 6.6vw, 126px)/1.15 var(--font-display); letter-spacing: -.035em; } .h26-road h2 span { display: block; white-space: nowrap; }
 .h26-road .h26-go { justify-content: flex-start; margin-top: 26px; }
-@media (prefers-reduced-motion: reduce) { .h26-road { height: 100svh; } }
 
 @media (max-width: 860px) {
-  .h26-hero { height: min(760px, calc(100svh - 64px)); } .h26-hero > div { left: 0; right: 0; top: 14px; translate: none; padding: 0 16px; text-align: center; }
-  .h26-hero h1 { font-size: min(12.4vw, 76px); } .h26-hero p { margin: 8px 0 16px; } .h26-hero .h26-go { justify-content: center !important; }
+  .h26-hero { --u: min(1.2vw, calc((100svh - 310px) / 84)); --hh: calc(238px + var(--u) * 84); } .h26-stage { right: auto; left: calc(50% - var(--u) * 57); }
+  .h26-say { left: 0; right: 0; top: 14px; translate: none; padding: 0 16px; text-align: center; } .h26-hero h1 { font-size: min(13vw, 80px); } .h26-hero .h26-go { justify-content: center !important; margin-top: 14px !important; }
   .h26-wins { grid-template-columns: 1fr; gap: 26px; } .h26-won { text-align: center; } .h26-won h2 { font-size: 16vw; } .h26-won > p { margin-bottom: 22px; } .h26-won > div { gap: 12px; text-align: left; }
   .h26-home :is(.h26-won figcaption, .h26-sold) strong { font-size: 18px; }
   .h26-shelf { --bw: min(56vw, 250px); }
   .h26-sold { grid-template-columns: 1fr 1fr; gap: 22px 12px; } .h26-sold > :first-child { grid-area: 1 / 1 / 2 / 3; } .h26-sold > :first-child video { height: auto; flex: none; aspect-ratio: 16 / 9; }
   .h26-home h2.h26-big { font-size: 13vw; }
   .h26-dood { display: none; } .h26-scrap { gap: 26px 8px; } .h26-scrap figure:nth-child(n) { grid-column: span 6; padding: 7px 7px 10px; } .h26-scrap strong { font-size: 19px; } .h26-scrap figcaption span { font-size: 15px; } .h26-scrap figure::before { width: 70px; height: 24px; top: -12px; margin-left: -35px; }
-  .h26-road { height: 230svh; } .h26-film > div { left: 0; right: 0; top: 76px; padding: 0 16px; text-align: center; } .h26-road h2 { font-size: 13vw; } .h26-road .h26-go { justify-content: center; margin-top: 16px; }
+  .h26-road { height: min(860px, 100svh); } .h26-road > div { left: 0; right: 0; top: 76px; padding: 0 16px; text-align: center; } .h26-road h2 { font-size: 13vw; } .h26-road .h26-go { justify-content: center; margin-top: 16px; }
 }

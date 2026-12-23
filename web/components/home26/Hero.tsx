@@ -4,80 +4,80 @@ import { START } from "@/lib/pathway";
 import { img } from "@/lib/site";
 import { goTo } from "./goTo";
 
-// First screen: what Hamster Hub believes, and the picture says the same thing. The page is an exam answer sheet; its bubbles, filled in darker and
-// lighter, turn into real photos of our kids building, showing and winning. Pointing at the sheet opens a round window on the photo itself.
-// Drawn by the graphics card (one shader), so it stays smooth; without WebGL the sheet is simply left out.
-const PICS = ["h26-dot1.webp", "h26-dot2.webp", "h26-dot3.webp"], STAY = 5000, SWEEP = 1700;
-const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
-const FRAG = `precision highp float;
-uniform vec2 R;uniform float C,T,L,wide,A0,A1,E;uniform vec2 M;uniform sampler2D S0,S1;
-vec2 fit(vec2 q,float a){ // where a point of the screen falls in the photo, which stands whole on the bottom edge: at the right, on a phone in the middle
-  vec2 b=wide>.5?vec2((E*2.-R.x)*.56,R.y*.95):vec2(R.x,R.y*.6);float s=min(b.x/a,b.y);vec2 d=vec2(s*a,s);
-  return (q-vec2(wide>.5?E-d.x:(R.x-d.x)*.5,R.y-d.y))/d;}
-float in1(vec2 u){vec2 e=step(vec2(0.),u)*step(u,vec2(1.));return e.x*e.y;}
-float dark(sampler2D s,vec2 u){return in1(u)*texture2D(s,vec2(u.x,.5+clamp(u.y,.002,.998)*.5)).r;} // each file: the photo on top, how dark each bubble is below
-void main(){
-  vec2 q=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),id=floor(q/C),m=(id+.5)*C;
-  float n=fract(sin(dot(id,vec2(12.98,78.2)))*43758.5);
-  float k=smoothstep(0.,1.,clamp((T*1.55-m.x/R.x*.55-m.y/R.y*.2-n*.3)*2.4,0.,1.));
-  float v=mix(A0>0.?dark(S0,fit(m,A0)):0.,dark(S1,fit(m,A1)),k);
-  v=sqrt(clamp(v,0.,1.));
-  float r=length(q-m),px=1.1;
-  float dotA=1.-smoothstep(v*C*.53-px,v*C*.53+px*.2,r);if(v<.12)dotA=0.;
-  float ring=(1.-smoothstep(.0,px,abs(r-C*.36)))*(wide>.5?smoothstep(.02,.5,q.x/R.x):smoothstep(.3,.42,q.y/R.y))*(1.-smoothstep(.82,1.,q.y/R.y))*(1.-smoothstep(E,E+R.x*.12,q.x)*step(E,R.x-2.))*.9;
-  vec3 paper=vec3(1.,.98,.953),col=mix(paper,vec3(.94,.885,.81),ring);
-  float lens=1.-smoothstep(L-C*.2,L+C*.2,length(m-M)),rim=lens*step(L-C*1.6,length(m-M));
-  dotA=max(dotA,rim*(1.-smoothstep(C*.4-px,C*.4,r))*step(.5,k));col=mix(col,mix(vec3(.114,.09,.07),vec3(1.,.478,.102),rim),dotA);
-  vec2 u=fit(q,A1);
-  col=mix(col,texture2D(S1,vec2(u.x,clamp(u.y,0.,.998)*.5)).rgb,lens*(1.-rim)*step(.5,k)*in1(u));
-  gl_FragColor=vec4(col,1.);}`;
+// First screen: "เด็กไทยเก่งกว่าที่ข้อสอบวัดได้", and exactly that happens. The page is an exam answer sheet; it bursts, and our kids (real photos, printed in
+// dots) come out of the hole with pieces of the sheet that carry their real works. The pointer moves the pieces by depth; scrolling throws them further.
+// Everything on the stage is measured in --u (1/100 of the stage's width), so the picture stays the same picture at every size.
+// a piece: [work, left, top, width, height, turn, depth, shape]
+const CUT = ["2% 22%,38% 0,100% 12%,88% 74%,52% 100%,8% 84%", "0 8%,70% 0,100% 46%,78% 100%,14% 90%", "16% 0,96% 14%,100% 82%,44% 100%,0 58%", "0 30%,46% 0,100% 20%,92% 100%,22% 88%"];
+const BITS: [number, number, number, number, number, number, number, number][] = [
+  [1, 57, 2.5, 27, 17, 9, 1.5, 0], [2, 25, 4, 25, 16, -10, 1.3, 3], [4, 83, 15, 20, 15, 14, 1.8, 2], [3, 11, 18, 18, 17, -15, 1.7, 1], [7, 3, 41, 16, 14, 11, 2.3, 2],
+  [6, 86, 37, 17, 16, -8, 2.2, 1], [5, -1, 61, 21, 17, -9, 2.8, 0], [8, 44, 10, 13, 9, 6, 0.8, 1], [9, 79, 5, 11, 11, -14, 0.9, 3], [10, 90, 57, 15, 14, 12, 2.6, 3], [11, 20, 33, 11, 8, 16, 0.8, 0], [12, 30, 20, 11, 8, -18, 0.9, 3],
+];
+const KIDS: [number, number, number, number, string][] = [[2, 33, 13, 50, "น้องยืนอธิบายเกมที่ทำเอง"], [3, 11, 38, 39, "น้องยิ้มระหว่างเวิร์กช็อป"], [1, 65, 28, 42, "น้องหัวเราะหน้าคอม"]]; // [picture, left, top, width]
+const MX = 53, MY = 48; // where the sheet gives way
+const rnd = (n: number) => { const v = Math.sin(n * 91.7) * 43758.5453; return v - Math.floor(v); };
+const hole = (grow: number, seed: number) => Array.from({ length: 44 }, (_, i) => { const a = (i / 44) * 6.2832, r = (i % 4 === 0 ? 45 : i % 2 ? 33 : 37) + rnd(i + seed) * 5 + grow; return `${(MX + Math.cos(a) * r * 1.02).toFixed(1)} ${(MY + Math.sin(a) * r * 0.92).toFixed(1)}`; }).join("L");
+const RAYS = Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * 6.2832, b = a + 0.17; return `M${MX} ${MY}L${(MX + Math.cos(a) * 70).toFixed(1)} ${(MY + Math.sin(a) * 70).toFixed(1)}L${(MX + Math.cos(b) * 70).toFixed(1)} ${(MY + Math.sin(b) * 70).toFixed(1)}Z`; }).join("");
 
 export function Hero() {
-  const root = useRef<HTMLElement>(null), cv = useRef<HTMLCanvasElement>(null);
+  const root = useRef<HTMLElement>(null), cv = useRef<HTMLCanvasElement>(null), stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const to = new URLSearchParams(location.search).get("to"); // ?to=<section>: the course page's back link
-    const late = to ? [300, 1500].map((ms) => setTimeout(() => goTo(to, false), ms)) : [];
-    const el = root.current!, c = cv.current!, calm = matchMedia("(prefers-reduced-motion: reduce)").matches, g = c.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
-    if (!g) { c.style.display = "none"; return () => late.forEach(clearTimeout); }
-    const pr = g.createProgram()!;
-    for (const [t, src] of [[g.VERTEX_SHADER, VERT], [g.FRAGMENT_SHADER, FRAG]] as const) { const s = g.createShader(t)!; g.shaderSource(s, src); g.compileShader(s); g.attachShader(pr, s); }
-    g.linkProgram(pr); g.useProgram(pr);
-    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(pr, 0, "p"); g.vertexAttribPointer(g.getAttribLocation(pr, "p"), 2, g.FLOAT, false, 0, 0);
-    const u = (n: string) => g.getUniformLocation(pr, n), U = { R: u("R"), C: u("C"), T: u("T"), L: u("L"), M: u("M"), wide: u("wide"), A0: u("A0"), A1: u("A1"), E: u("E"), S0: u("S0"), S1: u("S1") };
-    let dead = false, raf = 0, timer = 0, seen = true, r = 1, was = -1, now = 0, start = 0, mx = 0, my = 0, gx = 0, gy = 0, lens = 0, want = 0;
-    const tex: { t: WebGLTexture; a: number }[] = [];
-    const draw = (t: number) => {
-      raf = 0; if (dead || !tex[now] || !c.width) return;
-      const T = calm ? 1.2 : Math.min(1.2, (t - start) / SWEEP), W = c.width / r;
-      mx += (gx - mx) * 0.2; my += (gy - my) * 0.2; lens += (want - lens) * 0.14;
-      g.viewport(0, 0, c.width, c.height); g.uniform2f(U.R, c.width, c.height); g.uniform1f(U.C, (W > 700 ? Math.max(7, W / 235) : 5) * r); g.uniform1f(U.T, T); g.uniform1f(U.L, lens * r); g.uniform2f(U.M, mx * r, my * r); g.uniform1f(U.E, Math.min(W, W / 2 + 960) * r); g.uniform1f(U.wide, W > 700 ? 1 : 0);
-      g.uniform1f(U.A0, tex[was]?.a ?? 0); g.uniform1f(U.A1, tex[now].a); g.uniform1i(U.S0, 0); g.uniform1i(U.S1, 1);
-      g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, (tex[was] ?? tex[now]).t); g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, tex[now].t);
-      g.drawArrays(g.TRIANGLES, 0, 3);
-      if (T < 1.2 || Math.abs(want - lens) > 0.3 || Math.abs(gx - mx) + Math.abs(gy - my) > 0.4) wake();
+    const late: number[] = to ? [300, 1500].map((ms) => window.setTimeout(() => goTo(to, false), ms)) : [];
+    const el = root.current!, c = cv.current!, st = stage.current!, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // the answer sheet itself: numbered rows, four choices each, a few already filled in with a pencil
+    const print = () => {
+      const w = c.clientWidth, h = c.clientHeight; if (!w) return;
+      const r = Math.min(2, devicePixelRatio || 1), g = c.getContext("2d")!; c.width = w * r; c.height = h * r; g.scale(r, r);
+      const row = Math.max(30, Math.min(40, w / 48)), R = row * 0.33, col = row * 6.6; g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = 1.2;
+      const font = getComputedStyle(el).getPropertyValue("--font-display") || "sans-serif", rows = Math.ceil(h / row);
+      for (let x = -row, k = 0; x < w; x += col, k++) for (let j = 0; j < rows; j++) {
+        const y = (j + 0.6) * row, n = k * rows + j + 1; g.fillStyle = g.strokeStyle = "#f6cfae";
+        g.font = `600 ${row * 0.36}px ${font}`; g.fillText(String(n), x + row * 1.2, y);
+        const pick = rnd(n) < 0.34 ? Math.floor(rnd(n + 7) * 4) : -1;
+        for (let i = 0; i < 4; i++) { const cx = x + row * (2.2 + i); g.beginPath(); g.arc(cx, y, R, 0, 6.2832); if (i === pick) { g.fillStyle = "#e6dccf"; g.fill(); g.fillStyle = "#f6cfae"; } else { g.stroke(); g.font = `500 ${row * 0.34}px ${font}`; g.fillText("กขคง"[i], cx, y + 1); } }
+      }
     };
-    const wake = () => { if (!raf && seen && !dead) raf = requestAnimationFrame(draw); };
-    PICS.forEach((f, i) => { const im = new Image(); im.onload = () => {
-      if (dead) return; const t = g.createTexture()!; g.activeTexture(g.TEXTURE0 + 2); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, im);
-      for (const [k, v] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR]] as const) g.texParameteri(g.TEXTURE_2D, k, v);
-      tex[i] = { t, a: (im.naturalWidth / im.naturalHeight) * 2 }; if (i === 0) start = performance.now(); wake();
-    }; im.src = img(f); });
-    // the photo stays as long as someone is looking at it through the window
-    if (!calm) timer = window.setInterval(() => { const n = (now + 1) % PICS.length; if (!seen || document.hidden || want || !tex[n]) return; was = now; now = n; start = performance.now(); wake(); }, STAY + SWEEP);
-    const size = () => { r = Math.min(c.clientWidth > 2200 ? 1 : 1.5, devicePixelRatio || 1); c.width = Math.round(c.clientWidth * r); c.height = Math.round(c.clientHeight * r); if (raf) cancelAnimationFrame(raf); raf = 0; draw(performance.now()); };
-    const move = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; const b = c.getBoundingClientRect(); gx = e.clientX - b.left; gy = e.clientY - b.top; if (lens < 2) { mx = gx; my = gy; } want = gx > b.width * 0.42 && b.width > 700 ? Math.min(210, b.height * 0.22) : 0; wake(); };
-    const out = () => { want = 0; wake(); };
-    const ro = new ResizeObserver(size); ro.observe(c);
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }); io.observe(el);
-    el.addEventListener("pointermove", move); el.addEventListener("pointerleave", out);
-    return () => { dead = true; late.forEach(clearTimeout); clearInterval(timer); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); el.removeEventListener("pointermove", move); el.removeEventListener("pointerleave", out); };
+    print(); const ro = new ResizeObserver(print); ro.observe(c); document.fonts?.ready.then(print);
+    // it bursts once the loading screen has gone
+    const go = () => el.setAttribute("data-burst", "");
+    const covered = () => { const t = document.elementFromPoint(innerWidth / 2, Math.min(innerHeight - 4, 300)); return !!t && !el.contains(t) && !t.closest("main") && scrollY < 40; };
+    let tries = 0; const wait = window.setInterval(() => { if (tries++ < 80 && covered()) return; clearInterval(wait); late.push(window.setTimeout(go, calm ? 0 : 450)); }, 100);
+    let raf = 0, mx = 0, my = 0, tx = 0, ty = 0, s = 0, seen = true;
+    const step = () => {
+      raf = 0; mx += (tx - mx) * 0.09; my += (ty - my) * 0.09; const want = Math.min(1, Math.max(0, scrollY / innerHeight)); s += (want - s) * 0.18;
+      st.style.setProperty("--mx", mx.toFixed(4)); st.style.setProperty("--my", my.toFixed(4)); st.style.setProperty("--s", s.toFixed(4));
+      if (seen && Math.abs(tx - mx) + Math.abs(ty - my) + Math.abs(want - s) > 0.003) wake();
+    };
+    const wake = () => { if (!raf && !calm) raf = requestAnimationFrame(step); };
+    const move = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; wake(); };
+    const roll = () => { if (seen) wake(); };
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; el.toggleAttribute("data-off", !seen); }); io.observe(el);
+    el.addEventListener("pointermove", move); addEventListener("scroll", roll, { passive: true });
+    return () => { late.forEach(clearTimeout); clearInterval(wait); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); el.removeEventListener("pointermove", move); removeEventListener("scroll", roll); };
   }, []);
+  const at = (o: Record<string, string | number>) => o as React.CSSProperties;
   return (
     <section className="h26-hero" ref={root}>
-      <canvas ref={cv} role="img" aria-label="กระดาษคำตอบข้อสอบ วงกลมที่ฝนไว้รวมกันเป็นภาพน้องๆ ที่กำลังสร้างผลงานของตัวเอง" />
-      <div>
+      <canvas ref={cv} aria-hidden="true" />
+      <div className="h26-stage" ref={stage}>
+        <svg viewBox="0 0 100 84" aria-hidden="true">
+          <defs>
+            <pattern id="h26-pt" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx=".75" cy=".75" r=".46" fill="#ffc93c" /></pattern>
+            <clipPath id="h26-hl"><path d={`M${hole(0, 3)}Z`} /></clipPath>
+          </defs>
+          <path d={`M${hole(3.4, 60)}Z`} fill="#3c230a" opacity=".16" transform="translate(.8 1.6)" /><path d={`M${hole(2.6, 60)}Z`} fill="#fff" />
+          <g clipPath="url(#h26-hl)"><path d="M-30 -30H130V130H-30Z" fill="#ff7a1a" /><path d={RAYS} fill="url(#h26-pt)" /><circle cx={MX} cy={MY} r="21" fill="#ffc93c" /></g>
+        </svg>
+        {BITS.map(([n, x, y, w, h, r, d, k], i) => (
+          <div key={n} className="h26-bit" aria-hidden="true" style={at({ left: `calc(var(--u) * ${x})`, top: `calc(var(--u) * ${y})`, width: `calc(var(--u) * ${w})`, height: `calc(var(--u) * ${h})`, zIndex: d > 2.4 ? 6 : 2, "--d": d, "--x": MX - x - w / 2, "--y": MY - y - h / 2, "--r": `${r}deg`, "--i": i })}>
+            <div style={{ clipPath: `polygon(${CUT[k]})` }}><img src={img(`h26-w${n}.webp`)} alt="" style={{ clipPath: `polygon(${CUT[k]})` }} /></div>
+          </div>
+        ))}
+        {KIDS.map(([n, x, y, w, alt], i) => <img key={n} className="h26-kid" src={img(`h26-k${n}.webp`)} alt={alt} style={at({ left: `calc(var(--u) * ${x})`, top: `calc(var(--u) * ${y})`, width: `calc(var(--u) * ${w})`, zIndex: 3 + i, "--d": 0.5 + i * 0.35, "--i": i })} />)}
+      </div>
+      <div className="h26-say">
         <h1><span>เด็กไทยเก่งกว่า</span> <span>ที่ข้อสอบวัดได้</span></h1>
-        <p><span className="nw">เราเลยให้น้องได้สร้างของจริง</span> <span className="nw">เกม เว็บ แอป IoT</span></p>
         <div className="h26-go"><a className="h26-btn" href={START("free")}>ลองฟรี</a><button type="button" className="h26-btn h26-alt" onClick={() => goTo("h26-courses")}>ดูเส้นทาง</button></div>
       </div>
     </section>
