@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MapFrame } from "@/components/MapFrame";
 import { PINS, mid, type Pin } from "@/lib/pins";
+import { CLOTH, POLE, SLEEVE, cloth } from "./flag";
 
 /*
  * The map of works, opening the results of 2026 (owner, 24 ธ.ค.). It plays once: the map lands, the works stand up, then every work folds into a
@@ -10,23 +11,20 @@ import { PINS, mid, type Pin } from "@/lib/pins";
  * The map (heavy) is only loaded when the visitor comes near it.
  */
 const HOLD = 1900;
-// The flag, cut from the same material as the map (owner, 25 ธ.ค.): flat colour, a thin white border, a brown side for its thickness. Only its outline waves (wave()).
-const FLAG = (n: number) => `<svg viewBox="0 0 60 78"><ellipse class="pp-r" cx="9" cy="74" rx="9" ry="3.6"/><path d="M9 74L44 84L46 81Z" fill="#46230a" opacity=".16"/><g class="pp-k"><path class="pp-pole" d="M10.200 74V6.500" stroke="#7d6a50" stroke-width="3.4" stroke-linecap="round"/><path class="pp-pole" d="M9 74V6" stroke="#a08a6c" stroke-width="2.6" stroke-linecap="round"/><g class="pp-h"><g class="pp-f"><path class="s" fill="#9a8466" stroke="#9a8466" stroke-width="1.6" stroke-linejoin="round" transform="translate(1.500 3)"/><path class="c" fill="#ff8a30" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>${n > 1 ? `<text x="31" y="28" text-anchor="middle">${n}</text>` : ""}</g><rect class="pp-hit" x="0" y="-3" width="62" height="50"/></g><rect class="pp-hit" x="3" y="44" width="12" height="34"/></g></svg>`;
-const COL = 14, LEN = 46, TALL_F = 28;
+const LEN = 47, TALL_F = 30;
+const FLAG = (n: number) => `<svg viewBox="0 0 60 78"><ellipse class="pp-r" cx="9" cy="74" rx="9" ry="3.6"/><path d="M9 74L44 84L46 81Z" fill="#46230a" opacity=".16"/><g class="pp-k">${POLE("pp-pole").slice(0, 2).join("")}<g class="pp-h"><g class="pp-f">${CLOTH(LEN, TALL_F, 0)}${n > 1 ? `<text x="30" y="30" text-anchor="middle">${n}</text>` : ""}</g></g>${POLE("pp-pole").slice(2).join("")}<g class="pp-h">${SLEEVE(TALL_F)}<rect class="pp-hit" x="0" y="-3" width="62" height="52"/></g><rect class="pp-hit" x="1" y="44" width="16" height="34"/></g></svg>`;
 function wave(svg: Element, t: number) {
-  const y = (i: number) => 9 + 3.4 * Math.pow(i / COL, 0.8) * Math.sin(i * 0.62 - t) + (i / COL) * 1.5, x = (i: number) => 9 + (LEN * i) / COL - 1.4 * (i / COL) * Math.cos(i * 0.62 - t);
-  let top = "", bot = "";
-  for (let i = 0; i <= COL; i++) { top += `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(i).toFixed(1)}`; bot = `L${x(i).toFixed(1)} ${(y(i) + TALL_F).toFixed(1)}` + bot; }
-  svg.querySelectorAll(".pp-f > path").forEach((p) => p.setAttribute("d", `${top}${bot}Z`));
-  const back = (svg as SVGElement).dataset.flip ? " translate(62 0) scale(-1 1)" : "";
-  svg.querySelector("text")?.setAttribute("transform", `translate(0 ${(y(6.4) - 9).toFixed(1)}) skewY(${(Math.cos(6.4 * 0.62 - t) * 6).toFixed(1)})${back}`);
+  const c = cloth(LEN, TALL_F, t), set = (q: string, d: string) => svg.querySelectorAll(q).forEach((p) => p.setAttribute("d", d));
+  set(".pp-f > .s", c.body); set(".pp-f > .b", c.body); set(".pp-f > .d", c.dark); set(".pp-f > .l", c.light);
+  const back = (svg as SVGElement).dataset.flip ? " translate(60 0) scale(-1 1)" : "";
+  svg.querySelector("text")?.setAttribute("transform", `translate(0 ${(c.y(8) - 9).toFixed(1)})${back}`);
 }
 // Where flags crowd (Bangkok), their poles lean apart like flags in a vase: every pole still stands on its own province, no cloth covers another one.
 // dx, up: how far the top of the pole is moved, in the drawing's units.
 function stand(svg: SVGElement, dx: number, up: number, flip: boolean) {
   const lean = dx / (68 + up);
-  svg.querySelectorAll(".pp-pole").forEach((p, i) => p.setAttribute("d", i ? `M9 74L${9 + dx} ${6 - up}` : `M10.2 74L${10.2 + dx} ${6.5 - up}`));
-  svg.querySelector(".pp-h")!.setAttribute("transform", `translate(${dx} ${-up}) translate(9 9) skewX(${((-Math.atan(lean) * 180) / Math.PI).toFixed(1)})${flip ? " scale(-1 1)" : ""} translate(-9 -9)`);
+  svg.querySelectorAll<SVGElement>(".pp-pole").forEach((p) => { const x = Number(p.dataset.x), y = Number(p.dataset.y); p.setAttribute("d", `M${x} ${74 + y * 0.3}L${x + dx} ${5 + y - up}`); });
+  const move = `translate(${dx} ${-up}) translate(9 9) skewX(${((-Math.atan(lean) * 180) / Math.PI).toFixed(1)})${flip ? " scale(-1 1)" : ""} translate(-9 -9)`; svg.querySelectorAll(".pp-h").forEach((h) => h.setAttribute("transform", move));
   if (flip) svg.dataset.flip = "1"; else delete svg.dataset.flip;
 }
 type Spot = { dx: number; up: number; flip: boolean; box: number[]; pole: number[][] };
@@ -42,12 +40,44 @@ function spread(ms: { m: HTMLElement; x: number; y: number }[], W: number) {
   for (let round = 0; round < 3; round++) list.forEach((f, i) => {
     const k = k0(f.svg), w = f.near ? 1 : 0; let low = Infinity;
     for (let up = 0; up <= 143 * w; up += 11) for (let dx = -88 * w; dx <= 88 * w; dx += 11) for (const flip of [false, true]) {
-      if (Math.abs(dx) > (68 + up) * 0.58) continue; const s = spot(f.x, f.y, k, dx, up, flip); let c = Math.abs(dx) * 1.1 + up * 0.8 + (flip ? 9 : 0) + (s.box[1] < 2 ? 4000 : 0) + (s.box[0] < 0 || s.box[2] > W ? 4000 : 0); if (c >= low) continue;
+      if (Math.abs(dx) > (68 + up) * 0.34) continue; const s = spot(f.x, f.y, k, dx, up, flip); let c = Math.abs(dx) * 1.1 + up * 0.8 + (flip ? 9 : 0) + (s.box[1] < 2 ? 4000 : 0) + (s.box[0] < 0 || s.box[2] > W ? 4000 : 0); if (c >= low) continue;
       for (let j = 0; j < put.length && c < low; j++) { const q = put[j]; if (!q || j === i) continue; c += over(s.box, q.box) * 6; for (const p of s.pole) if (over(p, q.box)) c += 260; for (const p of q.pole) if (over(p, s.box)) c += 260; }
       if (c < low) { low = c; put[i] = s; }
     }
   });
-  list.forEach((f, i) => { const s = put[i]!; stand(f.svg, s.dx, s.up, s.flip); f.m.style.setProperty("--up", `${s.up * k0(f.svg)}px`); });
+  list.forEach((f, i) => { const s = put[i]!; stand(f.svg, s.dx, s.up, s.flip); f.m.style.setProperty("--up", `${(s.up + 86) * k0(f.svg)}px`); });
+}
+// Zoomed in, every flag becomes a sign with the work's picture and the province's name: a big thing to press. Signs never cover each other; a post ties each to its place.
+function signs(ms: { m: HTMLElement; x: number; y: number }[], W: number, H: number) {
+  const list = ms.map((f) => { const e = f.m.querySelector<HTMLElement>(".pp-s")!; return { ...f, e, w: e.offsetWidth, h: e.offsetHeight }; }).sort((a, b) => b.y - a.y), G = 7;
+  type S = { dx: number; up: number; b: number[] }; const put: (S | null)[] = list.map(() => null);
+  const over = (a: number[], b: number[]) => Math.max(0, Math.min(a[2], b[2]) + G - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) + G - Math.max(a[1], b[1]));
+  const posts = (f: { x: number; y: number }, s: S) => [0.15, 0.4, 0.65, 0.9].map((t) => [f.x + s.dx * t - 2, f.y - s.up * t - 2, f.x + s.dx * t + 2, f.y - s.up * t + 2]);
+  const side = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+  const R = Math.min(W * 0.46, 330), n = list.length, crowd = n > 6, cut = (f: { x: number; y: number }, s: S, o: { x: number; y: number }, q: S) => { const [ax, ay, bx, by, cx, cy, ex, ey] = [f.x, f.y, f.x + s.dx, f.y - s.up, o.x, o.y, o.x + q.dx, o.y - q.up]; return side(ax, ay, bx, by, cx, cy) * side(ax, ay, bx, by, ex, ey) < 0 && side(cx, cy, ex, ey, ax, ay) * side(cx, cy, ex, ey, bx, by) < 0; };
+  // the best place for sign i, given all the others; returns how bad it is
+  const place = (i: number) => {
+    const f = list[i]; let low = Infinity; put[i] = null;
+    for (let up = -210; up <= 290; up += 20) for (let dx = -R; dx <= R; dx += R / 15) {
+      if (up < 18 && up > -26 - f.h) continue;
+      const b = [f.x + dx - f.w / 2, f.y - up - f.h, f.x + dx + f.w / 2, f.y - up]; if (b[0] < 6 || b[2] > W - 6 || b[1] < 84 || b[3] > H - 64) continue;
+      const d = Math.hypot(dx, up > 0 ? up - 20 : up + f.h + 20); let c = d + (d * d) / 90; if (c >= low) continue; const s = { dx, up, b }, mine = posts(f, s);
+      for (let j = 0; j < n && c < low; j++) {
+        if (j === i) continue; const o = list[j], q = put[j]; if (over(b, [o.x - 4, o.y - 4, o.x + 4, o.y + 4])) c += 900; if (!q) continue;
+        c += over(b, q.b) * 8; for (const p of mine) if (over(p, q.b)) c += 500; for (const p of posts(o, q)) if (over(p, b)) c += 500; if (cut(f, s, o, q)) c += 900;
+      }
+      if (c < low) { low = c; put[i] = s; }
+    }
+    return low;
+  };
+  // several tries, each from another order; then neighbours trade places for as long as that helps
+  let best = Infinity, keep: (S | null)[] = put; const all = list.map((_, i) => i), settle = () => { let sum = 0; for (let r = 0; r < 2; r++) { sum = 0; for (const i of all) sum += place(i); } if (sum < best - 1) { best = sum; keep = [...put]; return true; } return false; };
+  for (let go = 0; go < (crowd ? 10 : 2); go++) { put.fill(null); if (go) all.sort((a, b) => Math.sin(a * 77.7 + go * 13.1) - Math.sin(b * 77.7 + go * 13.1)); for (const i of all) place(i); settle(); }
+  if (crowd) for (let r = 0, more = true; r < 2 && more; r++) { more = false; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { if (i === j || Math.hypot(list[i].x - list[j].x, list[i].y - list[j].y) > 260) continue; put.splice(0, n, ...keep); put[i] = put[j] = null; place(i); place(j); if (settle()) more = true; } }
+  list.forEach((f, i) => {
+    const s = keep[i] ?? { dx: 0, up: 24 }; f.e.style.left = `${s.dx - f.w / 2}px`; f.e.style.bottom = `${s.up}px`;
+    f.m.querySelectorAll(".pp-l path").forEach((p) => p.setAttribute("d", `M0 0L${s.dx} ${-(s.up > 0 ? s.up + 6 : s.up + f.h - 6)}`)); f.m.style.setProperty("--w", `${i * 0.03}s`); f.m.dataset.sign = "";
+  });
 }
 const size = (w: number) => (w < 700 ? [54, 38] : [84, 57]);
 const PIN_CSS = `
@@ -56,16 +86,23 @@ const PIN_CSS = `
 .map-canvas canvas{-webkit-mask:linear-gradient(#0000,#000 var(--f,0px),#000 calc(100% - var(--f,0px)),#0000),linear-gradient(90deg,#0000,#000 var(--f,0px),#000 calc(100% - var(--f,0px)),#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
 [data-zoom] .map-canvas canvas,.map-canvas[data-zoom] canvas{--f:110px}
 [data-pins] .map-marker{pointer-events:none!important}[data-pins] .map-marker[data-edge]{visibility:hidden}
+[data-zoomed]{z-index:9}[data-zoomed] :is(.pp-p,.pp-v){display:none}
+.pp-s,.pp-l{position:absolute;visibility:hidden}.pp-l{left:0;bottom:0;width:1px;height:1px;overflow:visible}
+.pp-s{display:flex;align-items:center;gap:9px;height:52px;padding:4px 12px 4px 4px;box-sizing:border-box;background:#fff;box-shadow:0 4px 0 #8d7452,0 12px 18px -8px rgba(60,35,10,.6);white-space:nowrap;cursor:pointer;transform-origin:50% 100%}
+.pp-s img{display:block;width:58px;height:44px;object-fit:cover}.pp-s b{font:700 18px/1 "IBM Plex Sans Thai",sans-serif;color:#1d1712}.pp-s em{min-width:26px;padding:5px 6px;box-sizing:border-box;background:#ff8a30;color:#1d1712;font:700 16px/1 "IBM Plex Sans Thai",sans-serif;text-align:center}
+[data-zoomed] [data-sign] :is(.pp-s,.pp-l){visibility:visible}[data-zoomed] [data-sign] .pp-s{pointer-events:auto;animation:pp-in .34s cubic-bezier(.2,1.5,.4,1) var(--w,0s) backwards}[data-zoomed] [data-sign] .pp-l{animation:pp-on .2s var(--w,0s) backwards}
+@keyframes pp-in{from{scale:.2;opacity:0}}@keyframes pp-on{from{opacity:0}}
+.map-marker:is(:hover,:focus-visible) .pp-s{background:#ffc93c}.map-marker:active .pp-s{translate:0 3px;box-shadow:0 1px 0 #8d7452}
 .pp-hit{fill:transparent;pointer-events:all;cursor:pointer}
 .map-marker{overflow:visible!important;-webkit-tap-highlight-color:transparent}
 .pp{position:absolute;left:50%;bottom:50%;width:0;height:calc(12px + var(--lift,0px));perspective:420px;pointer-events:none}
 .pp::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:100%;background:#1d1712;transition:opacity .2s var(--d,0s)}
 .pp-c{position:absolute;left:calc(-42px + var(--dx,0px));bottom:100%;width:84px;height:57px;padding:3px;box-sizing:border-box;background:#fff;box-shadow:0 8px 16px -8px rgba(60,35,10,.7);transform-origin:50% 100%;transition:scale .35s cubic-bezier(.5,0,.8,.4) var(--d,0s),translate .35s cubic-bezier(.5,0,.8,.4) var(--d,0s)}
 .pp-c img,.pp-v img{display:block;width:100%;height:100%;object-fit:cover}
-.pp-p{position:absolute;left:calc(var(--fw) * -.15);bottom:calc(var(--fw) * -.07);width:var(--fw);--fw:calc(56px * var(--n,1));opacity:0;transition:opacity .1s calc(var(--d,0s) + .2s)}
+.pp-p{position:absolute;left:calc(var(--fw) * -.15);bottom:calc(var(--fw) * -.07);width:var(--fw);--fw:calc(62px * var(--n,1));opacity:0;transition:opacity .1s calc(var(--d,0s) + .2s)}
 .pp-p svg{display:block;width:100%;overflow:visible}.pp-p text{font:700 17px "IBM Plex Sans Thai",sans-serif;fill:#1d1712}
 .pp-r{fill:none;stroke:#ff7a1a;stroke-width:2;opacity:0;transform-origin:9px 74px}.pp-k{transform-origin:9px 74px}.pp-f{transform-origin:9px 20px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.pp-v{position:absolute;left:calc(-100px + var(--vx,0px));bottom:calc(76px + var(--up,0px));width:200px;box-sizing:border-box;padding:4px;background:#fff;box-shadow:0 18px 30px -14px rgba(60,35,10,.7);opacity:0;visibility:hidden;translate:0 6px;transition:opacity .12s,translate .16s ease-out,visibility 0s .16s}
+.pp-v{position:absolute;left:calc(-100px + var(--vx,0px));bottom:calc(8px + var(--up,86px));width:200px;box-sizing:border-box;padding:4px;background:#fff;box-shadow:0 18px 30px -14px rgba(60,35,10,.7);opacity:0;visibility:hidden;translate:0 6px;transition:opacity .12s,translate .16s ease-out,visibility 0s .16s}
 .pp-v[data-under]{bottom:auto;top:18px}
 .pp-v img{height:128px;background:#f3e6d3 center/cover}.pp-v b{display:block;padding:5px 6px 3px;color:#1d1712;font:700 16px/1.35 "IBM Plex Sans Thai",sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [data-pins] .pp{height:0}[data-pins] .pp::before{opacity:0}
@@ -76,8 +113,8 @@ const PIN_CSS = `
 [data-pins] .map-marker:is(:hover,:focus-visible) .pp-f{transform:scale(1.16) rotate(-4deg)}
 [data-pins] .map-marker:is(:hover,:focus-visible) .pp-v{opacity:1;visibility:visible;translate:none;transition-delay:0s}}
 .map-markers:not([data-up]) .pp{visibility:hidden}
-@media (max-width:699px){.pp-p{--fw:calc(46px * var(--n,1))}.pp-p text{font-size:19px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}}
-@media (prefers-reduced-motion:reduce){.pp *{transition:none!important}}`;
+@media (max-width:699px){.pp-s{height:44px;gap:6px;padding:3px 8px 3px 3px}.pp-s img{width:38px;height:38px}.pp-s b{font-size:15px}.pp-s em{min-width:22px;padding:4px;font-size:14px}.pp-p{--fw:calc(46px * var(--n,1))}.pp-p text{font-size:19px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}}
+@media (prefers-reduced-motion:reduce){.pp *{transition:none!important;animation:none!important}}`;
 
 // The map falls into place on its first frames. They are held until the map is really on screen, so people see the fall.
 type Frames = Window & { __hhHeld?: boolean };
@@ -133,19 +170,21 @@ export function MapStage() {
       const dress = (m: HTMLElement) => {
         const w = workOf(m), key = `${w?.pic}|${m.getAttribute("aria-label")}`;
         if (m.dataset.key === key && pp(m)) return;
-        m.dataset.key = key; pp(m)?.remove(); if (!w) return;
+        m.dataset.key = key; delete m.dataset.sign; pp(m)?.remove(); if (!w) return;
         const e = doc.createElement("span"); e.className = "pp"; e.setAttribute("aria-hidden", "true");
-        e.innerHTML = '<span class="pp-c"><img alt=""></span><i class="pp-p"></i><span class="pp-v"><img alt=""><b></b></span>';
+        e.innerHTML = '<span class="pp-c"><img alt=""></span><i class="pp-p"></i><span class="pp-v"><img alt=""><b></b></span><svg class="pp-l"><path stroke="#fff" stroke-width="7" stroke-linecap="round"/><path stroke="#8f3d0c" stroke-width="3.4" stroke-linecap="round"/></svg><span class="pp-s"><img alt=""><b></b></span>';
         e.querySelector<HTMLImageElement>(".pp-c img")!.src = w.pic;
         const n = Number((m.getAttribute("aria-label") ?? "").match(/\((\d+)/)?.[1] ?? 1), f = e.querySelector<HTMLElement>(".pp-p")!;
         f.innerHTML = FLAG(n); f.style.setProperty("--n", String(1 + Math.min(0.35, (n - 1) * 0.03)));
+        e.querySelector<HTMLImageElement>(".pp-s img")!.src = w.pic; e.querySelector(".pp-s b")!.textContent = (m.getAttribute("aria-label") ?? w.prov).split("(")[0].trim();
+        if (n > 1) { const c = doc.createElement("em"); c.textContent = String(n); e.querySelector(".pp-s")!.append(c); }
         e.querySelector(".pp-v b")!.textContent = n > 1 ? `น้อง ${n} คน` : w.name;
         wave(f.firstElementChild!, m.offsetLeft * 0.02); m.append(e);
         m.onpointerenter = () => { // the picture is fetched on the first look, and kept inside the map
           const v = e.querySelector<HTMLElement>(".pp-v")!, im = v.querySelector("img")!, x = parseFloat(m.style.left), W = canvas.clientWidth;
           im.style.backgroundImage = `url("${w.pic}")`; if (!im.src) im.src = mid(w);
           v.style.setProperty("--vx", `${Math.max(0, 108 - x) - Math.max(0, x + 108 - W)}px`);
-          v.toggleAttribute("data-under", parseFloat(m.style.top) - (parseFloat(m.style.getPropertyValue("--up")) || 0) < 250);
+          v.toggleAttribute("data-under", parseFloat(m.style.top) - (parseFloat(m.style.getPropertyValue("--up")) || 86) < 175);
         };
         m.onfocus = m.onpointerenter as () => void;
       };
@@ -171,10 +210,10 @@ export function MapStage() {
       const tidy = () => {
         if (!box.hasAttribute("data-pins")) return;
         const ms = all().filter(pp).map((m) => ({ m, x: parseFloat(m.style.left), y: parseFloat(m.style.top) })), W = canvas.clientWidth, H = canvas.clientHeight, zoom = !!doc.querySelector(".map-home");
-        canvas.toggleAttribute("data-zoom", zoom);
+        canvas.toggleAttribute("data-zoom", zoom); box.toggleAttribute("data-zoomed", zoom); if (!zoom) ms.forEach((p) => delete p.m.dataset.sign);
         const now = `${W},${H},${zoom}` + ms.map((p) => `${p.m.dataset.id}${Math.round(p.x)},${Math.round(p.y)}`).join(); if (now === flat) return; if (now !== was && flat) { was = now; return; } flat = was = now; // only once the map has come to rest
         const inside = ms.filter((p) => { const out = zoom && (p.x < 50 || p.x > W - 60 || p.y < 95 || p.y > H - 45); p.m.toggleAttribute("data-edge", out); return !out; });
-        spread(inside, W); inside.find((p) => p.m.matches(":is(:hover,:focus-visible)"))?.m.onpointerenter?.({} as PointerEvent);
+        if (zoom) signs(inside, W, H); else spread(inside, W); inside.find((p) => p.m.matches(":is(:hover,:focus-visible)"))?.m.onpointerenter?.({} as PointerEvent);
       };
       const rise = () => {
         up = true; box.dataset.up = ""; el.dataset.up = "";
