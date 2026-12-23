@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AutoVideo } from "@/components/AutoVideo";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
-import { Road } from "@/components/home26/Road";
+import { Finale } from "@/components/home26/Finale";
 import { Scrap } from "@/components/home26/Scrap";
 import { Hero } from "@/components/home26/Hero";
 import { MapStage } from "@/components/home26/MapStage";
@@ -78,7 +78,7 @@ export default function Home2026() {
       </section>
 
       {/* hope */}
-      <Road />
+      <Finale />
       <LegacyRuntime view="shell" current="nv-none" />
     </main>
   );

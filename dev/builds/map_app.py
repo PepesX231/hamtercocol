@@ -99,6 +99,15 @@ def main():
         [
                 "Math.min(w.maxZoom,Math.max(b.zoom*2.2,3))",
                 "Math.min(w.maxZoom,globalThis.__hhMap?.fit?.(e.ids)??Math.max(b.zoom*2.2,3))"
+        ],
+        # data-room on the iframe: px kept free at the top for a title that lies over the map
+        [
+                "let r=xe/Se,a=Number.isFinite(L-I)",
+                "let r=xe/Se,hr=+(window.frameElement?.dataset.room||0),a=Number.isFinite(L-I)"
+        ],
+        [
+                "s=t.preview?Math.max(o*1.15/2,a*1.15/(2*r)):7.6,l=t.preview&&xe>900&&new URLSearchParams(window.location.search).has(`embed`)?Math.min(150,Se*.16):0,u=2*s/(1-l/Se);b.left=-u/2*r,b.right=u/2*r,b.top=s,b.bottom=s-u,",
+                "s=t.preview?Math.max(o*1.15/2,a*1.15/(2*(xe/(Se-hr)))):7.6,l=t.preview&&xe>900&&new URLSearchParams(window.location.search).has(`embed`)?Math.min(150,(Se-hr)*.16):0,u=2*s/(1-(l+hr)/Se);b.left=-u/2*r,b.right=u/2*r,b.top=s+u*hr/Se,b.bottom=b.top-u,"
         ]
     ]
     for name in os.listdir(os.path.join(tmp, "assets")):

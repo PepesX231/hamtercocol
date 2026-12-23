@@ -24,7 +24,8 @@ const PIN_CSS = `
 .map-marker :is(.award-decoration,.marker-core,.marker-ribbon,.building-label){opacity:0!important;visibility:hidden!important}
 .map-stage{height:100%!important;min-height:0!important}
 .map-canvas canvas{-webkit-mask:linear-gradient(#0000,#000 var(--f,0px),#000 calc(100% - var(--f,0px)),#0000),linear-gradient(90deg,#0000,#000 var(--f,0px),#000 calc(100% - var(--f,0px)),#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
-[data-zoom] .map-canvas canvas,.map-canvas[data-zoom] canvas{--f:110px}
+[data-zoom] .map-canvas canvas,.map-canvas[data-zoom] canvas{--f:90px}
+body:has(.map-home) .character-guides{opacity:0!important}body:has(.map-home) .character-guides *{pointer-events:none!important}
 [data-pins] .map-marker{pointer-events:none!important}[data-pins] .map-marker[data-edge]{visibility:hidden}
 .pp-a{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}.pp-a path{fill:transparent;stroke:transparent;stroke-width:6px;stroke-linejoin:round;pointer-events:all;cursor:pointer}
 .pp-n{position:absolute;left:var(--lx,0px);bottom:calc(var(--h,0px) + var(--ly,0px));display:flex;flex-direction:column;align-items:center;translate:-50% 50%;opacity:0;white-space:nowrap;color:#1d1712;font:700 17px/1.15 "IBM Plex Sans Thai",sans-serif;paint-order:stroke;-webkit-text-stroke:4px #fff;transition:bottom .22s cubic-bezier(.3,1.6,.5,1),opacity .2s calc(var(--d,0s) + .45s)}
@@ -42,7 +43,7 @@ const PIN_CSS = `
 [data-pins] .pp-c{scale:0;translate:0 12px}
 .map-marker:focus-visible{outline:0!important}
 @media (hover:hover){[data-pins] .map-marker:is(:hover,:focus-visible){z-index:60!important}
-[data-pins] .map-marker:is(:hover,:focus-visible) .pp-v{opacity:1;visibility:visible;translate:none;transition-delay:0s}}
+[data-pins] .map-marker:is(:hover,:focus-visible) .pp[data-look] .pp-v{opacity:1;visibility:visible;translate:none;transition-delay:0s}}
 .map-markers:not([data-up]) .pp{visibility:hidden}
 @media (max-width:699px){.pp-n{font-size:15px}[data-zoomed] .pp-n b{font-size:var(--ns,16px)}[data-zoomed] .pp-n em{font-size:13px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}}
 @media (prefers-reduced-motion:reduce){.pp *{transition:none!important}}`;
@@ -79,7 +80,9 @@ export function MapStage() {
   useEffect(() => {
     if (!near) return;
     const el = root.current!, calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const provOf = new Map<string, string>();
+    const provOf = new Map<string, string>(), title = el.querySelector<HTMLElement>(".mp-title")!;
+    // the map runs under the title and keeps that much room free; so when the title leaves, nothing has to change size
+    const room = () => { const f = el.querySelector("iframe"); if (f) f.dataset.room = String(title.offsetHeight); }; room(); const ro = new ResizeObserver(room); ro.observe(title);
     let loaded = false, dead = false, up = false, lay = 0, fold = 0, sig = "", mo: MutationObserver | null = null, mo2: MutationObserver | null = null;
     const file = fetch("/hamtercocol/map-app/hall-of-fame.json").then((r) => r.json())
       .then((d: { kids: { id: string; province: string }[] }) => d.kids.forEach((k) => provOf.set(k.id, k.province))).catch(() => {});
@@ -112,9 +115,9 @@ export function MapStage() {
           im.style.backgroundImage = `url("${w.pic}")`; if (!im.src) im.src = mid(w);
           v.style.setProperty("--vx", `${Math.max(0, 108 - x) - Math.max(0, x + 108 - W)}px`);
           v.toggleAttribute("data-under", parseFloat(m.style.top) - (parseFloat(m.style.getPropertyValue("--h")) || 0) < 230);
-          hot = m; aim();
+          hot = m; e.dataset.look = ""; aim();
         };
-        const leave = () => { if (hot === m) { hot = null; aim(); } };
+        const leave = () => { delete e.dataset.look; if (hot === m) { hot = null; aim(); } };
         // not on the button itself: the map writes its own onpointerenter there on every frame
         e.onpointerenter = look; e.onpointerleave = leave; m.onfocus = look; m.onblur = leave;
       };
@@ -149,7 +152,7 @@ export function MapStage() {
         hook.draw(); if (busy) spring = requestAnimationFrame(move);
       };
       const aim = () => { if (!box.hasAttribute("data-pins")) return; if (hot && !hot.isConnected) hot = null; const up = provs(hot); land.forEach((l, c) => { l.goal = tall(l.kids) + (up.has(c) ? 9 : 0); }); if (!spring) { last = performance.now(); spring = requestAnimationFrame(move); } };
-      hook.controls.maxZoom = 14; hook.near = canvas.clientWidth < 700 ? 40 : 46;
+      hook.controls.maxZoom = 14; hook.near = canvas.clientWidth < 700 ? 38 : 28;
       hook.paint = (all) => {
         const k = px(), lit = provs(hot && hot.isConnected ? hot : null), chosen = canvas.dataset.selectedProvince;
         for (const { code, material } of all) {
@@ -178,7 +181,7 @@ export function MapStage() {
         const ms = all().filter(pp).map((m) => ({ m, x: parseFloat(m.style.left), y: parseFloat(m.style.top) })), W = canvas.clientWidth, H = canvas.clientHeight, zoom = !!doc.querySelector(".map-home");
         canvas.toggleAttribute("data-zoom", zoom); box.toggleAttribute("data-zoomed", zoom);
         const now = `${W},${H},${zoom}` + ms.map((p) => `${p.m.dataset.id}${Math.round(p.x)},${Math.round(p.y)}`).join(); if (now === flat) { delete box.dataset.shift; return; } if (now !== was && flat) { was = now; box.dataset.shift = ""; return; } flat = was = now; delete box.dataset.shift;
-        hook.near = W < 700 ? 40 : 46; aim(); const k = px(), put: number[][] = [];
+        hook.near = W < 700 ? 38 : 28; aim(); const k = px(), put: number[][] = [];
         ms.sort((a, b) => b.y - a.y).forEach((p) => {
           const out = zoom && (p.x < 50 || p.x > W - 60 || p.y < 95 || p.y > H - 45), mine = [...provs(p.m)], h = Math.max(...mine.map((c) => tall(land.get(c)?.kids ?? 1))); p.m.toggleAttribute("data-edge", out);
           let d = "", area = 0; for (const c of mine) for (const r of rings(c, THICK + tall(land.get(c)?.kids ?? 1) / k)) { if (r.length < 4) continue; const xs = r.map((q) => q[0]), ys = r.map((q) => q[1]); area += (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)); d += r.map((q, i) => `${i ? "L" : "M"}${(q[0] - p.x).toFixed(1)} ${(q[1] - p.y).toFixed(1)}`).join("") + "Z"; }
@@ -211,7 +214,7 @@ export function MapStage() {
       file.then(() => { if (dead) return; loaded = true; all().forEach(dress); tick(); });
       mo = new MutationObserver(() => { if (loaded) { all().forEach(dress); tick(); } }); mo.observe(box, { childList: true });
       lay = window.setInterval(() => { tick(); }, 120);
-      const look = () => { const o = !!doc.querySelector(".map-home, .student-preview, .province-recipients:not([hidden])"); setOpen(o); };
+      const look = () => { const o = !!doc.querySelector(".map-home, .student-preview, .province-recipients:not([hidden])"); setOpen(o); el.toggleAttribute("data-zoom", !!doc.querySelector(".map-home")); };
       look(); mo2 = new MutationObserver(look); mo2.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
       doc.addEventListener("keydown", esc);
     };
@@ -223,7 +226,7 @@ export function MapStage() {
       if (doc && box && canvas && hook && provOf.size) { clearInterval(wait); setup(doc, box, canvas, hook); }
     }, 25);
     window.addEventListener("keydown", esc);
-    return () => { dead = true; clearInterval(wait); clearInterval(lay); clearTimeout(fold); mo?.disconnect(); mo2?.disconnect(); window.removeEventListener("keydown", esc); };
+    return () => { dead = true; ro.disconnect(); clearInterval(wait); clearInterval(lay); clearTimeout(fold); mo?.disconnect(); mo2?.disconnect(); window.removeEventListener("keydown", esc); };
   }, [near]);
 
   // laid out as on the current home (owner, 24 ธ.ค.): the title above, the map in the middle under it

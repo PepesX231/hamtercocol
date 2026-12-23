@@ -166,7 +166,7 @@ body:has(main.h26) > header.nav .lbtn { visibility: hidden; }
 .h26-home .nw { white-space: nowrap; }
 
 /* the map, laid out as on the current home */
-.h26-mapsec { margin-top: clamp(56px, 7vw, 110px); } .h26-wait { flex: 1; }
+.h26-mapsec { margin-top: clamp(56px, 7vw, 110px); } .h26-mapsec .mp-title { position: absolute; left: 0; right: 0; top: 0; transition: opacity .25s; } .h26-mapsec[data-zoom] .mp-title { opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; } .h26-wait { flex: 1; }
 .h26-mapsec h2 i { color: #b4541a; font-style: normal; } .h26-mapsec h2 i span { display: inline; color: #fff; -webkit-text-stroke: 1.5px #b4541a; paint-order: stroke fill; text-shadow: 0 2px 8px rgba(180, 84, 26, .35); }
 
 /* Thailand Game Show: the site's own player, in a smaller frame */
@@ -176,7 +176,7 @@ body:has(main.h26) > header.nav .lbtn { visibility: hidden; }
 .h26-tgs .gd-tgs { --gx: calc(50% - var(--bw) / 2 + 22px); } .h26-tgs .tgf-name { font-size: clamp(24px, 3vw, 46px); } .h26-tgs .tgw-pp { width: clamp(64px, 5.4vw, 84px); }
 
 /* awards: a poster */
-.h26-home :is(.h26-won, .h26-sold, .h26-road) :is(strong, h2) { color: #1d1712; }
+.h26-home :is(.h26-won, .h26-sold) :is(strong, h2) { color: #1d1712; }
 .h26-wins { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; text-align: left; }
 .h26-one { position: relative; container-type: inline-size; aspect-ratio: 1 / 1.08; }
 .h26-one::before { content: ""; position: absolute; inset: 17% 0 0; background: #ffc93c; }
@@ -225,31 +225,29 @@ body:has(main.h26) > header.nav .lbtn { visibility: hidden; }
 
 /* the ending: one still from a film */
 .h26-home #h26-how { position: relative; z-index: 1; }
-.h26-road { --z: 0; --mx: 0; --my: 0; --u: calc(100vw / 1500); --x0: 18; --y0: 0px; position: relative; isolation: isolate; z-index: 0; height: clamp(740 * var(--u), 100svh, 830 * var(--u)); margin-top: clamp(190px, 16vw, 620px); clip-path: inset(-1200px 0 0 0); }
-/* --u = one pixel of the drawing (1536 x 864). Everything in the scene is placed in those pixels, so it can never come apart */
-.h26-scene { position: absolute; left: calc(var(--x0) * -1 * var(--u)); top: var(--y0); width: calc(1536 * var(--u)); height: calc(864 * var(--u)); } .h26-scene > * { position: absolute; max-width: none; }
-.h26-land { left: 0; top: calc(232 * var(--u)); width: 100%; height: auto; } .h26-mid { inset: 0; transform-origin: 71.5% 37%; transform: translate(calc(var(--mx) * -10px), calc(var(--my) * -5px)) scale(calc(1.004 + var(--z) * .14)); } .h26-mid > * { position: absolute; max-width: none; }
-.h26-near { inset: 0; transform-origin: 100% 100%; transform: translateX(calc(var(--mx) * -8px)) scale(calc(1.05 + var(--z) * .4)); } .h26-near > * { position: absolute; max-width: none; }
-.h26-crest { left: calc(600 * var(--u)); top: calc(570 * var(--u)); width: calc(936 * var(--u)); height: auto; filter: drop-shadow(0 calc(-5 * var(--u)) calc(9 * var(--u)) rgba(20, 8, 0, .55)); }
-.h26-ham { left: calc((var(--hx) - .457 * var(--hs)) * var(--u)); top: calc((var(--hy) - 1.012 * var(--hs)) * var(--u)); width: calc(var(--hs) * var(--u)); height: auto; transform-origin: 46% 100%; animation: h26-breath 3.4s ease-in-out infinite alternate; }
-.h26-near { --hx: 1272; --hy: 668; --hs: 172; }
-.h26-shade { left: calc((var(--hx) - .457 * var(--hs)) * var(--u)); top: calc((var(--hy) - 1.03 * var(--hs)) * var(--u)); width: calc(var(--hs) * var(--u)); height: auto; transform-origin: 46% 100%; transform: scaleY(-.62) skewX(-32deg); filter: brightness(0); opacity: .42; }
-@keyframes h26-breath { to { transform: scale(1.004, 1.012); } }
-.h26-stop { --fx: var(--ax); --fy: var(--ay); --fk: var(--ak); left: calc((var(--fx) - 9 * var(--fk)) * var(--u)); top: calc((var(--fy) - 74 * var(--fk)) * var(--u)); width: calc(var(--fw) * var(--fk) * var(--u)); height: calc(78 * var(--fk) * var(--u)); overflow: visible; transform-origin: calc(9 * var(--fk) * var(--u)) 95%; } .h26-stop text { font: 700 19px var(--font-display); fill: #1d1712; }
-.h26-road[data-rise] .h26-stop { animation: h26-plant .7s cubic-bezier(.2,1.5,.4,1) var(--fd) backwards; } @keyframes h26-plant { from { transform: translateY(-60%) rotate(14deg); opacity: 0; } }
-/* the sky: everything hangs on one point, the middle of the sun */
-.h26-sun { --R: calc(246 * var(--u)); left: calc(1098 * var(--u)); top: calc(317 * var(--u)); position: absolute; width: 0; height: 0; visibility: hidden; translate: calc(var(--mx) * 16px) calc(max(0px, var(--my) * 10px)); } .h26-road[data-rise] .h26-sun { visibility: visible; }
-.h26-sun > * { position: absolute; left: 0; top: 0; translate: -50% -50%; max-width: none; } .h26-sun > img { width: calc(var(--R) * 2.08); height: calc(var(--R) * 2.08); filter: drop-shadow(0 0 calc(var(--R) * .05) rgba(150, 60, 0, .4)); }
-.h26-road[data-rise] .h26-sun > canvas { animation: h26-shoot 1.1s cubic-bezier(.12,1.2,.3,1) .3s backwards, h26-turn 160s linear infinite; }
-.h26-road[data-rise] .h26-road[data-rise] .h26-sun > img { animation: h26-up 1s cubic-bezier(.2,1.4,.4,1) backwards; }
-.h26-road:not([data-rise]) .h26-ham { animation-play-state: paused; }
-@keyframes h26-up { from { translate: -50% 10%; scale: .5; } }
-@keyframes h26-shoot { from { scale: .4; } }
-@keyframes h26-turn { to { rotate: 1turn; } }
-.h26-road .h26-tear { z-index: 1; }
-.h26-hope { position: absolute; z-index: 2; inset: 0; pointer-events: none; } .h26-hope > * { position: absolute; left: calc(56 * var(--u)); pointer-events: auto; }
-.h26-road h2 { top: max(82px, 46 * var(--u)); font: 700 calc(73 * var(--u))/1.15 var(--font-display); letter-spacing: -.035em; paint-order: stroke; -webkit-text-stroke: .15em #fffaf3; } .h26-road h2 span { display: block; white-space: nowrap; }
-.h26-road .h26-go { justify-content: flex-start; margin: 0; bottom: calc(64px + 1vw); }
+.h26-dim { position: fixed; z-index: 20; inset: 0; background: #0b0710; opacity: 0; pointer-events: none; }
+.h26-fin { position: relative; z-index: 21; height: 205svh; margin-top: clamp(120px, 14vw, 300px); color: #fff3dc; }
+.h26-stagef { --g: 0; --mx: 0; position: sticky; top: 60px; height: calc(100svh - 60px); min-height: 500px; overflow: hidden; } .h26-stagef > * { position: absolute; }
+.h26-stagef[data-night] { background: #0b0710; } .h26-stagef > canvas { inset: 0; width: 100%; height: 100%; } .h26-stagef:not([data-night]) > canvas { visibility: hidden; }
+/* the one point everything hangs on: the light on the horizon. The hamster's feet are placed by the left 40% of its picture (the scarf flies to the right) */
+.h26-sunat { left: 50%; top: 36%; }
+.h26-hero2 { --w: 29svh; left: calc(50% - .4 * var(--w)); top: calc(77% - 1.145 * var(--w)); width: var(--w); aspect-ratio: 684 / 797; opacity: min(1, calc(var(--g) * 4)); transform-origin: 40% 98%; animation: h26-breath 3.4s ease-in-out infinite alternate paused; }
+.h26-hero2 img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; clip-path: polygon(0 0, 100% 0, 100% 56%, 70.7% 56%, 70.7% 77%, 100% 77%, 100% 100%, 0 100%); } .h26-hero2 img + img { clip-path: inset(56% 0 23% 70.5%); transform-origin: 70.5% 63%; animation: h26-wind 1.7s ease-in-out infinite alternate paused; }
+.h26-stagef[data-live] :is(.h26-hero2, .h26-hero2 img) { animation-play-state: running; }
+@keyframes h26-breath { to { transform: scale(1.004, 1.012); } } @keyframes h26-wind { from { transform: skewY(-4deg) scaleX(.98); } to { transform: skewY(5deg) scaleX(1.03); } }
+.h26-lit { --s: 1; width: var(--lw); left: calc(var(--lx) - var(--lw) / 2); top: var(--ly); margin: 0; opacity: min(1, calc(var(--g) * 1.6)); transform: perspective(900px) translateX(calc(var(--mx) * var(--s) * -14px)) rotateY(var(--ry)); }
+.h26-lit img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: brightness(.13) saturate(.6); transition: filter .5s ease-out, box-shadow .7s ease-out; box-shadow: 0 0 0 1px rgba(255, 150, 50, .25); }
+.h26-lit figcaption { margin-top: 12px; font: 500 clamp(15px, 1.15vw, 19px)/1.4 var(--font-display); opacity: 0; transition: opacity .5s .15s; } .h26-lit strong { font-weight: 700; } .h26-lit figcaption span { color: #ffc27a; white-space: nowrap; }
+.h26-lit[data-on] img { filter: none; box-shadow: 0 0 0 2px #ffd98a, 0 0 70px 6px rgba(255, 130, 20, .55); } .h26-lit[data-on] figcaption { opacity: 1; }
+.h26-lit1 { --lw: 23vw; --lx: 17%; --ly: 14%; --ry: 26deg; } .h26-lit2 { --lw: 23vw; --lx: 83%; --ly: 14%; --ry: -26deg; } .h26-lit3 { --s: 1.8; --lw: 22vw; --lx: 19%; --ly: 58%; --ry: 18deg; }
+.h26-hope2 { left: 66%; top: 61%; opacity: 0; translate: 0 24px; transition: opacity .7s, translate .7s cubic-bezier(.2, .8, .2, 1); } .h26-hope2[data-on] { opacity: 1; translate: none; }
+.h26-home .h26-hope2 h2 { margin: 0; color: #fff3dc; font: 700 min(5vw, 9.6svh)/1.16 var(--font-display); letter-spacing: -.035em; text-shadow: 0 2px 26px rgba(11, 7, 16, .75); } .h26-hope2 h2 span { display: block; white-space: nowrap; }
+.h26-hope2 .h26-go { justify-content: flex-start; flex-wrap: nowrap; margin-top: 22px; } .h26-hope2 .h26-btn { white-space: nowrap; padding: 0 max(1.4vw, 16px); font-size: max(20px, 1vw); min-height: max(58px, 2.9vw); }
+/* the lights stay down to the end of the page */
+/* the header turns dark by the site's own html.nv-dk; the old styles sit in a layer with !important, so the footer is turned by its variable */
+html.nv-dk .h26-home { background: var(--st-bg); }
+body:has(.h26-fin) footer { position: relative; z-index: 21; --cream: #0b0710; color: #b9a893; } body:has(.h26-fin) footer :is(b, h4) { color: #fff3dc; } body:has(.h26-fin) footer :is(a, span, p) { color: #b9a893; } body:has(.h26-fin) footer a:hover { color: #ffc93c; } body:has(.h26-fin) footer * { border-color: rgba(255, 243, 220, .14) !important; }
+@media (prefers-reduced-motion: reduce) { .h26-fin { height: 100svh; } .h26-hero2, .h26-hero2 img + img { animation: none; } }
 
 @media (max-width: 860px) {
   .h26-hero { --u: min(1.2vw, calc((100svh - 310px) / 84)); --hh: calc(238px + var(--u) * 84); } .h26-stage { right: auto; left: calc(50% - var(--u) * 57); }
@@ -262,9 +260,9 @@ body:has(main.h26) > header.nav .lbtn { visibility: hidden; }
   .h26-dood { display: none; } .h26-scrap { gap: 26px 8px; } .h26-scrap figure:nth-child(n) { grid-column: span 6; padding: 7px 7px 10px; } .h26-scrap strong { font-size: 19px; } .h26-scrap figcaption span { font-size: 15px; } .h26-scrap figure::before { width: 70px; height: 24px; top: -12px; margin-left: -35px; }
 
 }
-@media (min-width: 601px) and (max-width: 860px) { .h26-road { --u: calc(100vw / 1100); --x0: 300; height: calc(800 * var(--u)); } .h26-road .h26-go { bottom: auto; top: calc(100px + 168 * var(--u)); } }
-@media (max-width: 600px) { /* the same scene, the camera closer to the sun; the words stand above it */
-  .h26-road { --u: calc(100vw / 542); --x0: 751; --y0: 236px; height: calc(236px + 815 * var(--u)); margin-top: 110px; } .h26-near { --hx: 1172; --hy: 706; --hs: 142; }
-  .h26-hope > * { left: 0; right: 0; } .h26-road h2 { top: 70px; font-size: 13vw; text-align: center; } .h26-road .h26-go { justify-content: center; bottom: auto; top: calc(30vw + 80px); }
-  .h26-stop { --fx: var(--px); --fy: var(--py); --fk: var(--pk); }
+@media (max-width: 860px) { /* upright: words above the light, the hamster under it, the works around */
+  .h26-sunat { top: 45%; } .h26-hero2 { --w: min(45vw, 24svh); top: calc(78% - 1.145 * var(--w)); }
+  .h26-lit1 { --lw: 35vw; --lx: 21%; --ly: 22%; } .h26-lit2 { --lw: 35vw; --lx: 79%; --ly: 22%; } .h26-lit3 { --lw: 28vw; --lx: 16.5%; --ly: 57%; } .h26-lit figcaption { margin-top: 8px; font-size: clamp(14px, 2vw, 18px); } .h26-lit figcaption :is(strong, span) { display: block; } :is(.h26-lit1, .h26-lit2) { display: flex; flex-direction: column-reverse; gap: 8px; } :is(.h26-lit1, .h26-lit2) figcaption { margin: 0; }
+  .h26-hope2 { inset: 0; pointer-events: none; text-align: center; } .h26-home .h26-hope2 h2 { position: absolute; left: 0; right: 0; top: max(14px, 3%); font-size: min(12.5vw, 7.4svh); }
+  .h26-hope2 .h26-go { position: absolute; left: 0; right: 0; bottom: max(24px, 5%); justify-content: center; pointer-events: auto; } .h26-hope2 .h26-btn { padding: 0 18px; font-size: 18px; }
 }
