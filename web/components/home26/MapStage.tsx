@@ -21,23 +21,33 @@ function wave(svg: Element, t: number) {
   const back = (svg as SVGElement).dataset.flip ? " translate(62 0) scale(-1 1)" : "";
   svg.querySelector("text")?.setAttribute("transform", `translate(0 ${(y(6.4) - 9).toFixed(1)}) skewY(${(Math.cos(6.4 * 0.62 - t) * 6).toFixed(1)})${back}`);
 }
-// A flag that would cover its neighbour stands on a longer pole, or flies to the other side, so every flag can be read and clicked.
-function stand(svg: SVGElement, up: number, flip: boolean) {
-  svg.querySelectorAll(".pp-pole").forEach((p, i) => p.setAttribute("d", i ? `M9 74V${6 - up}` : `M10.2 74V${6.5 - up}`));
-  svg.querySelector(".pp-h")!.setAttribute("transform", `translate(${flip ? 18 : 0} ${-up})${flip ? " scale(-1 1)" : ""}`);
+// Where flags crowd (Bangkok), their poles lean apart like flags in a vase: every pole still stands on its own province, no cloth covers another one.
+// dx, up: how far the top of the pole is moved, in the drawing's units.
+function stand(svg: SVGElement, dx: number, up: number, flip: boolean) {
+  const lean = dx / (68 + up);
+  svg.querySelectorAll(".pp-pole").forEach((p, i) => p.setAttribute("d", i ? `M9 74L${9 + dx} ${6 - up}` : `M10.2 74L${10.2 + dx} ${6.5 - up}`));
+  svg.querySelector(".pp-h")!.setAttribute("transform", `translate(${dx} ${-up}) translate(9 9) skewX(${((-Math.atan(lean) * 180) / Math.PI).toFixed(1)})${flip ? " scale(-1 1)" : ""} translate(-9 -9)`);
   if (flip) svg.dataset.flip = "1"; else delete svg.dataset.flip;
 }
+type Spot = { dx: number; up: number; flip: boolean; box: number[]; pole: number[][] };
 function spread(ms: { m: HTMLElement; x: number; y: number }[], W: number) {
-  const put: number[][] = [], poles: number[][] = [], tries: [number, boolean][] = []; for (let u = 0; u <= 130; u += 10) tries.push([u, false], [u, true]);
-  const hit = (a: number[], b: number[]) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
-  for (const { m, x, y } of [...ms].sort((a, b) => b.y - a.y)) {
-    const svg = m.querySelector<SVGElement>(".pp-p > svg")!, k = (svg.clientWidth || 56) / 60; let best: [number, boolean] = [0, false], low = Infinity, box: number[] = [];
-    for (const [u, flip] of tries) {
-      const b = [flip ? x - 50 * k : x - 3, y - (70 + u) * k, flip ? x + 3 : x + 50 * k, y - (30 + u) * k], pole = [x - 3, y - (70 + u) * k, x + 3, y], over = put.reduce((t, q) => t + hit(b, q) * 3 + hit(pole, q) * 7, 0) + poles.reduce((t, q) => t + hit(b, q) * 7, 0) + u * 5 + (flip ? 14 : 0) + (b[1] < 4 ? 900 : 0) + (b[0] < 0 || b[2] > W ? 900 : 0);
-      if (over < low) { low = over; best = [u, flip]; box = b; }
+  const over = (a: number[], b: number[]) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const list = [...ms].sort((a, b) => b.y - a.y).map((f) => ({ ...f, svg: f.m.querySelector<SVGElement>(".pp-p > svg")!, near: 0 })), k0 = (s: SVGElement) => (s.clientWidth || 56) / 60;
+  list.forEach((a) => { a.near = list.filter((b) => b !== a && Math.hypot(a.x - b.x, a.y - b.y) < 130).length; });
+  const spot = (x: number, y: number, k: number, dx: number, up: number, flip: boolean): Spot => {
+    const tx = x + dx * k, ty = y - (68 + up) * k, sl = (dx / (68 + up)) * 32 * k, a = Math.min(0, -sl), b = Math.max(0, -sl);
+    return { dx, up, flip, box: [tx + a - (flip ? 50 * k : 4) - 3, ty - 4, tx + b + (flip ? 4 : 50 * k) + 3, ty + 38 * k + 3], pole: [0.1, 0.3, 0.5].map((t) => [x + dx * k * t - 3, y + (ty - y) * t - 5, x + dx * k * t + 3, y + (ty - y) * t + 5]) };
+  };
+  const put: (Spot | null)[] = list.map(() => null);
+  for (let round = 0; round < 3; round++) list.forEach((f, i) => {
+    const k = k0(f.svg), w = f.near ? 1 : 0; let low = Infinity;
+    for (let up = 0; up <= 143 * w; up += 11) for (let dx = -88 * w; dx <= 88 * w; dx += 11) for (const flip of [false, true]) {
+      if (Math.abs(dx) > (68 + up) * 0.58) continue; const s = spot(f.x, f.y, k, dx, up, flip); let c = Math.abs(dx) * 1.1 + up * 0.8 + (flip ? 9 : 0) + (s.box[1] < 2 ? 4000 : 0) + (s.box[0] < 0 || s.box[2] > W ? 4000 : 0); if (c >= low) continue;
+      for (let j = 0; j < put.length && c < low; j++) { const q = put[j]; if (!q || j === i) continue; c += over(s.box, q.box) * 6; for (const p of s.pole) if (over(p, q.box)) c += 260; for (const p of q.pole) if (over(p, s.box)) c += 260; }
+      if (c < low) { low = c; put[i] = s; }
     }
-    put.push(box); poles.push([x - 3, box[1], x + 3, y]); stand(svg, ...best); m.style.setProperty("--up", `${best[0] * k}px`);
-  }
+  });
+  list.forEach((f, i) => { const s = put[i]!; stand(f.svg, s.dx, s.up, s.flip); f.m.style.setProperty("--up", `${s.up * k0(f.svg)}px`); });
 }
 const size = (w: number) => (w < 700 ? [54, 38] : [84, 57]);
 const PIN_CSS = `
@@ -157,12 +167,12 @@ export function MapStage() {
         }
       };
       // flags keep clear of each other, also after every zoom; those standing on the faded rim go
-      let flat = "";
+      let flat = "", was = "";
       const tidy = () => {
         if (!box.hasAttribute("data-pins")) return;
         const ms = all().filter(pp).map((m) => ({ m, x: parseFloat(m.style.left), y: parseFloat(m.style.top) })), W = canvas.clientWidth, H = canvas.clientHeight, zoom = !!doc.querySelector(".map-home");
         canvas.toggleAttribute("data-zoom", zoom);
-        const now = `${W},${H},${zoom}` + ms.map((p) => `${p.m.dataset.id}${Math.round(p.x)},${Math.round(p.y)}`).join(); if (now === flat) return; flat = now;
+        const now = `${W},${H},${zoom}` + ms.map((p) => `${p.m.dataset.id}${Math.round(p.x)},${Math.round(p.y)}`).join(); if (now === flat) return; if (now !== was && flat) { was = now; return; } flat = was = now; // only once the map has come to rest
         const inside = ms.filter((p) => { const out = zoom && (p.x < 50 || p.x > W - 60 || p.y < 95 || p.y > H - 45); p.m.toggleAttribute("data-edge", out); return !out; });
         spread(inside, W); inside.find((p) => p.m.matches(":is(:hover,:focus-visible)"))?.m.onpointerenter?.({} as PointerEvent);
       };

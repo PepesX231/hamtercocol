@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { START } from "@/lib/pathway";
 import { img } from "@/lib/site";
 import { goTo } from "./goTo";
+import { TEAR, rnd } from "./tear";
 
 // First screen: "เด็กไทยเก่งกว่าที่ข้อสอบวัดได้", and exactly that happens. The page is an exam answer sheet; it bursts, and our kids (real photos, printed in
 // dots) come out of the hole with pieces of the sheet that carry their real works. The pointer moves the pieces by depth; scrolling throws them further.
@@ -15,11 +16,8 @@ const BITS: [number, number, number, number, number, number, number, number][] =
 ];
 const KIDS: [number, number, number, number, string][] = [[2, 33, 13, 50, "น้องยืนอธิบายเกมที่ทำเอง"], [3, 11, 38, 39, "น้องยิ้มระหว่างเวิร์กช็อป"], [1, 65, 28, 42, "น้องหัวเราะหน้าคอม"]]; // [picture, left, top, width]
 const MX = 53, MY = 48; // where the sheet gives way
-const rnd = (n: number) => { const v = Math.sin(n * 91.7) * 43758.5453; return v - Math.floor(v); };
 const hole = (grow: number, seed: number) => Array.from({ length: 44 }, (_, i) => { const a = (i / 44) * 6.2832, r = (i % 4 === 0 ? 45 : i % 2 ? 33 : 37) + rnd(i + seed) * 5 + grow; return `${(MX + Math.cos(a) * r * 1.02).toFixed(1)} ${(MY + Math.sin(a) * r * 0.92).toFixed(1)}`; }).join("L");
 const RAYS = Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * 6.2832, b = a + 0.17; return `M${MX} ${MY}L${(MX + Math.cos(a) * 70).toFixed(1)} ${(MY + Math.sin(a) * 70).toFixed(1)}L${(MX + Math.cos(b) * 70).toFixed(1)} ${(MY + Math.sin(b) * 70).toFixed(1)}Z`; }).join("");
-
-const TEAR = (lift: number) => `M0 80V${40 - lift}${Array.from({ length: 110 }, (_, i) => `L${i * 40 + Math.round(rnd(i + 5) * 26)} ${(38 - lift + (rnd(i + 300 + lift) - 0.5) * 9 - 7 * Math.sin(i * 0.23)).toFixed(1)}`).join("")}L4400 ${40 - lift}V80Z`;
 
 export function Hero() {
   const root = useRef<HTMLElement>(null), cv = useRef<HTMLCanvasElement>(null), stage = useRef<HTMLDivElement>(null);
