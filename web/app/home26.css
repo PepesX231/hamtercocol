@@ -225,29 +225,28 @@ body:has(main.h26) > header.nav .lbtn { visibility: hidden; }
 
 /* the ending: one still from a film */
 .h26-home #h26-how { position: relative; z-index: 1; }
-.h26-dim { position: fixed; z-index: 20; inset: 0; background: #0b0710; opacity: 0; pointer-events: none; }
-.h26-fin { position: relative; z-index: 21; height: 205svh; margin-top: clamp(120px, 14vw, 300px); color: #fff3dc; }
-.h26-stagef { --g: 0; --mx: 0; position: sticky; top: 60px; height: calc(100svh - 60px); min-height: 500px; overflow: hidden; } .h26-stagef > * { position: absolute; }
-.h26-stagef[data-night] { background: #0b0710; } .h26-stagef > canvas { inset: 0; width: 100%; height: 100%; } .h26-stagef:not([data-night]) > canvas { visibility: hidden; }
+.h26-dim { position: fixed; z-index: 20; inset: 0; background: #0b0710; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .45s, visibility 0s .45s; } .h26-dim[data-on] { opacity: 1; visibility: visible; transition: opacity .45s; }
+.h26-fin { --mx: 0; --lit: 0; position: relative; z-index: 21; height: calc(100svh - 60px); min-height: 520px; margin-top: clamp(48px, 5vw, 110px); overflow: hidden; color: #fff3dc; } .h26-fin > * { position: absolute; }
+.h26-fin[data-night] { background: #0b0710; } .h26-fin > canvas { inset: 0; width: 100%; height: 100%; } .h26-fin:not([data-night]) > * { visibility: hidden; }
 /* the one point everything hangs on: the light on the horizon. The hamster's feet are placed by the left 40% of its picture (the scarf flies to the right) */
 .h26-sunat { left: 50%; top: 36%; }
-.h26-hero2 { --w: 29svh; left: calc(50% - .4 * var(--w)); top: calc(77% - 1.145 * var(--w)); width: var(--w); aspect-ratio: 684 / 797; opacity: min(1, calc(var(--g) * 4)); transform-origin: 40% 98%; animation: h26-breath 3.4s ease-in-out infinite alternate paused; }
+.h26-hero2 { --w: 31svh; left: calc(50% - .4 * var(--w)); top: calc(79% - 1.145 * var(--w)); width: var(--w); aspect-ratio: 684 / 797; filter: brightness(calc(.02 + .98 * var(--lit))); transform-origin: 40% 98%; translate: calc(var(--mx) * -12px) 0; animation: h26-breath 3.4s ease-in-out infinite alternate paused; }
 .h26-hero2 img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; clip-path: polygon(0 0, 100% 0, 100% 56%, 70.7% 56%, 70.7% 77%, 100% 77%, 100% 100%, 0 100%); } .h26-hero2 img + img { clip-path: inset(56% 0 23% 70.5%); transform-origin: 70.5% 63%; animation: h26-wind 1.7s ease-in-out infinite alternate paused; }
-.h26-stagef[data-live] :is(.h26-hero2, .h26-hero2 img) { animation-play-state: running; }
+.h26-fin[data-live] :is(.h26-hero2, .h26-hero2 img) { animation-play-state: running; }
 @keyframes h26-breath { to { transform: scale(1.004, 1.012); } } @keyframes h26-wind { from { transform: skewY(-4deg) scaleX(.98); } to { transform: skewY(5deg) scaleX(1.03); } }
-.h26-lit { --s: 1; width: var(--lw); left: calc(var(--lx) - var(--lw) / 2); top: var(--ly); margin: 0; opacity: min(1, calc(var(--g) * 1.6)); transform: perspective(900px) translateX(calc(var(--mx) * var(--s) * -14px)) rotateY(var(--ry)); }
-.h26-lit img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; filter: brightness(.13) saturate(.6); transition: filter .5s ease-out, box-shadow .7s ease-out; box-shadow: 0 0 0 1px rgba(255, 150, 50, .25); }
-.h26-lit figcaption { margin-top: 12px; font: 500 clamp(15px, 1.15vw, 19px)/1.4 var(--font-display); opacity: 0; transition: opacity .5s .15s; } .h26-lit strong { font-weight: 700; } .h26-lit figcaption span { color: #ffc27a; white-space: nowrap; }
-.h26-lit[data-on] img { filter: none; box-shadow: 0 0 0 2px #ffd98a, 0 0 70px 6px rgba(255, 130, 20, .55); } .h26-lit[data-on] figcaption { opacity: 1; }
-.h26-lit1 { --lw: 23vw; --lx: 17%; --ly: 14%; --ry: 26deg; } .h26-lit2 { --lw: 23vw; --lx: 83%; --ly: 14%; --ry: -26deg; } .h26-lit3 { --s: 1.8; --lw: 22vw; --lx: 19%; --ly: 58%; --ry: 18deg; }
-.h26-hope2 { left: 66%; top: 61%; opacity: 0; translate: 0 24px; transition: opacity .7s, translate .7s cubic-bezier(.2, .8, .2, 1); } .h26-hope2[data-on] { opacity: 1; translate: none; }
-.h26-home .h26-hope2 h2 { margin: 0; color: #fff3dc; font: 700 min(5vw, 9.6svh)/1.16 var(--font-display); letter-spacing: -.035em; text-shadow: 0 2px 26px rgba(11, 7, 16, .75); } .h26-hope2 h2 span { display: block; white-space: nowrap; }
-.h26-hope2 .h26-go { justify-content: flex-start; flex-wrap: nowrap; margin-top: 22px; } .h26-hope2 .h26-btn { white-space: nowrap; padding: 0 max(1.4vw, 16px); font-size: max(20px, 1vw); min-height: max(58px, 2.9vw); }
+/* one sentence across the screen, the hamster and the light in the middle of it */
+.h26-home .h26-fin h2 { inset: 0; margin: 0; pointer-events: none; color: #fff3dc; font: 700 var(--fz)/1.3 var(--font-display); letter-spacing: 0; --fz: min(7.4vw, 16svh); }
+.h26-fin h2 span { position: absolute; top: calc(61% - .75em); white-space: nowrap; } .h26-fin h2 span:first-child { right: 59%; font-size: 1.4em; top: calc(61% - .797em); } .h26-fin h2 span + span { left: 60%; } .h26-fin h2 i { display: inline-block; width: 0; height: 0; }
+.h26-fin > p { right: 59.5%; top: calc(61% + min(5vw, 10.5svh)); margin: 0; font: 600 max(20px, 1.75vw)/1.4 var(--font-display); color: #ffd9a0; white-space: nowrap; }
+.h26-home .h26-fin .h26-go { left: 60%; top: calc(61% + min(5vw, 10.5svh)); margin: 0; justify-content: flex-start; flex-wrap: nowrap; } .h26-fin .h26-btn { white-space: nowrap; padding: 0 max(1.4vw, 16px); font-size: max(20px, 1vw); min-height: max(58px, 2.9vw); }
+/* the words land with the light: the first, the second, then the rest */
+.h26-fin[data-play] h2 span { animation: h26-land .55s cubic-bezier(.16, 1.1, .3, 1) 2.05s backwards; } .h26-fin[data-play] h2 span + span { animation-delay: 2.4s; } .h26-fin[data-play] > :is(p, .h26-go) { animation: h26-late .6s ease-out 2.95s backwards; }
+@keyframes h26-land { from { opacity: 0; scale: 2.3; filter: blur(14px); } 45% { opacity: 1; filter: none; } } @keyframes h26-late { from { opacity: 0; translate: 0 18px; } }
 /* the lights stay down to the end of the page */
 /* the header turns dark by the site's own html.nv-dk; the old styles sit in a layer with !important, so the footer is turned by its variable */
 html.nv-dk .h26-home { background: var(--st-bg); }
 body:has(.h26-fin) footer { position: relative; z-index: 21; --cream: #0b0710; color: #b9a893; } body:has(.h26-fin) footer :is(b, h4) { color: #fff3dc; } body:has(.h26-fin) footer :is(a, span, p) { color: #b9a893; } body:has(.h26-fin) footer a:hover { color: #ffc93c; } body:has(.h26-fin) footer * { border-color: rgba(255, 243, 220, .14) !important; }
-@media (prefers-reduced-motion: reduce) { .h26-fin { height: 100svh; } .h26-hero2, .h26-hero2 img + img { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .h26-fin[data-play] *, .h26-hero2, .h26-hero2 img + img { animation: none !important; } }
 
 @media (max-width: 860px) {
   .h26-hero { --u: min(1.2vw, calc((100svh - 310px) / 84)); --hh: calc(238px + var(--u) * 84); } .h26-stage { right: auto; left: calc(50% - var(--u) * 57); }
@@ -260,9 +259,9 @@ body:has(.h26-fin) footer { position: relative; z-index: 21; --cream: #0b0710; c
   .h26-dood { display: none; } .h26-scrap { gap: 26px 8px; } .h26-scrap figure:nth-child(n) { grid-column: span 6; padding: 7px 7px 10px; } .h26-scrap strong { font-size: 19px; } .h26-scrap figcaption span { font-size: 15px; } .h26-scrap figure::before { width: 70px; height: 24px; top: -12px; margin-left: -35px; }
 
 }
-@media (max-width: 860px) { /* upright: words above the light, the hamster under it, the works around */
-  .h26-sunat { top: 45%; } .h26-hero2 { --w: min(45vw, 24svh); top: calc(78% - 1.145 * var(--w)); }
-  .h26-lit1 { --lw: 35vw; --lx: 21%; --ly: 22%; } .h26-lit2 { --lw: 35vw; --lx: 79%; --ly: 22%; } .h26-lit3 { --lw: 28vw; --lx: 16.5%; --ly: 57%; } .h26-lit figcaption { margin-top: 8px; font-size: clamp(14px, 2vw, 18px); } .h26-lit figcaption :is(strong, span) { display: block; } :is(.h26-lit1, .h26-lit2) { display: flex; flex-direction: column-reverse; gap: 8px; } :is(.h26-lit1, .h26-lit2) figcaption { margin: 0; }
-  .h26-hope2 { inset: 0; pointer-events: none; text-align: center; } .h26-home .h26-hope2 h2 { position: absolute; left: 0; right: 0; top: max(14px, 3%); font-size: min(12.5vw, 7.4svh); }
-  .h26-hope2 .h26-go { position: absolute; left: 0; right: 0; bottom: max(24px, 5%); justify-content: center; pointer-events: auto; } .h26-hope2 .h26-btn { padding: 0 18px; font-size: 18px; }
+@media (max-width: 860px) { /* upright: the words above the light, the hamster under it */
+  .h26-sunat { top: 46%; } .h26-hero2 { --w: min(50vw, 25svh); top: calc(79% - 1.145 * var(--w)); }
+  .h26-home .h26-fin h2 { --fz: min(18.5vw, 11.5svh); line-height: 1.22; text-align: center; } .h26-fin h2 span:nth-child(n) { left: 0; right: 0; top: 1.5%; } .h26-fin h2 span:nth-child(2) { top: calc(1.5% + 1.5em); }
+  .h26-fin > p { left: 0; right: 0; top: auto; bottom: calc(max(20px, 3.5%) + 72px); text-align: center; font-size: clamp(20px, 5.4vw, 34px); }
+  .h26-home .h26-fin .h26-go { left: 0; right: 0; top: auto; bottom: max(20px, 3.5%); justify-content: center; } .h26-fin .h26-btn { padding: 0 18px; font-size: 18px; }
 }
