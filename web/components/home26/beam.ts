@@ -9,13 +9,13 @@ vec3 ramp(float v){vec3 a=vec3(.043,.027,.063),b=vec3(.27,.035,.03),c=vec3(.80,.
  return v<.25?mix(a,b,v*4.):v<.5?mix(b,c,v*4.-1.):v<.75?mix(c,d,v*4.-2.):mix(d,e,min(1.,v*4.-3.));}
 void main(){
  vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R.y; vec2 d=p-V; float z=min(1.,A*1.2); vec2 q=d/z; float r=length(q); vec2 u=q/max(r,1e-4);
- float ray=n(u*5.+vec2(t*.05,3.))*.6+n(u*13.+vec2(7.,-t*.07))*.4; ray=smoothstep(.28,.74,ray);
- float fine=smoothstep(.35,.75,n(u*26.+vec2(-t*.05,1.)));
+ float ray=n(u*5.+vec2(t*.17,3.))*.6+n(u*13.+vec2(7.,-t*.24))*.4; ray=smoothstep(.28,.74,ray);
+ float fine=smoothstep(.35,.75,n(u*26.+vec2(-t*.2,1.)));
  float fl=smoothstep(-.003,.003,d.y), L;
  float floorL=exp(-r*1.15)*(.36+.52*ray+.1*fine)+.34*exp(-r*7.);
  float sky=.62*exp(-r*4.2)+ray*ray*(.5+.3*fine)*exp(-r*2.1)*.62;
  L=mix(sky,floorL,fl);
- float R0=.105, sd=r-R0;
+ L*=1.+.1*sin(t*1.1)+.05*sin(t*2.7+u.x*4.); float R0=.105*(1.+.022*sin(t*1.1)), sd=r-R0;
  L+=exp(-max(sd,0.)*15.)*mix(.62,.4,fl)+exp(-abs(d.y)*90.)*exp(-abs(d.x)*2.2)*.4;
  // the letters stand in the light: walk from here towards the sun and see how much of them is in the way
  float sw=0.; if(P.w>0.){float j=h(gl_FragCoord.xy); for(int i=0;i<22;i++){float s=1.-(float(i)+j)*.021; vec2 c=(V+d*s)*vec2(1./A,1.); sw+=texture2D(T,c).a*(1.-float(i)/26.);} L*=1.-min(.9,sw*.3)*P.w;}

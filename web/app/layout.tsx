@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anuphan, IBM_Plex_Sans_Thai, Kanit, Mali } from "next/font/google";
+import { Anuphan, IBM_Plex_Sans_Thai, Kanit, Mali, Noto_Sans_Thai } from "next/font/google";
 import "./globals.css";
 import "./store.css";
 import { LOADER_HTML, LOADER_JS } from "@/lib/loader";
@@ -7,6 +7,7 @@ import { LOADER_HTML, LOADER_JS } from "@/lib/loader";
 const plex = IBM_Plex_Sans_Thai({ subsets: ["thai", "latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
 const anuphan = Anuphan({ subsets: ["thai", "latin"], variable: "--font-anuphan", display: "swap" });
 const kanit = Kanit({ subsets: ["thai", "latin"], weight: ["900"], variable: "--font-kanit", display: "swap" });
+const noto = Noto_Sans_Thai({ subsets: ["thai", "latin"], weight: ["800"], variable: "--font-head", display: "swap" });
 const mali = Mali({ subsets: ["thai", "latin"], weight: ["700"], variable: "--font-mali", display: "swap" });
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export const viewport: Viewport = { themeColor: "#F6AE55" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th" suppressHydrationWarning className={`${plex.variable} ${anuphan.variable} ${mali.variable} ${kanit.variable}`}>
+    <html lang="th" suppressHydrationWarning className={`${plex.variable} ${anuphan.variable} ${mali.variable} ${noto.variable} ${kanit.variable}`}>
       <head>
         <link rel="preload" href="/hamtercocol/next/legacy/legacy.css" as="style" />
         <link rel="preload" href="/hamtercocol/next/legacy/body.html" as="fetch" crossOrigin="anonymous" />

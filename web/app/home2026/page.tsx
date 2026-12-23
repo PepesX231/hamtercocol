@@ -14,7 +14,7 @@ import "../home26.css";
 export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hub", description: "เกม เว็บ แอป IoT ฝีมือเด็กไทย เรียนออนไลน์ เริ่มจากศูนย์ได้" };
 
 // Home 2026, a trial beside the current home (app/page.tsx is untouched). Order = พี่ไอดิน's outline, line by line:
-// who we are > Paths to pick > results 2026 (the map, one wall of everything they proved, universities) > how kids grow here > hope.
+// who we are > Paths to pick > results 2026 (the map, one road of everything they proved, universities) > how kids grow here > hope.
 // Headings are plain sentences a grandmother understands. The ground is the site's cream everywhere; colour comes from the pictures.
 // Facts: lib/works.ts, HANDOFF section 6.
 export default function Home2026() {
@@ -24,16 +24,16 @@ export default function Home2026() {
       <Hero />
 
       <section id="h26-courses" className="h26-sec">
-        <h2>เปลี่ยนคนเล่น ให้เป็นคนสร้าง</h2>
+        <h2>เส้นทางของน้อง</h2>
         <Paths />
       </section>
 
       {/* results 2026 */}
       <MapStage />
 
-      {/* competitions, Thailand Game Show and works sold, as one wall; the map's links to the Game Show land here too (#tgs) */}
+      {/* competitions, Thailand Game Show and works sold, as one road; the map's links to the Game Show land here too (#tgs) */}
       <section id="tgs" className="h26-sec h26-proof">
-        <h2>น้องเราทำได้จริง</h2>
+        <h2>เด็ก Hamster Hub ทำได้จริง</h2>
         <Proof />
       </section>
 
