@@ -74,6 +74,43 @@ def main():
                 changed += 1
     print(f"prefixed public paths in {changed} files")
 
+    # hooks for the 2026 home (web/components/home26/MapStage.tsx raises the provinces themselves); without window.__hhMap.* set they do nothing
+    hooks = [
+        [
+                "i=r.clone().sub(w.target);Qe(",
+                "i=(globalThis.__hhMap?.aim?.(r,e.ids),r.clone().sub(w.target));Qe("
+        ],
+        [
+                "let Re=!0,ze=",
+                "let Re=!0;globalThis.__hhMap={groups:j,camera:b,controls:w,draw:()=>{Re=!0,it()}};let ze="
+        ],
+        [
+                "else r.color.setHex(i),r.emissive.setHex(0)})}",
+                "else r.color.setHex(i),r.emissive.setHex(0)}),globalThis.__hhMap?.paint?.(D)}"
+        ],
+        [
+                "m=t.preview&&b.zoom<(d?2.4:2.1),",
+                "hz=globalThis.__hhMap?.near,m=t.preview&&(hz||b.zoom<(d?2.4:2.1)),"
+        ],
+        [
+                "t.preview?d?28:34:36)",
+                "hz&&b.zoom>1.3?hz:t.preview?d?28:34:36)"
+        ],
+        [
+                "Math.min(w.maxZoom,Math.max(b.zoom*2.2,3))",
+                "Math.min(w.maxZoom,globalThis.__hhMap?.fit?.(e.ids)??Math.max(b.zoom*2.2,3))"
+        ]
+    ]
+    for name in os.listdir(os.path.join(tmp, "assets")):
+        if name.startswith("ThailandMap-") and name.endswith(".js"):
+            path = os.path.join(tmp, "assets", name)
+            text = open(path, encoding="utf-8").read()
+            for old, new in hooks:
+                if text.count(old) != 1:
+                    sys.exit(f"map hook: expected 1 match, found {text.count(old)}: {old}")
+                text = text.replace(old, new)
+            open(path, "w", encoding="utf-8").write(text)
+
     # the 2026 home shows kids' works as photo pins (web/components/home26/HeroStage.tsx): ?photo hides the 3D number pins
     for name in os.listdir(os.path.join(tmp, "assets")):
         if name.startswith("ThailandMap-") and name.endswith(".js"):
