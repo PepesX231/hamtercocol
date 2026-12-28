@@ -9,11 +9,12 @@ import { Arrow } from "./Arrow";
 export type Tile = { id: string; kind: string; label: string; price: string; src: string; href: string; tint: string; floor: string; band: number; put: [number, number, number] }; // band: how high the second colour stands. put: height, middle, bottom of the work; all in parts of the card
 const N = 36; // strips per picture
 const VERT = "attribute vec3 p;attribute vec3 u;varying vec3 v;uniform vec2 R;void main(){v=u;gl_Position=vec4(p.x/R.x*2.-1.,1.-p.y/R.y*2.,0.,1.)*p.z;}";
-const FRAG = "precision highp float;varying vec3 v;uniform sampler2D T;void main(){vec4 a=vec4(0.);vec3 c=vec3(0.);float k=v.z;for(int i=0;i<15;i++){float f=float(i)/14.-.5;vec4 r=texture2D(T,v.xy+vec2(k*(f+.55),0.)),g=texture2D(T,v.xy+vec2(k*f,0.)),b=texture2D(T,v.xy+vec2(k*(f-.55),0.));c+=vec3(r.r,g.g,b.b);a+=(r+g+b)/3.;}gl_FragColor=vec4(c,a.a)/15.;}";
+const FRAG = "precision highp float;varying vec3 v;uniform sampler2D T;void main(){if(v.z<.0001){gl_FragColor=texture2D(T,v.xy);return;}vec4 a=vec4(0.);vec3 c=vec3(0.);float k=v.z;for(int i=0;i<15;i++){float f=float(i)/14.-.5;vec4 r=texture2D(T,v.xy+vec2(k*(f+.55),0.)),g=texture2D(T,v.xy+vec2(k*f,0.)),b=texture2D(T,v.xy+vec2(k*(f-.55),0.));c+=vec3(r.r,g.g,b.b);a+=(r+g+b)/3.;}gl_FragColor=vec4(c,a.a)/15.;}";
 const RATIO = 0.8;
 
 export function Bend({ tiles }: { tiles: Tile[] }) {
   const stage = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), links = useRef<HTMLDivElement>(null);
+  const [fits, setFits] = useState(false);
   const [side, setSide] = useState(-1), [flat, setFlat] = useState(false), api = useRef<{ go(by: number): void; see(i: number): void }>({ go() {}, see() {} }); // side: -1 at the start, 1 at the end
   useEffect(() => {
     const el = stage.current!, hit = el.querySelector<HTMLElement>(".h26-hit")!, show2d = cv.current!, c = document.createElement("canvas"), paper = show2d.getContext("2d")!, gl = c.getContext("webgl2", { antialias: true, alpha: true, premultipliedAlpha: true });
@@ -30,7 +31,7 @@ export function Bend({ tiles }: { tiles: Tile[] }) {
       if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 4);
       return { tex, im: null as HTMLImageElement | null, x: 0, w: 0, pad: document.createElement("canvas") };
     });
-    let W = 0, H = 0, th = 0, end = 0, pad = 0, dpr = 1, pos = 0, want = 0, idx = 0, raf = 0, seen = false, near = false, first = true, drag: null | { x: number; pos: number; moved: boolean; v: number; t: number; lx: number } = null, last = 0, dead = false;
+    let W = 0, H = 0, th = 0, end = 0, pad = 0, dpr = 1, pos = 0, want = 0, idx = 0, raf = 0, seen = false, near = false, drag: null | { x: number; pos: number; moved: boolean; v: number; t: number; lx: number } = null, last = 0, dead = false;
     const gap = () => Math.max(W * 0.0105, 10);
     const stop = (k: number) => Math.min(end, k * (own[0].w + gap()));
     // where a point of the row falls on the screen: as it is up to "still", pulled out like glass beyond it. grip = how strong the glass is, 0 at the end of the row
@@ -43,10 +44,10 @@ export function Bend({ tiles }: { tiles: Tile[] }) {
     const measure = () => { grip = 1; for (tug = 2, fill(); tug < 80 && place(still + own[0].w + gap() * 0.5) < W * 1.06; tug *= 1.2) fill(); fill(); };
 
     const paint = (i: number) => {
-      const t = tiles[i], o = own[i]; if (!o.im || !th) return;
+      const t = tiles[i], o = own[i]; if (!th) return;
       const w = Math.min(1600, Math.round(o.w * dpr)), h = Math.round((w * th) / o.w), g = o.pad.getContext("2d")!; o.pad.width = w; o.pad.height = h; g.imageSmoothingQuality = "high";
       g.beginPath(); g.roundRect(0, 0, w, h, w * 0.065); g.clip(); g.fillStyle = t.tint; g.fillRect(0, 0, w, h); g.fillStyle = t.floor; g.fillRect(0, h * (1 - t.band), w, h);
-      const ph = h * t.put[0], pw = (ph * o.im.naturalWidth) / o.im.naturalHeight; g.drawImage(o.im, w * t.put[1] - pw / 2, h * (1 - t.put[2]) - ph, pw, ph);
+      if (o.im) { const ph = h * t.put[0], pw = (ph * o.im.naturalWidth) / o.im.naturalHeight; g.drawImage(o.im, w * t.put[1] - pw / 2, h * (1 - t.put[2]) - ph, pw, ph); }
       const fam = getComputedStyle(el).getPropertyValue("--font-head"), say = (text: string, y: number, px: number, wt: number) => { g.font = `${wt} ${w * px}px ${fam}`; const over = g.measureText(text).width / (w * 0.86); if (over > 1) g.font = `${wt} ${(w * px) / over}px ${fam}`; g.fillText(text, w * 0.07, w * y); };
       g.fillStyle = "#1d1712"; say(t.kind, 0.11, 0.042, 600); say(t.label, 0.205, 0.08, 800); say(t.price, 0.295, 0.05, 600);
       g.fillStyle = "rgba(255,255,255,.92)"; g.beginPath(); g.arc(w * 0.905, h - w * 0.095, w * 0.047, 0, 7); g.fill(); g.strokeStyle = "#3a332c"; g.lineWidth = w * 0.009; g.beginPath(); g.moveTo(w * 0.897, h - w * 0.113); g.lineTo(w * 0.915, h - w * 0.095); g.lineTo(w * 0.897, h - w * 0.077); g.stroke();
@@ -57,8 +58,12 @@ export function Bend({ tiles }: { tiles: Tile[] }) {
     const size = () => {
       const w = el.clientWidth, h = el.clientHeight; if (!w || (w === W && h === H)) return; W = w; H = h; dpr = Math.min(2, devicePixelRatio || 1, 3000 / W); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); show2d.width = c.width; show2d.height = c.height; gl.viewport(0, 0, c.width, c.height);
       th = el.querySelector<HTMLElement>(".h26-th")!.offsetHeight; own.forEach((o) => { o.w = th * RATIO; });
-      const g = gap(), w1 = own[0].w, many = W < 861 ? 1 : 3; pad = el.querySelector<HTMLElement>(".h26-th")!.offsetWidth; own.forEach((o, i) => { o.x = pad + i * (w1 + g); });
-      still = pad + many * (w1 + g) - g / 2; end = Math.max(0, pad + n * (w1 + g) - g + pad - W); pos = want = stop(idx); measure(); own.forEach((_, i) => paint(i)); wake();
+      const g = gap(), w1 = own[0].w, many = W < 861 ? 1 : 3; const row = n * (w1 + g) - g;
+      pad = Math.max(el.querySelector<HTMLElement>(".h26-th")!.offsetWidth, (W - row) / 2); own.forEach((o, i) => { o.x = pad + i * (w1 + g); });
+      still = pad + many * (w1 + g) - g / 2; end = Math.max(0, 2 * pad + row - W);
+      setFits(end < 1);
+      while (idx && stop(idx - 1) >= end) idx--;
+      pos = want = stop(idx); setSide(want <= 0 ? -1 : want >= end ? 1 : 0); measure(); own.forEach((_, i) => paint(i)); wake();
     };
     const step = (now: number) => {
       raf = 0; if (!seen || !W) return; const was = pos, dt = Math.min(120, now - last || 16); last = now;
@@ -78,14 +83,14 @@ export function Bend({ tiles }: { tiles: Tile[] }) {
     const wake = () => { if (!raf && !dead) { last = performance.now(); raf = requestAnimationFrame(step); } };
     const show = (k: number) => { idx = Math.max(0, Math.min(n - 1, k)); while (idx && stop(idx - 1) >= end) idx--; want = stop(idx); setSide(want >= end ? 1 : want <= 0 ? -1 : 0); wake(); };
     api.current = { go: (by) => show(idx + by), see: (i) => { const l = own[i].x - want; if (l < 0 || l + own[i].w > still) show(l < 0 ? i : i - (W < 861 ? 0 : 2)); } };
-    const load = () => { if (near) return; near = true; const fam = getComputedStyle(el).getPropertyValue("--font-head"); Promise.allSettled([600, 800].map((k) => document.fonts.load(`${k} 40px ${fam}`, "กA9"))).then(() => { if (!dead) { own.forEach((_, i) => paint(i)); wake(); } }); tiles.forEach((t, i) => { const im = new Image(); im.onload = () => { if (dead) return; own[i].im = im; paint(i); wake(); }; im.src = t.src; }); };
-    const down = (e: PointerEvent) => { if (e.button) return; drag = { x: e.clientX, pos, moved: false, v: 0, t: e.timeStamp, lx: e.clientX };};
+    const load = () => { if (near) return; near = true; const fam = getComputedStyle(el).getPropertyValue("--font-head"); Promise.allSettled([600, 800].map((k) => document.fonts.load(`${k} 40px ${fam}`, "กA9"))).then(() => { if (!dead) { own.forEach((_, i) => paint(i)); wake(); } }); tiles.forEach((t, i) => { const im = new Image(); im.onload = () => { if (dead) return; own[i].im = im; paint(i); wake(); }; im.onerror = () => { if(!dead) setFlat(true); }; im.src = t.src; }); };
+    const down = (e: PointerEvent) => { if (e.button || end < 1) return; drag = { x: e.clientX, pos, moved: false, v: 0, t: e.timeStamp, lx: e.clientX };};
     const move = (e: PointerEvent) => { if (!drag) return; const d = e.clientX - drag.x; if (Math.abs(d) > 6) { drag.moved = true; el.setAttribute("data-drag", ""); } if (drag.moved) { drag.v = drag.v * 0.6 + ((e.clientX - drag.lx) / Math.max(1, e.timeStamp - drag.t)) * 0.4; drag.lx = e.clientX; drag.t = e.timeStamp; const to = drag.pos - d; pos = to < 0 ? to * 0.3 : to > end ? end + (to - end) * 0.3 : to; wake(); } };
     let moved = false;
     const up = () => { if (!drag) return; moved = drag.moved; const v = drag.v; drag = null; el.removeAttribute("data-drag"); if (moved) { const goal = pos - v * 220; let best = 0; for (let k = 1; k < n; k++) if (Math.abs(stop(k) - goal) < Math.abs(stop(best) - goal)) best = k; show(best); } };
     const click = (e: MouseEvent) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } };
     const ro = new ResizeObserver(size); ro.observe(el);
-    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { if (first && !calm) { first = false; pos = want - own[0].w * 1.6; } wake(); } }, { threshold: 0.15 }); io.observe(el);
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { wake(); } }, { threshold: 0.15 }); io.observe(el);
     const io2 = new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(); io2.disconnect(); } }, { rootMargin: "120% 0px" }); io2.observe(el);
     size(); hit.addEventListener("pointerdown", down); addEventListener("pointermove", move, { passive: true }); addEventListener("pointerup", up); addEventListener("pointercancel", up); hit.addEventListener("click", click, true);
     return () => { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); io2.disconnect(); own.forEach((o) => { gl.deleteTexture(o.tex); }); hit.removeEventListener("pointerdown", down); removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); hit.removeEventListener("click", click, true); };
@@ -98,10 +103,10 @@ export function Bend({ tiles }: { tiles: Tile[] }) {
         <div className="h26-hit" ref={links}>{tiles.map((t, i) => <a key={t.id} href={t.href} draggable={false} aria-label={`${t.kind} ${t.label} ${t.price}`} onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) api.current.see(i); }} />)}</div>
       </div>
       <ul className="h26-list">{tiles.map((x) => <li key={x.id}><a href={x.href}><img src={x.src} alt="" loading="lazy" />{x.kind} {x.label} {x.price}</a></li>)}</ul>
-      <div className="h26-arrows">
+      {!fits && <div className="h26-arrows">
         <button type="button" aria-label="ก่อนหน้า" disabled={side < 0} onClick={() => api.current.go(-1)}><Arrow back /></button>
         <button type="button" aria-label="ถัดไป" disabled={side > 0} onClick={() => api.current.go(1)}><Arrow /></button>
-      </div>
+      </div>}
     </div>
   );
 }

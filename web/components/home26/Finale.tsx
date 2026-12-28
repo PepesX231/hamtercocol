@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { START } from "@/lib/pathway";
+import { goTo } from "./goTo";
 import { img, LINE_URL } from "@/lib/site";
 import { beam } from "./beam";
 
@@ -66,7 +66,7 @@ export function Finale() {
           <img src={img("h26-back.webp")} alt="" /><img src={img("h26-back.webp")} alt="" />
         </div>
         <h2><span><i />ทุกความฝัน</span><span><i />มีวันแรก</span></h2>
-        <div className="h26-go"><a className="h26-btn" href={START("free")}>เริ่มชิ้นแรก ฟรี</a><a className="h26-btn h26-line" href={LINE_URL} target="_blank" rel="noopener">ทัก LINE ถามทีม</a></div>
+        <div className="h26-go"><button type="button" className="h26-btn" onClick={()=>goTo("h26-courses", false)}>เริ่มต้นเส้นทางของน้อง</button><a className="h26-btn h26-line" href={LINE_URL} target="_blank" rel="noopener">ทัก LINE</a></div>
       </section>
     </>
   );

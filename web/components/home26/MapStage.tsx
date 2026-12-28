@@ -232,7 +232,7 @@ export function MapStage() {
   // laid out as on the current home (owner, 24 ธ.ค.): the title above, the map in the middle under it
   return (
     <section className="mp-map h26-mapsec" id="map" ref={root} data-open={open || undefined}>
-      {near ? <MapFrame photo /> : <span className="h26-wait" />}
+      {near ? <MapFrame /> : <span className="h26-wait" />}
       <div className="mp-title"><h2>2026 <i>Ham<span>&apos;s</span></i> Projects</h2></div>
     </section>
   );
