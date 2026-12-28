@@ -87,9 +87,7 @@ function Play(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3
 
 const BANNERS = [
  {src:"dekday-site/index.html",href:"https://www.hamsterhub.co/dekday",label:"วันเด็ก 2570 ไปล่าสมบัติกัน สมัครฟรี",
- trim:"#bar,#bub,#diver,.hc,.cl.c1{display:none!important}.hx{padding-top:44px!important}@media(max-width:760px){#top{height:100vh!important;min-height:0!important}.do{display:none!important}.hx{padding-top:18px!important}.hx .ev{font-size:17px}.hook,.wb{margin-bottom:10px!important}.wb{padding-block:6px!important}.hx .btn{padding-block:8px!important;min-height:0!important}}"},
- {src:"pob-site/index.html",href:"https://www.hamsterhub.co/aib",label:"Path of AI Battlefield สร้างเกมเป็นใน 2 สัปดาห์",
- trim:".topbar,#hero~*{display:none!important}#hero{padding:20px 0!important;min-height:100vh;align-content:center}@media(min-width:761px){.facts dt{font-size:20px!important;color:#1d1a17!important}.facts dd{font-size:28px!important}}@media(max-width:760px){#hero{padding:16px 0 72px!important}.facts{grid-template-columns:repeat(3,auto)!important;justify-content:space-evenly;column-gap:6px!important;margin-top:22px!important}.facts>:last-child{display:none!important}.facts dt{font-size:13px!important}.facts dd{font-size:16px!important}}"}
+ trim:"#bar,#bub,#diver,.hc,.cl.c1{display:none!important}.hx{padding-top:44px!important}@media(max-width:760px){#top{height:100vh!important;min-height:0!important}.do{display:none!important}.hx{padding-top:18px!important}.hx .ev{font-size:17px}.hook,.wb{margin-bottom:10px!important}.wb{padding-block:6px!important}.hx .btn{padding-block:8px!important;min-height:0!important}}"}
 ];
 
 const start=Date.parse("2027-01-09T19:00:00+07:00");
@@ -109,8 +107,8 @@ function Countdown(){
   <div role="timer">{["ชั่วโมง","นาที","วินาที"].map((unit,i)=><span key={unit}><strong>{String(values[i]??"--").padStart(2,"0")}</strong>{unit}</span>)}</div>
  </div>
 }
-export function EventTicket({camp=false}:{camp?:boolean}){
- const b=BANNERS[camp?1:0];
+export function EventTicket(){
+ const b=BANNERS[0];
  const [size,setSize]=useState({w:0,h:0}),[near,setNear]=useState(false);
  const ref=useRef<HTMLDivElement>(null);
  useEffect(()=>{
@@ -121,8 +119,8 @@ export function EventTicket({camp=false}:{camp?:boolean}){
    return()=>{ro.disconnect();io.disconnect()};
  },[]);
  const scale=size.w>860?size.w/1700:1;
- return <section id={camp?"ai-camp":"join"} className="hh-live-events" aria-label={b.label}>
-  {!camp && <Countdown/>}
+ return <section id="join" className="hh-live-events" aria-label={b.label}>
+  <Countdown/>
   <div className="hh-live-banner" ref={ref}>
    <div className="hh-live-slide">
      {size.w>0 && near && <iframe title={b.label} src={media+"live/"+b.src} tabIndex={-1} scrolling="no" aria-hidden="true"
@@ -145,3 +143,30 @@ export function Yearbook(){
  </section>
 }
 
+
+export function CampCard(){
+ const clip=useRef<HTMLVideoElement>(null);
+ useEffect(()=>{
+  const v=clip.current!;
+  const io=new IntersectionObserver(([entry])=>{
+    if(entry.isIntersecting && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if(!v.src) v.src=media+"live/pob-site/img/v/hero.mp4";
+      v.play().catch(()=>{});
+    } else v.pause();
+  },{threshold:0.2});
+  io.observe(v);
+  return ()=>io.disconnect();
+ },[]);
+ return <a className="hh-camp-card" href="https://www.hamsterhub.co/aib" style={{borderRadius:26}}>
+  <div>
+    <span>Path of AI Battlefield</span>
+    <h3>สร้างเกมบนเว็บ<br/>ใน 2 สัปดาห์</h3>
+    <p>28 ธ.ค. – 8 ม.ค. · Discord</p>
+    <strong>490 บาท <s>990</s> <i aria-hidden="true">↗</i></strong>
+  </div>
+  <figure>
+    <video ref={clip} muted playsInline loop preload="none" poster={media+"live/pob-site/img/v/hero.webp"} aria-label="ตัวอย่างเกม Save The (real)World"/>
+    <figcaption>Save The (real)World</figcaption>
+  </figure>
+ </a>
+}

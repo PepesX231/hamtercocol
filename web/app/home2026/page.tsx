@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
 import { Finale } from "@/components/home26/Finale";
-import { Premiere, EventTicket, Yearbook } from "@/components/home26/Premiere";
+import { Premiere, EventTicket, CampCard, Yearbook } from "@/components/home26/Premiere";
 import { MapStage } from "@/components/home26/MapStage";
 import { Menu } from "@/components/home26/Menu";
 import { Shelf } from "@/components/home26/Shelf";
-import { Paths } from "@/components/home26/Paths";
 import { ClipStage } from "@/components/map/ClipStage";
 import { D20 } from "@/components/HomeMap";
 import { GAME_SHOW } from "@/lib/map";
@@ -13,7 +12,7 @@ import "../map.css";
 import "../home26.css";
 import "./premiere.css";
 
-export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hub", description: "เริ่มทำผลงานชิ้นแรกสำหรับพอร์ต เลือกแคมป์เกม เว็บ แอป และ IoT แล้วดูผลงานจริงของรุ่นพี่" };
+export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hub", description: "เริ่มทำผลงานชิ้นแรกสำหรับพอร์ต เข้าค่ายสร้างเกม แล้วดูผลงานจริงของรุ่นพี่" };
 
 export default function Home2026() {
   return (
@@ -23,8 +22,7 @@ export default function Home2026() {
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
         <h2>Camp</h2>
-        <EventTicket camp />
-        <div className="hh-paths"><Paths /></div>
+        <CampCard />
       </section>
       <Yearbook />
       <section id="h26-uni" className="h26-sec">
