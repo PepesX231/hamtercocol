@@ -6,7 +6,33 @@ import { Arrow } from "./Arrow";
 // pin.it/3uurtDf8k at the right end of the screen only (owner: nothing on the left): there a card is pulled out and its colours part. The row starts at
 // the left margin and ends; at the last card the glass lets go and all stand flat. Whole cards, words included, are painted on a canvas and bent in webgl;
 // a plain link lies over each. Drag it, press a card or the arrows.
-export type Tile = { id: string; kind: string; label: string; price: string; src: string; href: string; tint: string; floor: string; band: number; put: [number, number, number] }; // band: how high the second colour stands. put: height, middle, bottom of the work; all in parts of the card
+function CampPreview({ clip, poster }: { clip: string; poster: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current!;
+    let visible = false;
+    const sync = () => {
+      if (!visible || document.hidden) return video.pause();
+      if (!video.src) video.src = clip;
+      video.muted = true;
+      void video.play().catch(() => {});
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= 0.2;
+      sync();
+    }, { threshold: 0.2 });
+    observer.observe(video);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      video.pause();
+    };
+  }, [clip]);
+  return <video ref={ref} className="hh-camp-preview" poster={poster} muted playsInline loop preload="none" aria-hidden="true" />;
+}
+
+export type Tile = { id: string; kind: string; label: string; price: string; src: string; clip?: string; href: string; tint: string; floor: string; band: number; put: [number, number, number] }; // band: how high the second colour stands. put: height, middle, bottom of the work; all in parts of the card
 const N = 36; // strips per picture
 const VERT = "attribute vec3 p;attribute vec3 u;varying vec3 v;uniform vec2 R;void main(){v=u;gl_Position=vec4(p.x/R.x*2.-1.,1.-p.y/R.y*2.,0.,1.)*p.z;}";
 const FRAG = "precision highp float;varying vec3 v;uniform sampler2D T;void main(){if(v.z<.0001){gl_FragColor=texture2D(T,v.xy);return;}vec4 a=vec4(0.);vec3 c=vec3(0.);float k=v.z;for(int i=0;i<15;i++){float f=float(i)/14.-.5;vec4 r=texture2D(T,v.xy+vec2(k*(f+.55),0.)),g=texture2D(T,v.xy+vec2(k*f,0.)),b=texture2D(T,v.xy+vec2(k*(f-.55),0.));c+=vec3(r.r,g.g,b.b);a+=(r+g+b)/3.;}gl_FragColor=vec4(c,a.a)/15.;}";
@@ -72,7 +98,9 @@ export function Bend({ tiles }: { tiles: Tile[] }) {
       const hold = end ? Math.min(1, Math.max(0, (end - pos) / Math.min(end, own[0].w * 0.8))) : 0; if (hold !== grip) { grip = hold; fill(); }
       own.forEach((o, m) => {
         const l = o.x - pos, a = place(l), b = place(l + o.w), out = b < 0 || a > W, tie = links.current?.children[m] as HTMLElement | undefined;
-        if (tie) { tie.style.transform = `translateX(${a}px)`; tie.style.width = `${Math.max(0, Math.min(b, W) - a)}px`; } if (out) return;
+        if (tie) { tie.style.transform = `translateX(${a}px)`; tie.style.width = `${Math.max(0, Math.min(b, W) - a)}px`;
+          if (tiles[m].clip) tie.toggleAttribute("data-full", grip < 0.01 && b <= W + 1 && a >= -1);
+        } if (out) return;
         gl.bindTexture(gl.TEXTURE_2D, o.tex);
         for (let i = 0; i <= N; i++) { const x = l + (o.w * i) / N, X = place(x), z = scale(x), y = (th * z) / 2; const k = fast + grip * 0.03 * Math.min(1.4, bend(x) ** 2); buf.set([X, H / 2 - y, 1 / z, i / N, 0, k, X, H / 2 + y, 1 / z, i / N, 1, k], i * 12); } // 1 / z = real depth, so straight lines stay straight
         gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (N + 1) * 2);
@@ -100,9 +128,9 @@ export function Bend({ tiles }: { tiles: Tile[] }) {
       <div className="h26-stagebox" ref={stage}>
         <i className="h26-th" aria-hidden="true" />
         <canvas ref={cv} aria-hidden="true" />
-        <div className="h26-hit" ref={links}>{tiles.map((t, i) => <a key={t.id} href={t.href} draggable={false} aria-label={`${t.kind} ${t.label} ${t.price}`} onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) api.current.see(i); }} />)}</div>
+        <div className="h26-hit" ref={links}>{tiles.map((t, i) => <a key={t.id} href={t.href} draggable={false} aria-label={`${t.kind} ${t.label} ${t.price}`} onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) api.current.see(i); }}>{!flat && t.clip && <CampPreview clip={t.clip} poster={t.src} />}</a>)}</div>
       </div>
-      <ul className="h26-list">{tiles.map((x) => <li key={x.id}><a href={x.href}><img src={x.src} alt="" loading="lazy" />{x.kind} {x.label} {x.price}</a></li>)}</ul>
+      <ul className="h26-list">{tiles.map((x) => <li key={x.id}><a href={x.href}>{flat && x.clip ? <CampPreview clip={x.clip} poster={x.src} /> : <img src={x.src} alt="" loading="lazy" />}{x.kind} {x.label} {x.price}</a></li>)}</ul>
       {!fits && <div className="h26-arrows">
         <button type="button" aria-label="ก่อนหน้า" disabled={side < 0} onClick={() => api.current.go(-1)}><Arrow back /></button>
         <button type="button" aria-label="ถัดไป" disabled={side > 0} onClick={() => api.current.go(1)}><Arrow /></button>

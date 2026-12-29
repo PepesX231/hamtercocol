@@ -8,6 +8,7 @@ const TILES: Tile[] = PATHS.filter(p => p.id === "web").map((p) => ({ id: p.id, 
 TILES.push({
   id: "aib", kind: "Path of AI Battlefield", label: "สร้างเกมใน 2 สัปดาห์",
   price: "490 บาท", href: "https://www.hamsterhub.co/aib",
+  clip: "/hamtercocol/next/home26/live/pob-site/img/v/hero.mp4",
   src: "/hamtercocol/next/home26/live/pob-site/img/v/hero.webp",
   tint: "#e3d5ff", floor: "#9264dc", band: 0.3, put: [0.68, 0.5, 0]
 });

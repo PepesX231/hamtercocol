@@ -43,7 +43,7 @@ export function Premiere() {
   const active = film !== null ? FILMS[film] : null;
   return (
     <section className="hh-open" aria-labelledby="hh-question">
-      <h1 id="hh-question">อยากเข้ารอบพอร์ตปีนี้<br/>ยังไม่มีผลงาน <em>ทันไหม?
+      <h1 id="hh-question"><span>อยากเข้า</span>รอบพอร์ตปีนี้<br/>ยังไม่มีผลงาน <em>ทันไหม?
         <svg viewBox="0 0 286 97" preserveAspectRatio="none" aria-hidden="true"><path d="M6 18 274 1 263 13 285 10 279 34 269 47 285 48 277 72 281 79 12 96 20 86 0 88 10 64 1 54 15 34Z"/></svg>
         </em>
       </h1>
@@ -102,7 +102,7 @@ function Countdown(){
  if(left!==null && left<=0) return <div className="hh-clock"><b>{left>-7200?"งานวันเด็กเริ่มแล้ว!":"กิจกรรมวันเด็กจบแล้ว"}</b></div>;
  const values=left===null?[]:[Math.floor(left/3600),Math.floor(left/60)%60,left%60];
  return <div className="hh-clock">
-  <b>วันเด็ก 2570 <em>เริ่มในอีก</em></b>
+  <b>Event <em>Starts In</em></b>
   <div role="timer">{["ชั่วโมง","นาที","วินาที"].map((unit,i)=><span key={unit}><strong>{String(values[i]??"--").padStart(2,"0")}</strong>{unit}</span>)}</div>
  </div>
 }
