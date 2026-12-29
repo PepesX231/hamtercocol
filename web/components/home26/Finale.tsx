@@ -45,11 +45,12 @@ export function Finale({ autoScroll = true }: { autoScroll?: boolean }) {
     // lights out when the scene has come up far enough, lights on again when the visitor goes back up
     const look = () => {
       const top = el.getBoundingClientRect().top / innerHeight;
-      if (!on && top < (autoScroll ? 0.66 : 0.32)) { on = true; start = performance.now(); el.setAttribute("data-play", ""); if (autoScroll && !calm && top > -0.2) { hold = start; from = scrollY; } }
-      else if (on && top > 0.8) { on = false; free(); el.removeAttribute("data-play"); el.removeAttribute("data-night"); }
-      dim.current!.toggleAttribute("data-on", on); html.classList.toggle("nv-dk", on); if (on) wake();
+      if (!on && top < (autoScroll ? 0.66 : 0.98)) { on = true; start = performance.now() - (autoScroll ? 0 : 620); el.setAttribute("data-play", ""); if (autoScroll && !calm && top > -0.2) { hold = start; from = scrollY; } }
+      else if (on && top > (autoScroll ? 0.8 : 1.03)) { on = false; free(); el.removeAttribute("data-play"); el.removeAttribute("data-night"); }
+      const dimPage = on && (autoScroll || top < 0.42);
+      dim.current!.toggleAttribute("data-on", dimPage); html.classList.toggle("nv-dk", dimPage); if (on) wake();
       // the header takes the very colour of the scene, so there is no edge between them (the old styles are layered !important: only an inline one wins)
-      const nav = document.querySelector<HTMLElement>("header.nav"); if (on) nav?.style.setProperty("background", "#0b0710", "important"); else nav?.style.removeProperty("background");
+      const nav = document.querySelector<HTMLElement>("header.nav"); if (dimPage) nav?.style.setProperty("background", "#0b0710", "important"); else nav?.style.removeProperty("background");
     };
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; el.toggleAttribute("data-live", seen); if (seen) wake(); }); io.observe(el);
     const move = (e: PointerEvent) => { if (e.pointerType === "mouse") tx = e.clientX / innerWidth - 0.5; };

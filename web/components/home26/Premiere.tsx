@@ -45,7 +45,10 @@ export function Premiere() {
     <section className="hh-open" aria-labelledby="hh-question">
       <h1 id="hh-question">อยากเข้ารอบพอร์ตปีนี้<br/>ยังไม่มีผลงาน <em>ทันไหม?
         <svg viewBox="0 0 286 97" preserveAspectRatio="none" aria-hidden="true"><path d="M6 18 274 1 263 13 285 10 279 34 269 47 285 48 277 72 281 79 12 96 20 86 0 88 10 64 1 54 15 34Z"/></svg>
-        </em>
+        <svg className="hh-ink-arrow" aria-hidden="true" viewBox="0 0 108 78">
+          <path pathLength="1" d="M3 5C38 3 96 12 89 67"/>
+          <path pathLength="1" d="M73 53Q79 58 89 69L103 49"/>
+        </svg></em>
       </h1>
       <div className="hh-stage" ref={stage} onPointerMove={e=>{
         if(e.pointerType!=="mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -54,7 +57,7 @@ export function Premiere() {
       }} onPointerLeave={()=>stage.current?.style.removeProperty("--drift")}>
         <div className="hh-burst" aria-hidden="true"/>
         <svg aria-hidden="true" className="hh-mark" viewBox="0 0 96 84"><path d="M70 70Q48 45 21 41M84 55 70 14M51 78 7 76" /></svg>
-        <svg aria-hidden="true" className="hh-loop" viewBox="0 0 144 92"><path d="M12 10C78 10 111 30 112 69M100 57 112 72 123 56"/></svg>
+
         {PROJECTS.map((p,i)=>
           <button key={p.id} type="button" className={"hh-print hh-print-"+i} onClick={()=>setFilm(i+1)} aria-label={"เล่นคลิป "+p.name+" ของ"+p.by}>
             <img src={p.poster} alt=""/><span>{p.name} <Play/></span>
