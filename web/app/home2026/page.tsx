@@ -38,8 +38,8 @@ export default function Home2026() {
         <Guide at="tgs" label="Thailand Game Show" text="เกมเหล่านี้น้อง ๆ ทำเองนะ ลองเลือกเกมด้านล่างดูสิ!" />
         <ClipStage works={GAME_SHOW} />
       </section>
-      <MapStage />
-      <Finale />
+      <div className="hh-map-scroll"><MapStage /></div>
+      <Finale autoScroll={false} />
       <LegacyRuntime view="shell" current="nv-none" />
     </main>
   );

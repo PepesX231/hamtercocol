@@ -11,7 +11,7 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v)), out = (v: number) => 1
 const back = (v: number) => { const x = clamp(v) - 1; return 1 + 2.2 * x ** 3 + 1.2 * x ** 2; }; // a little too far, then home
 const DARK = 0.5; // seconds until the page is dark
 
-export function Finale() {
+export function Finale({ autoScroll = true }: { autoScroll?: boolean }) {
   const root = useRef<HTMLElement>(null), dim = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const el = root.current!, q = (s: string) => el.querySelector<HTMLElement>(s)!, sun = q(".h26-sunat"), ham = q(".h26-hero2"), words = [...el.querySelectorAll<HTMLElement>("h2 span")];
@@ -45,7 +45,7 @@ export function Finale() {
     // lights out when the scene has come up far enough, lights on again when the visitor goes back up
     const look = () => {
       const top = el.getBoundingClientRect().top / innerHeight;
-      if (!on && top < 0.66) { on = true; start = performance.now(); el.setAttribute("data-play", ""); if (!calm && top > -0.2) { hold = start; from = scrollY; } }
+      if (!on && top < (autoScroll ? 0.66 : 0.32)) { on = true; start = performance.now(); el.setAttribute("data-play", ""); if (autoScroll && !calm && top > -0.2) { hold = start; from = scrollY; } }
       else if (on && top > 0.8) { on = false; free(); el.removeAttribute("data-play"); el.removeAttribute("data-night"); }
       dim.current!.toggleAttribute("data-on", on); html.classList.toggle("nv-dk", on); if (on) wake();
       // the header takes the very colour of the scene, so there is no edge between them (the old styles are layered !important: only an inline one wins)
@@ -55,7 +55,7 @@ export function Finale() {
     const move = (e: PointerEvent) => { if (e.pointerType === "mouse") tx = e.clientX / innerWidth - 0.5; };
     addEventListener("scroll", look, { passive: true }); addEventListener("wheel", wheel, { passive: false }); addEventListener("touchmove", touch, { passive: false }); addEventListener("resize", wake); el.addEventListener("pointermove", move); look();
     return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener("scroll", look); removeEventListener("wheel", wheel); removeEventListener("touchmove", touch); removeEventListener("resize", wake); el.removeEventListener("pointermove", move); html.classList.remove("nv-dk"); };
-  }, []);
+  }, [autoScroll]);
   return (
     <>
       <div className="h26-dim" ref={dim} aria-hidden="true" />

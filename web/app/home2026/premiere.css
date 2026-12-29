@@ -99,7 +99,7 @@ html:has(.hh-screen[open]) { overflow:hidden; }
 .hh-edition .h26-fin[data-night] h2,.hh-edition .h26-fin[data-night] h2 span { visibility:visible; color:#fff3dc; z-index:2; }
 .hh-edition .h26-fin .h26-go { z-index:3; }
 .hh-edition .h26-fin button.h26-btn { color:var(--ink); }
-@media(min-width:861px){ .hh-edition .h26-bend { --th:min(30.5vw,62svh); } }
+@media(min-width:861px){ .hh-edition .h26-bend { --th:min(25vw,51svh,455px); } }
 @media(max-width:860px){
   .hh-open { padding:32px 0 42px; }
   .hh-open h1 { font-size:max(23px,calc(min(7.95vw,57px) - 5px)); line-height:1.22; }
@@ -220,9 +220,9 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hh-edition .h26-mapsec[data-dropping] .mp-title { background:var(--paper); pointer-events:none; }
 
 /* Align the hamster with the inset video and keep the game picker attached. */
-.hh-edition #tgs :is(.gd,.tgx) {width:min(86vw,1380px);margin-inline:auto}
+.hh-edition #tgs :is(.gd,.tgx) {width:min(82vw,1240px);margin-inline:auto}
 .hh-edition #tgs .tgx {--w:clamp(200px,21vw,345px)}
-.hh-edition #tgs .tgf {height:min(48.375vw,776px,68svh)}
+.hh-edition #tgs .tgf {height:min(46.125vw,697px,65svh)}
 .hh-edition #tgs .tgf-name {font-size:clamp(26px,4vw,60px)}
 @media(max-width:860px){
  .hh-edition #tgs :is(.gd,.tgx) {width:calc(100% - 32px)}
@@ -283,13 +283,13 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 /* Center the opening film and keep its controls aligned with its frame. */
 @media(min-width:861px) {
  .hh-open h1 {font-size:clamp(28px,2.4vw,40px)}
- .hh-stage {width:min(94vw,1420px);grid-template-columns:1fr 58% 1fr;gap:0;margin-top:42px}
+ .hh-stage {width:min(94vw,1420px);grid-template-columns:1fr 58% 1fr;gap:0;margin-top:78px}
  .hh-frame {grid-area:1/2}
  .hh-print {width:75%;justify-self:end;grid-area:1/3;padding:5%;max-width:190px}
  .hh-print-0 {grid-area:1/3;align-self:start;translate:0 -8%;rotate:-4deg}
  .hh-print-1 {grid-area:1/3;align-self:end;bottom:auto;translate:0 8%;rotate:4deg}
  .hh-stage .hh-pause {right:calc(21% + 18px)}
- .hh-loop {left:59%;top:-14%;width:8%;rotate:0deg;stroke-width:3.5}
+ .hh-loop {left:calc(50% + 4.6em);top:-59px;width:69px;rotate:0deg;stroke-width:4; font-size:clamp(28px,2.4vw,40px)}
  .hh-mark {left:18%;top:-13%;width:4%}
  .hh-burst {inset:10% -2% 4% 15%}
 }
@@ -301,10 +301,25 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hh-clock span+span:before {width:14px;font-size:21px}
 .hh-edition #tgs > .hh-tgs-intro {padding-bottom:8px}
 .hh-edition #tgs .hh-tgs-title {margin-bottom:28px}
-.hh-edition #tgs .tgx {width:100%;overflow:visible}
+.hh-edition #tgs .tgx {overflow:visible}
 @media(max-width:860px){
  .hh-clock {width:calc(100% - 36px);flex-direction:row;gap:14px;flex-wrap:wrap}
  .hh-clock b {font-size:17px}
  .hh-clock strong {font-size:20px}
  .hh-edition #tgs .hh-tgs-title {margin-bottom:20px}
+}
+
+@media(min-width:1000px) {
+  .hh-live-banner,.hh-clock {width:78%;max-width:1260px}
+  .hh-live-banner {min-height:0}
+}
+@media(max-width:860px) {
+  .hh-edition .h26-bend {--th:min(84vw,54svh,400px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .hh-map-scroll {margin-top:clamp(56px,7vw,110px);height:calc(clamp(720px,115svh - 60px,1250px) + 55svh)}
+  .hh-edition .hh-map-scroll .h26-mapsec {position:sticky;top:76px;margin-top:0}
+  @media(max-width:860px) {
+    .hh-map-scroll {height:calc(clamp(640px,110svh - 60px,1250px) + 40svh)}
+  }
 }
