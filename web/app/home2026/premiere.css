@@ -228,7 +228,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-stage {opacity:0;transition:opacity .5s}
 .hs[data-live] .hs-stage {opacity:1}
 .hs-still {object-fit:cover;object-position:50% 50%}
-.hs h1 {position:absolute;z-index:3;left:0;right:0;top:max(68px,calc(var(--u)*9.5));margin:0;white-space:nowrap;font:700 calc(var(--u)*8.3)/1.3 var(--font-mali),var(--head);letter-spacing:-.01em;color:#fff;-webkit-text-stroke:calc(var(--u)*2) var(--edge);paint-order:stroke fill;stroke-linejoin:round;filter:drop-shadow(0 calc(var(--u)*.5) 0 #332b6340);pointer-events:none}
+.hs h1 {position:absolute;z-index:3;left:0;right:0;top:max(68px,calc(var(--u)*9.5));margin:0;white-space:nowrap;font:700 calc(var(--u)*8.3)/1.3 var(--font-mali),var(--head);letter-spacing:-.01em;color:#fff;text-shadow:.135em 0em 0 var(--edge),.132em .026em 0 var(--edge),.125em .052em 0 var(--edge),.112em .075em 0 var(--edge),.095em .095em 0 var(--edge),.075em .112em 0 var(--edge),.052em .125em 0 var(--edge),.026em .132em 0 var(--edge),.000em .135em 0 var(--edge),-.026em .132em 0 var(--edge),-.052em .125em 0 var(--edge),-.075em .112em 0 var(--edge),-.095em .095em 0 var(--edge),-.112em .075em 0 var(--edge),-.125em .052em 0 var(--edge),-.132em .026em 0 var(--edge),-.135em 0em 0 var(--edge),-.132em -.026em 0 var(--edge),-.125em -.052em 0 var(--edge),-.112em -.075em 0 var(--edge),-.095em -.095em 0 var(--edge),-.075em -.112em 0 var(--edge),-.052em -.125em 0 var(--edge),-.026em -.132em 0 var(--edge),0em -.135em 0 var(--edge),.026em -.132em 0 var(--edge),.052em -.125em 0 var(--edge),.075em -.112em 0 var(--edge),.095em -.095em 0 var(--edge),.112em -.075em 0 var(--edge),.125em -.052em 0 var(--edge),.132em -.026em 0 var(--edge),.070em 0em 0 var(--edge),.061em .035em 0 var(--edge),.035em .061em 0 var(--edge),.000em .070em 0 var(--edge),-.035em .061em 0 var(--edge),-.061em .035em 0 var(--edge),-.070em 0em 0 var(--edge),-.061em -.035em 0 var(--edge),-.035em -.061em 0 var(--edge),0em -.070em 0 var(--edge),.035em -.061em 0 var(--edge),.061em -.035em 0 var(--edge);filter:drop-shadow(0 calc(var(--u)*.5) 0 #332b6340);pointer-events:none}
 .hs h1 span:first-child {display:block}
 .hs h1 em {font-style:normal;color:#ffd43b}
 .hs-reel {position:absolute;top:50%;width:2px;height:2px;opacity:0;pointer-events:none}
@@ -248,7 +248,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 /* The phone has its own picture: one big clip to swipe, the words under it, and the button where the thumb is. */
 @media(max-aspect-ratio:92/100) {
  .hs {--u:min(1vw,var(--h)/216)}
- .hs h1 {top:calc(60px + (var(--h) - 600px)*.03);font-size:calc(var(--u)*9.3);line-height:1.36;-webkit-text-stroke-width:calc(var(--u)*2.3)}
+ .hs h1 {top:calc(60px + (var(--h) - 600px)*.03);font-size:calc(var(--u)*9.3);line-height:1.36}
  .hs h1 span {display:block}
  .hs h1 em {font-size:1.3em;line-height:1.15}
  .hs-say {top:calc(var(--h)*.70)}
