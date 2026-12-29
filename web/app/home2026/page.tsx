@@ -39,7 +39,7 @@ export default function Home2026() {
         <ClipStage works={GAME_SHOW} />
       </section>
       <div className="hh-map-scroll"><MapStage /></div>
-      <Finale autoScroll={false} />
+      <Finale />
       <LegacyRuntime view="shell" current="nv-none" />
     </main>
   );
