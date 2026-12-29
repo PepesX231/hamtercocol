@@ -289,7 +289,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hh-print-0 {grid-area:1/3;align-self:start;translate:0 -8%;rotate:-4deg}
  .hh-print-1 {grid-area:1/3;align-self:end;bottom:auto;translate:0 8%;rotate:4deg}
  .hh-stage .hh-pause {right:calc(21% + 18px)}
- .hh-loop {left:12%;top:-10%;width:9%;rotate:18deg}
+ .hh-loop {left:60%;top:-13%;width:8%;rotate:0deg}
  .hh-mark {left:18%;top:-13%;width:4%}
  .hh-burst {inset:10% -2% 4% 15%}
 }
