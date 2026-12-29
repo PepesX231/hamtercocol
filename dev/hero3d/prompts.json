@@ -16,26 +16,8 @@
   "seed": 0,
   "size": 768
  },
- "thing-game": {
-  "prompt": "A chubby video game controller seen from the front, gamepad shape with two round grips at the bottom, lavender purple, coral pink d-pad on the left, four yellow buttons on the right, a tiny smiling face with pink blush in the middle. Big bubbly white letters \"GAME\" with thick navy outline arched across the lower part of the gamepad. Cute hand-drawn kawaii doodle illustration: one thick wobbly soft dark navy-purple outline of even width, flat pastel colors, almost no shading, simple rounded chubby toy-like shapes. Only this one object, whole object visible, centered with wide margin. Background is plain solid flat pure green, no shadow, no white border.",
-  "pictures given": [],
-  "seed": 0,
-  "size": 640
- },
- "thing-web": {
-  "prompt": "A chubby open laptop computer seen from the front, sky blue body, its screen shows a simple website with small colorful picture blocks. Big bubbly white letters \"WEB\" with thick navy outline across the screen, a chubby white mouse arrow cursor at the corner. Cute hand-drawn kawaii doodle illustration: one thick wobbly soft dark navy-purple outline of even width, flat pastel colors, almost no shading, simple rounded chubby toy-like shapes. Only this one object, whole object visible, centered with wide margin. Background is plain solid flat pure green, no shadow, no white border.",
-  "pictures given": [],
-  "seed": 0,
-  "size": 640
- },
  "thing-iot": {
   "prompt": "A cute smart plant pot: a chubby mint green pot with a small round screen showing a tiny smiling face, a green sprout with two leaves growing on top, a small antenna with wifi waves beside it. Big bubbly white letters \"IoT\" with thick navy outline on the pot. Cute hand-drawn kawaii doodle illustration: one thick wobbly soft dark navy-purple outline of even width, flat pastel colors, almost no shading, simple rounded chubby toy-like shapes. Only this one object, whole object visible, centered with wide margin. Background is plain solid flat bright magenta pink, no shadow, no white border.",
-  "pictures given": [],
-  "seed": 0,
-  "size": 640
- },
- "thing-port": {
-  "prompt": "A chubby thick orange book standing upright, slightly turned, with colorful paper tabs sticking out of the side and a gold star medal on the cover. Big bubbly white letters \"PORT\" with thick navy outline on the cover. Cute hand-drawn kawaii doodle illustration: one thick wobbly soft dark navy-purple outline of even width, flat pastel colors, almost no shading, simple rounded chubby toy-like shapes. Only this one object, whole object visible, centered with wide margin. Background is plain solid flat pure green, no shadow, no white border.",
   "pictures given": [],
   "seed": 0,
   "size": 640

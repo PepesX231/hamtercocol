@@ -6,7 +6,7 @@ for a in "8 3.6 10" "3 3.3 10" "14 1.5 12" "21 1.2 12" "5 2.6 10"; do set -- $a 
 python3 assets.py
 # 2. mascots and things: drawn by FLUX.2 klein 4B (Apache 2.0, 4 steps, guidance 1) from prompts.json; "style" = the owner's seal picture,
 #    mascots = img/ham-jump, ham-cheer-hd, ham-grad-hd. Any picture maker works: plain green background, then
-#    python3 key.py picture.png ../../web/public/home26/world/ham-sun.webp 700   (thing-game also needs the word "hole" at the end)
+#    python3 key.py picture.png ../../web/public/home26/world/ham-sun.webp 700
 #    Two faces of one mascot are cut with the same box, so they can be swapped while it moves.
 #    The two fliers are the owner's own pictures (owner/): python3 fliers.py
 #    thing-tcas.webp = drawn buoy + the real TCAS logo: python3 flag.py buoy.webp ../../web/public/home26/world/thing-tcas.webp

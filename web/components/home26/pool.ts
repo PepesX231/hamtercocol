@@ -92,7 +92,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const measure = () => { const r = opt.hero.getBoundingClientRect(); tall = r.width / r.height < .92; };
   measure();
   let named = tall;
-  const T = { sky: pic("sky"), water: pic("water", true), sun: pic("ham-sun"), sun2: pic("ham-sun2"), a1: pic("ham-fly"), a2: pic("ham-tumble"), b1: pic("ham-star"), b2: pic("ham-sleepy"), game: pic("thing-game"), web: pic("thing-web"), iot: pic("thing-iot"), port: pic("thing-port"), tcas: pic("thing-tcas") };
+  const T = { sky: pic("sky"), water: pic("water", true), sun: pic("ham-sun"), sun2: pic("ham-sun2"), a1: pic("ham-fly"), a2: pic("ham-tumble"), b1: pic("ham-star"), b2: pic("ham-sleepy"), iot: pic("thing-iot"), tcas: pic("thing-tcas") };
   const films = opt.clips.map((c) => pic(c.id));
   // the names on the clips: white letters with a thick dark edge, like the headline
   const CW = 1200, CH = 170, cap = blank(), names = () => {
@@ -121,7 +121,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const mix = (a: number, b: number, k: number) => a + (b - a) * k;
   // sizes and places on the screen for a whole step along the row; in between they are mixed. w = width, x y = middle, r = tilt
   const step = (n: number) => {
-    const w0 = tall ? 1.66 * asp * fit : Math.min(1.36, asp * .86), a = Math.abs(n), sg = Math.sign(n), my = tall ? .17 : .075; if (!a) return { w: w0, x: 0, y: my, r: 0 };
+    const w0 = tall ? 1.66 * asp * fit : Math.min(1.36, asp * .86), a = Math.abs(n), sg = Math.sign(n), my = tall ? .15 : .075; if (!a) return { w: w0, x: 0, y: my, r: 0 };
     const w1 = w0 * (tall ? .62 : .33), w2 = w1 * .96, x1 = w0 / 2 + w1 * .485; if (a === 1) return { w: w1, x: sg * x1, y: my + w0 * (tall ? .06 : .10), r: sg * .085 };
     return { w: w2, x: sg * (x1 + (w1 + w2) * .475 * (a - 1)), y: my + w0 * (tall ? .10 : .155), r: sg * -.13 };
   };
@@ -158,7 +158,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   // A flier drifts about, rises like a balloon, then loses it: falls with a somersault, dizzy, and floats up again.
   const flier = (i: number, t: number) => {
     const E = tall, T0 = i ? 11.3 : 9.4, ph = ((t / T0 + (i ? .30 : .12)) % 1 + 1) % 1, fall = ease(.60, .80, ph), rise = ph < .6 ? ease(0, .58, ph) : 1 - fall, z = i ? 5.4 : 5.1;
-    const home = i ? (E ? [.70, .54] : [.80, .66]) : (E ? [-.60, .52] : [-.66, .33]), sway = E ? .08 : i ? .05 : .11;
+    const home = i ? (E ? [.70, .49] : [.80, .66]) : (E ? [-.60, .475] : [-.66, .33]), sway = E ? .08 : i ? .05 : .11;
     const sx = home[0] + sway * Math.sin(t * (i ? .21 : .26) + i * 2) + .03 * Math.sin(t * 1.3 + i), sy = home[1] + (E ? .05 : i ? .10 : .14) * (rise - .5) + .02 * Math.sin(t * 1.7 + i * 3), dizzy = ph > .57 && ph < .97;
     const spin = (i ? -1 : 1) * 2 * Math.PI * ease(.58, .84, ph), r = spin + .22 * Math.sin(t * .9 + i * 2) + (dizzy ? .12 * Math.sin(t * 5) : 0) + (hop[i + 1] < .9 ? 2 * Math.PI * ease(0, .9, hop[i + 1]) : 0);
     const pop = ph > .57 && ph < .62 ? Math.sin((ph - .57) / .05 * Math.PI) * .10 : 0;
@@ -175,8 +175,8 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const flies = (c: Cast, i: number) => { const p = c.fly[i], t = i ? (p.dizzy ? T.b2 : T.b1) : (p.dizzy ? T.a2 : T.a1); mid(t, p.x, p.y + up(i + 1) * .3, p.z, p.h, p.r, { sq: p.sq, bend: .010 }); };
   // what we make with the kids, floating about. Small and quiet on purpose: the clip comes first. [picture, screen x, size, depth]
   type Thing = [Tex, number, number, number];
-  const goods = (): Thing[] => tall ? [[T.web, .36, .075, 6.2], [T.game, .82, .085, 5.6], [T.port, .52, .115, 3.9], [T.iot, -.88, .085, 2.62], [T.tcas, .82, .165, 3.12]]
-    : [[T.iot, -.50, .13, 6.6], [T.game, .52, .115, 6.6], [T.web, .73, .125, 6.4], [T.port, .60, .19, 3.9], [T.tcas, .84, .27, 3.7]];
+  const goods = (): Thing[] => tall ? [[T.iot, -.88, .085, 2.62], [T.tcas, .82, .165, 3.12]]
+    : [[T.iot, -.50, .13, 6.6], [T.tcas, .84, .27, 3.7]];
   const thing = ([t, sx, s, z]: Thing, i: number) => { if (!t.ok) return; const k = z / cam.f, h = s * k; sprite({ t, x: sx * asp * k + .05 * Math.sin(now * .3 + i), y: -h * .13 + .03 * Math.sin(now * (.7 + i * .09) + i * 1.9), z, h, r: .07 * Math.sin(now * .85 + i), wet: 1 }); };
   const world = () => {
     { const u = use(P.sky); tex(u.tx, T.sky.t); gl.uniform1f(u.span, Math.max(asp * 2.02, 2.6)); gl.uniform1f(u.mid, tall ? .22 : .5); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
