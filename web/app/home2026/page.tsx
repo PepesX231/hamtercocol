@@ -6,7 +6,7 @@ import { Premiere, EventTicket } from "@/components/home26/Premiere";
 import { MapStage } from "@/components/home26/MapStage";
 import { Menu } from "@/components/home26/Menu";
 import { Story2026 } from "@/components/home26/Story2026";
-import { Water, Waterline } from "@/components/home26/Water";
+import { Shoreline, Water, Waterline } from "@/components/home26/Water";
 import { Shelf } from "@/components/home26/Shelf";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Guide } from "@/components/map/Guide";
@@ -36,11 +36,11 @@ export default function Home2026() {
         <h2>Camp</h2>
         <Camps />
       </section>
+      <Shoreline />
       </div>
       <Story2026 />
       <section id="h26-uni" className="h26-sec">
         <h2>น้องก็ติดมหาลัยได้</h2>
-        <p className="h26-lead"><span className="nw">รุ่นพี่ติดแล้ว จุฬาฯ มหิดล</span> <span className="nw">พระจอมเกล้าลาดกระบัง เกษตรฯ</span></p>
         <Shelf />
       </section>
       <section id="tgs" className="hh-games mp mp-sec">

@@ -55,6 +55,22 @@ void main(){
   c*=1.-smoothstep(.7*H,H,y);
   gl_FragColor=vec4(c*on,on);
 }`;
+// Where the night water meets the paper of the page: light grows towards the surface, the moving line itself, then plain paper.
+const SHORE = `precision highp float;
+uniform vec2 r; uniform float t; uniform float k;
+float h(float x){ return fract(sin(x*127.1)*43758.5453); }
+float n(float x){ float i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(h(i),h(i+1.),f)-.5; }
+void main(){
+  float x=gl_FragCoord.x/k, y=(r.y-gl_FragCoord.y)/k, H=r.y/k, s=max(1.,r.x/k/1500.);
+  x/=s;
+  float l=.89*H+s*(8.*sin(x*.0061-t*.5)+5.*sin(x*.0137+t*.7)+11.*n(x*.0052+t*.2)+4.*n(x*.021-t*.6));
+  float d=(l-y)/s, on=smoothstep(.7,-.7,d), u=clamp(max(d,0.)/(l/s),0.,1.);
+  // the water: black far down, blue, then pale right under the surface; it covers the light lines little by little
+  float a=1.-smoothstep(.25,1.,u), g=1.+.35*n(x*.009+t*.25);
+  vec3 c=vec3(.02,.20,.40)*exp(-u*4.2*g)+vec3(.20,.62,.80)*exp(-u*11.*g)+vec3(.78,.62,.45)*exp(-u*34.*g);
+  c*=a;
+  gl_FragColor=mix(vec4(min(c,vec3(a)),a),vec4(1.,.9804,.9529,1.),on);
+}`;
 function useShader(frag: string, density: (w: number) => number, clear = false) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -91,4 +107,5 @@ function useShader(frag: string, density: (w: number) => number, clear = false) 
 }
 const soft = (w: number) => Math.min(w < 700 ? 1 : .8, 1100 / w), sharp = (w: number) => Math.min(devicePixelRatio || 1, 1.5, 2400 / w);
 export function Water() { return <canvas ref={useShader(FRAG, soft)} aria-hidden="true" />; }
+export function Shoreline() { return <canvas ref={useShader(SHORE, sharp, true)} className="hh-shore" aria-hidden="true" />; }
 export function Waterline() { return <canvas ref={useShader(LINE, sharp, true)} className="hh-line" aria-hidden="true" />; }
