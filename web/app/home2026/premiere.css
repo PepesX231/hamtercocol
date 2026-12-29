@@ -378,21 +378,17 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 /* One distinct stage for choosing events and camps. */
 .hh-offers {
  position:relative;isolation:isolate;margin-top:0;padding:clamp(38px,5vw,72px) 0 clamp(48px,6vw,88px);
- background-color:#102d3c;
- background-image:radial-gradient(ellipse at 85% 8%,#36656155,transparent 48%),radial-gradient(circle,#f8d7731c 1px,transparent 1px);
- background-size:auto,22px 22px;color:#fff7e9;border-block:1px solid #254858;
+ background:#000 url("./fold.svg") center / 100% 100% no-repeat;
+ color:#fff;
 }
-.hh-offers::before,.hh-offers::after {content:"";position:absolute;z-index:-1;pointer-events:none;width:clamp(90px,14vw,210px);aspect-ratio:1;border:1px solid #f6ce6230;rotate:32deg}
-.hh-offers::before {top:66px;left:3%;border-right:0;border-bottom:0}
-.hh-offers::after {bottom:32px;right:4%;border-left:0;border-top:0}
-.hh-offers-label {display:flex;align-items:center;justify-content:center;gap:14px;font:700 11px/1.4 var(--font-display);letter-spacing:.19em;color:#f4ce70}
+.hh-offers-label {display:flex;align-items:center;justify-content:center;gap:14px;font:700 11px/1.4 var(--font-display);letter-spacing:.19em;color:#bac6ff}
 .hh-offers-label span {width:30px;height:1px;background:currentColor;opacity:.6}
 .hh-offers .hh-live-events {padding-top:clamp(24px,3vw,40px)}
 .hh-offers .hh-clock {color:#fff7e9}
 .hh-offers .hh-clock em {color:#102d3c}
-.hh-offers .hh-clock strong {background:#071d2b;box-shadow:0 2px #efc35d}
+.hh-offers .hh-clock strong {background:#131832;box-shadow:0 2px #697fff}
 .hh-offers .hh-live-banner {box-shadow:0 22px 48px -18px #0009;outline:1px solid #ffffff20}
 .hh-edition .hh-offers #h26-courses {padding-top:clamp(38px,4vw,60px);padding-bottom:0;margin-bottom:0}
 .hh-edition .hh-offers #h26-courses > h2 {color:#fff7e9}
 .hh-offers .h26-bend {filter:drop-shadow(0 14px 16px #0002)}
-@media(max-width:600px){.hh-offers::before{left:12px}.hh-offers::after{right:12px}.hh-offers-label{font-size:10px}}
+@media(max-width:600px){.hh-offers-label{font-size:10px}}
