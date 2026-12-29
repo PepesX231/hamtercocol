@@ -92,12 +92,12 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const measure = () => { const r = opt.hero.getBoundingClientRect(); tall = r.width / r.height < .92; };
   measure();
   let named = tall;
-  const T = { sky: pic("sky"), water: pic("water", true), puff: pic("puff"), sun: pic("ham-sun"), sun2: pic("ham-sun2"), a1: pic("ham-fly"), a2: pic("ham-tumble"), b1: pic("ham-star"), b2: pic("ham-sleepy"), game: pic("thing-game"), web: pic("thing-web"), iot: pic("thing-iot"), port: pic("thing-port"), tcas: pic("thing-tcas") };
+  const T = { sky: pic("sky"), water: pic("water", true), sun: pic("ham-sun"), sun2: pic("ham-sun2"), a1: pic("ham-fly"), a2: pic("ham-tumble"), b1: pic("ham-star"), b2: pic("ham-sleepy"), game: pic("thing-game"), web: pic("thing-web"), iot: pic("thing-iot"), port: pic("thing-port"), tcas: pic("thing-tcas") };
   const films = opt.clips.map((c) => pic(c.id));
   // the names on the clips: white letters with a thick dark edge, like the headline
   const CW = 1200, CH = 170, cap = blank(), names = () => {
     const c = document.createElement("canvas"); c.width = CW; c.height = CH * opt.clips.length; const g = c.getContext("2d")!; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#332b63"; g.fillStyle = "#fff";
-    opt.clips.forEach((f, i) => { const y = i * CH + CH / 2; let s = 96, x = 0; const put = (pass: number) => { g.lineWidth = s * .34; let at = x; for (const w of tall && f.short ? [f.short] : [f.title, f.by]) { g.font = `700 ${s}px ${opt.font}`; if (pass === 1) g.strokeText(w, at, y); if (pass === 2) g.fillText(w, at, y); at += g.measureText(w).width + s * .38; } const all = at - x - s * .38 + s * .34; x = (CW - all) / 2 + s * .17; return all; }; while (put(0) > CW - 40) s -= 2; put(1); put(0); put(2); });
+    opt.clips.forEach((f, i) => { const y = i * CH + CH / 2; let s = 96, x = 0; const put = (pass: number) => { g.lineWidth = s * .24; let at = x; for (const w of tall && f.short ? [f.short] : [f.title, f.by]) { g.font = `700 ${s}px ${opt.font}`; if (pass === 1) g.strokeText(w, at, y); if (pass === 2) g.fillText(w, at, y); at += g.measureText(w).width + s * .38; } const all = at - x - s * .38 + s * .34; x = (CW - all) / 2 + s * .17; return all; }; while (put(0) > CW - 40) s -= 2; put(1); put(0); put(2); });
     fill(cap, c, CW, CH * opt.clips.length);
   };
   wait.push(document.fonts.ready.then(() => { if (!dead.v) names(); }));
@@ -121,8 +121,8 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const mix = (a: number, b: number, k: number) => a + (b - a) * k;
   // sizes and places on the screen for a whole step along the row; in between they are mixed. w = width, x y = middle, r = tilt
   const step = (n: number) => {
-    const w0 = tall ? 1.66 * asp * fit : Math.min(1.24, asp * .8), a = Math.abs(n), sg = Math.sign(n), my = tall ? .09 : .015; if (!a) return { w: w0, x: 0, y: my, r: 0 };
-    const w1 = w0 * (tall ? .62 : .405), w2 = w1 * .96, x1 = w0 / 2 + w1 * .485; if (a === 1) return { w: w1, x: sg * x1, y: my + w0 * (tall ? .06 : .10), r: sg * .085 };
+    const w0 = tall ? 1.66 * asp * fit : Math.min(1.36, asp * .86), a = Math.abs(n), sg = Math.sign(n), my = tall ? .17 : .075; if (!a) return { w: w0, x: 0, y: my, r: 0 };
+    const w1 = w0 * (tall ? .62 : .33), w2 = w1 * .96, x1 = w0 / 2 + w1 * .485; if (a === 1) return { w: w1, x: sg * x1, y: my + w0 * (tall ? .06 : .10), r: sg * .085 };
     return { w: w2, x: sg * (x1 + (w1 + w2) * .475 * (a - 1)), y: my + w0 * (tall ? .10 : .155), r: sg * -.13 };
   };
   const shape = (i: number, t: number) => {
@@ -147,7 +147,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     if (mir > 0) { const u = use(P.shade), G = 1.6; gl.uniform4f(u.box, s.w + G, s.h + G, s.w / 2 - .1, s.h / 2 - .1); gl.uniform1f(u.amp, .30); rect(u, s.w + G, s.h + G, 0, -.10); }
     if (s.i === 0) { const u = use(P.glow), G = 5; gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); gl.uniform4f(u.box, s.w + G, s.h + G, s.w / 2, s.h / 2); gl.uniform1f(u.amp, 1 - .55 * s.k); rect(u, s.w + G, s.h + G); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
     const u = use(P.screen); tex(u.tx, films[s.i].t); gl.uniform1f(u.ar, s.w / s.h); gl.uniform1f(u.fit, films[s.i].w / films[s.i].h); gl.uniform1f(u.dim, 0); rect(u, s.w, s.h);
-    if (cap.ok && mir > 0) { const v = use(P.sprite), w = s.w * (tall ? 1.02 : s.i === 0 ? .98 : .96); tex(v.tx, cap.t); gl.uniform1f(v.alpha, tall ? 1 - .9 * s.k : 1); gl.uniform1f(v.wet, 0); gl.uniform2f(v.bend, 0, 0); rect(v, w, w * CH / CW, tall || !s.i ? 0 : s.w * .035, -s.h / 2 - (tall ? .085 : .03), [0, s.i / N, 1, (s.i + 1) / N]); }
+    if (cap.ok && mir > 0) { const v = use(P.sprite), w = s.w * (tall ? .84 : .62); tex(v.tx, cap.t); gl.uniform1f(v.alpha, 1 - s.k); gl.uniform1f(v.wet, 0); gl.uniform2f(v.bend, 0, 0); rect(v, w, w * CH / CW, 0, -s.h / 2 - (tall ? .05 : .02), [0, s.i / N, 1, (s.i + 1) / N]); }
   };
   // --- the mascots and the things. hop = seconds since someone tapped it
   const hop = [9, 9, 9], rip: number[][] = [0, 1, 2, 3, 4].map(() => [0, 0, 9, 0]); let rn = 0;
@@ -158,36 +158,33 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   // A flier drifts about, rises like a balloon, then loses it: falls with a somersault, dizzy, and floats up again.
   const flier = (i: number, t: number) => {
     const E = tall, T0 = i ? 11.3 : 9.4, ph = ((t / T0 + (i ? .30 : .12)) % 1 + 1) % 1, fall = ease(.60, .80, ph), rise = ph < .6 ? ease(0, .58, ph) : 1 - fall, z = i ? 5.4 : 5.1;
-    const home = i ? (E ? [.74, .385] : [.855, .60]) : (E ? [-.68, .395] : [-.62, .18]), sway = E ? .08 : i ? .05 : .11;
-    const sx = home[0] + sway * Math.sin(t * (i ? .21 : .26) + i * 2) + .03 * Math.sin(t * 1.3 + i), sy = home[1] + (E ? .05 : i ? .10 : .16) * (rise - .5) + .02 * Math.sin(t * 1.7 + i * 3), dizzy = ph > .57 && ph < .97;
+    const home = i ? (E ? [.70, .54] : [.80, .66]) : (E ? [-.60, .52] : [-.66, .33]), sway = E ? .08 : i ? .05 : .11;
+    const sx = home[0] + sway * Math.sin(t * (i ? .21 : .26) + i * 2) + .03 * Math.sin(t * 1.3 + i), sy = home[1] + (E ? .05 : i ? .10 : .14) * (rise - .5) + .02 * Math.sin(t * 1.7 + i * 3), dizzy = ph > .57 && ph < .97;
     const spin = (i ? -1 : 1) * 2 * Math.PI * ease(.58, .84, ph), r = spin + .22 * Math.sin(t * .9 + i * 2) + (dizzy ? .12 * Math.sin(t * 5) : 0) + (hop[i + 1] < .9 ? 2 * Math.PI * ease(0, .9, hop[i + 1]) : 0);
     const pop = ph > .57 && ph < .62 ? Math.sin((ph - .57) / .05 * Math.PI) * .10 : 0;
-    return { ...onScreen(sx, sy, z), z, r, dizzy, h: (E ? .215 : i ? .36 : .40) * z / cam.f, sq: 1 + .035 * Math.sin(t * 2.4 + i) - pop };
+    return { ...onScreen(sx, sy, z), z, r, dizzy, h: (E ? .19 : .30) * z / cam.f, sq: 1 + .035 * Math.sin(t * 2.4 + i) - pop };
   };
   const cast = () => {
     const t = now, E = tall, z = (E ? 3.2 : 3.95) + .08 * Math.sin(t * .13), sx = (E ? -.64 : -.755) + (E ? .03 : .035) * Math.sin(t * .17);
-    return { sun: { x: sx * asp * z / cam.f, z, y: .03 * Math.sin(t * 1.1), r: .045 * Math.sin(t * .8), w: (E ? .355 : .62) * z / cam.f }, fly: [flier(0, t), flier(1, t)] };
+    return { sun: { x: sx * asp * z / cam.f, z, y: .03 * Math.sin(t * 1.1), r: .045 * Math.sin(t * .8), w: (E ? .33 : .54) * z / cam.f }, fly: [flier(0, t), flier(1, t)] };
   };
   type Cast = ReturnType<typeof cast>;
   // drawn round their middle, so they can turn over
   const mid = (t: Tex, x: number, y: number, z: number, h: number, r: number, o: Partial<Pose> = {}) => sprite({ t, x: x + h / 2 * Math.sin(r), y: y - h / 2 * Math.cos(r), z, h, r, ...o });
   const sun = (c: Cast) => { const p = c.sun, h = p.w * T.sun.h / T.sun.w; const laugh = hop[0] < 1.4 || now % 13 > 9.5; sprite({ t: laugh && T.sun2.ok ? T.sun2 : T.sun, x: p.x, y: p.y - h * .16 + up(0) * .22, z: p.z, h, r: p.r, wet: 1, bend: .004, sq: 1 + .012 * Math.sin(now * 1.6) + (hop[0] < .9 ? .06 * Math.cos(hop[0] * 8) : 0) }); };
   const flies = (c: Cast, i: number) => { const p = c.fly[i], t = i ? (p.dizzy ? T.b2 : T.b1) : (p.dizzy ? T.a2 : T.a1); mid(t, p.x, p.y + up(i + 1) * .3, p.z, p.h, p.r, { sq: p.sq, bend: .010 }); };
-  // the things: [picture, screen x, screen y, size, depth, on: a cloud or the water]
-  type Thing = [Tex, number, number, number, number, "sky" | "sea"];
-  const goods = (): Thing[] => tall ? [[T.game, -.78, .595, .115, 9, "sky"], [T.web, .79, .595, .125, 9.4, "sky"], [T.port, .66, 0, .22, 3.5, "sea"], [T.tcas, .85, 0, .16, 2.62, "sea"], [T.iot, -.85, 0, .14, 2.52, "sea"]]
-    : [[T.game, -.80, .60, .24, 9, "sky"], [T.iot, -.90, .15, .24, 9.4, "sky"], [T.web, .59, 0, .25, 4.5, "sea"], [T.port, .86, 0, .34, 3.75, "sea"], [T.tcas, .77, 0, .22, 6.6, "sea"]];
-  const thing = ([t, sx, sy, s, z, on]: Thing, i: number) => { if (!t.ok) return; const k = z / cam.f, h = s * k, w = h * t.w / t.h, b = Math.sin(now * (.7 + i * .09) + i * 1.9);
-    if (on === "sea") { sprite({ t, x: sx * asp * k + .05 * Math.sin(now * .3 + i), y: -h * .13 + .03 * b, z, h, r: .07 * Math.sin(now * .85 + i), wet: 1 }); return; }
-    const p = onScreen(sx + .012 * Math.sin(now * .21 + i * 2), sy + .010 * b, z), cw = Math.max(w * 1.5, h * 1.7), ch = cw * T.puff.h / T.puff.w;
-    sprite({ t, x: p.x, y: p.y - h * .10, z: z + .01, h, r: .05 * Math.sin(now * .8 + i) }); if (T.puff.ok) sprite({ t: T.puff, x: p.x, y: p.y - ch * .82, z, h: ch, flip: i % 2 ? -1 : 1 }); };
+  // what we make with the kids, floating about. Small and quiet on purpose: the clip comes first. [picture, screen x, size, depth]
+  type Thing = [Tex, number, number, number];
+  const goods = (): Thing[] => tall ? [[T.web, .36, .075, 6.2], [T.game, .82, .085, 5.6], [T.port, .52, .115, 3.9], [T.iot, -.88, .085, 2.62], [T.tcas, .82, .165, 3.12]]
+    : [[T.iot, -.50, .13, 6.6], [T.game, .52, .115, 6.6], [T.web, .73, .125, 6.4], [T.port, .60, .19, 3.9], [T.tcas, .84, .27, 3.7]];
+  const thing = ([t, sx, s, z]: Thing, i: number) => { if (!t.ok) return; const k = z / cam.f, h = s * k; sprite({ t, x: sx * asp * k + .05 * Math.sin(now * .3 + i), y: -h * .13 + .03 * Math.sin(now * (.7 + i * .09) + i * 1.9), z, h, r: .07 * Math.sin(now * .85 + i), wet: 1 }); };
   const world = () => {
     { const u = use(P.sky); tex(u.tx, T.sky.t); gl.uniform1f(u.span, Math.max(asp * 2.02, 2.6)); gl.uniform1f(u.mid, tall ? .22 : .5); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
   };
   const things = () => {
     const c = cast(), list: [number, () => void][] = [[c.sun.z, () => sun(c)], [c.fly[0].z, () => flies(c, 0)], [c.fly[1].z, () => flies(c, 1)]];
     for (let i = 0; i < N; i++) { const s = shape(i, now); list.push([s.z, () => screen(s)]); }
-    goods().forEach((g, i) => list.push([g[4], () => thing(g, i)]));
+    goods().forEach((g, i) => list.push([g[3], () => thing(g, i)]));
     if (mir > 0) for (const [z, y, h, al, sd] of [[24, -.9, 3.2, .75, .1], [11, -.35, 1.25, .42, .5]]) list.push([z, () => { const u = use(P.mist); tex(u.tx, T.water.t); gl.uniform1f(u.seed, sd); gl.uniform1f(u.alpha, al); const w = asp * 2.4 * z / cam.f; quad(u, [0, y, z], [w, 0, 0], [0, h, 0]); }]);
     list.sort((a, b) => b[0] - a[0]).forEach((e) => e[1]());
   };
@@ -196,7 +193,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, mw, mh); mir = -1; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); world(); things();
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); mir = 1; gl.clear(gl.COLOR_BUFFER_BIT); world();
     const u = use(P.water), c = cast(), ob: number[] = []; tex(u.tx, T.water.t); tex(u.mirr, mt);
-    ob.push(c.sun.x, c.sun.z + .02, c.sun.w * .47, c.sun.w * .24); for (const [t, sx, , s, z, on] of goods()) if (on === "sea") { const k = z / cam.f; ob.push(sx * asp * k + .05 * Math.sin(now * .3 + goods().findIndex((g) => g[0] === t)), z, s * k * t.w / t.h * .42, s * k * .20); }
+    ob.push(c.sun.x, c.sun.z + .02, c.sun.w * .47, c.sun.w * .24); goods().forEach(([t, sx, s, z], i) => { const k = z / cam.f; ob.push(sx * asp * k + .05 * Math.sin(now * .3 + i), z, s * k * t.w / t.h * .42, s * k * .20); });
     while (ob.length < 24) ob.push(0, 0, 0, 0);
     gl.uniform4fv(u.ob, ob); gl.uniform4fv(u.rip, rip.flat()); gl.uniform4f(u.calm, 0, tall ? -.56 : -.52, tall ? .36 : .86, tall ? .20 : .16); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     things();

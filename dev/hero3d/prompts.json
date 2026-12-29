@@ -17,38 +17,38 @@
   "size": 768
  },
  "ham-fly": {
-  "prompt": "Draw the white hamster with orange patches from image 1 flying through the air on its belly like superman, both little arms stretched forward, legs trailing behind, big happy open mouth, ears blown back. Art style exactly like image 2: a hand-drawn kawaii doodle with one thick wobbly soft dark navy-purple outline, flat pastel colors, almost no shading, simple blobby chubby round shape, tiny stubby limbs, simple small dot eyes, soft pink blush spots on the cheeks. Only one character, whole body visible, centered with margin, on a plain solid flat pure green background, no shadow, no text.",
+  "prompt": "Redraw this hamster as a different one in a new pose. The hamster is floating weightless in the air like a falling starfish, seen from the front: two very short stubby arms stretched out to the sides, two tiny feet pointing outwards at the bottom. White fur all over instead of grey, with one warm orange patch over one ear and eye and one warm orange patch on the side of the body, soft pink blush on the cheeks, small happy open mouth. Keep exactly the drawing style of image 1: the same soft dark brown crayon outline with small gaps, the same flat pale colors with light watercolor feeling, the same minimal tiny face with tiny dot eyes close to the small mouth, the same very round squishy mochi body. Extremely cute, simple and gentle. Only one character, whole body visible, centered with wide margin, on a plain solid flat pure green background, no shadow, no text.",
+  "then": "Remove both long arms completely. Instead there are only two super tiny pink bean-shaped hands, each as small as an ear or smaller, attached directly to the left and right edges of the round body, without any arm, without fingers, without claws. The two feet also become super tiny pink bean-shaped nubs at the bottom edge of the body, without toes. The body outline stays one smooth round mochi shape. Everything else stays exactly the same: same face, same fur patches, same hat if there is one, same crayon outline, same colors, same plain solid flat green background.",
   "pictures given": [
-   "calico mascot",
-   "style"
+   "doodle hamster from the owner's style sheet"
   ],
   "seed": 0,
-  "size": 768
+  "size": 640
  },
  "ham-tumble": {
-  "prompt": "Change only the face and arms of this hamster: the eyes become two navy spiral swirls, the mouth becomes a small wobbly open mouth with the tongue sticking out, arms and legs hang loosely, it looks dizzy and dazed. Keep the same character, the same thick navy-purple wobbly outline, flat pastel colors and the same plain solid flat green background. Whole body visible, centered, only one character, no text.",
+  "prompt": "Change only the eyes and mouth: each eye becomes a small dark brown spiral swirl, dizzy, and the mouth becomes a tiny wavy wobbly line. Everything else stays exactly the same: same character, same position, same size, same crayon outline, same colors, same plain solid flat green background.",
   "pictures given": [
    "ham-fly picture"
   ],
   "seed": 0,
-  "size": 768
+  "size": 640
  },
  "ham-star": {
-  "prompt": "Draw the grey tabby hamster with white belly from image 1 floating weightless in mid-air, body tilted, arms and legs spread out like a starfish, surprised open mouth, a small black graduation cap floating just above its head. Art style exactly like image 2: a hand-drawn kawaii doodle with one thick wobbly soft dark navy-purple outline, flat pastel colors, almost no shading, simple blobby chubby round shape, tiny stubby limbs, simple small dot eyes, soft pink blush spots on the cheeks. Only one character, whole body visible, centered with margin, on a plain solid flat pure green background, no shadow, no text.",
+  "prompt": "Redraw this hamster in a new pose. The hamster is floating weightless in the air like a falling starfish, seen from the front: two very short stubby arms stretched out to the sides, two tiny feet pointing outwards at the bottom. It wears a small dark graduation cap on its head. Grey fur on the top of the head and the sides, white face and belly, soft pink blush on the cheeks, small round surprised open mouth. Keep exactly the drawing style of image 1: the same soft dark brown crayon outline with small gaps, the same flat pale colors with light watercolor feeling, the same minimal tiny face with tiny dot eyes close to the small mouth, the same very round squishy mochi body. Extremely cute, simple and gentle. Only one character, whole body visible, centered with wide margin, on a plain solid flat pure green background, no shadow, no text.",
+  "then": "Remove both long arms completely. Instead there are only two super tiny pink bean-shaped hands, each as small as an ear or smaller, attached directly to the left and right edges of the round body, without any arm, without fingers, without claws. The two feet also become super tiny pink bean-shaped nubs at the bottom edge of the body, without toes. The body outline stays one smooth round mochi shape. Everything else stays exactly the same: same face, same fur patches, same hat if there is one, same crayon outline, same colors, same plain solid flat green background.",
   "pictures given": [
-   "grey mascot",
-   "style"
+   "doodle hamster from the owner's style sheet"
   ],
   "seed": 0,
-  "size": 768
+  "size": 640
  },
  "ham-sleepy": {
-  "prompt": "Change only the face of this hamster: the eyes become two navy spiral swirls, the mouth becomes a small wobbly open mouth with the tongue sticking out, it looks dizzy and dazed. Keep the same character, the same thick navy-purple wobbly outline, flat pastel colors and the same plain solid flat green background. Whole body visible, centered, only one character, no text.",
+  "prompt": "Change only the eyes and mouth: each eye becomes a small dark brown spiral swirl, dizzy, and the mouth becomes a tiny wavy wobbly line. Everything else stays exactly the same: same character, same position, same size, same crayon outline, same colors, same plain solid flat green background.",
   "pictures given": [
    "ham-star picture"
   ],
   "seed": 0,
-  "size": 768
+  "size": 640
  },
  "thing-game": {
   "prompt": "A chubby video game controller seen from the front, gamepad shape with two round grips at the bottom, lavender purple, coral pink d-pad on the left, four yellow buttons on the right, a tiny smiling face with pink blush in the middle. Big bubbly white letters \"GAME\" with thick navy outline arched across the lower part of the gamepad. Cute hand-drawn kawaii doodle illustration: one thick wobbly soft dark navy-purple outline of even width, flat pastel colors, almost no shading, simple rounded chubby toy-like shapes. Only this one object, whole object visible, centered with wide margin. Background is plain solid flat pure green, no shadow, no white border.",

@@ -1,4 +1,4 @@
-# sky.webp, puff.webp and the water maps that pool.ts loads.
+# sky.webp and the water maps that pool.ts loads.
 import numpy as np,cv2,sys
 sys.path.insert(0,'.')
 from PIL import Image
@@ -28,7 +28,6 @@ n=cv2.resize(np.random.default_rng(3).random((14,60)).astype('f4'),(Wd,H),interp
 sky=sky*(1-mm[...,None])+HZ*mm[...,None]
 Image.fromarray((np.clip(sky,0,1)*255+np.random.default_rng(1).random(sky.shape)*.99).clip(0,255).astype('u1')).save(W+'sky.webp',quality=84,method=6)
 # --- one drifting cloud
-a=load(B%14);al=a[...,3]>.03;yy,xx=np.where(al);a=a[yy.min():yy.max()+1,xx.min():xx.max()+1];im=Image.fromarray((a*255).clip(0,255).astype('u1'));im.thumbnail((700,700));im.save(W+'puff.webp',quality=82,method=6)
 # --- tileable water maps: R = net of light, G = height, B = slow patches
 N=512
 def worley(c,seed):

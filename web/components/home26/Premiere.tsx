@@ -63,12 +63,12 @@ export function Premiere() {
     <section ref={root} className="hs" aria-labelledby="hs-title" data-live={live || undefined} onPointerDown={down} onPointerUp={up}>
       <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "still-tall.webp"} /><img className="hs-still" src={art + "still-wide.webp"} alt="" fetchPriority="high" /></picture>
       <canvas ref={stage} className="hs-stage" aria-hidden="true" />
-      <h1 id="hs-title"><span>อยากเข้ารอบพอร์ตปีนี้</span> <span>ยังไม่มีผลงาน</span> <em>ทันไหม!?</em></h1>
+      <h1 id="hs-title"><span>ยังไม่มีพอร์ต</span> <em>ทันไหม?</em></h1>
       {FILMS.map((f, i) => <video key={f.id} className="hs-reel" data-src={art + f.id + ".mp4"} muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} />)}
       {FILMS.map((f, i) => <button key={f.id} type="button" className={"hs-clip hs-" + f.id} aria-label={`ดูคลิปเต็ม ${f.title} ${f.by}`} onClick={() => press(i)} />)}
       <div className="hs-say">
-        <p><b>ทัน!</b> <span className="nw">เด็กเกรดไม่สวย ไม่เคยแข่ง</span> <span className="nw">ปีนี้ก็ติดรอบพอร์ตเพียบ</span></p>
-        <p className="hs-why"><span className="nw">เพราะมีเกมกับแอปที่ทำเอง</span><span className="nw">ไปยื่น</span></p>
+        <p><b>ทัน!</b> <span className="nw">เกรดไม่สวย ไม่เคยแข่ง ก็ติดมาแล้ว</span></p>
+        <p className="hs-why">เพราะเอาผลงานจาก Hamster Hub ไปยื่น</p>
         <button type="button" className="hs-want" onClick={() => goTo("join", !calm())}>อยากทำบ้าง</button>
       </div>
       <button type="button" className="hs-pause" aria-label={paused ? "เล่นภาพเคลื่อนไหวต่อ" : "หยุดภาพเคลื่อนไหว"} onClick={() => setPaused(!paused)}>
