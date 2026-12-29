@@ -46,11 +46,11 @@ export function Bend({ tiles }: { tiles: Tile[] }) {
     const paint = (i: number) => {
       const t = tiles[i], o = own[i]; if (!th) return;
       const w = Math.min(1600, Math.round(o.w * dpr)), h = Math.round((w * th) / o.w), g = o.pad.getContext("2d")!; o.pad.width = w; o.pad.height = h; g.imageSmoothingQuality = "high";
-      g.beginPath(); g.roundRect(0, 0, w, h, w * 0.065); g.clip(); g.fillStyle = t.tint; g.fillRect(0, 0, w, h); g.fillStyle = t.floor; g.fillRect(0, h * (1 - t.band), w, h);
+      g.beginPath(); g.rect(0, 0, w, h); g.clip(); g.fillStyle = t.tint; g.fillRect(0, 0, w, h); g.fillStyle = t.floor; g.fillRect(0, h * (1 - t.band), w, h);
       if (o.im) { const ph = h * t.put[0], pw = (ph * o.im.naturalWidth) / o.im.naturalHeight; g.drawImage(o.im, w * t.put[1] - pw / 2, h * (1 - t.put[2]) - ph, pw, ph); }
       const fam = getComputedStyle(el).getPropertyValue("--font-head"), say = (text: string, y: number, px: number, wt: number) => { g.font = `${wt} ${w * px}px ${fam}`; const over = g.measureText(text).width / (w * 0.86); if (over > 1) g.font = `${wt} ${(w * px) / over}px ${fam}`; g.fillText(text, w * 0.07, w * y); };
       g.fillStyle = "#1d1712"; say(t.kind, 0.11, 0.042, 600); say(t.label, 0.205, 0.08, 800); say(t.price, 0.295, 0.05, 600);
-      g.fillStyle = "rgba(255,255,255,.92)"; g.beginPath(); g.arc(w * 0.905, h - w * 0.095, w * 0.047, 0, 7); g.fill(); g.strokeStyle = "#3a332c"; g.lineWidth = w * 0.009; g.beginPath(); g.moveTo(w * 0.897, h - w * 0.113); g.lineTo(w * 0.915, h - w * 0.095); g.lineTo(w * 0.897, h - w * 0.077); g.stroke();
+      g.fillStyle = "rgba(255,255,255,.92)"; g.fillRect(w * 0.858, h - w * 0.142, w * 0.094, w * 0.094); g.strokeStyle = "#3a332c"; g.lineWidth = w * 0.009; g.beginPath(); g.moveTo(w * 0.897, h - w * 0.113); g.lineTo(w * 0.915, h - w * 0.095); g.lineTo(w * 0.897, h - w * 0.077); g.stroke();
       send(o);
     };
     const send = (o: (typeof own)[0]) => { gl.bindTexture(gl.TEXTURE_2D, o.tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, o.pad); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); };

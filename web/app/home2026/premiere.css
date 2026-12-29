@@ -149,7 +149,7 @@ html:has(.hh-screen[open]) { overflow:hidden; }
 
 /* Revision from the supplied screenshots. Original event artwork, no exam sheet. */
 .hh-live-events {padding:clamp(40px,6vw,96px) 0 0}
-.hh-live-banner {position:relative;overflow:hidden;width:calc(100% - 2 * clamp(20px,4vw,56px));max-width:1700px;margin:auto;aspect-ratio:12/5;min-height:500px;max-height:710px;border-radius:32px;box-shadow:0 24px 60px -24px #1b2a5c59}
+.hh-live-banner {position:relative;overflow:hidden;width:calc(100% - 2 * clamp(20px,4vw,56px));max-width:1700px;margin:auto;aspect-ratio:12/5;min-height:500px;max-height:710px;border-radius:0;box-shadow:0 24px 60px -24px #1b2a5c59}
 
 .hh-live-slide {position:relative;flex:0 0 100%;height:100%;overflow:hidden;background:#7dd3ff}
 
@@ -172,7 +172,7 @@ html:has(.hh-screen[open]) { overflow:hidden; }
 .hh-tgs-title .mp-d20 {display:inline-block;width:.85em;height:.95em;flex:none;margin:0 .05em;vertical-align:middle}
 .hh-edition .h26-mapsec {height:calc(115svh - 60px);max-height:1250px;min-height:720px}
 @media(max-width:860px) {
- .hh-live-banner {width:calc(100% - 24px);aspect-ratio:auto;height:680px;min-height:0;max-height:none;border-radius:22px}
+ .hh-live-banner {width:calc(100% - 24px);aspect-ratio:auto;height:680px;min-height:0;max-height:none;border-radius:0}
 
  .hh-success {margin:70px auto 0}
  .hh-success-film {margin:24px auto}
@@ -183,7 +183,7 @@ html:has(.hh-screen[open]) { overflow:hidden; }
 }
 
 
-@layer theme { .hh-edition .hh-live-banner { border-radius:min(32px,50%)!important } @media(max-width:860px){.hh-edition .hh-live-banner {border-radius:min(22px,50%)!important}} }
+.hh-edition #h26-courses :is(.h26-hit a, .h26-arrows button) { border-radius:0; }
 body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !important; }
 .hh-open { background:linear-gradient(#fffaf3 0%,#fffaf37d 20%,#fffaf345 90%),url("/hamtercocol/next/home26/live/pob-site/img/h/paper.webp") center / 620px auto repeat }
 .hh-pause { position:absolute;z-index:3;right:3%;top:5%;width:40px;height:40px;display:grid;place-items:center;background:#1d1712da;color:white;border-radius:50%; }
