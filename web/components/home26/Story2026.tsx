@@ -25,7 +25,7 @@ export function Story2026() {
   return (
     <section className="hh-story" aria-labelledby="hh-success-title">
       <div className="hh-story-film">
-        <video ref={ref} src={near ? SRC + ".mp4" : undefined} poster={SRC + ".webp"} muted loop playsInline preload={near ? "auto" : "none"} aria-label="คลิปขอบคุณสำหรับทุกอย่างในปี 2026 ของ Hamster Hub" />
+        <video ref={ref} src={near ? SRC + ".mp4" : undefined} poster={near ? SRC + ".webp" : undefined} muted loop playsInline preload={near ? "auto" : "none"} aria-label="คลิปขอบคุณสำหรับทุกอย่างในปี 2026 ของ Hamster Hub" />
         <button type="button" onClick={toggle}>{sound ? "ปิดเสียง" : "เปิดเสียง"}</button>
       </div>
       <div className="hh-story-text">

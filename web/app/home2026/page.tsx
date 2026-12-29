@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
 import { Finale } from "@/components/home26/Finale";
 import { Camps } from "@/components/home26/Camps";
-import { Premiere, EventTicket, OffersEnd } from "@/components/home26/Premiere";
+import { Premiere, EventTicket } from "@/components/home26/Premiere";
 import { MapStage } from "@/components/home26/MapStage";
 import { Menu } from "@/components/home26/Menu";
 import { Story2026 } from "@/components/home26/Story2026";
-import { Water } from "@/components/home26/Water";
+import { Water, Waterline } from "@/components/home26/Water";
 import { Shelf } from "@/components/home26/Shelf";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Guide } from "@/components/map/Guide";
@@ -18,8 +18,10 @@ import "./premiere.css";
 
 export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hub", description: "Hamster Hub พาน้องมัธยมทำเกม เว็บ และแอปของตัวเอง ตั้งแต่ยังไม่เป็น จนมีผลงานไว้แข่งและยื่นพอร์ต" };
 
-// This page's cut of Apocalypis Building starts after the clip's red "ZOMBIE" glitch, which looked like a broken picture.
-const GAMES = GAME_SHOW.map(g => g.id === "apocalypis" ? { ...g, clip: "/hamtercocol/next/home26/apocalypis.mp4", poster: "/hamtercocol/next/home26/apocalypis.webp" } : g);
+// This page's own cuts: Apocalypis starts after the clip's red "ZOMBIE" glitch (it looked like a broken picture), and the two heavy clips are
+// the same pictures without their silent sound track, at about half the size.
+const cut = (id: string) => `/hamtercocol/next/home26/${id}.mp4`;
+const GAMES = GAME_SHOW.map(g => g.id === "apocalypis" ? { ...g, clip: cut(g.id), poster: "/hamtercocol/next/home26/apocalypis.webp" } : g.id === "reslash" || g.id === "tripora" ? { ...g, clip: cut(g.id) } : g);
 
 export default function Home2026() {
   return (
@@ -27,13 +29,13 @@ export default function Home2026() {
       <Menu />
       <Premiere />
       <div className="hh-offers">
-      <Water />
+      <Waterline />
+      <div className="hh-water"><Water /></div>
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
         <h2>Camp</h2>
         <Camps />
       </section>
-      <OffersEnd />
       </div>
       <Story2026 />
       <section id="h26-uni" className="h26-sec">
@@ -44,7 +46,7 @@ export default function Home2026() {
       <section id="tgs" className="hh-games mp mp-sec">
         <p className="hh-tgs-intro">น้อง ๆ ลงแข่งกับ <span>บุคคลทั่วไปและรุ่นพี่มหาลัย</span></p>
         <h2 className="hh-tgs-title" aria-label="Thailand Game Show">Thailand Game Sh<D20 />w</h2>
-        <Guide at="tgs" label="Thailand Game Show" text="เกมเหล่านี้น้อง ๆ ทำเองนะ ลองเลือกเกมด้านล่างดูสิ!" />
+        <Guide at="tgs" label="Thailand Game Show" text={"เกมเหล่านี้น้อง ๆ ทำเองนะ\nลองเลือกเกมด้านล่างดูสิ!"} />
         <ClipStage works={GAMES} />
       </section>
       <div className="hh-map-scroll"><MapStage /></div>

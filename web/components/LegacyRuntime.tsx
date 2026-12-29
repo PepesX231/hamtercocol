@@ -50,7 +50,7 @@ export function LegacyRuntime({ view, hide = [], current = "nv-c", move = [] }: 
     (async () => {
       const bodyP = fetch(`${BASE}/legacy/body.html`).then((r) => r.text());
       const manifest: { fonts: string[]; scripts: string[] } = await (await fetch(`${BASE}/legacy/manifest.json`)).json();
-      manifest.fonts.forEach((f) => load("link", f));
+      if (!shell) manifest.fonts.forEach((f) => load("link", f)); // the React pages already carry these fonts themselves
       await new Promise<void>((done) => {
         const st = document.createElement("style");
         st.textContent = `@import url("${BASE}/legacy/legacy.css") layer(legacy);`;
@@ -77,6 +77,8 @@ export function LegacyRuntime({ view, hide = [], current = "nv-c", move = [] }: 
       patch(document);
       patch(window);
       // all scripts download at once and still run in order (async = false); waiting for each in turn took ~10 s
+      // a React page is complete once its header and footer are in; only a page transition still needs the old scripts first
+      if (shell && !(window as unknown as { __hhSkip?: number }).__hhSkip) el.dataset.ready = "1";
       await Promise.all(manifest.scripts.map((s) => load("script", s.startsWith("http") ? s : `${BASE}/legacy/${s}`)));
       el.dataset.ready = "1";
       // arrived from another page's transition: cover is up (see lib/loader.ts); play the wipe and open the page

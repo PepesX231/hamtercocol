@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import { useNear } from "@/components/useNear";
 
 // A muted, looping clip that only plays while it is on screen (several clips playing off screen made the page lag).
-export function AutoVideo({ src, ...props }: React.VideoHTMLAttributes<HTMLVideoElement>) {
+export function AutoVideo({ src, ahead, ...props }: React.VideoHTMLAttributes<HTMLVideoElement> & { ahead?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const near = useNear(ref);
+  const near = useNear(ref, ahead); // how far ahead it starts to load
   useEffect(() => {
     const v = ref.current;
     if (!v) return;

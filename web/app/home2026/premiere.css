@@ -221,47 +221,101 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hh-offers .h26-bend {filter:drop-shadow(0 14px 16px #0002)}
 @media(max-width:600px){.hh-offers-label{font-size:10px}}
 
-/* 30 ธ.ค. 2569 (4): the 3D world. The stage keeps the clip's own shape (1980x900, phone 720x1384), always covers the section and sits on its
-   bottom edge, so the numbers on .hh-clip (the TV screen, printed by dev/hero3d/scene.py) hold at every size. */
-.hh-open {--h:max(560px,calc(100svh - 66px));position:relative;isolation:isolate;overflow:clip;height:var(--h);padding:0;background:#4f8fdc;color:#fff;text-align:center}
-.hh-world {position:absolute;z-index:-1;left:50%;bottom:0;width:max(100vw,calc(var(--h)*2.2));aspect-ratio:1980/900;translate:-50% 0;background:url("/hamtercocol/next/home26/world/wide.webp") center/100% 100%}
-.hh-loop {position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
-.hh-clip {position:absolute;left:39.95%;top:51.3%;width:20.1%;height:24.9%;padding:0;overflow:hidden;border-radius:2.2%/4%;background:#000}
-.hh-clip video {display:block;width:100%;height:100%;object-fit:cover}
-.hh-clip::after {content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 26px #000b}
-.hh-credit {position:absolute;z-index:1;left:0;right:0;bottom:0;padding:16px 10px 6px;background:linear-gradient(#0000,#000b);color:#fff;font:500 clamp(12px,1.7svh,22px)/1.35 var(--font-display);white-space:nowrap}
-.hh-credit b {margin-right:.25em}
-.hh-open h1 {position:absolute;left:0;right:0;top:clamp(4px,1.6svh,30px);margin:0;font:800 min(13.6svh,8.6vw)/1.4 var(--head);letter-spacing:-.03em;text-shadow:0 2px 30px #1a4f9c55;pointer-events:none}
-.hh-say {position:absolute;left:0;right:0;bottom:clamp(35px,5.2svh,84px);display:flex;align-items:center;justify-content:center;gap:26px;pointer-events:none}
-.hh-sub {margin:0!important;font:700 clamp(18px,2.7svh,42px)/1.4 var(--font-display);text-shadow:0 1px 12px #0b2c5a99}
-.hh-want {pointer-events:auto;min-height:clamp(44px,5.6svh,84px);padding:0 30px;background:var(--ink);color:#fff;font:700 clamp(18px,2.2svh,32px)/1.2 var(--font-display);transition:background .2s}
-.hh-want:hover {background:#b8460c}
-.hh-pause {position:absolute;z-index:2;right:10px;top:8px;display:grid;place-items:center;width:44px;height:44px;color:#fff}
-.hh-pause svg {width:18px;height:18px}
-@media(prefers-reduced-motion:no-preference) {.hh-credit {animation:hh-name .4s ease-out}
- @keyframes hh-name {from {opacity:0;translate:0 8px}}
+/* 30 ธ.ค. 2569 (5): the sky. A real rendered sky and sea, three clips floating in it, flat mascots on 3D things (dev/hero3d). Every size comes
+   from --u, about 1% of the screen's height, so the picture keeps its arrangement on any laptop. */
+.hs {--h:max(600px,100svh);--u:min(var(--h)/100,.62vw);position:relative;isolation:isolate;overflow:clip;height:var(--h);margin-top:-60px;background:#2f86dc;color:#fff;text-align:center}
+.hs-back,.hs-far {position:absolute;inset:-14px -14px 5%;z-index:-2}
+.hs-back img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hs-far img {position:absolute;width:calc(var(--u)*34);left:-6%;top:15%}
+.hs-far img + img {left:auto;right:-2%;top:30%;width:calc(var(--u)*27)}
+.hs h1 {position:absolute;z-index:1;left:0;right:0;top:max(66px,calc(var(--u)*8.6));margin:0;font:800 calc(var(--u)*9.4)/1.24 var(--head);letter-spacing:-.03em;text-shadow:0 2px 26px #0f4a9c66;pointer-events:none}
+.hs h1 span {display:block;white-space:nowrap}
+.hs-at {position:absolute;z-index:1;perspective:calc(var(--u)*110)}
+.hs-mo {z-index:2;left:50%;top:calc(var(--h)*.338);width:calc(var(--u)*61);margin-left:calc(var(--u)*-30.5)}
+.hs-reslash,.hs-tripora {top:calc(var(--h)*.42);width:calc(var(--u)*37)}
+.hs-reslash {left:calc(50% - var(--u)*71)}
+.hs-tripora {right:calc(50% - var(--u)*71)}
+.hs-clip {position:relative;display:block;width:100%;padding:0;background:#0d2138;color:#fff;box-shadow:0 calc(var(--u)*4) calc(var(--u)*7) calc(var(--u)*-2.5) #06285c99;transition:scale .35s cubic-bezier(.2,.8,.2,1)}
+.hs-reslash .hs-clip {rotate:y 26deg}
+.hs-tripora .hs-clip {rotate:y -26deg}
+.hs-reslash .hs-clip span {text-align:right}
+.hs-clip video {display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.hs-clip span {display:block;padding:.42em .7em;text-align:left;font:500 clamp(13px,calc(var(--u)*1.75),30px)/1.45 var(--font-display);white-space:nowrap}
+.hs-clip b {margin-right:.2em}
+.hs-clip i {font-style:normal}
+.hs-clip:focus-visible {outline:4px solid #fff;outline-offset:4px}
+.hs-grey {position:absolute;left:20%;bottom:calc(100% - var(--u)*.8);width:calc(var(--u)*13);pointer-events:none}
+.hs-plane {z-index:3;right:calc(50% - var(--u)*78);top:calc(var(--h)*.125);width:calc(var(--u)*31);pointer-events:none}
+.hs-clock {z-index:3;left:calc(50% - var(--u)*77);top:calc(var(--h)*.585);width:calc(var(--u)*17);pointer-events:none}
+.hs-at img {display:block;width:100%}
+.hs-at img.hs-grey {width:calc(var(--u)*13)}
+.hs-mo .hs-grey {display:none!important}
+.hs-sub {position:absolute;z-index:3;left:0;right:0;top:calc(var(--h)*.752);margin:0!important;font:700 calc(var(--u)*3.3)/1.4 var(--font-display);text-shadow:0 1px 14px #0b2c5acc,0 0 3px #0b2c5a88;pointer-events:none}
+.hs-want {position:absolute;z-index:4;left:50%;top:calc(var(--h)*.816);translate:-50% 0;min-height:max(44px,calc(var(--u)*6));padding:0 calc(var(--u)*4);background:var(--sun);color:var(--ink);font:700 max(18px,calc(var(--u)*2.5))/1.2 var(--font-display);transition:background .2s,color .2s}
+.hs-want:hover {background:var(--ink);color:#fff}
+.hs-pause {position:absolute;z-index:4;right:10px;bottom:9%;display:grid;place-items:center;width:44px;height:44px;color:#fff}
+.hs-pause svg {width:18px;height:18px}
+@media(hover:hover) {.hs-clip:hover {scale:1.035}}
+@media(prefers-reduced-motion:no-preference) {
+ .hs-far img {animation:hs-drift 46s ease-in-out infinite alternate}
+ .hs-far img + img {animation-duration:58s;animation-direction:alternate-reverse}
+ .hs-clip,.hs-plane img,.hs-clock img {animation:hs-float 7s ease-in-out infinite alternate}
+ .hs-reslash .hs-clip {animation:hs-float 8s -3s ease-in-out infinite alternate}
+ .hs-tripora .hs-clip {animation-duration:9s;animation-delay:-5s}
+ .hs-plane img {animation:hs-fly 6s ease-in-out infinite alternate}
+ .hs-clock img {animation:hs-bob 4.6s ease-in-out infinite alternate;transform-origin:50% 90%}
+ .hs[data-still] * {animation-play-state:paused!important}
+ @keyframes hs-float {from {transform:translateY(-1.6%)} to {transform:translateY(1.8%)}}
+ @keyframes hs-drift {from {transform:translateX(-7%)} to {transform:translateX(9%)}}
+ @keyframes hs-fly {from {transform:translate(-2.5%,3%) rotate(-3deg)} to {transform:translate(3%,-4%) rotate(3deg)}}
+ @keyframes hs-bob {from {transform:translateY(-1.2%) rotate(-2.4deg)} to {transform:translateY(1.6%) rotate(2.2deg)}}
 }
-@media(min-width:761px) and (max-width:1100px) and (orientation:portrait) {.hh-open {--h:min(calc(100svh - 66px),98vw)}}
-@media(max-width:760px) {
- .hh-open {--h:max(600px,calc(100svh - 66px))}
- .hh-world {width:max(100vw,calc(var(--h)*.5202));aspect-ratio:720/1384;background-image:url("/hamtercocol/next/home26/world/tall.webp")}
- .hh-clip {left:17.9%;top:60.3%;width:64.2%;height:19.1%}
- .hh-credit {font-size:12.5px;white-space:normal}
- .hh-credit b {display:block;margin:0}
- .hh-open {--t:11.2vw}
- .hh-open h1 {top:14px;font-size:var(--t);line-height:1.4;white-space:nowrap}
- .hh-say {top:calc(14px + var(--t)*1.4*var(--n,1));bottom:auto;flex-direction:column;gap:12px}
- .hh-sub {font-size:clamp(17px,4.9vw,30px)}
- .hh-want {min-height:50px}
- .hh-pause {top:auto;bottom:30px;right:auto;left:6px}
+@media(max-width:760px),(max-aspect-ratio:1/1) {
+ .hs {--h:max(600px,100svh);--u:min(1vw,var(--h)/210)}
+ .hs h1 {top:calc(60px + (var(--h) - 560px)*.035);font-size:calc(var(--u)*9.9)}
+ .hs-mo {top:calc(var(--h)*.298);width:calc(var(--u)*86);margin-left:calc(var(--u)*-43)}
+ .hs-reslash,.hs-tripora {top:calc(var(--h)*.565);width:calc(var(--u)*44)}
+ .hs-reslash {left:calc(50% - var(--u)*47)}
+ .hs-tripora {right:calc(50% - var(--u)*47)}
+ .hs-reslash .hs-clip {rotate:y 14deg}
+ .hs-tripora .hs-clip {rotate:y -14deg}
+ .hs-clip span {font-size:max(12px,calc(var(--u)*3.6))}
+ .hs-clip i {display:none}
+ .hs-mo .hs-grey {display:block!important;left:5%}
+ .hs-reslash .hs-grey {display:none!important}
+ .hs-plane {right:calc(50% - var(--u)*49);top:calc(var(--h)*.215);width:calc(var(--u)*31)}
+ .hs-clock {left:calc(50% - var(--u)*48);top:auto;bottom:calc(var(--h)*.07);width:calc(var(--u)*17)}
+ .hs-sub {top:calc(var(--h)*.745);font-size:calc(var(--u)*4.8)}
+ .hs-sub span {display:block}
+ .hs-want {top:calc(var(--h)*.83);padding:0 26px}
+ .hs-far img {width:calc(var(--u)*52);top:22%;left:-26%}
+ .hs-far img + img {width:calc(var(--u)*46);top:20%;right:-26%}
 }
-@media(max-width:760px) and (min-height:760px) {.hh-open {--t:15vw;--n:1.72} .hh-open h1 {line-height:1.2;top:22px} .hh-open h1 .nw {display:block}}
+
+/* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */
+@layer theme {
+ html[data-bar] header.nav {background:var(--bar)!important;color:var(--on)!important;backdrop-filter:var(--glass,blur(12px) saturate(1.5));-webkit-backdrop-filter:var(--glass,blur(12px) saturate(1.5));transition:background .45s,color .45s!important}
+ html[data-bar] :is(header.nav .brand,.nav-in > a.v,.nav-in > a.v > span,header.nav .menu) {color:var(--on)!important;transition:color .45s,background .3s!important}
+ html[data-bar] .nav-in > a.v {background:none!important}
+ html[data-bar] .nav-in > a.v:hover {background:var(--tint)!important}
+ html[data-bar] .nav-in {transform:none!important}
+ html[data-bar] header.nav:has(.menu[aria-expanded=true]) {background:var(--sheet)!important}
+ html[data-bar] .drawer {position:absolute!important;top:100%;left:0;right:0;border-top:0!important;background:var(--sheet)!important;color:var(--on)!important}
+ html[data-bar] .drawer a {color:var(--on)!important;border-bottom-color:var(--tint)!important}
+}
+html[data-bar] {--on:#fff;--tint:#ffffff2e;--sheet:#1d5fae}
+html[data-bar=sky] {--bar:#1d5fae00;--glass:none}
+html[data-bar=deep] {--bar:#0000008c;--sheet:#05080d}
+html[data-bar=paper] {--bar:#fffaf3b8;--on:#1d1712;--tint:#1d171214;--sheet:#fffaf3}
+html[data-bar=night] {--bar:#0b071080;--sheet:#0b0710}
 
 /* Light through water behind the events and camps. */
-.hh-water {position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block}
+.hh-water {position:absolute;inset:0;z-index:-1}
+.hh-water canvas {position:sticky;top:0;display:block;width:100%;height:100lvh;max-height:100%}
+.hh-water::before {content:"";position:absolute;z-index:1;inset:0 0 auto;height:min(220px,26vw);background:linear-gradient(#000,#0000)}
+.hh-line {--l:clamp(84px,9svh,170px);position:absolute;z-index:-1;left:0;top:calc(var(--l)*-1);width:100%;height:calc(var(--l) + 2px);pointer-events:none}
 
-/* The selling block runs from torn edge to torn edge. */
-.hh-offers {padding-top:clamp(20px,2.6vw,40px);padding-bottom:clamp(110px,10vw,150px);overflow:clip}
+.hh-offers {padding-top:clamp(20px,2.6vw,40px);padding-bottom:clamp(56px,6vw,96px);overflow-x:clip}
 .hh-edition .hh-offers .hh-live-events {padding-top:clamp(12px,1.6vw,24px)}
 .hh-edition .hh-offers #h26-courses {max-width:none;padding-inline:0}
 .hh-camps {display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,24px);width:78%;max-width:1260px;margin:clamp(22px,2.4vw,34px) auto 0;text-align:left;pointer-events:auto}
@@ -328,3 +382,41 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hh-story-text {order:-1;width:calc(100vw - 48px);justify-self:center}
 }
 .hh-edition .hh-offers #h26-courses > h2 {text-shadow:0 0 10px #000,0 0 26px #000,0 0 50px #000}
+
+/* Tidy-up of the whole page, 30 ธ.ค.: one page width, clear title sizes, cards that fit a short laptop, one hover colour, bigger touch areas. */
+.hh-edition {--section-size:clamp(24px,max(min(7.9vw,4vw + 14px,46px),2.9vw),58px);--wrap:min(82vw,1240px)}
+.h26 .hh-camp h3 {font-size:clamp(24px,2.6vw,38px)}
+.h26 .hh-camp-end strong {font-size:clamp(26px,2.4vw,34px)}
+.hh-edition :is(.hh-clock,.hh-live-banner,.hh-camps) {width:var(--wrap);max-width:none}
+.hh-live-slide a:focus-visible::after {content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 5px #06264a}
+.hh-live-slide iframe {transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover) {.hh-live-slide:hover iframe {transform:scale(1.02)}}
+.hh-edition .h26-arrows button,.hh-edition .h26-fin .h26-btn {transition:background .2s,color .2s}
+.hh-edition .h26-arrows button:hover,.hh-edition .h26-fin .h26-btn:hover {background:var(--sun);color:var(--ink);transform:none}
+/* only five games: the far cards would show the same game at both ends */
+.hh-edition .tgw-card:is([data-slot="2"],[data-slot="-2"]) {opacity:0!important;pointer-events:none}
+.hh-edition .tgw-pp-ring {display:none}
+.hh-edition .tgw-pp {width:48px;top:16px;right:16px}
+.hh-edition .tgw-pp-dot {inset:0;border-radius:0}
+.hh-edition .tgw-pp:focus-visible {border-radius:0}
+.hh-edition .tgw-lab small {font-size:14px}
+body:has(main.hh-edition) header.nav .menu {width:44px;height:44px;margin-right:-3px}
+body:has(main.hh-edition) .menu[aria-expanded=true] path {d:path("M5 5l14 14M5 19L19 5")}
+body:has(main.hh-edition) footer .fcols a {display:inline-flex;align-items:center;min-height:44px;font-size:16px}
+body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
+@media(min-width:861px) {
+ .h26 .hh-camp {height:clamp(460px,min(46vw,100svh - 108px),680px)}
+ .hh-camp > img {left:auto;right:-5%;width:min(100%,(100svh - 370px)*1.6)}
+ .hh-story {grid-template-columns:min(clamp(270px,25vw,360px),(100svh - 130px)*.5625) minmax(0,560px)}
+}
+@media(max-width:860px) {
+ .hh-edition {--wrap:calc(100% - 36px)}
+ .hh-edition #tgs :is(.gd,.tgx) {width:calc(100% - 36px)}
+}
+@media(max-width:720px) {
+ .hh-live-banner {height:560px}
+ .hh-edition .tgw-card[data-slot="0"] .tgw-lab b {font-size:14.5px;letter-spacing:-.02em}
+ .hh-edition .gd-say {white-space:pre-line}
+}
+/* The banner is a whole little site in a frame; its own animation rests while it is off screen. */
+.hh-live-slide iframe {content-visibility:auto}

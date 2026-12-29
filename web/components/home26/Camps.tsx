@@ -9,7 +9,7 @@ export function Camps() {
   return (
     <div className="hh-camps">
       <a className="hh-camp hh-camp-game" href="https://www.hamsterhub.co/aib">
-        <AutoVideo src={V + ".mp4"} poster={V + ".webp"} aria-hidden="true" />
+        <AutoVideo ahead="40% 0px" src={V + ".mp4"} poster={V + ".webp"} aria-hidden="true" />
         <div className="hh-camp-top">
           <p>Path of AI Battlefield</p>
           <h3>สร้างเกมใน 2 สัปดาห์</h3>

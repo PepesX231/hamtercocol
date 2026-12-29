@@ -85,7 +85,16 @@ export function MapStage() {
       io.disconnect();
     }, { threshold });
     io.observe(node);
-    return () => io.disconnect();
+    // Fetch the map's files a little early, so the visitor does not look at an empty stage. Names change when map-app is rebuilt.
+    const warm = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      warm.disconnect();
+      ["assets/index-4NlYcTrH.js", "assets/ThailandMap-0eYhqerk.js", "assets/index-D-AdORze.css", "data/thailand-provinces.geojson", "hall-of-fame.json"].forEach((file) => {
+        const link = document.createElement("link"); link.rel = "prefetch"; link.href = "/hamtercocol/map-app/" + file; document.head.append(link);
+      });
+    }, { rootMargin: "150% 0px" });
+    warm.observe(node);
+    return () => { io.disconnect(); warm.disconnect(); };
   }, []);
 
   useEffect(() => {

@@ -6,9 +6,9 @@ import { LOADER_HTML, LOADER_JS } from "@/lib/loader";
 
 const plex = IBM_Plex_Sans_Thai({ subsets: ["thai", "latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
 const anuphan = Anuphan({ subsets: ["thai", "latin"], variable: "--font-anuphan", display: "swap" });
-const kanit = Kanit({ subsets: ["thai", "latin"], weight: ["900"], variable: "--font-kanit", display: "swap" });
+const kanit = Kanit({ subsets: ["thai", "latin"], weight: ["900"], variable: "--font-kanit", display: "swap", preload: false });
 const noto = Noto_Sans_Thai({ subsets: ["thai", "latin"], weight: ["800"], variable: "--font-head", display: "swap" });
-const mali = Mali({ subsets: ["thai", "latin"], weight: ["700"], variable: "--font-mali", display: "swap" });
+const mali = Mali({ subsets: ["thai", "latin"], weight: ["600", "700"], variable: "--font-mali", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Hamster Hub",
