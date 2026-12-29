@@ -33,7 +33,7 @@ export default function Home2026() {
         <Shelf />
       </section>
       <section id="tgs" className="hh-games mp mp-sec">
-        <p className="hh-tgs-intro">น้อง ๆ ลงแข่งกับ<span>บุคคลทั่วไปและรุ่นพี่มหาลัย</span></p>
+        <p className="hh-tgs-intro">น้อง ๆ ลงแข่งกับ <span>บุคคลทั่วไปและรุ่นพี่มหาลัย</span></p>
         <h2 className="hh-tgs-title" aria-label="Thailand Game Show">Thailand Game Sh<D20 />w</h2>
         <Guide at="tgs" label="Thailand Game Show" text="เกมเหล่านี้น้อง ๆ ทำเองนะ ลองเลือกเกมด้านล่างดูสิ!" />
         <ClipStage works={GAME_SHOW} />

@@ -43,14 +43,14 @@ export function Premiere() {
   const active = film !== null ? FILMS[film] : null;
   return (
     <section className="hh-open" aria-labelledby="hh-question">
-      <h1 id="hh-question"><span>อยากเข้า</span>รอบพอร์ตปีนี้<br/>ยังไม่มีผลงาน <em>ทันไหม?
+      <h1 id="hh-question">อยากเข้ารอบพอร์ตปีนี้<br/>ยังไม่มีผลงาน <em>ทันไหม?
         <svg viewBox="0 0 286 97" preserveAspectRatio="none" aria-hidden="true"><path d="M6 18 274 1 263 13 285 10 279 34 269 47 285 48 277 72 281 79 12 96 20 86 0 88 10 64 1 54 15 34Z"/></svg>
         </em>
       </h1>
       <div className="hh-stage" ref={stage} onPointerMove={e=>{
         if(e.pointerType!=="mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const b=e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty("--drift", ((e.clientX-b.x)/b.width-.5)*18+"px");
+        e.currentTarget.style.setProperty("--drift", ((e.clientX-b.x)/b.width-.5)*8+"px");
       }} onPointerLeave={()=>stage.current?.style.removeProperty("--drift")}>
         <div className="hh-burst" aria-hidden="true"/>
         <svg aria-hidden="true" className="hh-mark" viewBox="0 0 96 84"><path d="M70 70Q48 45 21 41M84 55 70 14M51 78 7 76" /></svg>
