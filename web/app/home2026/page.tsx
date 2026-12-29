@@ -21,11 +21,14 @@ export default function Home2026() {
     <main className="h26 h26-home hh-edition">
       <Menu />
       <Premiere />
+      <div className="hh-offers">
+      <div className="hh-offers-label" aria-hidden="true"><span />EVENTS & CAMPS<span /></div>
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
         <h2>Camp</h2>
         <Paths />
       </section>
+      </div>
       <Yearbook />
       <section id="h26-uni" className="h26-sec">
         <h2>น้องก็ติดมหาลัยได้</h2>
