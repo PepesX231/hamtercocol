@@ -142,31 +142,3 @@ export function Yearbook(){
   <p>จากการฝึกทำเกมกับเพื่อน ๆ สู่การแข่งขันกับรุ่นพี่มหาลัยและการคว้ารางวัลหลายรายการ</p>
  </section>
 }
-
-
-export function CampCard(){
- const clip=useRef<HTMLVideoElement>(null);
- useEffect(()=>{
-  const v=clip.current!;
-  const io=new IntersectionObserver(([entry])=>{
-    if(entry.isIntersecting && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      if(!v.src) v.src=media+"live/pob-site/img/v/hero.mp4";
-      v.play().catch(()=>{});
-    } else v.pause();
-  },{threshold:0.2});
-  io.observe(v);
-  return ()=>io.disconnect();
- },[]);
- return <a className="hh-camp-card" href="https://www.hamsterhub.co/aib" style={{borderRadius:26}}>
-  <div>
-    <span>Path of AI Battlefield</span>
-    <h3>สร้างเกมบนเว็บ<br/>ใน 2 สัปดาห์</h3>
-    <p>28 ธ.ค. – 8 ม.ค. · Discord</p>
-    <strong>490 บาท <s>990</s> <i aria-hidden="true">↗</i></strong>
-  </div>
-  <figure>
-    <video ref={clip} muted playsInline loop preload="none" poster={media+"live/pob-site/img/v/hero.webp"} aria-label="ตัวอย่างเกม Save The (real)World"/>
-    <figcaption>Save The (real)World</figcaption>
-  </figure>
- </a>
-}

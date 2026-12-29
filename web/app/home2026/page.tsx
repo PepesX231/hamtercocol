@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
 import { Finale } from "@/components/home26/Finale";
-import { Premiere, EventTicket, CampCard, Yearbook } from "@/components/home26/Premiere";
+import { Paths } from "@/components/home26/Paths";
+import { Premiere, EventTicket, Yearbook } from "@/components/home26/Premiere";
 import { MapStage } from "@/components/home26/MapStage";
 import { Menu } from "@/components/home26/Menu";
 import { Shelf } from "@/components/home26/Shelf";
@@ -22,7 +23,7 @@ export default function Home2026() {
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
         <h2>Camp</h2>
-        <CampCard />
+        <Paths />
       </section>
       <Yearbook />
       <section id="h26-uni" className="h26-sec">
