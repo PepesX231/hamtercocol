@@ -16,12 +16,6 @@ const FILMS = [
   { at: 6, title: "Potatogame", by: "น้องธาม", src: clip("potato").clip!, poster: clip("potato").poster! },
   { at: 9.6, title: "Save The (real)World", by: "Pun, กร, อัด, ปลื้ม", src: media+"live/pob-site/img/v/hero.mp4", poster: media+"live/pob-site/img/v/hero.webp" },
 ];
-// Real photos of what the works led to. Captions say only what the picture shows.
-const PRINTS = [
-  { src: "win-booth.webp", text: "เปิดบูธให้คนลองเล่น", alt: "คนลองเล่นเกม RE//SLASH ที่บูธของน้องๆ" },
-  { src: "win-bbl-1.webp", text: "ชนะเวทีทำเกม AI", alt: "น้องๆ รับป้าย Winner บนเวที AI & Robotics Hackathon 2026" },
-];
-
 export function Premiere() {
   const [film, setFilm] = useState<number | null>(null);
   const [now, setNow] = useState(0);
@@ -55,27 +49,33 @@ export function Premiere() {
   const active = film !== null ? FILMS[film] : null;
   return (
     <section className="hh-open" aria-labelledby="hh-question">
-      <h1 id="hh-question"><span className="nw">ยังไม่มีผลงานยื่นพอร์ต</span><br/><span className="nw">มาสร้าง<em>เกมของตัวเอง
-        <svg viewBox="0 0 286 97" preserveAspectRatio="none" aria-hidden="true"><path d="M6 18 274 1 263 13 285 10 279 34 269 47 285 48 277 72 281 79 12 96 20 86 0 88 10 64 1 54 15 34Z"/></svg></em></span><span className="nw">ใน 2 สัปดาห์</span>
+      <h1 id="hh-question"><span className="nw">ยังไม่มีผลงาน</span><br/><span className="nw">มาสร้าง<em>ชิ้นแรก
+        <svg viewBox="0 0 286 97" preserveAspectRatio="none" aria-hidden="true"><path d="M6 18 274 1 263 13 285 10 279 34 269 47 285 48 277 72 281 79 12 96 20 86 0 88 10 64 1 54 15 34Z"/></svg></em>ด้วยกัน</span>
       </h1>
-      <p className="hh-sub">เริ่มจาก 0 ได้ เรียนออนไลน์กับ Hamster Hub</p>
+      <p className="hh-sub"><span>Hamster Hub พาน้องมัธยมทำเกม เว็บ และแอปของตัวเอง</span> <span>ตั้งแต่ยังไม่เป็น จนมีผลงานไว้แข่งและยื่นพอร์ต</span></p>
       <div className="hh-cta">
-        <button type="button" className="hh-buy" onClick={()=>go("h26-courses")}>ดูค่าย เริ่ม 490 บาท</button>
-        <button type="button" className="hh-free" onClick={()=>go("join")}>งานวันเด็ก สมัครฟรี</button>
+        <button type="button" className="hh-buy" onClick={()=>go("tgs")}>ดูผลงานของน้อง ๆ</button>
+        <button type="button" className="hh-free" onClick={()=>go("join")}>ดูกิจกรรมและค่าย</button>
       </div>
-      <div className="hh-stage">
-        {PRINTS.map((p,i)=><figure key={p.src} className={"hh-print hh-print-"+i}><img src={img(p.src)} alt={p.alt}/><figcaption>{p.text}</figcaption></figure>)}
-        <button type="button" className="hh-frame" aria-label={`เปิดคลิปเต็ม ${FILMS[now].title} ผลงานของ ${FILMS[now].by}`} onClick={()=>setFilm(now)}>
-          <video ref={reel} poster={media+"works.webp"} muted playsInline loop preload="auto" aria-hidden="true"
-            onTimeUpdate={e=>{const t=e.currentTarget.currentTime;setNow(FILMS.findLastIndex(f=>t>=f.at-.05))}}>
-            <source media="(max-width: 700px)" src={media+"works-720.mp4"} type="video/mp4"/>
-            <source src={media+"works.mp4"} type="video/mp4"/>
-          </video>
-          <span className="hh-credit"><b>{FILMS[now].title}</b> ผลงานของ {FILMS[now].by}</span>
-        </button>
-        <button type="button" className="hh-pause" aria-label={paused?"เล่นคลิปต่อ":"หยุดคลิปชั่วคราว"} onClick={()=>setPaused(!paused)}>
-          {paused?<Play/>:<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>}
-        </button>
+      {/* One story, left to right: learn together, get a game, show it to people, and the last print is still empty. */}
+      <div className="hh-row">
+        <figure className="hh-pic"><img src={media+"learn.webp"} alt="น้องๆ ช่วยกันดูเกมบนโน้ตบุ๊ก"/><figcaption>เรียนและทำไปด้วยกัน</figcaption></figure>
+        <figure className="hh-pic hh-pic-clip">
+          <button type="button" className="hh-clip" aria-label={`เปิดคลิปเต็ม ${FILMS[now].title} ผลงานของ ${FILMS[now].by}`} onClick={()=>setFilm(now)}>
+            <video ref={reel} poster={media+"works.webp"} muted playsInline loop preload="auto" aria-hidden="true"
+              onTimeUpdate={e=>{const t=e.currentTarget.currentTime;setNow(FILMS.findLastIndex(f=>t>=f.at-.05))}}>
+              <source media="(max-width: 700px)" src={media+"works-720.mp4"} type="video/mp4"/>
+              <source src={media+"works.mp4"} type="video/mp4"/>
+            </video>
+            <span className="hh-credit"><b>{FILMS[now].title}</b> {FILMS[now].by}</span>
+          </button>
+          <button type="button" className="hh-pause" aria-label={paused?"เล่นคลิปต่อ":"หยุดคลิปชั่วคราว"} onClick={()=>setPaused(!paused)}>
+            {paused?<Play/>:<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>}
+          </button>
+          <figcaption>จนได้เกมของตัวเอง</figcaption>
+        </figure>
+        <figure className="hh-pic"><img src={img("win-booth.webp")} alt="คนลองเล่นเกม RE//SLASH ที่บูธของน้องๆ"/><figcaption>เอาไปให้คนลองเล่นจริง</figcaption></figure>
+        <button type="button" className="hh-pic hh-pic-you" onClick={()=>go("join")} aria-label="ชิ้นแรกของน้อง ดูกิจกรรมและค่าย"><span><img src={img("n-maker.webp")} alt=""/></span><b>ชิ้นแรกของน้อง</b></button>
       </div>
       <svg className="h26-tear" viewBox="0 0 4400 64" aria-hidden="true"><path d={TEAR(9)} fill="#fff"/><path d={TEAR(0)} fill="#000"/></svg>
       <dialog ref={dialog} className="hh-screen" aria-label={active?.title} onClose={()=>setFilm(null)}

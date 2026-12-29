@@ -1,0 +1,71 @@
+"use client";
+import { useEffect, useRef } from "react";
+
+// The moving background of the events and camps block: thin white light lines on black, like light through water
+// (owner's ref pin.it/2MUgunNxr; that clip is paid stock, so this one is drawn here in a shader). Runs only on screen, 30 fps.
+const FRAG = `precision highp float;
+uniform vec2 r; uniform float t;
+vec3 h(vec2 p){ vec3 q=vec3(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)),dot(p,vec2(419.2,371.9))); return fract(sin(q)*43758.5453); }
+float n(vec2 p){ vec2 i=floor(p),f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);
+  return mix(mix(h(i).x,h(i+vec2(1,0)).x,u.x),mix(h(i+vec2(0,1)).x,h(i+vec2(1,1)).x,u.x),u.y); }
+// distance to the wall between two moving cells
+float wall(vec2 p){ vec2 i=floor(p),f=fract(p); float a=8.,b=8.;
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 g=vec2(x,y); vec3 o=h(i+g);
+    vec2 d=g+.5+.42*sin(t*.35+6.283*o.xy)-f; float e=length(d);
+    if(e<a){b=a;a=e;} else if(e<b) b=e; }
+  return b-a; }
+void main(){
+  vec2 uv=gl_FragCoord.xy/r.x; float up=gl_FragCoord.y/r.y;
+  vec2 p=uv*max(1.,r.x/620.)*mix(3.2,5.4,up); p*=vec2(1.3,.95);
+  vec2 w=vec2(n(p*.8+t*.06),n(p*.8+vec2(7.3,2.1)-t*.05))-.5;
+  p+=w*1.7; p+=.42*(vec2(n(p*2.1-t*.05),n(p*2.1+4.7+t*.04))-.5);
+  float m=n(p*.55+vec2(t*.05,-t*.04)), hot=smoothstep(.42,.85,m);
+  // most lines are cool white; now and then the edge turns warm
+  float warm=smoothstep(.62,.8,n(p*.7+vec2(21.,-t*.05)));
+  float d=wall(p), d2=wall(p*1.7+11.);
+  // closed loops inside the cells, like the rings in the ref
+  float ring=abs(n(p*1.6+vec2(3.,t*.08))-.72);
+  vec3 c=vec3(0);
+  for(int k=0;k<3;k++){ float s=mix(float(2-k),float(k),warm)*.0015;
+    float a=.0165/(d+.011+s), b=.0115/(d2+.012+s), e=.007/(ring+.010+s);
+    c[k]=pow(a,1.7)*(.28+1.5*hot)+pow(b,1.8)*(.05+.5*hot)+pow(e,1.7)*(.12+.8*hot)+.16*hot*hot*exp(-d*3.5); }
+  // small drifting specks of light
+  vec2 q=p*3.4+vec2(t*.05,t*.12), qi=floor(q); vec3 o=h(qi);
+  vec2 v=(q-qi-.2-.6*o.xy)*mat2(.8,.6,-.6,.8); c+=step(.8,o.z)*(.4+hot)*exp(-dot(v*vec2(9.,30.),v*vec2(9.,30.)))*(.6+.4*sin(t*1.3+o.x*40.));
+  c*=vec3(.95,1.,1.07);
+  gl_FragColor=vec4(c/(1.+c*.55),1);
+}`;
+export function Water() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const el = ref.current!, gl = el.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+    if (!gl) return;
+    const make = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram()!;
+    gl.attachShader(pr, make(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}"));
+    gl.attachShader(pr, make(gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return; // the block stays plain black
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "a"); gl.vertexAttribPointer(gl.getAttribLocation(pr, "a"), 2, gl.FLOAT, false, 0, 0);
+    const R = gl.getUniformLocation(pr, "r"), T = gl.getUniformLocation(pr, "t");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0, last = 0, on = false;
+    const draw = (ms: number) => { gl.uniform1f(T, 20 + ms / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const tick = (ms: number) => { raf = requestAnimationFrame(tick); if (ms - last < 32) return; last = ms; draw(ms); };
+    const ro = new ResizeObserver(([e]) => {
+      const { width: w, height: h } = e.contentRect, k = Math.min(w < 700 ? 1 : .8, 1100 / w);
+      el.width = Math.round(w * k); el.height = Math.round(h * k);
+      gl.viewport(0, 0, el.width, el.height); gl.uniform2f(R, el.width, el.height); draw(last);
+    });
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting === on || still) return;
+      on = e.isIntersecting; if (on) raf = requestAnimationFrame(tick); else cancelAnimationFrame(raf);
+    });
+    ro.observe(el); io.observe(el);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
+  }, []);
+  return <canvas ref={ref} className="hh-water" aria-hidden="true" />;
+}
