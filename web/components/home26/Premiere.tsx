@@ -3,73 +3,75 @@ import { useEffect, useRef, useState } from "react";
 import { GAME_SHOW } from "@/lib/map";
 import { afterLoader } from "@/lib/afterLoader";
 import { goTo } from "./goTo";
+import { startPool, type Pool } from "./pool";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
-// The three clips floating in the sky (owner, 30 ธ.ค.): Mo's story in front, a game and an app from our students on the sides.
-// src = the short silent cut that loops here, full = what opens with a click.
+// The three clips standing in the pool (owner, 30 ธ.ค.): Mo's story in front, a game and an app from our students beside it.
+// art/<id>.mp4 = the short silent cut that loops in the scene, full = what opens with a click.
 const FILMS = [
   { id: "mo", title: "เรื่องของโม", by: "จากไม่มีผลงาน จนได้เข้าวิศวะ", full: media + "mo-960.mp4" },
-  { id: "reslash", title: "RE//SLASH", by: "ผลงานของน้องดินสอ", full: GAME_SHOW.find(g => g.id === "reslash")!.clip! },
-  { id: "tripora", title: "TripOra", by: "ผลงานของน้องเตอร์", full: "/hamtercocol/map-app/projects/tripora/video.mp4" },
+  { id: "reslash", title: "RE//SLASH", by: "เกมของน้องดินสอ", full: GAME_SHOW.find(g => g.id === "reslash")!.clip! },
+  { id: "tripora", title: "TripOra", by: "แอปของน้องเตอร์", full: "/hamtercocol/map-app/projects/tripora/video.mp4" },
 ];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const phone = () => innerWidth / innerHeight < .92;
 
 export function Premiere() {
-  const [film, setFilm] = useState<number | null>(null), [paused, setPaused] = useState(false);
-  const root = useRef<HTMLElement>(null), dialog = useRef<HTMLDialogElement>(null);
+  const [film, setFilm] = useState<number | null>(null), [paused, setPaused] = useState(false), [front, setFront] = useState(0), [live, setLive] = useState(false);
+  const root = useRef<HTMLElement>(null), dialog = useRef<HTMLDialogElement>(null), stage = useRef<HTMLCanvasElement>(null), pool = useRef<Pool | null>(null);
   useEffect(() => { if (calm()) setPaused(true); }, []);
   useEffect(() => {
     if (new URLSearchParams(location.search).get("to") !== "h26-courses") return;
     const timer = window.setTimeout(() => goTo("h26-courses", false), 750);
     return () => clearTimeout(timer);
   }, []);
-  // Everything here stops when the scene is off screen, the tab is hidden, a clip is open, or the visitor pauses it.
+  // The scene itself (pool.ts). Without WebGL the still picture behind it stays, and the buttons keep their places from the css.
   useEffect(() => {
-    const el = root.current!, clips = [...el.querySelectorAll<HTMLVideoElement>(".hs-clip video")];
+    const el = root.current!, keys = [...el.querySelectorAll<HTMLElement>(".hs-clip")];
+    pool.current = startPool(stage.current!, {
+      art, clips: FILMS, videos: [...el.querySelectorAll<HTMLVideoElement>(".hs-reel")], calm: calm(), hero: el, font: getComputedStyle(el).fontFamily,
+      place: (i, r) => { Object.assign(keys[i].style, { left: r.x * 100 + "%", top: r.y * 100 + "%", width: r.w * 100 + "%", height: r.h * 100 + "%", zIndex: String(r.z) }); },
+      onFront: setFront, onReady: () => setLive(true),
+    });
+    return () => { pool.current?.destroy(); pool.current = null; };
+  }, []);
+  // Everything here stops when the scene is off screen, the tab is hidden, a clip is open, or the visitor pauses it. A phone plays one clip at a time.
+  useEffect(() => {
+    const el = root.current!, clips = [...el.querySelectorAll<HTMLVideoElement>(".hs-reel")];
     let seen = false;
     const sync = () => {
-      const run = seen && !document.hidden && film === null && !paused;
-      el.toggleAttribute("data-still", !run);
-      clips.forEach(v => { if (!run) v.pause(); else { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); } });
+      const run = seen && !document.hidden && film === null && !paused, one = phone();
+      pool.current?.run(run);
+      clips.forEach((v, i) => { if (!run || (one && i !== front)) v.pause(); else { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); } });
     };
     const io = new IntersectionObserver(([e]) => { seen = e.intersectionRatio >= .12; sync(); }, { threshold: .12 });
     const off = afterLoader(() => io.observe(el)); document.addEventListener("visibilitychange", sync);
     return () => { off(); io.disconnect(); document.removeEventListener("visibilitychange", sync); };
-  }, [film, paused]);
-  // The nearer a layer is, the more it follows the mouse (data-d = how far, in px). Runs only while it is still catching up.
-  useEffect(() => {
-    if (calm() || !matchMedia("(hover: hover)").matches) return;
-    const el = root.current!, L = [...el.querySelectorAll<HTMLElement>("[data-d]")].map(n => [n, +n.dataset.d!] as const);
-    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
-    const step = () => {
-      x += (tx - x) * .07; y += (ty - y) * .07;
-      L.forEach(([n, d]) => { n.style.translate = `${(-x * d).toFixed(2)}px ${(-y * d * .55).toFixed(2)}px`; });
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > .002 ? requestAnimationFrame(step) : 0;
-    };
-    const move = (e: PointerEvent) => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; if (!raf) raf = requestAnimationFrame(step); };
-    el.addEventListener("pointermove", move, { passive: true });
-    return () => { el.removeEventListener("pointermove", move); cancelAnimationFrame(raf); };
-  }, []);
+  }, [film, paused, front]);
+  // Phone: swipe sideways to turn the screens; up and down still scrolls the page.
+  const from = useRef<{ x: number; y: number } | null>(null), swiped = useRef(false);
+  const down = (e: React.PointerEvent) => { from.current = { x: e.clientX, y: e.clientY }; swiped.current = false; };
+  const up = (e: React.PointerEvent) => {
+    const a = from.current; from.current = null; if (!a || !phone()) return;
+    const dx = e.clientX - a.x; if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(e.clientY - a.y) * 1.3) return;
+    swiped.current = true; const left = [1, 2, 0], right = [2, 0, 1]; pool.current?.go((dx > 0 ? left : right)[front]);
+  };
+  const press = (i: number) => { if (swiped.current) { swiped.current = false; return; } if (phone() && pool.current && i !== front) pool.current.go(i); else setFilm(i); };
   useEffect(() => { if (film !== null) dialog.current?.showModal(); }, [film]);
   const active = film === null ? null : FILMS[film];
   return (
-    <section ref={root} className="hs" aria-labelledby="hs-title">
-      {/* Real sky, clouds and sea (dev/hero3d), then flat drawings of the mascots standing on 3D things, each layer moving on its own. */}
-      <div className="hs-back" data-d="6"><picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcSet={art + "sky-s.webp"} /><img src={art + "sky.webp"} alt="" fetchPriority="high" /></picture></div>
-      <div className="hs-far" data-d="12"><img src={art + "cloud-1.webp"} alt="" /><img src={art + "cloud-2.webp"} alt="" /></div>
-      <h1 id="hs-title"><span>อยากเข้ารอบพอร์ตปีนี้</span> <span>ยังไม่มีผลงาน ทันไหม!?</span></h1>
-      <p className="hs-sub"><span className="nw">เกรดไม่สวย ผลงานแข่งไม่มี</span> <span className="nw">เด็กปีนี้ได้รอบพอร์ตเพียบ</span></p>
-      {FILMS.map((f, i) => (
-        <div key={f.id} className={"hs-at hs-" + f.id} data-d={i ? 18 : 26}>
-          <button type="button" className="hs-clip" aria-label={`ดูคลิปเต็ม ${f.title} ${f.by}`} onClick={() => setFilm(i)}>
-            <video data-src={art + f.id + ".mp4"} poster={art + f.id + ".webp"} muted playsInline loop preload="none" aria-hidden="true" />
-            <span><b>{f.title}</b> {i > 0 && <i>ผลงานของ</i>}{f.by.replace("ผลงานของ", "")}</span>
-            {i < 2 && <img className="hs-grey" src={art + "grey.webp"} alt="" />}
-          </button>
-        </div>))}
-      <div className="hs-at hs-plane" data-d="40"><img src={art + "plane.webp"} alt="" /></div>
-      <div className="hs-at hs-clock" data-d="46"><img src={art + "clock.webp"} alt="" /></div>
-      <button type="button" className="hs-want" onClick={() => goTo("join", !calm())}>อยากทำบ้าง</button>
+    <section ref={root} className="hs" aria-labelledby="hs-title" data-live={live || undefined} onPointerDown={down} onPointerUp={up}>
+      <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "still-tall.webp"} /><img className="hs-still" src={art + "still-wide.webp"} alt="" fetchPriority="high" /></picture>
+      <canvas ref={stage} className="hs-stage" aria-hidden="true" />
+      {/* the headline is part of the sky (made of cloud, dev/hero3d/ctext.py); this one is for screen readers and search */}
+      <h1 id="hs-title">อยากเข้ารอบพอร์ตปีนี้ ยังไม่มีผลงาน ทันไหม!?</h1>
+      {FILMS.map((f, i) => <video key={f.id} className="hs-reel" data-src={art + f.id + ".mp4"} muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} />)}
+      {FILMS.map((f, i) => <button key={f.id} type="button" className={"hs-clip hs-" + f.id} aria-label={`ดูคลิปเต็ม ${f.title} ${f.by}`} onClick={() => press(i)} />)}
+      <div className="hs-say">
+        <p><b>ทัน!</b> <span className="nw">เด็กเกรดไม่สวย ไม่เคยแข่ง</span> <span className="nw">ปีนี้ก็ติดรอบพอร์ตเพียบ</span></p>
+        <p className="hs-why"><span className="nw">เพราะมีเกมกับแอปที่ทำเอง</span><span className="nw">ไปยื่น</span></p>
+        <button type="button" className="hs-want" onClick={() => goTo("join", !calm())}>อยากทำบ้าง</button>
+      </div>
       <button type="button" className="hs-pause" aria-label={paused ? "เล่นภาพเคลื่อนไหวต่อ" : "หยุดภาพเคลื่อนไหว"} onClick={() => setPaused(!paused)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={paused ? "M6 3 21 12 6 21Z" : "M5 4h5v16H5zm9 0h5v16h-5z"} /></svg>
       </button>

@@ -221,75 +221,43 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hh-offers .h26-bend {filter:drop-shadow(0 14px 16px #0002)}
 @media(max-width:600px){.hh-offers-label{font-size:10px}}
 
-/* 30 ธ.ค. 2569 (5): the sky. A real rendered sky and sea, three clips floating in it, flat mascots on 3D things (dev/hero3d). Every size comes
-   from --u, about 1% of the screen's height, so the picture keeps its arrangement on any laptop. */
-.hs {--h:max(600px,100svh);--u:min(var(--h)/100,.62vw);position:relative;isolation:isolate;overflow:clip;height:var(--h);margin-top:-60px;background:linear-gradient(#2f86dc 80%,#1d3f78 80%);color:#fff;text-align:center}
-.hs-back,.hs-far {position:absolute;inset:-14px -14px 1.6%;z-index:-2}
-.hs-back img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.hs-far img {position:absolute;width:calc(var(--u)*34);left:-6%;top:15%}
-.hs-far img + img {left:auto;right:-2%;top:30%;width:calc(var(--u)*27)}
-.hs h1 {position:absolute;z-index:1;left:0;right:0;top:max(66px,calc(var(--u)*8.6));margin:0;font:800 calc(var(--u)*9.4)/1.24 var(--head);letter-spacing:-.03em;text-shadow:0 2px 26px #0f4a9c66;pointer-events:none}
-.hs h1 span {display:block;white-space:nowrap}
-.hs-at {position:absolute;z-index:1;perspective:calc(var(--u)*110)}
-.hs-mo {z-index:2;left:50%;top:calc(var(--h)*.338);width:calc(var(--u)*61);margin-left:calc(var(--u)*-30.5)}
-.hs-reslash,.hs-tripora {top:calc(var(--h)*.42);width:calc(var(--u)*37)}
-.hs-reslash {left:calc(50% - var(--u)*71)}
-.hs-tripora {right:calc(50% - var(--u)*71)}
-.hs-clip {position:relative;display:block;width:100%;padding:0;background:#0d2138;color:#fff;box-shadow:0 calc(var(--u)*4) calc(var(--u)*7) calc(var(--u)*-2.5) #06285c99;transition:scale .35s cubic-bezier(.2,.8,.2,1)}
-.hs-reslash .hs-clip {rotate:y 26deg}
-.hs-tripora .hs-clip {rotate:y -26deg}
-.hs-reslash .hs-clip span {text-align:right}
-.hs-clip video {display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.hs-clip span {display:block;padding:.42em .7em;text-align:left;font:500 clamp(13px,calc(var(--u)*1.75),30px)/1.45 var(--font-display);white-space:nowrap}
-.hs-clip b {margin-right:.2em}
-.hs-clip i {font-style:normal}
+/* 30 ธ.ค. 2569 (6): the pool. One live 3D scene (pool.ts) on .hs-stage, which hangs over the edge into the next block: that is where the
+   water falls. The css only places the words; the clip buttons are put over the screens by the scene. --e = the part that hangs over. */
+.hs {--h:max(600px,100svh);--e:calc(var(--h)*.24);--u:min(var(--h)/100,.62vw);position:relative;z-index:1;height:var(--h);margin-top:-60px;color:#07304a;text-align:center;touch-action:pan-y}
+.hs-stage {position:absolute;left:0;top:0;width:100%;height:calc(var(--h) + var(--e));pointer-events:none;opacity:0;transition:opacity .5s}
+.hs[data-live] .hs-stage {opacity:1}
+.hs-still {position:absolute;left:0;top:0;width:100%;height:calc(var(--h) + var(--e));object-fit:cover;object-position:50% 0;transition:opacity .4s .5s}
+.hs[data-live] .hs-still {opacity:0}
+.hs h1 {position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hs-reel {position:absolute;top:50%;width:2px;height:2px;opacity:0;pointer-events:none}
+.hs-clip {position:absolute;z-index:1;padding:0;background:none}
+.hs-mo {left:33%;top:31%;width:34%;height:35%}
+.hs-reslash {left:16%;top:41%;width:15%;height:24%}
+.hs-tripora {left:69%;top:41%;width:15%;height:24%}
 .hs-clip:focus-visible {outline:4px solid #fff;outline-offset:4px}
-.hs-grey {position:absolute;left:20%;bottom:calc(100% - var(--u)*.8);width:calc(var(--u)*13);pointer-events:none}
-.hs-plane {z-index:3;right:calc(50% - var(--u)*78);top:calc(var(--h)*.125);width:calc(var(--u)*31);pointer-events:none}
-.hs-clock {z-index:3;left:calc(50% - var(--u)*77);top:calc(var(--h)*.585);width:calc(var(--u)*17);pointer-events:none}
-.hs-at img {display:block;width:100%}
-.hs-at img.hs-grey {width:calc(var(--u)*13)}
-.hs-mo .hs-grey {display:none!important}
-.hs-sub {position:absolute;z-index:3;left:0;right:0;top:calc(var(--h)*.752);margin:0!important;font:700 calc(var(--u)*3.3)/1.4 var(--font-display);text-shadow:0 1px 14px #0b2c5acc,0 0 3px #0b2c5a88;pointer-events:none}
-.hs-want {position:absolute;z-index:4;left:50%;top:calc(var(--h)*.816);translate:-50% 0;min-height:max(44px,calc(var(--u)*6));padding:0 calc(var(--u)*4);background:var(--sun);color:var(--ink);font:700 max(18px,calc(var(--u)*2.5))/1.2 var(--font-display);transition:background .2s,color .2s}
+.hs-say {position:absolute;z-index:3;left:0;right:0;top:calc(var(--h)*.695);pointer-events:none}
+.hs-say p {margin:0;font:700 calc(var(--u)*3.3)/1.35 var(--font-display);text-shadow:0 0 14px #d9fbffd9,0 0 5px #d9fbffb3}
+.hs-say b {font:800 1.35em/1 var(--head)}
+.hs-say .hs-why {font-weight:600;font-size:calc(var(--u)*2.5)}
+.hs-want {pointer-events:auto;margin-top:calc(var(--u)*1.5);min-height:max(46px,calc(var(--u)*6));padding:0 calc(var(--u)*4.4);background:var(--sun);color:var(--ink);font:700 max(18px,calc(var(--u)*2.5))/1.2 var(--font-display);transition:background .2s,color .2s}
 .hs-want:hover {background:var(--ink);color:#fff}
-.hs-pause {position:absolute;z-index:4;right:10px;bottom:9%;display:grid;place-items:center;width:44px;height:44px;color:#fff}
+.hs-pause {position:absolute;z-index:4;right:10px;top:calc(var(--h)*.82);display:grid;place-items:center;width:44px;height:44px;color:#07304a}
 .hs-pause svg {width:18px;height:18px}
-@media(hover:hover) {.hs-clip:hover {scale:1.035}}
-@media(prefers-reduced-motion:no-preference) {
- .hs-far img {animation:hs-drift 46s ease-in-out infinite alternate}
- .hs-far img + img {animation-duration:58s;animation-direction:alternate-reverse}
- .hs-clip,.hs-plane img,.hs-clock img {animation:hs-float 7s ease-in-out infinite alternate}
- .hs-reslash .hs-clip {animation:hs-float 8s -3s ease-in-out infinite alternate}
- .hs-tripora .hs-clip {animation-duration:9s;animation-delay:-5s}
- .hs-plane img {animation:hs-fly 6s ease-in-out infinite alternate}
- .hs-clock img {animation:hs-bob 4.6s ease-in-out infinite alternate;transform-origin:50% 90%}
- .hs[data-still] * {animation-play-state:paused!important}
- @keyframes hs-float {from {transform:translateY(-1.6%)} to {transform:translateY(1.8%)}}
- @keyframes hs-drift {from {transform:translateX(-7%)} to {transform:translateX(9%)}}
- @keyframes hs-fly {from {transform:translate(-2.5%,3%) rotate(-3deg)} to {transform:translate(3%,-4%) rotate(3deg)}}
- @keyframes hs-bob {from {transform:translateY(-1.2%) rotate(-2.4deg)} to {transform:translateY(1.6%) rotate(2.2deg)}}
-}
-@media(max-width:760px),(max-aspect-ratio:1/1) {
- .hs {--h:max(600px,100svh);--u:min(1vw,var(--h)/210)}
- .hs h1 {top:calc(60px + (var(--h) - 560px)*.035);font-size:calc(var(--u)*9.9)}
- .hs-mo {top:calc(var(--h)*.298);width:calc(var(--u)*86);margin-left:calc(var(--u)*-43)}
- .hs-reslash,.hs-tripora {top:calc(var(--h)*.565);width:calc(var(--u)*44)}
- .hs-reslash {left:calc(50% - var(--u)*47)}
- .hs-tripora {right:calc(50% - var(--u)*47)}
- .hs-reslash .hs-clip {rotate:y 14deg}
- .hs-tripora .hs-clip {rotate:y -14deg}
- .hs-clip span {font-size:max(12px,calc(var(--u)*3.6))}
- .hs-clip i {display:none}
- .hs-mo .hs-grey {display:block!important;left:5%}
- .hs-reslash .hs-grey {display:none!important}
- .hs-plane {right:calc(50% - var(--u)*49);top:calc(var(--h)*.215);width:calc(var(--u)*31)}
- .hs-clock {left:calc(50% - var(--u)*48);top:auto;bottom:calc(var(--h)*.07);width:calc(var(--u)*17)}
- .hs-sub {top:calc(var(--h)*.745);font-size:calc(var(--u)*4.8)}
- .hs-sub span {display:block}
- .hs-want {top:calc(var(--h)*.83);padding:0 26px}
- .hs-far img {width:calc(var(--u)*52);top:22%;left:-26%}
- .hs-far img + img {width:calc(var(--u)*46);top:20%;right:-26%}
+.hh-offers {position:relative;margin-top:calc(max(600px,100svh)*-.2)}
+.hh-edition .hh-offers {padding-top:calc(max(600px,100svh)*.34)}
+/* The phone has its own picture: one big screen to swipe, the words under it, and the button where the thumb is. */
+@media(max-aspect-ratio:92/100) {
+ .hs {--h:max(600px,100svh);--u:min(1vw,var(--h)/205)}
+ .hs-say {top:calc(var(--h)*.69)}
+ .hs-mo {left:7%;top:31%;width:86%;height:27%}
+ .hs-reslash {left:0;top:34%;width:6%;height:22%}
+ .hs-tripora {left:94%;top:34%;width:6%;height:22%}
+ .hs-say p {font-size:calc(var(--u)*5);line-height:1.38}
+ .hs-say p .nw {display:block}
+ .hs-say b {display:block;font-size:1.6em}
+ .hs-pause {top:calc(var(--h)*.685);right:4px}
+ .hs-say .hs-why {display:none}
+ .hs-want {margin-top:calc(var(--h)*.014);width:calc(var(--u)*78);min-height:max(56px,calc(var(--u)*11));font-size:max(20px,calc(var(--u)*4.4))}
 }
 
 /* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */
@@ -316,7 +284,6 @@ html[data-bar=night] {--bar:#0b071080;--sheet:#0b0710}
 .hh-water {position:absolute;inset:0;z-index:-1}
 .hh-water canvas {position:sticky;top:0;display:block;width:100%;height:100lvh;max-height:100%}
 .hh-water::before {content:"";position:absolute;z-index:1;inset:0 0 auto;height:min(220px,26vw);background:linear-gradient(#000,#0000)}
-.hh-line {--l:clamp(84px,9svh,170px);position:absolute;z-index:-1;left:0;top:calc(var(--l)*-1);width:100%;height:calc(var(--l) + 2px);pointer-events:none}
 
 .hh-offers {padding-top:clamp(20px,2.6vw,40px);padding-bottom:clamp(56px,6vw,96px);overflow-x:clip}
 .hh-edition .hh-offers .hh-live-events {padding-top:clamp(12px,1.6vw,24px)}
