@@ -7,6 +7,7 @@ import { MapStage } from "@/components/home26/MapStage";
 import { Menu } from "@/components/home26/Menu";
 import { Shelf } from "@/components/home26/Shelf";
 import { ClipStage } from "@/components/map/ClipStage";
+import { Guide } from "@/components/map/Guide";
 import { D20 } from "@/components/HomeMap";
 import { GAME_SHOW } from "@/lib/map";
 import "../map.css";
@@ -31,8 +32,10 @@ export default function Home2026() {
         <p className="h26-lead"><span className="nw">รุ่นพี่ติดแล้ว จุฬาฯ มหิดล</span> <span className="nw">พระจอมเกล้าลาดกระบัง เกษตรฯ</span></p>
         <Shelf />
       </section>
-      <section id="tgs" className="hh-games mp">
+      <section id="tgs" className="hh-games mp mp-sec">
+        <p className="hh-tgs-intro">น้อง ๆ ลงแข่งกับ<span>บุคคลทั่วไปและรุ่นพี่มหาลัย</span></p>
         <h2 className="hh-tgs-title" aria-label="Thailand Game Show">Thailand Game Sh<D20 />w</h2>
+        <Guide at="tgs" label="Thailand Game Show" text="เกมเหล่านี้น้อง ๆ ทำเองนะ ลองเลือกเกมด้านล่างดูสิ!" />
         <ClipStage works={GAME_SHOW} />
       </section>
       <MapStage />

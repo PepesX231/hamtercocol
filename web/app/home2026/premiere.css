@@ -206,3 +206,12 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hh-pause{top:12px;right:12px;width:34px;height:34px}
 
 }
+.hh-edition #tgs { padding-top:clamp(76px,8vw,132px); }
+.hh-tgs-intro { margin:0 auto 10px; padding:0 16px; text-align:center; font:600 clamp(18px,1.8vw,30px)/1.45 var(--head); }
+.hh-tgs-intro span { color:#ae440d; white-space:nowrap; }
+.hh-edition #tgs .hh-tgs-title { margin-bottom:clamp(60px,5vw,80px); }
+@media(max-width:720px){
+  .hh-edition #tgs .hh-tgs-title { margin-bottom:24px; }
+  .hh-edition #tgs .gd { padding-top:74px; }
+}
+@media(max-width:440px){ .hh-tgs-intro span { display:block; } }
