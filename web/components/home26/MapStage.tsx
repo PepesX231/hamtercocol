@@ -10,7 +10,7 @@ import { PINS, mid, type Pin } from "@/lib/pins";
  * The blocks are the map's own 3D pieces (hooks window.__hhMap, dev/builds/map_app.py); clicks and keyboard stay the map's own marker buttons.
  * The map (heavy) is only loaded when the visitor comes near it.
  */
-const HOLD = 1900;
+const HOLD = 2200;
 type V3 = { x: number; y: number; z: number };
 type Hook = {
   groups: Map<string, { scale: V3; children: { geometry: { getAttribute(n: string): { count: number; getX(i: number): number; getY(i: number): number; getZ(i: number): number } } }[] }>;
@@ -87,7 +87,7 @@ export function MapStage() {
     const file = fetch("/hamtercocol/map-app/hall-of-fame.json").then((r) => r.json())
       .then((d: { kids: { id: string; province: string }[] }) => d.kids.forEach((k) => provOf.set(k.id, k.province))).catch(() => {});
     // the fall waits until most of the map is really in view (it was over before slow scrollers got there; owner, 25 ธ.ค.)
-    const away = () => { const r = el.getBoundingClientRect(); return Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) < Math.min(r.height, innerHeight) * 0.66; };
+    const away = () => { const r = el.getBoundingClientRect(); return document.hidden || Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) < Math.min(r.height, innerHeight) * 0.66; };
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") el.querySelector("iframe")?.contentDocument?.querySelector<HTMLButtonElement>(".map-home")?.click(); };
 
     const setup = (doc: Document, box: HTMLElement, canvas: HTMLElement, hook: Hook) => {
@@ -130,7 +130,7 @@ export function MapStage() {
         sig = now;
         const W = canvas.clientWidth, [w, h] = size(W), TALL = W < 700 ? 90 : 170, put: { x: number; b: number }[] = [];
         for (const p of ms.sort((a, b) => b.y - a.y)) {
-          const room = Math.max(0, p.y - h - 22); let lift = 0;
+          const room = Math.max(0, p.y - h - title.offsetHeight - 24); let lift = 0;
           while (lift < TALL && put.some((q) => Math.abs(q.x - p.x) < w + 3 && p.y - lift - h < q.b + 5 && q.b - h < p.y - lift + 5)) lift += 7;
           if (lift > room || lift >= TALL) lift = 0;
           put.push({ x: p.x, b: p.y - lift });
@@ -196,21 +196,32 @@ export function MapStage() {
         const W = canvas.clientWidth, H = canvas.clientHeight;
         const ms = all().filter(pp).map((m) => ({ e: pp(m)!, x: parseFloat(m.style.left), far: Math.hypot(parseFloat(m.style.left) - W / 2, parseFloat(m.style.top) - H / 2) })).sort((a, b) => a.far - b.far);
         if (calm) { box.dataset.pins = ""; tidy(); return; }
+        el.dataset.dropping = "";
         ms.forEach(({ e }, i) => {
           const delay = 80 + i * 55;
-          e.animate([{ height: "0px", opacity: 0 }, { opacity: 1, offset: 0.1 }, { height: getComputedStyle(e).height, opacity: 1 }], { duration: 380, delay, easing: "cubic-bezier(.2,.9,.3,1)", fill: "backwards" });
-          e.querySelector(".pp-c")!.animate([{ rotate: "x 95deg", scale: 0.2 }, { rotate: "x -22deg", scale: 1.16, offset: 0.55 }, { rotate: "x 9deg", scale: 0.97, offset: 0.78 }, { rotate: "x 0deg", scale: 1 }], { duration: 680, delay: delay + 110, easing: "ease-out", fill: "backwards" });
+          // Let each photo land on its own pin before the province rises.
+          const drop = Math.max(90, Math.min(320, H * 0.38));
+          e.animate([
+            { transform: "translateY(-" + drop + "px)", opacity: 0, easing: "ease-in" },
+            { transform: "translateY(-" + drop * .88 + "px)", opacity: 1, offset: .2, easing: "ease-in" },
+            { transform: "translateY(0)", offset: .70, easing: "ease-out" },
+            { transform: "translateY(-12px)", offset: .83, easing: "ease-in" },
+            { transform: "translateY(0)", offset: .94 },
+            { transform: "translateY(-2px)", offset: .97 },
+            { transform: "translateY(0)" }
+          ], {duration: 820, delay, fill: "backwards"});
         });
         fold = window.setTimeout(() => {
+          delete el.dataset.dropping;
           ms.sort((a, b) => a.x - b.x).forEach(({ e }, i) => {
             e.style.setProperty("--d", `${(i * 0.065).toFixed(2)}s`);
             provs(e.parentElement).forEach((c) => { const l = land.get(c); if (l) l.at = performance.now() + i * 65 + 300; }); // the work has sunk in, its province jumps up
           });
           box.dataset.pins = ""; tidy();
           fold = window.setTimeout(() => ms.forEach(({ e }) => e.style.removeProperty("--d")), 2600);
-        }, 80 + ms.length * 55 + 800 + HOLD);
+        }, 80 + ms.length * 55 + 820 + HOLD);
       };
-      const tick = () => { if (dead || !loaded) return; layout(); tidy(); if (!up && canvas.dataset.landing === "settled" && all().length) rise(); };
+      const tick = () => { if (dead || !loaded) return; layout(); tidy(); if (!up && canvas.dataset.landing === "settled" && all().some(pp) && !away()) rise(); };
       file.then(() => { if (dead) return; loaded = true; all().forEach(dress); tick(); });
       mo = new MutationObserver(() => { if (loaded) { all().forEach(dress); tick(); } }); mo.observe(box, { childList: true });
       lay = window.setInterval(() => { tick(); }, 120);
