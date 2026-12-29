@@ -7,7 +7,7 @@ import { TEAR } from "./tear";
 
 const media = "/hamtercocol/next/home26/";
 const clip = (id: string) => GAME_SHOW.find(game => game.id === id)!;
-// The opening reel is one file (public/home26/open.mp4, open-sq.mp4 on phones) cut from the students' own clips; `at` = the second each
+// The opening reel is one file (public/home26/open.mp4) cut from the students' own clips; `at` = the second each
 // work starts. Only three, strongest first, so the eye has one thing at a time. Full clips open in the dialog with a click.
 const FILMS = [
   { at: 0, title: "Save The (real)World", by: "Pun, กร, อัด, ปลื้ม", src: media+"live/pob-site/img/v/hero.mp4", poster: media+"live/pob-site/img/v/hero.webp" },
@@ -17,16 +17,23 @@ const FILMS = [
 export function Premiere() {
   const [film, setFilm] = useState<number | null>(null);
   const [now, setNow] = useState(0);
-  const reel=useRef<HTMLVideoElement>(null);
+  const reel=useRef<HTMLVideoElement>(null), world=useRef<HTMLVideoElement>(null);
   const [paused,setPaused]=useState(false);
   useEffect(()=>{ if(matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true) },[]);
+  // the phone has its own framing of the world
+  useEffect(()=>{
+    const q=matchMedia("(max-width: 760px)"), w=world.current!;
+    const pick=()=>{const n=q.matches?"tall":"wide", run=!w.paused;w.poster=`${media}world/${n}.webp`;w.src=`${media}world/${n}.mp4`;if(run) w.play().catch(()=>{})};
+    pick(); q.addEventListener("change",pick); return ()=>q.removeEventListener("change",pick);
+  },[]);
   useEffect(()=>{
     const v=reel.current!;
     let visible=false;
     const sync=()=>{
       if(visible && !document.hidden && film===null && !paused) {
         v.play().catch(err=>{if(err.name==="NotAllowedError") setPaused(true)});
-      } else v.pause();
+        world.current!.play().catch(()=>{});
+      } else { v.pause(); world.current!.pause(); }
     };
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()});
     observer.observe(v);
@@ -61,25 +68,23 @@ export function Premiere() {
   const active = film !== null ? FILMS[film] : null;
   return (
     <section className="hh-open" aria-labelledby="hh-question">
-      {/* One thing to look at: a student's game, and the few words that say who made it. Everything else waits below. */}
+      {/* A small 3D world (dev/hero3d): the three mascots around an old TV that plays the students' own games. The world is one looping
+          clip; the TV picture is a real video laid exactly over its screen. */}
+      <div className="hh-world">
+        <video ref={world} className="hh-loop" muted playsInline loop preload="auto" aria-hidden="true"/>
+        <button type="button" className="hh-clip" aria-label={`เปิดคลิปเต็ม ${FILMS[now].title} ผลงานของ ${FILMS[now].by}`} onClick={()=>setFilm(now)}>
+          <video ref={reel} poster={media+"open.webp"} src={media+"open.mp4"} muted playsInline loop preload="auto" aria-hidden="true"/>
+          <span className="hh-credit" key={now}><b>{FILMS[now].title}</b> {FILMS[now].by}</span>
+        </button>
+      </div>
+      <h1 id="hh-question"><span className="nw">เกมนี้</span> <span className="nw">เด็กมัธยมทำ</span></h1>
       <div className="hh-say">
-        <h1 id="hh-question"><span className="nw">เกมนี้</span> <span className="nw"><em>เด็กมัธยม
-          <svg viewBox="0 0 286 97" preserveAspectRatio="none" aria-hidden="true"><path d="M6 18 274 1 263 13 285 10 279 34 269 47 285 48 277 72 281 79 12 96 20 86 0 88 10 64 1 54 15 34Z"/></svg></em>ทำ</span></h1>
         <p className="hh-sub"><span className="nw">Hamster Hub พาทำชิ้นแรก</span> <span className="nw">ไว้ยื่นพอร์ต</span></p>
         <button type="button" className="hh-want" onClick={()=>go("join")}>อยากทำบ้าง</button>
       </div>
-      <div className="hh-big">
-        <button type="button" className="hh-clip" aria-label={`เปิดคลิปเต็ม ${FILMS[now].title} ผลงานของ ${FILMS[now].by}`} onClick={()=>setFilm(now)}>
-          <video ref={reel} poster={media+"open.webp"} muted playsInline loop preload="auto" aria-hidden="true">
-            <source media="(max-width: 760px)" src={media+"open-sq.mp4"} type="video/mp4"/>
-            <source src={media+"open.mp4"} type="video/mp4"/>
-          </video>
-          <span className="hh-credit" key={now}><b>{FILMS[now].title}</b> {FILMS[now].by}</span>
-        </button>
-        <button type="button" className="hh-pause" aria-label={paused?"เล่นคลิปต่อ":"หยุดคลิปชั่วคราว"} onClick={()=>setPaused(!paused)}>
-          {paused?<Play/>:<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>}
-        </button>
-      </div>
+      <button type="button" className="hh-pause" aria-label={paused?"เล่นภาพเคลื่อนไหวต่อ":"หยุดภาพเคลื่อนไหว"} onClick={()=>setPaused(!paused)}>
+        {paused?<Play/>:<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>}
+      </button>
       <svg className="h26-tear" viewBox="0 0 4400 64" aria-hidden="true"><path d={TEAR(9)} fill="#fff"/><path d={TEAR(0)} fill="#000"/></svg>
       <dialog ref={dialog} className="hh-screen" aria-label={active?.title} onClose={()=>setFilm(null)}
         onClick={e=>{if(e.target===e.currentTarget) dialog.current?.close()}}>
