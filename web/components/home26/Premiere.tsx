@@ -54,7 +54,7 @@ export function Premiere() {
       }} onPointerLeave={()=>stage.current?.style.removeProperty("--drift")}>
         <div className="hh-burst" aria-hidden="true"/>
         <svg aria-hidden="true" className="hh-mark" viewBox="0 0 96 84"><path d="M70 70Q48 45 21 41M84 55 70 14M51 78 7 76" /></svg>
-        <svg aria-hidden="true" className="hh-loop" viewBox="0 0 144 92"><path d="M6 17C94 0 95 70 60 57S89 -28 131 78M109 66 132 82 138 58"/></svg>
+        <svg aria-hidden="true" className="hh-loop" viewBox="0 0 144 92"><path d="M12 10C78 10 111 30 112 69M100 57 112 72 123 56"/></svg>
         {PROJECTS.map((p,i)=>
           <button key={p.id} type="button" className={"hh-print hh-print-"+i} onClick={()=>setFilm(i+1)} aria-label={"เล่นคลิป "+p.name+" ของ"+p.by}>
             <img src={p.poster} alt=""/><span>{p.name} <Play/></span>
