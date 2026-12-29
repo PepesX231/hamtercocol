@@ -223,8 +223,8 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 
 /* 30 ธ.ค. 2569 (5): the sky. A real rendered sky and sea, three clips floating in it, flat mascots on 3D things (dev/hero3d). Every size comes
    from --u, about 1% of the screen's height, so the picture keeps its arrangement on any laptop. */
-.hs {--h:max(600px,100svh);--u:min(var(--h)/100,.62vw);position:relative;isolation:isolate;overflow:clip;height:var(--h);margin-top:-60px;background:#2f86dc;color:#fff;text-align:center}
-.hs-back,.hs-far {position:absolute;inset:-14px -14px 5%;z-index:-2}
+.hs {--h:max(600px,100svh);--u:min(var(--h)/100,.62vw);position:relative;isolation:isolate;overflow:clip;height:var(--h);margin-top:-60px;background:linear-gradient(#2f86dc 80%,#1d3f78 80%);color:#fff;text-align:center}
+.hs-back,.hs-far {position:absolute;inset:-14px -14px 1.6%;z-index:-2}
 .hs-back img {display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .hs-far img {position:absolute;width:calc(var(--u)*34);left:-6%;top:15%}
 .hs-far img + img {left:auto;right:-2%;top:30%;width:calc(var(--u)*27)}
@@ -294,7 +294,8 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 
 /* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */
 @layer theme {
- html[data-bar] header.nav {background:var(--bar)!important;color:var(--on)!important;backdrop-filter:var(--glass,blur(12px) saturate(1.5));-webkit-backdrop-filter:var(--glass,blur(12px) saturate(1.5));transition:background .45s,color .45s!important}
+ html[data-bar] header.nav {background:var(--bar)!important;color:var(--on)!important;backdrop-filter:var(--glass,blur(12px) saturate(1.5))!important;transition:background .45s,color .45s!important}
+ @supports (-webkit-backdrop-filter:none) and (not (backdrop-filter:none)) {html[data-bar] header.nav {-webkit-backdrop-filter:var(--glass,blur(12px) saturate(1.5))!important}}
  html[data-bar] :is(header.nav .brand,.nav-in > a.v,.nav-in > a.v > span,header.nav .menu) {color:var(--on)!important;transition:color .45s,background .3s!important}
  html[data-bar] .nav-in > a.v {background:none!important}
  html[data-bar] .nav-in > a.v:hover {background:var(--tint)!important}
@@ -304,7 +305,9 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  html[data-bar] .drawer a {color:var(--on)!important;border-bottom-color:var(--tint)!important}
 }
 html[data-bar] {--on:#fff;--tint:#ffffff2e;--sheet:#1d5fae}
-html[data-bar=sky] {--bar:#1d5fae00;--glass:none}
+html[data-bar=sky] {--bar:#1d5fae00;--glass:blur(0px)}
+/* nv-top = not scrolled yet (old page script): only then is the bar fully clear */
+html[data-bar=sky]:not(.nv-top) {--bar:#1f62b8b8;--glass:blur(12px) saturate(1.3)}
 html[data-bar=deep] {--bar:#0000008c;--sheet:#05080d}
 html[data-bar=paper] {--bar:#fffaf3b8;--on:#1d1712;--tint:#1d171214;--sheet:#fffaf3}
 html[data-bar=night] {--bar:#0b071080;--sheet:#0b0710}
