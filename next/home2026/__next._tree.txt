@@ -1,10 +1,10 @@
 :HL["/hamtercocol/next/_next/static/css/c39dd81f75b31b29.css","style"]
 :HL["/hamtercocol/next/_next/static/css/6b716b852c01340d.css","style"]
 :HL["/hamtercocol/next/_next/static/css/56f29b6228fd985e.css","style"]
-:HL["/hamtercocol/next/_next/static/css/5324c1ae7b72f287.css","style"]
+:HL["/hamtercocol/next/_next/static/css/78cdfa1a2278cd4e.css","style"]
 :HL["/hamtercocol/next/legacy/legacy.css","style"]
 :HL["/hamtercocol/next/legacy/body.html","fetch",{"crossOrigin":"anonymous"}]
 :HL["/hamtercocol/next/legacy/manifest.json","fetch",{"crossOrigin":"anonymous"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"home2026","h":64,"c":"$Q2"}]]
-0:{"b":"gf2wRaSBavR5HKIz3oH2E","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"pFYzqfYj9myw4cYhr9e7K","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

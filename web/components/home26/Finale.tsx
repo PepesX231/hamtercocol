@@ -24,13 +24,13 @@ export function Finale({ autoScroll = true }: { autoScroll?: boolean }) {
       light?.letters(t);
     };
     document.fonts.ready.then(() => { size = ""; wake(); });
-    // while it plays the page stands still; one turn of the wheel upwards lets go
+    // while it plays the page stands still; release both directions together when the shot finishes
     const HOLD = 2600, free = () => { hold = 0; };
     const keep = (now: number) => {
       const t = now - hold; if (t > HOLD) free(); const goal = scrollY + el.getBoundingClientRect().top - 60, y = from + (goal - from) * (t < 750 ? 1 - (1 - t / 750) ** 3 : 1);
       if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: "instant" });
     };
-    const wheel = (e: WheelEvent) => { if (!hold) return; if (e.deltaY < 0) free(); else e.preventDefault(); }, touch = (e: TouchEvent) => { if (hold && e.cancelable) e.preventDefault(); };
+    const wheel = (e: WheelEvent) => { if (hold && !e.ctrlKey && e.cancelable) e.preventDefault(); }, touch = (e: TouchEvent) => { if (hold && e.cancelable) e.preventDefault(); };
     const step = (now: number) => {
       if (hold) keep(now);
       raf = 0; const t = calm ? 9 : (now - start) / 1000; mx += (tx - mx) * 0.06;
@@ -43,10 +43,20 @@ export function Finale({ autoScroll = true }: { autoScroll?: boolean }) {
     };
     const wake = () => { if (!raf) raf = requestAnimationFrame(step); };
     // lights out when the scene has come up far enough, lights on again when the visitor goes back up
+    let returnTimer = 0;
+    const settleMap = () => {
+      const map = document.querySelector<HTMLElement>(".hh-map-scroll");
+      if (!map || hold || !on || el.getBoundingClientRect().top <= 64) return;
+      const end = scrollY + map.getBoundingClientRect().bottom - innerHeight - 2;
+      scrollTo({ top: Math.min(scrollY, end, scrollY + map.getBoundingClientRect().top - 76 + innerHeight * .35), behavior: "smooth" });
+    };
     const look = () => {
       const top = el.getBoundingClientRect().top / innerHeight;
-      if (!on && top < (autoScroll ? 0.66 : 0.98)) { on = true; start = performance.now() - (autoScroll ? 0 : 620); el.setAttribute("data-play", ""); if (autoScroll && !calm && top > -0.2) { hold = start; from = scrollY; } }
-      else if (on && top > (autoScroll ? 0.8 : 1.03)) { on = false; free(); el.removeAttribute("data-play"); el.removeAttribute("data-night"); }
+      if (!on && top < (autoScroll ? 1 : 0.98)) { on = true; start = performance.now() - (autoScroll ? 0 : 620); el.setAttribute("data-play", ""); if (autoScroll && !calm && top > -0.2) { hold = start; from = scrollY; } }
+      else if (on && !hold && top >= (autoScroll ? 1 : 1.03)) { on = false; free(); el.removeAttribute("data-play"); el.removeAttribute("data-night"); }
+      clearTimeout(returnTimer);
+      if (autoScroll && on && !hold && !calm && top * innerHeight > 64)
+        returnTimer = window.setTimeout(settleMap, 120);
       const dimPage = on && (autoScroll || top < 0.42);
       dim.current!.toggleAttribute("data-on", dimPage); html.classList.toggle("nv-dk", dimPage); if (on) wake();
       // the header takes the very colour of the scene, so there is no edge between them (the old styles are layered !important: only an inline one wins)
@@ -55,7 +65,7 @@ export function Finale({ autoScroll = true }: { autoScroll?: boolean }) {
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; el.toggleAttribute("data-live", seen); if (seen) wake(); }); io.observe(el);
     const move = (e: PointerEvent) => { if (e.pointerType === "mouse") tx = e.clientX / innerWidth - 0.5; };
     addEventListener("scroll", look, { passive: true }); addEventListener("wheel", wheel, { passive: false }); addEventListener("touchmove", touch, { passive: false }); addEventListener("resize", wake); el.addEventListener("pointermove", move); look();
-    return () => { cancelAnimationFrame(raf); io.disconnect(); removeEventListener("scroll", look); removeEventListener("wheel", wheel); removeEventListener("touchmove", touch); removeEventListener("resize", wake); el.removeEventListener("pointermove", move); html.classList.remove("nv-dk"); };
+    return () => { clearTimeout(returnTimer); cancelAnimationFrame(raf); io.disconnect(); removeEventListener("scroll", look); removeEventListener("wheel", wheel); removeEventListener("touchmove", touch); removeEventListener("resize", wake); el.removeEventListener("pointermove", move); html.classList.remove("nv-dk"); };
   }, [autoScroll]);
   return (
     <>
