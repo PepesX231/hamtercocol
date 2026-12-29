@@ -1,0 +1,83 @@
+{
+ "ham-sun": {
+  "prompt": "Draw the peach-cream hamster with white belly from image 1 lying on its back in a red and white striped swim ring, sunbathing, wearing small dark sunglasses, arms behind its head, belly up, happy relaxed smile, little feet sticking out. The whole swim ring is visible, seen from the side slightly above. Art style exactly like image 2: a hand-drawn kawaii doodle with one thick wobbly soft dark navy-purple outline, flat pastel colors, almost no shading, simple blobby chubby round shape, tiny stubby limbs, simple small dot eyes, soft pink blush spots on the cheeks. Only one character, whole body visible, centered with margin, on a plain solid flat pure green background, no shadow, no text.",
+  "pictures given": [
+   "peach mascot",
+   "style"
+  ],
+  "seed": 0,
+  "size": 768
+ },
+ "ham-sun2": {
+  "prompt": "Change only the face: the sunglasses slide down over the eyes, and the mouth becomes a big happy open laughing mouth. Everything else stays exactly the same: the same peach hamster lying in the same red and white swim ring, same pose, same outline, same colors, same plain solid flat green background.",
+  "pictures given": [
+   "ham-sun picture"
+  ],
+  "seed": 0,
+  "size": 768
+ },
+ "ham-fly": {
+  "prompt": "Draw the white hamster with orange patches from image 1 flying through the air on its belly like superman, both little arms stretched forward, legs trailing behind, big happy open mouth, ears blown back. Art style exactly like image 2: a hand-drawn kawaii doodle with one thick wobbly soft dark navy-purple outline, flat pastel colors, almost no shading, simple blobby chubby round shape, tiny stubby limbs, simple small dot eyes, soft pink blush spots on the cheeks. Only one character, whole body visible, centered with margin, on a plain solid flat pure green background, no shadow, no text.",
+  "pictures given": [
+   "calico mascot",
+   "style"
+  ],
+  "seed": 0,
+  "size": 768
+ },
+ "ham-tumble": {
+  "prompt": "Change only the face and arms of this hamster: the eyes become two navy spiral swirls, the mouth becomes a small wobbly open mouth with the tongue sticking out, arms and legs hang loosely, it looks dizzy and dazed. Keep the same character, the same thick navy-purple wobbly outline, flat pastel colors and the same plain solid flat green background. Whole body visible, centered, only one character, no text.",
+  "pictures given": [
+   "ham-fly picture"
+  ],
+  "seed": 0,
+  "size": 768
+ },
+ "ham-star": {
+  "prompt": "Draw the grey tabby hamster with white belly from image 1 floating weightless in mid-air, body tilted, arms and legs spread out like a starfish, surprised open mouth, a small black graduation cap floating just above its head. Art style exactly like image 2: a hand-drawn kawaii doodle with one thick wobbly soft dark navy-purple outline, flat pastel colors, almost no shading, simple blobby chubby round shape, tiny stubby limbs, simple small dot eyes, soft pink blush spots on the cheeks. Only one character, whole body visible, centered with margin, on a plain solid flat pure green background, no shadow, no text.",
+  "pictures given": [
+   "grey mascot",
+   "style"
+  ],
+  "seed": 0,
+  "size": 768
+ },
+ "ham-sleepy": {
+  "prompt": "Change only the face of this hamster: the eyes become two navy spiral swirls, the mouth becomes a small wobbly open mouth with the tongue sticking out, it looks dizzy and dazed. Keep the same character, the same thick navy-purple wobbly outline, flat pastel colors and the same plain solid flat green background. Whole body visible, centered, only one character, no text.",
+  "pictures given": [
+   "ham-star picture"
+  ],
+  "seed": 0,
+  "size": 768
+ },
+ "thing-game": {
+  "prompt": "A chubby video game controller seen from the front, gamepad shape with two round grips at the bottom, lavender purple, coral pink d-pad on the left, four yellow buttons on the right, a tiny smiling face with pink blush in the middle. Big bubbly white letters \"GAME\" with thick navy outline arched across the lower part of the gamepad. Cute hand-drawn kawaii doodle illustration: one thick wobbly soft dark navy-purple outline of even width, flat pastel colors, almost no shading, simple rounded chubby toy-like shapes. Only this one object, whole object visible, centered with wide margin. Background is plain solid flat pure green, no shadow, no white border.",
+  "pictures given": [],
+  "seed": 0,
+  "size": 640
+ },
+ "thing-web": {
+  "prompt": "A chubby open laptop computer seen from the front, sky blue body, its screen shows a simple website with small colorful picture blocks. Big bubbly white letters \"WEB\" with thick navy outline across the screen, a chubby white mouse arrow cursor at the corner. Cute hand-drawn kawaii doodle illustration: one thick wobbly soft dark navy-purple outline of even width, flat pastel colors, almost no shading, simple rounded chubby toy-like shapes. Only this one object, whole object visible, centered with wide margin. Background is plain solid flat pure green, no shadow, no white border.",
+  "pictures given": [],
+  "seed": 0,
+  "size": 640
+ },
+ "thing-iot": {
+  "prompt": "A cute smart plant pot: a chubby mint green pot with a small round screen showing a tiny smiling face, a green sprout with two leaves growing on top, a small antenna with wifi waves beside it. Big bubbly white letters \"IoT\" with thick navy outline on the pot. Cute hand-drawn kawaii doodle illustration: one thick wobbly soft dark navy-purple outline of even width, flat pastel colors, almost no shading, simple rounded chubby toy-like shapes. Only this one object, whole object visible, centered with wide margin. Background is plain solid flat bright magenta pink, no shadow, no white border.",
+  "pictures given": [],
+  "seed": 0,
+  "size": 640
+ },
+ "thing-port": {
+  "prompt": "A chubby thick orange book standing upright, slightly turned, with colorful paper tabs sticking out of the side and a gold star medal on the cover. Big bubbly white letters \"PORT\" with thick navy outline on the cover. Cute hand-drawn kawaii doodle illustration: one thick wobbly soft dark navy-purple outline of even width, flat pastel colors, almost no shading, simple rounded chubby toy-like shapes. Only this one object, whole object visible, centered with wide margin. Background is plain solid flat pure green, no shadow, no white border.",
+  "pictures given": [],
+  "seed": 0,
+  "size": 640
+ },
+ "thing-tcas": {
+  "prompt": "A chubby round floating sea buoy with coral red and white stripes, a short pole on top with a big yellow waving flag. Big bubbly navy letters \"TCAS\" written on the yellow flag. A small black graduation cap sits on top of the pole. Cute hand-drawn kawaii doodle illustration: one thick wobbly soft dark navy-purple outline of even width, flat pastel colors, almost no shading, simple rounded chubby toy-like shapes. Only this one object, whole object visible, centered with wide margin. Background is plain solid flat pure green, no shadow, no white border.",
+  "pictures given": [],
+  "seed": 0,
+  "size": 640
+ }
+}

@@ -37,10 +37,28 @@ void main(){
   c*=vec3(.95,1.,1.07);
   gl_FragColor=vec4(c/(1.+c*.55),1);
 }`;
-function useShader(frag: string, density: (w: number) => number) {
+// Where the hero's sea ends: the camera is half under water. Above the moving line the canvas is clear, below it the light dies into black.
+const LINE = `precision highp float;
+uniform vec2 r; uniform float t; uniform float k;
+float h(float x){ return fract(sin(x*127.1)*43758.5453); }
+float n(float x){ float i=floor(x),f=fract(x); f=f*f*(3.-2.*f); return mix(h(i),h(i+1.),f)-.5; }
+void main(){
+  float x=gl_FragCoord.x/k, y=(r.y-gl_FragCoord.y)/k, H=r.y/k, s=max(1.,r.x/k/1500.);
+  x/=s;
+  float l=.34*H+s*(9.*sin(x*.0061+t*.55)+6.*sin(x*.0137-t*.8)+13.*n(x*.0052-t*.21)+4.5*n(x*.021+t*.6)+1.2*n(x*.09-t*1.3));
+  float d=(y-l)/s, on=smoothstep(-.7,.7,d);
+  // the thin bright skin of the water, thicker in some places
+  float w=1.6+4.5*pow(n(x*.012-t*.3)+.5,2.);
+  float skin=exp(-pow(max(d,0.)/w,2.))*(.35+.9*(n(x*.03+t*.5)+.5));
+  float under=exp(-max(d-w,0.)/(13.*(1.+n(x*.016+t*.4))));
+  vec3 c=vec3(.03,.20,.36)*under+vec3(.62,.86,1.)*skin+vec3(.01,.045,.09)*exp(-max(d,0.)/30.)*(1.-smoothstep(.55*H,.98*H,y));
+  c*=1.-smoothstep(.7*H,H,y);
+  gl_FragColor=vec4(c*on,on);
+}`;
+function useShader(frag: string, density: (w: number) => number, clear = false) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
-    const el = ref.current!, gl = el.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+    const el = ref.current!, gl = el.getContext("webgl", { antialias: false, alpha: clear, powerPreference: "low-power" });
     if (!gl) return;
     const make = (type: number, src: string) => { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const pr = gl.createProgram()!;
@@ -52,7 +70,7 @@ function useShader(frag: string, density: (w: number) => number) {
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "a"); gl.vertexAttribPointer(gl.getAttribLocation(pr, "a"), 2, gl.FLOAT, false, 0, 0);
-    const R = gl.getUniformLocation(pr, "r"), T = gl.getUniformLocation(pr, "t");
+    const R = gl.getUniformLocation(pr, "r"), T = gl.getUniformLocation(pr, "t"), K = gl.getUniformLocation(pr, "k");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0, last = 0, on = false;
     const draw = (ms: number) => { gl.uniform1f(T, 20 + ms / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); };
@@ -60,16 +78,17 @@ function useShader(frag: string, density: (w: number) => number) {
     const ro = new ResizeObserver(([e]) => {
       const { width: w, height: h } = e.contentRect, k = density(w);
       el.width = Math.round(w * k); el.height = Math.round(h * k);
-      gl.viewport(0, 0, el.width, el.height); gl.uniform2f(R, el.width, el.height); draw(last);
+      gl.viewport(0, 0, el.width, el.height); gl.uniform2f(R, el.width, el.height); gl.uniform1f(K, k); draw(last);
     });
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting === on || still) return;
       on = e.isIntersecting; if (on) raf = requestAnimationFrame(tick); else cancelAnimationFrame(raf);
-    }, { rootMargin: "-24px 0px" });
+    }, { rootMargin: clear ? "0px" : "-24px 0px" });
     ro.observe(el); const off = afterLoader(() => io.observe(el));
     return () => { off(); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
-  }, [frag, density]);
+  }, [frag, density, clear]);
   return ref;
 }
-const soft = (w: number) => Math.min(w < 700 ? 1 : .8, 1100 / w);
+const soft = (w: number) => Math.min(w < 700 ? 1 : .8, 1100 / w), sharp = (w: number) => Math.min(devicePixelRatio || 1, 1.5, 2400 / w);
 export function Water() { return <canvas ref={useShader(FRAG, soft)} aria-hidden="true" />; }
+export function Waterline() { return <canvas ref={useShader(LINE, sharp, true)} className="hh-line" aria-hidden="true" />; }

@@ -1,4 +1,4 @@
-# Puts the renders together into the files pool.ts loads.
+# sky.webp, puff.webp and the water maps that pool.ts loads.
 import numpy as np,cv2,sys
 sys.path.insert(0,'.')
 from PIL import Image
@@ -40,13 +40,3 @@ wv=fn(1,26)*.55+fn(2,11)*.18
 e=worley(6,5);w=.055+.05*np.clip(fn(7,34)*.6+.4,0,1.6);R=np.clip(1-e/(w*2.1),0,1)**1.5*.8+.35*np.exp(-e/(w*2.6));R=gaussian_filter(R,1.0,mode='wrap')
 G=.5+.5*np.tanh((fn(11,16)+.5*fn(12,7)+.22*fn(13,3.2))*.55);P=.5+.5*np.tanh(fn(14,48)*.8+.35*fn(15,20))
 t=np.dstack([np.clip(R/R.max(),0,1),G,P]);Image.fromarray((t*255).astype('u1')).save(W+'water.webp',quality=90,method=6)
-# --- sprites
-def spr(f,o,w,q=86):
-    a=Image.open(f).convert('RGBA');a=a.crop(a.getchannel('A').point(lambda v:255 if v>6 else 0).getbbox());a.thumbnail((w,w),Image.LANCZOS);a.save(W+o,quality=q,method=6);print(o,a.size)
-r=Image.open('ring.png').convert('RGBA');mk=np.asarray(Image.open('ringmask.png').convert('RGBA')).astype('f4');bb=r.getchannel('A').point(lambda v:255 if v>6 else 0).getbbox()
-f=(mk[...,0]/np.maximum(mk[...,3],1)).clip(0,1);ra=np.asarray(r).copy();fr=ra.copy();fr[...,3]=(ra[...,3]*f).astype('u1')
-at=Image.new('RGBA',(bb[2]-bb[0],(bb[3]-bb[1])*2));at.paste(Image.fromarray(ra).crop(bb),(0,0));at.paste(Image.fromarray(fr).crop(bb),(0,bb[3]-bb[1]));at.thumbnail((620,2000),Image.LANCZOS);at.save(W+'ring.webp',quality=86,method=6);print('ring',at.size)
-spr('raft.png','raft.webp',640);spr('plane0.png','plane.webp',640)
-I='../../img/'
-spr(I+'ham-cheer-hd.webp','ham-peach.webp',560);spr(I+'ham-grad-hd.webp','ham-grey.webp',560);spr(I+'ham-jump.webp','ham-calico.webp',560)
-for f,o,w in(('head-wide.png','head-wide.webp',2000),('head-tall.png','head-tall.webp',1200)): spr(f,o,w,86)

@@ -6,10 +6,10 @@ import { goTo } from "./goTo";
 import { startPool, type Pool } from "./pool";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
-// The three clips standing in the pool (owner, 30 ธ.ค.): Mo's story in front, a game and an app from our students beside it.
+// The clips in a row (owner, 30 ธ.ค.): Mo's story big in the middle, then a game and an app from our students, one after the other.
 // art/<id>.mp4 = the short silent cut that loops in the scene, full = what opens with a click.
 const FILMS = [
-  { id: "mo", title: "เรื่องของโม", by: "จากไม่มีผลงาน จนได้เข้าวิศวะ", full: media + "mo-960.mp4" },
+  { id: "mo", title: "เรื่องของโม", by: "จากไม่มีผลงาน จนได้เข้าวิศวะ", short: "โม จากไม่มีผลงาน จนติดวิศวะ", full: media + "mo-960.mp4" },
   { id: "reslash", title: "RE//SLASH", by: "เกมของน้องดินสอ", full: GAME_SHOW.find(g => g.id === "reslash")!.clip! },
   { id: "tripora", title: "TripOra", by: "แอปของน้องเตอร์", full: "/hamtercocol/map-app/projects/tripora/video.mp4" },
 ];
@@ -54,7 +54,7 @@ export function Premiere() {
   const up = (e: React.PointerEvent) => {
     const a = from.current; from.current = null; if (!a || !phone()) return;
     const dx = e.clientX - a.x; if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(e.clientY - a.y) * 1.3) return;
-    swiped.current = true; const left = [1, 2, 0], right = [2, 0, 1]; pool.current?.go((dx > 0 ? left : right)[front]);
+    swiped.current = true; pool.current?.go(Math.max(0, Math.min(FILMS.length - 1, front + (dx < 0 ? 1 : -1))));
   };
   const press = (i: number) => { if (swiped.current) { swiped.current = false; return; } if (phone() && pool.current && i !== front) pool.current.go(i); else setFilm(i); };
   useEffect(() => { if (film !== null) dialog.current?.showModal(); }, [film]);
@@ -63,8 +63,7 @@ export function Premiere() {
     <section ref={root} className="hs" aria-labelledby="hs-title" data-live={live || undefined} onPointerDown={down} onPointerUp={up}>
       <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "still-tall.webp"} /><img className="hs-still" src={art + "still-wide.webp"} alt="" fetchPriority="high" /></picture>
       <canvas ref={stage} className="hs-stage" aria-hidden="true" />
-      {/* the headline is part of the sky (made of cloud, dev/hero3d/ctext.py); this one is for screen readers and search */}
-      <h1 id="hs-title">อยากเข้ารอบพอร์ตปีนี้ ยังไม่มีผลงาน ทันไหม!?</h1>
+      <h1 id="hs-title"><span>อยากเข้ารอบพอร์ตปีนี้</span> <span>ยังไม่มีผลงาน</span> <em>ทันไหม!?</em></h1>
       {FILMS.map((f, i) => <video key={f.id} className="hs-reel" data-src={art + f.id + ".mp4"} muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} />)}
       {FILMS.map((f, i) => <button key={f.id} type="button" className={"hs-clip hs-" + f.id} aria-label={`ดูคลิปเต็ม ${f.title} ${f.by}`} onClick={() => press(i)} />)}
       <div className="hs-say">

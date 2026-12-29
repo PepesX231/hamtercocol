@@ -6,7 +6,7 @@ import { Premiere, EventTicket } from "@/components/home26/Premiere";
 import { MapStage } from "@/components/home26/MapStage";
 import { Menu } from "@/components/home26/Menu";
 import { Story2026 } from "@/components/home26/Story2026";
-import { Water } from "@/components/home26/Water";
+import { Water, Waterline } from "@/components/home26/Water";
 import { Shelf } from "@/components/home26/Shelf";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Guide } from "@/components/map/Guide";
@@ -29,6 +29,7 @@ export default function Home2026() {
       <Menu />
       <Premiere />
       <div className="hh-offers">
+      <Waterline />
       <div className="hh-water"><Water /></div>
       <EventTicket />
       <section id="h26-courses" className="h26-sec">

@@ -221,43 +221,47 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hh-offers .h26-bend {filter:drop-shadow(0 14px 16px #0002)}
 @media(max-width:600px){.hh-offers-label{font-size:10px}}
 
-/* 30 ธ.ค. 2569 (6): the pool. One live 3D scene (pool.ts) on .hs-stage, which hangs over the edge into the next block: that is where the
-   water falls. The css only places the words; the clip buttons are put over the screens by the scene. --e = the part that hangs over. */
-.hs {--h:max(600px,100svh);--e:calc(var(--h)*.24);--u:min(var(--h)/100,.62vw);position:relative;z-index:1;height:var(--h);margin-top:-60px;color:#07304a;text-align:center;touch-action:pan-y}
-.hs-stage {position:absolute;left:0;top:0;width:100%;height:calc(var(--h) + var(--e));pointer-events:none;opacity:0;transition:opacity .5s}
+/* 30 ธ.ค. 2569 (7): the pool. One live scene (pool.ts) on .hs-stage; the css only places the words. The clip buttons are put over the clips by
+   the scene. The words have a thick dark edge like the mascots' outline, so they read on sky and cloud alike. */
+.hs {--h:max(600px,100svh);--u:min(var(--h)/100,.62vw);--edge:#332b63;position:relative;isolation:isolate;overflow:clip;height:var(--h);margin-top:-60px;background:#8fd6ff;color:#07304a;text-align:center;touch-action:pan-y}
+.hs-stage,.hs-still {position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.hs-stage {opacity:0;transition:opacity .5s}
 .hs[data-live] .hs-stage {opacity:1}
-.hs-still {position:absolute;left:0;top:0;width:100%;height:calc(var(--h) + var(--e));object-fit:cover;object-position:50% 0;transition:opacity .4s .5s}
-.hs[data-live] .hs-still {opacity:0}
-.hs h1 {position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hs-still {object-fit:cover;object-position:50% 50%}
+.hs h1 {position:absolute;z-index:3;left:0;right:0;top:max(68px,calc(var(--u)*9.5));margin:0;white-space:nowrap;font:700 calc(var(--u)*8.3)/1.3 var(--font-mali),var(--head);letter-spacing:-.01em;color:#fff;-webkit-text-stroke:calc(var(--u)*2) var(--edge);paint-order:stroke fill;stroke-linejoin:round;filter:drop-shadow(0 calc(var(--u)*.5) 0 #332b6340);pointer-events:none}
+.hs h1 span:first-child {display:block}
+.hs h1 em {font-style:normal;color:#ffd43b}
 .hs-reel {position:absolute;top:50%;width:2px;height:2px;opacity:0;pointer-events:none}
 .hs-clip {position:absolute;z-index:1;padding:0;background:none}
-.hs-mo {left:33%;top:31%;width:34%;height:35%}
-.hs-reslash {left:16%;top:41%;width:15%;height:24%}
-.hs-tripora {left:69%;top:41%;width:15%;height:24%}
+.hs-mo {left:30%;top:30%;width:40%;height:34%}
+.hs-reslash {left:69%;top:31%;width:17%;height:16%}
+.hs-tripora {left:86%;top:26%;width:14%;height:16%}
 .hs-clip:focus-visible {outline:4px solid #fff;outline-offset:4px}
-.hs-say {position:absolute;z-index:3;left:0;right:0;top:calc(var(--h)*.695);pointer-events:none}
+.hs-say {position:absolute;z-index:3;left:0;right:0;top:calc(var(--h)*.715);pointer-events:none}
 .hs-say p {margin:0;font:700 calc(var(--u)*3.3)/1.35 var(--font-display);text-shadow:0 0 14px #d9fbffd9,0 0 5px #d9fbffb3}
 .hs-say b {font:800 1.35em/1 var(--head)}
 .hs-say .hs-why {font-weight:600;font-size:calc(var(--u)*2.5)}
-.hs-want {pointer-events:auto;margin-top:calc(var(--u)*1.5);min-height:max(46px,calc(var(--u)*6));padding:0 calc(var(--u)*4.4);background:var(--sun);color:var(--ink);font:700 max(18px,calc(var(--u)*2.5))/1.2 var(--font-display);transition:background .2s,color .2s}
+.hs-want {pointer-events:auto;margin-top:calc(var(--u)*1.4);min-height:max(46px,calc(var(--u)*6));padding:0 calc(var(--u)*4.4);background:var(--sun);color:var(--ink);font:700 max(18px,calc(var(--u)*2.5))/1.2 var(--font-display);transition:background .2s,color .2s}
 .hs-want:hover {background:var(--ink);color:#fff}
 .hs-pause {position:absolute;z-index:4;right:10px;top:calc(var(--h)*.82);display:grid;place-items:center;width:44px;height:44px;color:#07304a}
 .hs-pause svg {width:18px;height:18px}
-.hh-offers {position:relative;margin-top:calc(max(600px,100svh)*-.2)}
-.hh-edition .hh-offers {padding-top:calc(max(600px,100svh)*.34)}
-/* The phone has its own picture: one big screen to swipe, the words under it, and the button where the thumb is. */
+/* The phone has its own picture: one big clip to swipe, the words under it, and the button where the thumb is. */
 @media(max-aspect-ratio:92/100) {
- .hs {--h:max(600px,100svh);--u:min(1vw,var(--h)/205)}
- .hs-say {top:calc(var(--h)*.69)}
- .hs-mo {left:7%;top:31%;width:86%;height:27%}
- .hs-reslash {left:0;top:34%;width:6%;height:22%}
- .hs-tripora {left:94%;top:34%;width:6%;height:22%}
+ .hs {--u:min(1vw,var(--h)/216)}
+ .hs h1 {top:calc(60px + (var(--h) - 600px)*.03);font-size:calc(var(--u)*9.3);line-height:1.36;-webkit-text-stroke-width:calc(var(--u)*2.3)}
+ .hs h1 span {display:block}
+ .hs h1 em {font-size:1.3em;line-height:1.15}
+ .hs-say {top:calc(var(--h)*.70)}
  .hs-say p {font-size:calc(var(--u)*5);line-height:1.38}
  .hs-say p .nw {display:block}
  .hs-say b {display:block;font-size:1.6em}
- .hs-pause {top:calc(var(--h)*.685);right:4px}
+ .hs-pause {top:calc(var(--h)*.88);right:4px}
  .hs-say .hs-why {display:none}
  .hs-want {margin-top:calc(var(--h)*.014);width:calc(var(--u)*78);min-height:max(56px,calc(var(--u)*11));font-size:max(20px,calc(var(--u)*4.4))}
+ .hs-mo {left:9%;top:36%;width:82%;height:22%}
+ .hs-reslash {left:91%;top:37%;width:9%;height:14%}
+ .hs-tripora {display:none}
+ .hs[data-live] .hs-tripora {display:block}
 }
 
 /* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */
@@ -284,6 +288,7 @@ html[data-bar=night] {--bar:#0b071080;--sheet:#0b0710}
 .hh-water {position:absolute;inset:0;z-index:-1}
 .hh-water canvas {position:sticky;top:0;display:block;width:100%;height:100lvh;max-height:100%}
 .hh-water::before {content:"";position:absolute;z-index:1;inset:0 0 auto;height:min(220px,26vw);background:linear-gradient(#000,#0000)}
+.hh-line {--l:clamp(84px,9svh,170px);position:absolute;z-index:-1;left:0;top:calc(var(--l)*-1);width:100%;height:calc(var(--l) + 2px);pointer-events:none}
 
 .hh-offers {padding-top:clamp(20px,2.6vw,40px);padding-bottom:clamp(56px,6vw,96px);overflow-x:clip}
 .hh-edition .hh-offers .hh-live-events {padding-top:clamp(12px,1.6vw,24px)}
