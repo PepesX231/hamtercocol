@@ -492,3 +492,4 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - ข้อมูลค่ายเกมมาจาก hamsterhub.co/aib: 28 ธ.ค. – 8 ม.ค., Discord, 990 เหลือ 490. หลัง 8 ม.ค. ต้องแก้การ์ด พาดหัว และปุ่ม
 - Thailand Game Show: เอาแผ่นสีที่วิ่งบังจอออก เหลือเฟดสั้นจากเฟรมสุดท้าย และใช้คลิป Apocalypis ที่ตัดช่วง glitch "ZOMBIE" ต้นคลิปออก (home26/apocalypis.mp4) เฉพาะหน้านี้
 - มหาลัย: ปกวนเป็นวง ไม่มีฝั่งว่างแล้ว. พี่เก้นให้ถามทีม Data ว่าช่วงนี้ดีไหม ยังไม่มีคำตอบ
+- "2026 Success Story" ใช้คลิปขอบคุณปี 2026 ของทีมแล้ว (Story2026.tsx, home26/story2026.mp4 ย่อจาก "new year 1.mp4") เล่นเองแบบไม่มีเสียง มีปุ่มเปิดเสียง

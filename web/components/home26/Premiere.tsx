@@ -139,14 +139,3 @@ export function EventTicket(){
   </div>
  </section>
 }
-export function Yearbook(){
- return <section className="hh-success" aria-labelledby="hh-success-title">
-  <h2 id="hh-success-title">2026 Success Story</h2>
-  <div className="hh-success-film" role="img" aria-label="พื้นที่สำหรับคลิปเรื่องราว Hamster Hub ปี 2026">
-   <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M14 8 33 20 14 32Z" fill="currentColor"/></svg>
-   <strong>คลิปเรื่องราว 2026</strong><span>เร็ว ๆ นี้</span>
-  </div>
-  <h3>เหล่าเด็กชาว Hamster สู่ผลงานระดับเทพ</h3>
-  <p>จากการฝึกทำเกมกับเพื่อน ๆ สู่การแข่งขันกับรุ่นพี่มหาลัยและการคว้ารางวัลหลายรายการ</p>
- </section>
-}

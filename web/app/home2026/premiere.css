@@ -479,3 +479,16 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 /* University covers: the ring's far ends stay out of sight while they change sides. */
 .hh-edition .h26-book {transition-property:transform,opacity}
 .hh-edition .h26-book[data-end] {opacity:0;pointer-events:none}
+
+/* 2026 Success Story: the vertical clip beside its words. */
+.hh-story {display:grid;grid-template-columns:clamp(270px,25vw,360px) minmax(0,480px);justify-content:center;align-items:center;gap:clamp(32px,5.5vw,84px);padding:clamp(56px,6vw,92px) 24px 0}
+.hh-story-film {position:relative;background:#1d1712;box-shadow:0 26px 44px -26px #3e1c0b99}
+.hh-story-film video {display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.hh-story-film button {position:absolute;right:12px;top:12px;min-height:44px;padding:0 16px;background:#fff;color:var(--ink);font:700 16px/1 var(--font-display)}
+.hh-story-film button:hover {background:var(--sun)}
+.h26 .hh-story h3 {margin-top:16px;font:700 clamp(20px,1.8vw,27px)/1.4 var(--head);text-wrap:balance}
+.h26 .hh-story p {margin-top:10px;font-size:clamp(16px,1.3vw,19px);line-height:1.6;color:#5d524a}
+@media(max-width:760px) {
+ .hh-story {grid-template-columns:min(72vw,320px);gap:24px;text-align:center}
+ .hh-story-text {order:-1;width:calc(100vw - 48px);justify-self:center}
+}

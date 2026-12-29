@@ -18,7 +18,7 @@ c:I[68027,["$b"],"default",1]
 :HL["/hamtercocol/next/_next/static/media/fe99e0d97b1bdacf-s.p.2chmmw5jncpj5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/hamtercocol/next/_next/static/chunks/32i8_x4knpo9f.css","style"]
 :HL["/hamtercocol/next/_next/static/chunks/1b_dcqam9g1gk.css","style"]
-:HL["/hamtercocol/next/_next/static/chunks/0uwnrujs00hux.css","style"]
+:HL["/hamtercocol/next/_next/static/chunks/1bvh5iory0f6o.css","style"]
 :HL["/hamtercocol/next/legacy/legacy.css","style"]
 :HL["/hamtercocol/next/legacy/body.html","fetch",{"crossOrigin":"anonymous"}]
 :HL["/hamtercocol/next/legacy/manifest.json","fetch",{"crossOrigin":"anonymous"}]
@@ -76,18 +76,18 @@ requestAnimationFrame(frame)})();
 }7:X
 8:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L9","p":false,"v":null}}]]
 5:[["children",{"s":"home2026","h":512,"d":{"r":"$L6","p":false,"v":"$7"},"c":"$Q8"}]]
-0:{"P":null,"c":["","home2026",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/0pp7ef5axus0-.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/hamtercocol/next/_next/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","suppressHydrationWarning":true,"className":"Eerhnq_variable pOx_Ka_variable kVD14q_variable aQYjxa_variable CQaiTq_variable","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preload","href":"/hamtercocol/next/legacy/legacy.css","as":"style"}],["$","link",null,{"rel":"preload","href":"/hamtercocol/next/legacy/body.html","as":"fetch","crossOrigin":"anonymous"}],["$","link",null,{"rel":"preload","href":"/hamtercocol/next/legacy/manifest.json","as":"fetch","crossOrigin":"anonymous"}]]}],["$","body",null,{"children":[["$","div",null,{"id":"hhL","role":"status","aria-label":"กำลังโหลด Hamster Hub","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}]]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$c",["$Ld"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"ufFQdH-9QbgAkoDXaiY4J"}
+0:{"P":null,"c":["","home2026",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/0pp7ef5axus0-.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/hamtercocol/next/_next/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","suppressHydrationWarning":true,"className":"Eerhnq_variable pOx_Ka_variable kVD14q_variable aQYjxa_variable CQaiTq_variable","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preload","href":"/hamtercocol/next/legacy/legacy.css","as":"style"}],["$","link",null,{"rel":"preload","href":"/hamtercocol/next/legacy/body.html","as":"fetch","crossOrigin":"anonymous"}],["$","link",null,{"rel":"preload","href":"/hamtercocol/next/legacy/manifest.json","as":"fetch","crossOrigin":"anonymous"}]]}],["$","body",null,{"children":[["$","div",null,{"id":"hhL","role":"status","aria-label":"กำลังโหลด Hamster Hub","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}]]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$c",["$Ld"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"zx1X9T5dcOk_3Gi4T9C5L"}
 e:I[39756,["$b"],"default"]
 f:I[37457,["$b"],"default"]
 10:"/hamtercocol/next/_next/static/chunks/3epldobteo1z4.js"
-11:"/hamtercocol/next/_next/static/chunks/15362j0nnjwyp.js"
+11:"/hamtercocol/next/_next/static/chunks/2833w1o8ijwm-.js"
 12:"/hamtercocol/next/_next/static/chunks/39r22go12vsup.js"
 13:I[79553,["$b","$10","$11","$12"],"Menu"]
 14:I[60985,["$b","$10","$11","$12"],"Premiere"]
 15:I[60985,["$b","$10","$11","$12"],"EventTicket"]
 16:I[82907,["$b","$10","$11","$12"],"AutoVideo"]
 17:I[60985,["$b","$10","$11","$12"],"OffersEnd"]
-18:I[60985,["$b","$10","$11","$12"],"Yearbook"]
+18:I[59535,["$b","$10","$11","$12"],"Story2026"]
 19:I[65998,["$b","$10","$11","$12"],"Shelf"]
 1a:I[42363,["$b","$10","$11","$12"],"Guide"]
 1b:I[91384,["$b","$10","$11","$12"],"ClipStage"]
@@ -111,9 +111,9 @@ d:["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chu
 1e:["$","$L2f",null,{"view":"shell","current":"nv-none"}]
 1f:["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/32i8_x4knpo9f.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
 20:["$","link","1",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/1b_dcqam9g1gk.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-21:["$","link","2",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/0uwnrujs00hux.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+21:["$","link","2",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/1bvh5iory0f6o.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
 22:["$","script","script-0",{"src":"/hamtercocol/next/_next/static/chunks/3epldobteo1z4.js","async":true,"nonce":"$undefined"}]
-23:["$","script","script-1",{"src":"/hamtercocol/next/_next/static/chunks/15362j0nnjwyp.js","async":true,"nonce":"$undefined"}]
+23:["$","script","script-1",{"src":"/hamtercocol/next/_next/static/chunks/2833w1o8ijwm-.js","async":true,"nonce":"$undefined"}]
 24:["$","script","script-2",{"src":"/hamtercocol/next/_next/static/chunks/39r22go12vsup.js","async":true,"nonce":"$undefined"}]
 25:["$","$L30",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@31"}]}]
 28:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#F6AE55"}]]

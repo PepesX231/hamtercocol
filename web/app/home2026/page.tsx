@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
 import { Finale } from "@/components/home26/Finale";
 import { Camps } from "@/components/home26/Camps";
-import { Premiere, EventTicket, OffersEnd, Yearbook } from "@/components/home26/Premiere";
+import { Premiere, EventTicket, OffersEnd } from "@/components/home26/Premiere";
 import { MapStage } from "@/components/home26/MapStage";
 import { Menu } from "@/components/home26/Menu";
+import { Story2026 } from "@/components/home26/Story2026";
 import { Shelf } from "@/components/home26/Shelf";
 import { ClipStage } from "@/components/map/ClipStage";
 import { Guide } from "@/components/map/Guide";
@@ -32,7 +33,7 @@ export default function Home2026() {
       </section>
       <OffersEnd />
       </div>
-      <Yearbook />
+      <Story2026 />
       <section id="h26-uni" className="h26-sec">
         <h2>น้องก็ติดมหาลัยได้</h2>
         <p className="h26-lead"><span className="nw">รุ่นพี่ติดแล้ว จุฬาฯ มหิดล</span> <span className="nw">พระจอมเกล้าลาดกระบัง เกษตรฯ</span></p>
