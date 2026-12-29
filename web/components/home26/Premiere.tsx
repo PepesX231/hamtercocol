@@ -59,12 +59,11 @@ export function Premiere() {
           <button key={p.id} type="button" className={"hh-print hh-print-"+i} onClick={()=>setFilm(i+1)} aria-label={"เล่นคลิป "+p.name+" ของ"+p.by}>
             <img src={p.poster} alt=""/><span>{p.name} <Play/></span>
           </button>)}
-        <button type="button" className="hh-frame" aria-label="เล่นคลิปของโม 2 นาที 33 วินาที" onClick={()=>setFilm(0)}>
+        <button type="button" className="hh-frame" aria-label="เปิดคลิปของโมพร้อมเสียง" onClick={()=>setFilm(0)}>
           <video ref={reel} poster={FILMS[0].poster} muted playsInline loop preload="auto" aria-hidden="true">
             <source media="(max-width: 700px)" src={media+"mo-640.mp4"} type="video/mp4"/>
             <source src={media+"mo-960.mp4"} type="video/mp4"/>
           </video>
-          <span className="hh-watch"><i><Play/></i>ดูคลิปเต็ม <small>2:33</small></span>
         </button>
         <button type="button" className="hh-pause" aria-label={paused?"เล่นคลิปต่อ":"หยุดคลิปชั่วคราว"} onClick={()=>setPaused(!paused)}>
           {paused?<Play/>:<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>}

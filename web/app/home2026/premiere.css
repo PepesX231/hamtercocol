@@ -22,10 +22,6 @@
 .hh-print-0 span { padding-right:15%; }
 .hh-print-1 span { padding-left:15%; }
 .hh-print span svg { width:.95em; }
-.hh-watch { position:absolute; bottom:6.8%; left:50%; translate:-50% 0; display:flex; gap:.6em; align-items:center; padding:7px 16px 7px 8px; background:var(--ink); color:white; font:700 clamp(17px,1.36vw,24px)/1.3 var(--font-display); box-shadow:0 3px 9px #20110552; white-space:nowrap; }
-.hh-watch small { font:600 .8em var(--font-display); color:#ffcf80; }
-.hh-watch i { display:grid; place-items:center; width:1.9em; height:1.9em; border-radius:50%; background:var(--sun); color:var(--ink); transition:scale .25s; }
-.hh-watch i svg { width:60%; }
 .hh-mark,.hh-loop,.hh-next svg,.hh-year-nav svg { fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
 .hh-mark,.hh-loop { position:absolute; width:11%; pointer-events:none; top:-19%; left:-13%; stroke-width:7; color:var(--or); rotate:7deg; }
 .hh-loop { width:17%; top:-17%; left:102%; stroke-width:4.5; color:var(--ink); }
@@ -36,7 +32,6 @@
 @media(hover:hover) {
   .hh-print:hover,.hh-print:focus-visible { transform:translateY(-16px) scale(1.065); z-index:3; }
   .hh-frame:hover { transform:translateY(-5px); }
-  .hh-frame:hover i { scale:1.1; }
 }
 @media(prefers-reduced-motion:no-preference){
   .hh-frame { animation:hh-paper .55s ease-out backwards; }
@@ -116,8 +111,6 @@ html:has(.hh-screen[open]) { overflow:hidden; }
   .hh-print-0 { left:4%; rotate:-5deg; }
   .hh-print-1 { right:4%; rotate:5deg; }
   .hh-print::before { height:16%; }
-  .hh-watch { font-size:15px; padding:4px 10px 4px 5px; gap:6px; }
-  .hh-watch i { width:1.75em; height:1.75em; }
   .hh-loop,.hh-mark { display:none; }
   .hh-next { margin-top:15px; font-size:17px; }
   .hh-bar { font-size:14px; padding-left:10px; }
