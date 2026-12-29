@@ -1,21 +1,33 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { GAME_SHOW } from "@/lib/map";
+import { img } from "@/lib/site";
 
 import { goTo } from "./goTo";
 import { TEAR } from "./tear";
 
 const media = "/hamtercocol/next/home26/";
-const PROJECTS = ["reslash", "tripora"].map(id => GAME_SHOW.find(game => game.id === id)!);
+const clip = (id: string) => GAME_SHOW.find(game => game.id === id)!;
+// The opening reel is one file (public/home26/works.mp4) cut from the students' own clips; `at` = the second each work starts.
+// Full clips open in the dialog with a click.
 const FILMS = [
-  { title: "จากเด็กธรรมดาสู่รั้วมหาวิทยาลัย", by: "แอนิเมชันโดย โม", src: media+"mo.mp4", poster: media+"mo.jpg" },
-  ...PROJECTS.map(p => ({ title: p.name, by: "ผลงานของ"+p.by, src: p.clip!, poster: p.poster! }))
+  { at: 0, title: "RE//SLASH", by: "น้องดินสอ", src: clip("reslash").clip!, poster: clip("reslash").poster! },
+  { at: 3.6, title: "Apocalypis Building", by: "น้องฟาร์", src: media+"apocalypis.mp4", poster: media+"apocalypis.webp" },
+  { at: 6, title: "Potatogame", by: "น้องธาม", src: clip("potato").clip!, poster: clip("potato").poster! },
+  { at: 9.6, title: "Save The (real)World", by: "Pun, กร, อัด, ปลื้ม", src: media+"live/pob-site/img/v/hero.mp4", poster: media+"live/pob-site/img/v/hero.webp" },
+];
+// Real photos of what the works led to. Captions say only what the picture shows.
+const PRINTS = [
+  { src: "win-booth.webp", text: "เปิดบูธให้คนลองเล่น", alt: "คนลองเล่นเกม RE//SLASH ที่บูธของน้องๆ" },
+  { src: "win-bbl-1.webp", text: "ชนะเวทีทำเกม AI", alt: "น้องๆ รับป้าย Winner บนเวที AI & Robotics Hackathon 2026" },
 ];
 
 export function Premiere() {
   const [film, setFilm] = useState<number | null>(null);
+  const [now, setNow] = useState(0);
   const reel=useRef<HTMLVideoElement>(null);
   const [paused,setPaused]=useState(false);
+  useEffect(()=>{ if(matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true) },[]);
   useEffect(()=>{
     const v=reel.current!;
     let visible=false;
@@ -30,7 +42,6 @@ export function Premiere() {
     return ()=>{observer.disconnect();document.removeEventListener("visibilitychange",sync)};
   },[film,paused]);
   const dialog = useRef<HTMLDialogElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (new URLSearchParams(location.search).get("to") === "h26-courses") {
       const timer = window.setTimeout(() => goTo("h26-courses", false), 750);
@@ -40,44 +51,37 @@ export function Premiere() {
   useEffect(() => {
     if (film !== null) dialog.current?.showModal();
   }, [film]);
+  const go = (id: string) => goTo(id, !matchMedia("(prefers-reduced-motion: reduce)").matches);
   const active = film !== null ? FILMS[film] : null;
   return (
     <section className="hh-open" aria-labelledby="hh-question">
-      <h1 id="hh-question">อยากเข้ารอบพอร์ตปีนี้<br/>ยังไม่มีผลงาน <em>ทันไหม?
-        <svg viewBox="0 0 286 97" preserveAspectRatio="none" aria-hidden="true"><path d="M6 18 274 1 263 13 285 10 279 34 269 47 285 48 277 72 281 79 12 96 20 86 0 88 10 64 1 54 15 34Z"/></svg>
-        <svg className="hh-ink-arrow" aria-hidden="true" viewBox="0 0 108 78">
-          <path pathLength="1" d="M3 5C38 3 96 12 89 67"/>
-          <path pathLength="1" d="M73 53Q79 58 89 69L103 49"/>
-        </svg></em>
+      <h1 id="hh-question"><span className="nw">ยังไม่มีผลงานยื่นพอร์ต</span><br/><span className="nw">มาสร้าง<em>เกมของตัวเอง
+        <svg viewBox="0 0 286 97" preserveAspectRatio="none" aria-hidden="true"><path d="M6 18 274 1 263 13 285 10 279 34 269 47 285 48 277 72 281 79 12 96 20 86 0 88 10 64 1 54 15 34Z"/></svg></em></span><span className="nw">ใน 2 สัปดาห์</span>
       </h1>
-      <div className="hh-stage" ref={stage} onPointerMove={e=>{
-        if(e.pointerType!=="mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const b=e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty("--drift", ((e.clientX-b.x)/b.width-.5)*8+"px");
-      }} onPointerLeave={()=>stage.current?.style.removeProperty("--drift")}>
-        <div className="hh-burst" aria-hidden="true"/>
-        <svg aria-hidden="true" className="hh-mark" viewBox="0 0 96 84"><path d="M70 70Q48 45 21 41M84 55 70 14M51 78 7 76" /></svg>
-
-        {PROJECTS.map((p,i)=>
-          <button key={p.id} type="button" className={"hh-print hh-print-"+i} onClick={()=>setFilm(i+1)} aria-label={"เล่นคลิป "+p.name+" ของ"+p.by}>
-            <img src={p.poster} alt=""/><span>{p.name} <Play/></span>
-          </button>)}
-        <button type="button" className="hh-frame" aria-label="เปิดคลิปของโมพร้อมเสียง" onClick={()=>setFilm(0)}>
-          <video ref={reel} poster={FILMS[0].poster} muted playsInline loop preload="auto" aria-hidden="true">
-            <source media="(max-width: 700px)" src={media+"mo-640.mp4"} type="video/mp4"/>
-            <source src={media+"mo-960.mp4"} type="video/mp4"/>
+      <p className="hh-sub">เริ่มจาก 0 ได้ เรียนออนไลน์กับ Hamster Hub</p>
+      <div className="hh-cta">
+        <button type="button" className="hh-buy" onClick={()=>go("h26-courses")}>ดูค่าย เริ่ม 490 บาท</button>
+        <button type="button" className="hh-free" onClick={()=>go("join")}>งานวันเด็ก สมัครฟรี</button>
+      </div>
+      <div className="hh-stage">
+        {PRINTS.map((p,i)=><figure key={p.src} className={"hh-print hh-print-"+i}><img src={img(p.src)} alt={p.alt}/><figcaption>{p.text}</figcaption></figure>)}
+        <button type="button" className="hh-frame" aria-label={`เปิดคลิปเต็ม ${FILMS[now].title} ผลงานของ ${FILMS[now].by}`} onClick={()=>setFilm(now)}>
+          <video ref={reel} poster={media+"works.webp"} muted playsInline loop preload="auto" aria-hidden="true"
+            onTimeUpdate={e=>{const t=e.currentTarget.currentTime;setNow(FILMS.findLastIndex(f=>t>=f.at-.05))}}>
+            <source media="(max-width: 700px)" src={media+"works-720.mp4"} type="video/mp4"/>
+            <source src={media+"works.mp4"} type="video/mp4"/>
           </video>
+          <span className="hh-credit"><b>{FILMS[now].title}</b> ผลงานของ {FILMS[now].by}</span>
         </button>
         <button type="button" className="hh-pause" aria-label={paused?"เล่นคลิปต่อ":"หยุดคลิปชั่วคราว"} onClick={()=>setPaused(!paused)}>
           {paused?<Play/>:<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>}
         </button>
       </div>
-      <button className="hh-next" type="button" onClick={()=>goTo("join", !matchMedia("(prefers-reduced-motion: reduce)").matches)}>ดูกิจกรรมและแคมป์ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7 12 16 21 7"/></svg></button>
-      <svg className="h26-tear" viewBox="0 0 4400 64" aria-hidden="true"><path d={TEAR(9)} fill="#fff"/><path d={TEAR(0)} fill="#fffaf3"/></svg>
+      <svg className="h26-tear" viewBox="0 0 4400 64" aria-hidden="true"><path d={TEAR(9)} fill="#fff"/><path d={TEAR(0)} fill="#000"/></svg>
       <dialog ref={dialog} className="hh-screen" aria-label={active?.title} onClose={()=>setFilm(null)}
         onClick={e=>{if(e.target===e.currentTarget) dialog.current?.close()}}>
         {active && <div>
-          <div className="hh-bar"><strong>{active.title}</strong><span>{active.by}</span><button autoFocus type="button" aria-label="ปิดวิดีโอ" onClick={()=>dialog.current?.close()}>×</button></div>
+          <div className="hh-bar"><strong>{active.title}</strong><span>ผลงานของ {active.by}</span><button autoFocus type="button" aria-label="ปิดวิดีโอ" onClick={()=>dialog.current?.close()}>×</button></div>
           <video key={active.src} src={active.src} poster={active.poster} controls autoPlay playsInline aria-label={active.title} />
         </div>}
       </dialog>
@@ -85,6 +89,8 @@ export function Premiere() {
   );
 }
 function Play(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></svg>}
+/* The torn paper edge that ends the dark events and camps block. */
+export const OffersEnd = () => <svg className="h26-tear" viewBox="0 0 4400 64" aria-hidden="true"><path d={TEAR(9)} fill="#fff"/><path d={TEAR(0)} fill="#fffaf3"/></svg>;
 
 
 const BANNERS = [

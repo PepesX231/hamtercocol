@@ -1,157 +1,494 @@
-# Hamster Hub: redesign handoff (to 16 พ.ย. 2569)
+# Hamster Hub website: handoff (28 พ.ย. 2569)
 
-A summary for whoever continues the work. It covers what was done, how to build the site, what the owner likes and dislikes, and what is still open.
+For the next person or Claude taking over. Read all of it before changing anything. The owner is strict about look and copy, and many ideas have already been tried and rejected (section 8).
 
-- Live preview: https://pepesx231.github.io/Hamterco/slime.html (add `?v=<number>` to skip the cache)
-- Repo: https://github.com/PepesX231/Hamterco (push to both `main` and `gh-pages`)
-- Owner: ชมน์ปภพ "Pesd" (GitHub PepesX231). Reply in Thai, in plain words.
-- Audience: Thai ม.4–6 students (they use the site) and their parents (they pay).
+## 1. The project in one minute
 
----
+- 2026-11-29: Project Track copy = concept only (owner: no "เกม"/"ผลงาน" as the outcome): get "ได้คอนเซ็ปเกม", bubble "ยังไม่มีผลงาน อยากเริ่มคิดเกม", clip tag "ตัวอย่างเกม: COMMAND SELECT", heading swap พอร์ต/คอนเซ็ปเกม. Map scroll cue: one orange chevron (#e07a1f), slow dip every 3.6s (owner: just one line, good colour). Official camp page still says "เกม 1 เกม" — team to fix there.
+- **Client:** Hamster Hub (hamsterhub.co). It teaches high-school students (ม.ปลาย) to build games, web apps, IoT and startups. The students' work gets them into university (TCAS portfolio round), wins national competitions and is sold or used for real.
+- **Audience:** students choose, parents pay. Parents need to trust the site at a glance.
+- **Owner:** Pesd (ชมน์ปภพ), GitHub `PepesX231`. He relays comments from พี่ฮิว and พี่เก่ง. **Always reply to him in Thai, in plain words.** He writes in blunt, casual Thai with typos, sometimes typed on the wrong keyboard layout (English letters that are really Thai). He often sends screenshots numbered "รูป 1, รูป 2…" and the order of the images is the numbering.
+- **Who continues the code:** his friends, in **Next.js**. All new work happens in `web/` (Next.js). `slime.html`, `new.html` and `index.html` are frozen older versions.
 
-## 1. Latest feedback (see `feedback-no-cheese.png`)
+## 2. Links
 
-A senior on the team (watchirapongth) reviewed the hero with the cheese background:
+| What | Where |
+|---|---|
+| Repo | https://github.com/PepesX231/hamtercocol (`main` and `gh-pages` are kept identical). Moved here from PepesX231/Hamterco on 27 พ.ย.; leave that old repo alone. |
+| **Current site (Next.js)** | https://pepesx231.github.io/hamtercocol/next/ |
+| Hams Route store | https://pepesx231.github.io/hamtercocol/next/routes/ |
+| 3D map alone (shown at the top of home) | https://pepesx231.github.io/hamtercocol/map-app/ |
+| 3D map, original (น้องไอดิน, Vercel, with Gemini chat) | https://hamsterhub-map-review.vercel.app |
+| Portfolio Camp page (source of the camp facts) | https://github.com/PepesX231/PortfolioCamp |
+| Older single-file versions (frozen) | `/hamtercocol/slime.html`, `/hamtercocol/new.html`, `/hamtercocol/` (index.html) |
+| Team sheet of projects and awards | https://docs.google.com/spreadsheets/d/1eB-6lrVTdXQ8LRwiYjp0x6J8E1jpndy6d-hYZWgSvL0/edit?gid=0 |
+| Real production site (the client's) | https://www.hamsterhub.co/ |
+| LINE | https://page.line.me/jkm4247u?openQrModal=true |
 
-> "ไม่เอาชีส / ไม่เกี่ยวกับ product"
+## 3. Run, build, test and publish
 
-**Done (16 พ.ย., final):** the owner then rejected the cheese with works in its holes too ("ไม่เกี่ยวกับ product", the clips in circles "ไม่สื่อ") and gave Fastwork's hero as the reference. `99zzzzzzzzzzzz-herobg.html` now:
-- sets the hero on the plain page colour
-- puts six real works around the headline as tilted cards, each with a picture and two lines (who/what, and the result): น้องไอดิน REVOICE (NSC 2025), น้องต้นกล้า (จุฬาฯ), StressStrike (OBEC, plays a clip), PHC Map (1,000+ kids), น้องปลื้ม (สจล.), SLASH//SPEED (plays a clip). Every line is taken from the site's own text.
-- adds one line under the headline saying who we are
-- below 1100px, as in Fastwork's phone layout (owner's choice): one screen tall, text at the top, an open middle for the thumb, four picture-only cards leaning in from the sides (past the side edges, bottoms inside the hero, no fade). Handwriting (no pencil, owner) draws an arrow up to the search and writes "ไม่รู้จะเริ่มตรงไหน? ลองพิมพ์ถามดู" in the middle once the loader is gone
-- removes the orange drip under the hero and the orange "slurp" flood; searching just puts an orange rim round the bar and the answers
-- hides the peeking hamsters and, at 1100px and wider, the pencil arrow and note (the cards sit where they were)
+```sh
+cd web
+npm install
+npm run dev            # http://localhost:3000/hamtercocol/next/ (pictures come from /hamtercocol/img/, see serve.sh)
+npm run export         # rebuilds the legacy bundle, builds the static site into web/out, copies it to ../next/
+```
 
-The previous cheese version is kept in git history (commit before "Hero: Fastwork-style work cards").
+Test the built site the way GitHub Pages serves it:
 
----
+```sh
+dev/tests/serve.sh     # http://localhost:8791/hamtercocol/next/  (needs `npm run export` first)
+cd dev/tests
+node flow.js           # main user flow at 1440 and 390, prints "errors: none" when clean (needs playwright)
+node shots.js "routes/|1440|r" "|390|home"    # full-page screenshots: path|width|name
+node gen.js && node harness.js                # 5,814 generated search questions; prints the share left unanswered
+node txt.js http://localhost:8791/hamtercocol/next/   # counts visible text (the owner wants less text than apple.com/th)
+python3 ../builds/map_app.py /path/to/hamsterhub-hall-of-fame-map   # rebuilds the 3D map into ../../map-app/ (run `npm ci` in the map repo first)
+python3 tile.py in.png out.png 2200           # tiles a tall screenshot into one image
+```
 
-## 1a. Hams Route (22 พ.ย.)
+Publish (GitHub Pages takes 1–5 minutes):
 
-Courses became Hams Route (Routes + Packages by goal) per the 22 พ.ย. brief; Home shows packages by goal and a Route shelf. See `web/README.md` › Hams Route. Prices are samples until the team confirms.
+```sh
+git add -A && git commit -m "..." && git push origin main main:gh-pages
+```
 
-## 1b. Moving to Next.js (started 16 พ.ย.)
+Always check at **1440 and 390 px wide**. Nothing may cause sideways scrolling (`html{overflow-x:clip}`).
 
-**From 17 พ.ย. all work is done in Next.js only (`web/`).** The owner will hand the project to others as Next.js. `slime.html` is frozen as the reference for parts not yet moved.
+## 4. How the app is built
 
-The owner asked to move the site to Next.js + React + TypeScript + Tailwind CSS + Motion. The new app is in `web/` (see `web/README.md`), and its static build is published at https://pepesx231.github.io/Hamterco/next/. All five pages are Next.js routes now. Header, home hero and คอร์สที่เราแนะนำ are React components; search answers and every other section still run the original code inside the app (`LegacyRuntime`), to be rewritten section by section. See `web/README.md`. Search answers and every other part still come from `slime.html`, which stays live during the move.
+Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind 4, Motion 12. `basePath` is `/hamtercocol/next`, with `trailingSlash`.
 
-## 2. How the site is built (important)
+It is a **hybrid**. Parts already rewritten are React. Everything else is the original page (markup, CSS and scripts), run inside the app by `components/LegacyRuntime.tsx`.
 
-- **Source:** `new.html`. **Never edit it.** All changes go in as layers.
-- **Build:** `cd hamterco && python3 dev/builds/theme_slime.py new.html slime.html`
-  1. It applies text replacements from `dev/builds/copy.json`. Each entry is `[old, new, count]`.
-  2. It recolours the palette.
-  3. It appends every file in `dev/builds/layers/*.html` in filename order. Later layers win, which is why the names carry more and more `z`.
-- **Loader:** `dev/builds/parts/loader.html` is injected through a `copy.json` entry. Whenever loader.html changes, that entry must be rebuilt: its `new` value is loader.html followed by the `old` value.
-- **Local preview:** `python3 -m http.server 8767`, then open http://localhost:8767/slime.html
-- **Deploy:**
-  ```
-  git add -A && git -c user.name=PepesX231 commit -m "..."
-  git push https://github.com/PepesX231/Hamterco.git main main:gh-pages
-  ```
-  GitHub Pages caches for about 10 minutes. When an image changes, give it a new file name so visitors get the new one.
-- **Views** are hash routes: `#home` (default), `#courses`, `#activity`, `#works`, `#about`.
+- `dev/builds/legacy_next.py` rebuilds the original page from `new.html` plus the layer files in `dev/builds/layers/`, skipping the layers React now replaces. It splits the result into `web/public/legacy/` (`body.html`, `legacy.css`, `js/NNN.js`, `manifest.json`).
+- **Content edits to legacy sections are made in `legacy_next.py`** as string replacements on the body or the scripts. For example, the pictures and clips in "สิ่งที่ Hamster Hub สร้าง", renamed links, shorter button text and the Hams Route rename are all there. Do not edit `web/public/legacy/` by hand; it is regenerated on every export.
+- `LegacyRuntime` loads all legacy scripts in parallel and moves the old header and the page-wipe element to the top. `view="home" | "works" | …` picks the legacy view. `view="shell"` keeps only the header, footer and loader (used by the React-only Hams Route pages). The `hide` prop hides legacy parts that React has replaced.
+- Page transitions use the original wipe (`window.HH_pt`, key `hh-pt` in sessionStorage). The loader (`lib/loader.ts`) is skipped when arriving through a transition.
 
-### Main layers (newest at the bottom)
+### CSS gotcha (important)
+
+The order is `@layer theme, base, legacy, components, utilities`. Legacy CSS often uses `!important`. An `!important` rule in a **lower** layer beats one in a higher layer, so to override a legacy `!important`, put your rule inside `@layer theme { … !important }` in `app/globals.css`. Several blocks there already do this (look for `@layer theme`).
+
+### File map (web/)
 
 | File | What it does |
 |---|---|
-| `50-hero.html` | Hero code-sea canvas (now hidden by the cheese layer) |
-| `60-slurp.html` | Orange liquid that wraps the search results |
-| `65-search.html` | Search answer logic: Thai keyword matching, half-typed wishes, events |
-| `99z-round.html` | Home "สิ่งที่ Hamster Hub สร้าง" rows, now one short result line per work |
-| `99zz-about.html` | About page: CRT/WebGL drum of works, photo ring "บรรยากาศจริง" |
-| `99zzz-nav.html` | Nav pill and per-tab hover effects |
-| `99zzzz-fix.html` | Event status follows the real date ("เพิ่งจบ 14 พ.ย.") |
-| `99zzzzzz-search.html` | Search bar: placeholder "พิมพ์คำถามได้เลย", floating "ถามเราได้เลย" button |
-| `99zzzzzzz-crew.html` | Hero: hand-drawn arrow, the note "ไม่รู้จะเริ่มตรงไหน? ลองถามดู", the hamsters peeking from the edges, results panel sizing |
-| `99zzzzzzzz-courses.html` | Course cards without the template look (no "แนะนำ" pills, tilt, glare) |
-| `99zzzzzzzzz-review.html` | Mobile header shows ทัก LINE, no dead countdown, courses/activity pages have no page-name banner |
-| `99zzzzzzzzzz-perf.html` | Performance: no big blurs, off-screen animations paused |
-| `99zzzzzzzzzzz-lists.html` | Poster-less events as a dated list. (The ruled courses list and the hidden home "คอร์สทั้งหมด" carousel were reverted on 16 พ.ย. at the owner's request.) |
-| `99zzzzzzzzzzzz-herobg.html` | Hero: real works as cards around the headline (Fastwork reference), who-we-are line, plain background, no slurp flood |
-| `99zzzzzzzzzzzzzzzzz-fx.html` | (1) Sections pour in like slime when scrolled to (never sticks; Hall of Fame skipped). (2) Focusing search: the bar lifts and an orange light runs round its edge. Desktop: each card flies to its own spot round the bar (top corners, sides, bottom) with a small bounce and stays tucked a little behind the edge; they step away while answers are open. Phones: cards are pulled into the nearest point of the bar's edge. No particles or flash lines (owner). Leaving search reverses the same animation from wherever it is. (3) Example chips moved into the bar: the placeholder invites, then types example questions; searching with an empty bar asks the one showing. This layer owns the placeholder (blocks older layers from rewriting it) |
-| `99zzzzzzzzzzzzzzzz-square.html` | Owner: no pills or rounded boxes anywhere. Sets every corner radius in the site's CSS to 0 at load, except true circles (50%) and the Hall of Fame |
-| `99zzzzzzzzzzzzzzz-noreveal.html` | Turns off the fade-in-on-scroll (`mo-goo`, `mo-rise`, `mo-kids`). On the owner's phone it never fired, so the course cards stayed invisible |
-| `99zzzzzzzzzzzzz-plain.html` | Only the floating ask button position and two heading fixes remain. The flattening of the courses and works sections (rules, no boxes) was reverted on 16 พ.ย.: the owner disliked the lines |
+| `app/page.tsx` | Home: `<HomeMap/>`, the legacy "สิ่งที่ Hamster Hub สร้าง" moved in, `<HomeStore/>`, then the rest of the legacy home (Hall of Fame hidden) |
+| `app/routes/…` | Hams Route: store page, kind pages `[d]`, Route detail `r/[id]`, Package detail `p/[id]` |
+| `app/works/page.tsx` | Works page (legacy); `SheetWorks` adds the full awards list to its Hall of Fame tab |
+| `app/courses/` | Redirects to `/routes/` |
+| `app/globals.css` | Global and legacy overrides (search bar, follow bar, sections, Hall of Fame tab, text cuts) |
+| `app/store.css` | Hams Route look: shelves, cards, package blocks, header, arrows |
+| `components/Hero.tsx` | (not shown since 27 พ.ย.; kept in case the owner wants it back) Hero: work cards, "น้องอยาก…", search bar, answers (`solveQuery`), `RouteMatches`, `FollowBar` (the search bar that appears at the bottom of the screen after the big one scrolls away) |
+| `components/HomeStore.tsx` | Home shelf: Packages (the Route shelf was removed from home) |
+| `components/store/*` | `Shelf` (row plus arrows), `Cards` (Package, Route, Program), `PackageShelf`, `GoalSearch`, `Info` (FAQ and steps), `BuyBar` |
+| `components/SheetWorks.tsx` | Puts the awards list from `lib/works.ts` into the Hall of Fame tab |
+| `components/HomeMap.tsx`, `app/map.css` | Top of home: 3D map (iframe), กิจกรรม (Portfolio Camp), Thailand Game Show, All for One. `app/map/` only redirects to home |
+| `components/map/ClipStage.tsx` | Thailand Game Show: one full-width clip, colour sweep on change |
+| `components/map/BookShelf.tsx` | All for One bookshelf: spines edge to edge, the chosen book faces out with its clip |
+| `components/LegacyRuntime.tsx` `move` | Moves legacy parts before the old scripts run (home: "สิ่งที่สร้าง" up, "จัดกิจกรรมร่วมกับ" under กิจกรรมล่าสุด) |
+| `lib/map.ts` | Works in Thailand Game Show and All for One (with their id in the map's data), and the camp facts, with sources |
+| `components/MapFrame.tsx` | The map iframe and its messages: pauses the map off screen, tells it which works have a section here, scrolls to a section when a student card asks |
+| `components/AutoVideo.tsx` | Muted loop clip that plays only while on screen |
+| `dev/builds/map_app.py` | Builds น้องไอดิน's map repo into `map-app/` with base `/hamtercocol/map-app/`, prefixes its absolute paths, shrinks its clips |
+| `components/LegacyRuntime.tsx` | Runs the legacy page (see above) |
+| `lib/routes.ts` | All Hams Route data: 6 kinds, 24 Routes, 4 Packages, 2 programs, goal search `findForGoal` |
+| `lib/understand.ts` | Reads search questions in any form: typos, slang, no spaces, wrong keyboard layout, tone marks |
+| `lib/works.ts` | Awards from the team sheet (22 พ.ย.) |
+| `lib/site.ts` | Hero work cards, wishes, example questions, nav links |
+| `public/route-art/` | `t-<route id>.webp` (Route art), `pk2-*.webp` (Package art) |
 
----
+Pictures and videos for the whole site live in the repo-root `img/` and are served as `/hamtercocol/img/…`.
 
-## 3. What the owner wants
+### The search
 
-- **Look:** no "AI slop". That means:
-  - no generic stickers, confetti, gradients used as decoration, or blob mascots
-  - no identical rounded card grids, no pattern or big-number placeholder thumbnails
-  - no rotated sideways faces
-- **No cut edges ("ขอบตัด")** and no layout jumps. Anything peeking from an edge must sit flush with it.
-- **Never invent facts** about the school. Use what is already on the page, or ask.
-- **Keep the existing layouts** unless asked to change them.
-- **Off-limits:** Hall of Fame (`.h5f`) is not to be touched, and the AFO banner stays blue.
-- **Hamsters:**
-  - style: clean sticker with big eyes, no whiskers or fur lines ("ไม่เอาขน"), cute rather than scary
-  - hands: round mitten paws without fingers
-- **Motion:**
-  - smooth, 60fps
-  - nothing bouncing around on its own ("ไม่ต้องเด้งไปเด้งมา")
-  - things move in response to the visitor
-- **Copy:**
-  - short and plain
-  - invites without pushing (prefers something like "ไม่รู้จะเริ่มตรงไหน? ลองถามดู" over an exclamation-mark command)
-  - covers more than courses: คอร์ส ค่าย พอร์ต มหาลัย
-- **Reverts:** the owner often asks to undo. When he says "กลับเป็นแบบเดิม", restore exactly the previous state.
-- **Mobile matters:** test at 390px wide every time.
+1. The original engine (legacy layer `65-search.html`) answers first.
+2. If it gives up (unknown, foreign, shape and similar), `understand()` names the topic and the engine is asked again with a standard question. If the topic is something only Hams Route covers (3D, the 12-month programme), the card says so and the matching Routes show under it.
+3. Keyboard mash such as "ฟหก" gets "แป้นพิมพ์อาจเป็นอีกภาษาอยู่".
 
----
+To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. The last run left 0.4% unanswered, mostly mixed Thai and English strings.
 
-## 4. Current state of each part
+## 5. What the site looks like now
 
-- **Home hero:**
-  - The headline types "น้องอยาก… <wish>".
-  - The search bar has the placeholder "พิมพ์คำถามได้เลย" and example chips below it.
-  - Desktop: on the left, a hand-drawn arrow is drawn toward the bar, then the note is written above the curve. There is no hamster or pencil on the left (the owner removed them).
-  - Mobile: a pencil-loop drawing around the bar.
-  - On the right edge, a grey hamster peeks down from the top and a peach hamster peeks round the side.
-  - The background is cheese; every hole shows a real work (games, startup app, NSC, portfolios).
-- **Search results:** the panel is centred under the bar. The hero grows so the panel is never cut off, and its background turns the page's cream colour while the panel is open.
-- **"คอร์สที่เราแนะนำ":**
-  - Port Express is the big card.
-  - Hamstarter and National Project show "รอเปิดรอบถัดไป".
-  - The two smaller cards are boxed cards again. The owner rejected both the flat ruled version and the slim rows.
-- **"คอร์สทั้งหมด" carousel** on home is back.
-- **"สิ่งที่ Hamster Hub สร้าง":** three rows with less text, with the original pictures and buttons (the flat version was reverted).
-- **Square corners everywhere** (16 พ.ย.): no pill buttons or rounded cards. Hero cards are square with an ink outline and a hard offset shadow; the pointed-at card grows and the others fade back.
-- **No lines:** the owner dislikes decorative rules and dashed lines ("ขีดๆ ทุเรศ"). Don't add them.
-- **Activity page:** events with a poster are picture cards, the rest are a dated list. The All for One banner is marked as finished.
-- **About page:** a WebGL works drum (next screen rises from below, no dark rim) and a photo ring (fixed so it no longer shows black).
-- **Loader:** a walking hamster sprite. When loading finishes it says "โหลดเสร็จแล้ว!", ends on the both-paws-up frame, and is centred.
+**Home, in order (owner, 28 พ.ย., after พี่อุ้ย's review clip):**
+1. **3D map** (น้องไอดิน's app, in the site's colours), title "2026 every**Ham's**Projects" ("Ham" orange, "'s" white). The "รุ่นพี่ปี 69 ติดมหาลัยแล้ว 48 คน ↓" line under it was removed by the owner (28 พ.ย.). Replaced the hero and its search bar.
+2. **กิจกรรม**: Portfolio Camp for TCAS 1 as an orange banner in the style of the old All for One banner (the current activity; All for One has just ended); each picture carries a label saying which track it is. Was "เข้าร่วมกับ Hamster Hub" at the bottom until 28 พ.ย.
+3. **Thailand Game Show** (`components/map/ClipStage.tsx`, classes `tgf-*`; the legacy CSS already uses `.gc`, avoid it): owner's final ask (28 พ.ย.): one box, one clip, the full width of the screen (height up to the screen less 200px), sharp edges. Name, maker and award straight on the clip in white with a strong text shadow (one box, no label box: owner 28 พ.ย.); on change a band in the game's colour (`tone` in `lib/map.ts`) sweeps across and the next clip is revealed. Clip plays once, then the next. A "ถัดไป" card in the corner shows the next game with a bar that fills until the switch (owner: people must see there is more than one work; no dots). Previous, pause, swipe. Earlier tries (cover flow, gallery wall, fades into the page, coloured cards) were rejected. Final (28 พ.ย. night, owner: "เอามารวมกัน ให้มันดีๆ"): both together. On top, the big full-width clip box (name, award and maker top left on the clip, colour band sweep on change, play/pause = white circle with thin "PAUSE •" words turning round it, top right). Under it, the Agrumea part: the other games stand on a wheel that rises over the bottom of the box (slot 0 in the middle = next game, with "ถัดไป" and the bar; to the right the ones after it; on the left the game that just played; the starting game rises into the box and fades), . Under the box: nothing but the cards (owner: "มีแต่คลิปและกล่องพอ"; an octagon with curved words, then a coloured band with big words, were tried and dropped, as were "•" dots). Cards have depth: a thin layered edge, long soft shadow, side cards turned in (rotateY 34°, perspective 1000px). Box height min(56.25vw, 100svh − 140px). Card width clamp(240px, 25vw, 420px). The O of "Show" in the heading is a d20 in the show's colours (SVG `D20` in HomeMap.tsx, owner's picture, 28 พ.ย.). Only 3 cards show (left, next, right), none cut by an edge. Pointer chip "เกมถัดไป" / "ดูเกมนี้". Wrapper `.tgx`, box `.tgf-*`, wheel `.tgw-*`.
+4. **All for One** (heading = the event's own "ALL FOR ONE UNIVERSITY" logo `img/k-afo-logo.webp`, owner 28 พ.ย.: people must see what the event is without more words on the page): a bookshelf (`components/map/BookShelf.tsx`, owner's Pinterest shelf, 28 พ.ย.): plain books fill the shelf edge to edge; the chosen work slides to the middle and turns from spine to face out (a book-opening animation was tried and dropped by the owner), showing its 16:9 cover with the clip and a square label ("All for One University 2026" + name). 9 mock books stand in until the team sends works (replace them in `lib/map.ts`). Smaller than Thailand Game Show on purpose.
+5. "รุ่นพี่ปี 69 ติดมหาลัยแล้ว 48 คน" (moved down), สร้างอนาคตไปด้วยกัน (light), footer.
+- **Removed from home:** กิจกรรมล่าสุด (the old All for One banner, 28 พ.ย.), จัดกิจกรรมร่วมกับ (28 พ.ย.), Hall of Fame (the awards list stays on /works/), "สิ่งที่ Hamster Hub สร้าง", the Route shelf (Routes stay on /routes/), and for now the Packages shelf (28 พ.ย.; `components/HomeStore.tsx` is kept).
+- The map's "i" (data credits) button is hidden on the site; the footer links "เครดิตแผนที่" to `map-app/credits.txt` (CC BY needs the credit). The map's top and bottom edges fade out so zoomed-in land never stops on a line.
 
----
+**Hams Route (`/routes/`):**
+- Apple Store–style header: name on the left, mascot in the middle, question on the right.
+- Packages, then one shelf per kind.
+- Content starts about 2.8vw from the left edge, like Apple.
+- Arrows always show at the right edge (faded when there is nothing to scroll).
+- Route cards are 284 × 430: white card, picture inside with space around it, name and price, then the arrow.
+- Package detail pages have the picture, a buy bar, FAQ and apply steps.
 
-## 5. Open items: facts only the owner can give
+**Package names:**
 
-1. **Port Express next round:** the page now says "เริ่มเรียนแล้ว 9 พ.ย." and asks people to message LINE about the next round. When is it, and what does it cost?
-2. **Information parents can't find:**
-   - online or on site (where)
-   - class times
-   - who teaches
-   - how to pay, and whether instalments are possible
-   - whether there is a certificate
+| Package | Line | Sample price |
+|---|---|---|
+| First Build | โค้ดชิ้นแรกของน้อง | ฿2,390 |
+| Port Ready | เว็บพร้อมใส่พอร์ต | ฿3,490 |
+| Arena | โปรเจกต์ขึ้นเวทีแข่ง | ฿4,290 |
+| Launch Lab | ไอเดียสู่แอปจริง | ฿3,990 |
 
-   Search currently answers these with "ยังตอบไม่ได้".
-3. **Students' full legal names:** removed from the page and its source (PDPA). Cards now show "น้อง<nickname>" only. Put names back only if consent is confirmed.
-4. **LINE ID is @smart-school, not Hamster Hub:** should it be labelled "LINE ทางการของ Hamster Hub"?
+**Programs:**
+- Port Express: 2 months, ฿5,990
+- Project Build Skill: 12 months, ฿19,990
 
-## 6. Design work still to do
+**Top of home, details (27 พ.ย., from พี่ฮิว's Figma, the call and the owner):**
+- It was first built as a separate page /map/; the owner wants it on home instead. /map/ now redirects to home.
+- The map runs in an iframe with `?embed`: the mouse wheel and one-finger swipe scroll the page; its own logo is hidden.
+- Game shows get big clips; All for One can hold about 10 works.
+- Camp: Portfolio Camp for TCAS 1, 4–6 ธ.ค. 2569, online on Discord, 190 บาท, apply at hamsterhub.co/portcamp (from the PortfolioCamp page).
+- Do not write "48 คน" in these sections (พี่ฮิว: boring).
+- Site colours everywhere (cream, ink, store orange). The map draws in the site's colours in `?embed` (map repo: `src/ui/light.css`, `light` in `src/scene/ThailandMap.tsx`): cream page, sand land, orange for provinces with awards. The closing section is light too (`app/map.css`).
+- The map is the hub (พี่อุ้ย, 27 พ.ย.): a student card on the map shows "ดูใน Thailand Game Show ↓" / "ดูใน All for One ↓" for works that have a clip here; it scrolls down and shows that clip. Messages are in the map repo's `src/embed.ts`.
+- Lag: the map stops all animation while it is off screen (it reads `document.hidden` as true), and clips play only while on screen.
 
-- Get owner/team sign-off on the cheese-with-works background and the flatter course/works sections.
-- **Optional:**
-  - two activity cards share a poster
+## 6. Facts (never invent numbers)
 
-## 7. Testing
+- **Prices are SAMPLES.** All Route and Package prices are samples from the design files and are labelled "ราคาตัวอย่าง". Prerequisites, durations and the real apply link are still "รอทีมยืนยัน".
+- **University results:** 48 seniors in DEK69 got in through the portfolio round (สจล. 24, มหิดล 9, จุฬาฯ 8, เกษตรฯ 7).
+- **Mr. City:**
+  - A game for touring Songkhla, sold to สวนสัตว์สงขลา (the Songkhla zoo).
+  - **There is no real picture of it.** The two files that looked like Mr. City are really Hamster Quest's town, and `g-mrcity.webp` is a generated picture.
+  - The site shows an orange block with a play button that links to the Facebook clip.
+- **PHC Map:** used to teach more than 1,000 children. The site uses the `w-hmap.mp4` clip for it.
+- **Hamster Quest:** a learning site that plays like a game.
+- **Apocalypis Building:** by น้องฟาร์. The owner confirmed it is the depa 2026 winner ("สร้างตึก", prize 200,000 บาท).
+- **RE//SLASH = SLASH//SPEED:** same game by น้องดินสอ (the clips match); RE//SLASH is the newer name. Sheet: TGGS 2026 Top 12.
+- **Awards:** the full list is in `lib/works.ts`, copied from the sheet. Names are kept as written there.
+- **Generated pictures** (not student work):
+  - Route art (`t-*.webp`, flat poster style the owner asked for)
+  - Package art (`pk2-*.webp`)
+  - Never generate pictures that pretend to be students' games or screenshots.
 
-- Playwright and Chromium are available. Wait for `#hhL` (the loader) to disappear before taking screenshots.
-- Check at 1440×900, 1920×900 and 390×844 (mobile).
-- Check the console for errors.
-- Throttle the CPU to check smoothness. The last measurement after the performance work was about 60fps when scrolling, on both desktop and mobile.
+## 7. Rules the owner has set
+
+- Square, sharp corners everywhere (except true circles), with an Apple feel. He compares against apple.com/th and apple.com/th/store constantly.
+- No "AI slop":
+  - no decorative gradients
+  - no template grids of identical cards
+  - no pill buttons
+  - no decorative lines or rules ("ขีดๆ")
+- **No hard cut edges ("ขอบตัด")** between sections or under rows. Shadows must fade out (rows have bottom padding for this).
+- **Less text than Apple.** The home page now has 720 visible characters; apple.com/th has 724. Run `txt.js` after adding copy. Remove the small explanatory lines under headings.
+- **Real pictures and clips over generated ones.** When something has a clip, play it automatically: muted, looping, `playsinline`.
+- Copy follows the `thai-plain-copy` rules: outcome first, numbers with units, no slogans, buttons that say what happens.
+- In new copy, do not use "ดูทั้งหมด", and say "Hams Route" instead of "คอร์ส" (some old legacy text still says คอร์ส).
+- When he says "กลับเป็นแบบเดิม", restore exactly what was there before.
+- Motion is 60fps and purposeful. Nothing moves on its own without a reason.
+- Do not invent facts. If unsure, ask him and say clearly what is a sample.
+
+## 8. Tried and rejected (do not bring back)
+
+**Top of home, 28 พ.ย. (many rounds in one evening):**
+- Thailand Game Show: 3D cover flow, filmstrip of thumbnails, white gallery cards, squares melting into the page, a full-width band fading into cream, a coloured glow, coloured cards with the clip popping out. The owner kept only: one full-width clip, sharp edges, name on the clip, "ถัดไป" card.
+- All for One: an opening-book animation (cover and pages swinging open). He prefers the spine turning to face out.
+- Numbers like 01/04 under clips; rows of dots ("don't spoil").
+- "TCAS 2026" as the map title (went back to "2026 everyHam'sProjects").
+
+**How to work with the owner (lessons):**
+- When he sends a Pinterest/Dribbble link, the pin is usually a GIF or a video. Open the real file and look at every frame before building; a still image of the first frame misled two rounds.
+- Fading dark game clips into the cream page always looks muddy to him. Keep clips sharp.
+- He judges by screenshots at full size: check the result yourself at 1440 and 390 before saying it is done, and send him a screenshot.
+
+**Earlier versions:**
+- dark cinematic hero with background video
+- left-aligned hero with a big mascot
+- scroll-driven storytelling
+- the line "เราไม่ได้สอนแค่ทำพอร์ต"
+- an orange theme
+- grid backgrounds and gradient washes
+- watercolor and visionOS-style UI
+- hamsters built from CSS circles
+- the cheese drip under the search bar (the legacy `.je`, now hidden globally)
+
+**Hams Route era (22–23 พ.ย.):**
+- goal chips and the compare table
+- the full programs section
+- clay-toy Route art
+- package names in Thai ("โปรแกรมชิ้นแรก"…)
+- the sheet's "ใช้งานจริง ขายได้" shelf on the home page (the awards list belongs only in Hall of Fame)
+- poster images with student photos in "สิ่งที่ Hamster Hub สร้าง"
+- generated device mockups for Mr. City, PHC Map and Hamster Quest
+- the search bar that followed at the top of the screen (now at the bottom)
+- Route cards so big that they run off the edge
+
+## 9. Open items
+
+1. **Mr. City:** a real screenshot or clip (Facebook cannot be fetched from here).
+2. **Clips of LYNO, Time Keeper and Z.O.O.:** they were replaced by games that have clips. The owner can send files.
+3. **Names to confirm:** PHC Map or Hamster Map? RE//SLASH (sheet) or SLASH//SPEED (Hall of Fame)?
+4. **Dune by น้องแทน:** what "10k" in the sheet means.
+5. **MIT 2025 (ขนมปัง):** the project has no name in the sheet.
+6. **From the team:** real prices, prerequisites, durations and the apply link for Routes and Packages.
+7. **Rewrite remaining legacy sections as React components,** one at a time, then drop them from `legacy_next.py`. This is the long-term goal so the friends inherit a clean Next.js app.
+8. **Hams Route kind pages:** these can now be reached only from the breadcrumb on a Route page, because the "ดูทั้งหมด" links were removed at the owner's request.
+9. **Home map, hamster chat:** Gemini needs a server. On GitHub Pages the chat shows its "browse by hand" fallback. To turn it on, the map's `/api/guide` (Vercel) must accept requests from pepesx231.github.io / hamsterhub.co (`server/guide.ts` line 32 refuses other origins) and the map page must call it, or the whole site must move to a host with server functions.
+10. **Home map, data:** the map shows its review data (`public/__local-preview/data.json` in the map repo, 10 students). Several award names there are not in the team sheet; check them with น้องไอดิน before launch. Real data from the sheet is a separate step (`server/sheets.ts` in the map repo).
+12. **Map award names vs TGS:** in the map data RE//SLASH is under "Asian Game Talent Showcase 5", but the owner says it is a Thailand Game Show work. Ask น้องไอดิน to fix the award names in `data.json`.
+11. **All for One works:** the team's list and clips (only SmartParkin' is known). Is TripOra a Game Show work?
+
+- 28 พ.ย.: "ดู Hams Route" in สร้างอนาคตไปด้วยกัน is the most prominent button (big orange, first; `app/map.css` @layer theme). The map's panels have a hamsterhub.co skin in the map repo's `src/ui/light.css` (square corners, no hairlines, black square buttons, rows that turn black on hover), only with ?embed.
+- 28 พ.ย. (later): phones: the map looks from the south so Thailand stands upright (map repo `src/scene/ThailandMap.tsx`, `tallScreen`); the white 's in the map title has an orange outline; the camp banner's pictures are smaller on phones.
+
+## 29 พ.ย. 2569: แก้ตามคลิปรีวิวของพี่ 2 คลิป
+- ค่าย (#join): ทำใหม่ทั้งกล่อง หัวข้อ "สร้างผลงานสุดเจ๋ง ใน 3 วัน" แฮมสเตอร์ 1 ตัวต่อ 1 สาย และชื่อค่ายอยู่แถบส้มล่าง (HomeMap.tsx, map.ts CAMP.tracks, map.css .cp*)
+- ลบบล็อก "สร้างอนาคตไปด้วยกัน" (ปุ่ม Hams Route + ทัก LINE) ท้ายหน้าแล้ว
+- เมนูกลับมาใช้ชื่อ "กิจกรรม" เหมือนเดิม (Pesd ไม่เอา "กิจกรรมที่ผ่านมา") และหัวข้อหน้ากิจกรรมเปลี่ยนเป็น "กิจกรรมทั้งปี" ตามที่ _mrX บอก ส่วน Hams Route เอาออกจากเมนูบนและ drawer แต่ยังอยู่ใน footer (dev/builds/legacy_next.py)
+- หัวแผนที่: "every Ham's Projects" เติมเว้นวรรคแล้ว
+- ชั้นหนังสือ All for One: สันเล่มไหนมี poster จะใช้รูปเป็นสัน (BookShelf.tsx data-img) ตอนนี้มีแค่ SmartParkin' เล่มอื่นยังเป็นเล่มสี
+- แฮมสเตอร์อธิบายงาน (components/map/Guide.tsx): โผล่ขึ้นมาจากหลังกล่องคลิปหรือหนังสือ เอามือเกาะขอบด้านบน และพูด 1 บรรทัดในกล่องสีขาวตอนเลื่อนมาถึง ปิดเองใน 6.5 วินาที แตะหรือชี้ที่แฮมสเตอร์เพื่อดูอีกครั้ง
+  - TGS: คนมากว่า 2 แสน (gamescom asia x TGS 2026 มี 219,546 คน)
+  - AFO: ข้อมูลจากโปสเตอร์ k-afo.webp และรอบชิงที่ IoTE สจล.
+- ยังไม่ทำ: เมนู "ผลงาน" ให้ไปที่ "โกดัง", รูปแฮมสเตอร์ที่วาดใหม่ (เครดิต Figma/Canva หมด ตอนนี้ใช้สติกเกอร์เดิม Figma ได้เครดิตคืน 1 ธ.ค.), แจ้งพี่เมื่อแผนที่เชื่อมกันเสร็จ
+- หน้ากิจกรรม: การ์ดเหลือแค่รูป ประเภท วันที่ ชื่อ และป้าย "จัดแล้ว" ใต้หัวข้อมีบรรทัด "จัดไปแล้ว 17 งาน"
+  - กดการ์ดแล้วเปิดหน้ารายละเอียด: ในกิจกรรม / น้องได้ / ผลงานจากกิจกรรมนี้ (กดดูคลิปได้)
+  - โค้ด: dev/builds/parts/activity_detail.js + .css ซึ่ง legacy_next.py แทรกให้
+  - ผลงานดึงจากคลังผลงาน (HH_AR) โดยจับคู่จากชื่อกลุ่ม: Game Pee Camp→ค่ายเกมผี, GameJam X ปีที่ 5→GameJam X, NSC→NSC 2026, Intelligence Camp→Intelligence Camp, AI Camp Season 2→AI Camp (เฉพาะคลิปที่อัปโหลดตั้งแต่ 19 มิ.ย. ส่วนคลิปก่อนหน้าน่าจะเป็นของ Season 1)
+- ป้ายค่าย:
+  - ฝั่ง Portfolio: พื้นครีม รูปพอร์ตตัดพื้นชมพูออก (img/camp-portfolio-cut.webp) และมีโลโก้ TCAS 70
+  - ฝั่ง Project: โลโก้ Unity กับ Roblox Studio (img/logo-*.webp จากรูปที่ Pesd ส่งมา) แต่ละอันมีบรรทัดอธิบายสั้นๆ ข้อมูลว่าใช้ Unity หรือ Roblox มาจากหน้า PortfolioCamp
+- ป้ายค่ายรอบ 3:
+  - หัวข้อแต่ละฝั่งใช้โลโก้แบบสติกเกอร์ไดคัทแทนคำว่า "จบค่าย" (img/st-tcas70.webp, st-unity.webp, st-roblox-studio.webp) วางเอียงเล็กน้อย และเด้งตอนเอาเมาส์ชี้
+  - Unity กับ Roblox Studio มีบรรทัดอธิบายสั้นๆ
+  - เอาแถบส้มด้านล่างออกแล้ว ชื่อค่ายกับวันวางบนพื้นหน้าเว็บเลย ส่วนปุ่ม "สมัครค่าย" เป็นปุ่มส้มใหญ่ มีป้ายราคาและเงาดำแข็ง
+- ป้ายค่ายรอบ 4:
+  - Unity กับ Roblox Studio อยู่บรรทัดเดียวกับ "ได้เกม 1 เกม" (components/map/ToolStickers.tsx) กล่องคำพูดเด้งใต้สติกเกอร์ทีละอัน
+  - ปุ่มสมัครเป็นสีส้ม เงาแข็งสีส้มเข้ม ราคา 190 บาทตัวใหญ่สีเหลืองเรืองแสง (Pesd ไม่เอาสีดำ)
+
+## 29 พ.ย. 2569: แผนที่เวอร์ชันใหม่ของน้องไอดิน และทำให้เว็บลื่นขึ้น
+- แผนที่ (map-app/) build ใหม่จาก github.com/dulch29/hamsterhub-hall-of-fame-map ที่ commit 4cea954 (29 พ.ย.)
+- **ส่วนที่เราแก้ในแผนที่เก็บไว้ที่ dev/builds/map_patches/ แล้ว** (เวอร์ชันก่อนแก้ในก๊อปปี้ local ของ repo แผนที่ แล้วก๊อปปี้นั้นหายไป)
+  - ไฟล์: embed.ts, embed.css (กู้มาจาก build วันที่ 28 พ.ย.) และ patch.py ที่แก้ main.tsx, StudentPreview.tsx, ThailandMap.tsx, useGuideChat.ts
+  - map_app.py เรียก patch.py ให้เองก่อน build
+  - ถ้า repo แผนที่เปลี่ยนจนจุดที่ต้องแก้หาไม่เจอ build จะหยุดและบอกว่าจุดไหน
+- ทำให้เว็บลื่นขึ้น:
+  - คลิปใน React (AutoVideo, ClipStage, BookShelf) ใส่ src ตอนเลื่อนมาใกล้เท่านั้น (components/useNear.ts)
+  - คลิปเก่าที่เคย autoplay ใน legacy เปลี่ยนเป็นเล่นเฉพาะตอนอยู่บนจอ (parts/lazy_media.js) และรูป legacy ทุกรูปใส่ loading="lazy"
+  - ในเว็บ แผนที่วาดที่ pixel ratio ไม่เกิน 1.25 และการหมุนของรางวัลตอนอยู่เฉยๆ วิ่งประมาณ 15 fps
+  - ผลวัด: ตอนโหลดหน้าแรก วิดีโอลดจาก 11 MB เหลือ 2.3 MB
+- แชตแฮมสเตอร์ (Gemini): ใน build ใส่ VITE_GUIDE_URL ได้ แต่ API บน Vercel ของน้องไอดิน (hamsterhub-map-review.vercel.app) รับคำขอจากเว็บของตัวเองเท่านั้น
+  - pepesx231.github.io ได้ 403 ORIGIN
+  - ทางที่ทำให้ใช้ได้: ให้ server ของน้องไอดินยอมรับ origin นี้และรองรับ CORS หรือตั้ง server แยกที่มี GEMINI_API_KEY ของเราเอง
+- Gemini: แผนที่ใน build นี้เรียก https://hamsterhub-map-review.vercel.app/api/guide แล้ว (ตั้งใน map_app.py ผ่าน VITE_GUIDE_URL)
+  - patch ฝั่ง server ของน้องไอดินอยู่ที่ dev/map_patches_for_friend/guide-allow-hamsterhub-site.patch ทำให้ยอมรับ origin pepesx231.github.io และรองรับ CORS (ผ่านเทสต์ครบ 164 ตัว)
+  - session นี้ push เข้า repo ของน้องไอดินไม่ได้ เลยส่ง patch ให้ Pesd ส่งต่อ
+  - ถ้าน้องไอดินยังไม่ merge และ deploy แชตจะขึ้นข้อความ "Guide ไม่พร้อมตอบตอนนี้" และให้เลือกดูผลงานเองแทน
+- แผนที่ใช้ข้อมูลจาก sheet ของทีมแล้ว (51 คน 28 จังหวัด) เป็นชุดเดียวกับแผนที่ล่าสุดของน้องไอดิน
+  - map_app.py ดึง snapshot จาก https://hamsterhub-map-review.vercel.app/api/hall-of-fame เก็บเป็น map-app/hall-of-fame.json และแผนที่อ่านไฟล์นั้นผ่าน VITE_HOF_URL
+  - sheet มีคนเพิ่มเมื่อไหร่ ต้อง build แผนที่ใหม่
+- ป้ายค่าย: กว้างขึ้นจนเกือบเต็มจอ (สูงสุด 1440px) แฮมสเตอร์วางทับขอบรูปผลงาน ที่ว่างลดลง เอาจุด · ระหว่างวันกับสถานที่ออก
+- แผนที่: มีปุ่ม "ดูทั้งประเทศ" ตอนซูมเข้าไป กดแล้วกลับไปเห็นทั้งแผนที่ และไม่วาดเกาะเล็กที่เคยขึ้นเป็นขีดๆ ตามชายฝั่งแล้ว (map_patches/patch.py)
+- **แชตแฮมสเตอร์ (Gemini) ของเราเอง:** https://hamsterhub-guide.netlify.app/api/guide (Netlify project hamsterhub-guide)
+  - ใช้ Netlify AI Gateway จึงไม่มี API key ของเราเอง ค่าใช้คิดเป็นเครดิตของทีม Netlify ของ Pesd ส่วน model ตั้งได้ที่ env GUIDE_MODEL (ค่าเริ่มต้น gemini-3.5-flash-lite)
+  - โค้ดอยู่ที่ dev/guide_server/entry.ts ใช้กฎกับ catalog ชุดเดียวกับ server ของน้องไอดิน ข้อมูลอ่านจาก map-app/hall-of-fame.json ตอนทำงานจริง (ไม่ได้ฝังไว้ในโค้ด) และรับคำขอเฉพาะจาก pepesx231.github.io
+  - build: `sh dev/guide_server/build.sh /path/to/map-repo` แล้ว deploy โฟลเดอร์ dev/guide_server/site
+- ซ่อน scrollbar ภายในหน้าเว็บและในแผนที่ทั้งหมด แต่ยังเลื่อนได้ (globals.css, embed.css)
+- มือถือ: กล่องคำพูดของแฮมสเตอร์ TGS/AFO วางเหนือกล่อง ไม่ทับชื่อเกมแล้ว และลดช่องว่างระหว่าง section
+- 29 พ.ย. เย็น:
+  - หัวข้อค่ายเป็น "ค่าย 3 วัน ได้ผลงานสุดเจ๋ง" เพราะ Pesd บอกว่าคนเห็นครั้งแรกไม่รู้ว่าเป็นค่าย
+  - การ์ดเกมใต้คลิป TGS ทับคลิปน้อยลง
+  - มือถือ (≤480px): ป้ายค่าย ปุ่มสมัคร และกล่องคำพูด AFO ไม่ตัดบรรทัดแปลกๆ แล้ว
+- มือถือ (≤720px): ป้ายค่ายออกแบบแยกจากจอคอม
+  - สอง track เป็นการ์ดเลื่อนซ้ายขวาได้ เห็นการ์ดที่สองโผล่มานิดหนึ่ง
+  - แฮมสเตอร์กับคำพูดวางที่มุมรูป
+  - ความสูงทั้งส่วนเหลือประมาณ 550px จากเดิมราว 1,100px
+- กล่องคำพูดของแฮมสเตอร์ TGS/AFO ค้างไว้ 20 วินาที (จากเดิม 6.5 วินาที)
+- 29 พ.ย. ค่ำ:
+  - หัวข้อค่าย: คำว่า "ค่าย" เป็นป้ายส้มรูปเต็นท์
+  - การ์ดเกม TGS เรียงยาวไปจนสุดขอบทั้งซ้ายและขวา และไม่มีขอบตัดแล้ว (.tgx overflow-x: clip)
+  - โลโก้ AFO อยู่ชิดชั้นหนังสือมากขึ้น
+  - แฮมสเตอร์ TGS/AFO พูดอีกทุกครั้งที่เลื่อนกลับมาถึง
+- หัวข้อค่าย "ค่าย 3 วัน ได้[ผลงาน⇄พอร์ต]สุดเจ๋ง" คำกลางสลับทุก 2.6 วินาที (components/map/SwapWord.tsx)
+- จอคอม: ทั้งส่วนค่ายพอดีหนึ่งจอแล้ว ความสูงรูปตามความสูงจอ (1440×900 → 791px, 1280×720 → 614px)
+- การ์ดเกม TGS: ถ้ามีไม่ถึง 8 เกม วงล้อจะใส่การ์ดแต่ละเกมสองรอบ ฝั่งซ้ายและขวามีการ์ดข้างละ 2 ใบเสมอ (ClipStage ring/vat) และวันที่ของค่ายเปลี่ยนเป็นสีเทา
+- การ์ดเกม TGS: ไม่อยู่ใน 3D ร่วมกันแล้ว (transform-style: flat) แต่ละใบใช้ perspective ของตัวเอง และใบกลางอยู่บนสุด การ์ดกับเงาจึงไม่ตัดกันเป็นขอบตัดอีก
+- การ์ดเกม TGS: ใบ "ถัดไป" ขยายใหญ่ขึ้นและมีแสงสีประจำเกมใต้การ์ด ส่วนใบนอกสุดเบลอนิดๆ ให้ดูมีระยะชัดตื้นลึก
+- 29 พ.ย. 21:xx:
+  - หัวแผนที่ไม่ทับแผนที่แล้ว (ชื่อแผนที่อยู่บนสุด แผนที่ใช้พื้นที่ที่เหลือ)
+  - ให้รู้ว่าเลื่อนลงได้: แผนที่สั้นลงจนหัวข้อค่ายโผล่ที่ล่างจอแรก (เอาลูกศรเด้งออกแล้ว เพราะ Pesd บอกว่าดูไม่แกรน)
+  - ปุ่มทัก LINE บนแถบเมนูมีเงาแข็ง มีจุดแดงกระพริบ และกดแล้วยุบ (dev/builds/parts/site_extra.css)
+  - ป้ายค่าย: "ได้พอร์ต / ได้เกม" ตัวใหญ่สุดในการ์ด โลโก้ใหญ่ขึ้น และรูปเล่มพอร์ตใหญ่ขึ้น
+- 29 พ.ย. 22:xx:
+  - หัวแผนที่เป็น "2026 Ham's Projects" (เอา every ออก)
+  - แผนที่กลับมาเต็มจอ ด้านล่างมีเส้นบางวิ่งลงพร้อมลูกศรเล็ก (.mp-down) แทนปุ่มกล่องดำ
+  - ในแผนที่: เอาช่องค้นหาสีดำในรายชื่อจังหวัดออก และชื่อจริงใต้ชื่อเล่นเป็นตัวหนังสือธรรมดา ไม่ใช่ป้ายดำ (map_patches/embed.css)
+  - เอา "48 คน" ออก, เมนูเป็น "กิจกรรมทั้งปี", ปุ่มทัก LINE เป็นสีเขียวเรียบๆ
+  - Project Track: "ได้ไอเดียเกม" ตามที่ Pesd ขอ (หน้า Portfolio Camp เขียนว่า "ได้กลับบ้าน เกม 1 เกม พร้อมเล่น" ถ้าทีมยืนยันแบบไหนให้ใช้แบบนั้น)
+  - ชั้นหนังสือ All for One: ข้อมูลจริง 38 ผลงานจาก Google Sheet ของทีม (lib/afo.ts)
+    - เอาผลงานรางวัล All for One University 2026 / IoTE KMITL 2026 Showcase ที่มีทั้งรูปและคลิป รูปกับคลิปใช้ไฟล์ใน map-app/projects
+    - สำเนา sheet อยู่ที่ dev/data-sheet-2026-11-29.xlsx
+    - ไม่ได้ใส่ผลงานที่ไม่มีคลิป ได้แก่ Simkornz, MoodMorph, PROJECT NONE X, CatiX (showOnMap=False) และ VOICE-G
+- ชั้นหนังสือ AFO: สันหนังสือใช้โปสเตอร์ย้อมเป็นสีของสันแบบ duotone ชื่อเป็นตัวขาวไม่มีกล่องรอง ปกเปิดไม่มีป้ายขาวแล้ว แต่มีขอบสันกับขอบหน้ากระดาษให้ดูเป็นหนังสือ ส่วนตัวบอกเลื่อนลงซ่อนไว้ก่อน รอรูปวาดจาก ChatGPT
+- ตัวบอกเลื่อนลง: แฮมสเตอร์ flat vector ชี้ลงที่มุมขวาล่างของจอแรก (img/ham-point-down.webp) เด้งเป็นจังหวะ กดแล้วไปที่ค่าย รูปเจนด้วย gpt-image ผ่าน Netlify AI Gateway (สคริปต์ dev/gen_img.py ส่วน function อยู่ที่ dev/guide_server/img_entry.ts ป้องกันด้วยคีย์ใน dev/guide_server/.imgkey ซึ่งไม่ได้อยู่ใน git)
+- แฮมสเตอร์ในป้ายค่ายเปลี่ยนเป็นรูปวาดใหม่สไตล์ flat vector (img/ham-camp-port.webp, ham-camp-game.webp เจนด้วย dev/gen_img.py) รูปเดิม why-cheek/n-gamer ยังเก็บไว้
+- เจนรูปด้วย ChatGPT ของ Pesd (บัญชีที่จ่ายเงิน ใน Chrome "Browser 1"):
+  - ใช้ Claude in Chrome เปิด chatgpt.com ลากรูปอ้างอิงเข้าไป แล้วพิมพ์สั่ง
+  - เอารูปออกมาโดยแคปรูปบนพื้นดำครั้งหนึ่งกับพื้นขาวอีกครั้ง แล้วรัน dev/matte.py ตัดพื้นหลัง เพราะหน้า ChatGPT ดาวน์โหลดหรือส่งไฟล์ออกไปที่อื่นไม่ได้
+  - img/ham-point-down.webp เป็นรูปจาก ChatGPT แล้ว (แทนรูปจาก Netlify gateway)
+  - จากนี้ให้ใช้ทางนี้เป็นหลักเพื่อไม่ให้กินเครดิต Netlify
+- Netlify ใช้แพ็กฟรี (300 เครดิตต่อเดือน ใช้ร่วมทั้งทีม): ถอดตัวเจนรูป (/api/img) ออกจาก deploy แล้ว (โค้ดยังอยู่ที่ img_entry.ts) แชตแฮมสเตอร์จำกัดที่ 10 ข้อความต่อนาที ส่วนรูปให้เจนผ่าน ChatGPT ของ Pesd แทน
+- 29 พ.ย. 23:3x (ตามที่ Pesd บอก):
+  - กลับไปใช้ปุ่มเหลี่ยมดำชี้ลงตรงกลางล่างของแผนที่ แต่ทำให้สวยขึ้น: ตัวปุ่มอยู่นิ่ง มีเงาส้มแข็ง ลูกศรในปุ่มเลื่อนหลุดลงแล้ววนกลับมาจากด้านบน เอาเมาส์ชี้แล้วปุ่มเป็นสีส้ม
+  - เอาแฮมสเตอร์ flat vector ออก แฮมสเตอร์ในป้ายค่ายกลับไปใช้สติกเกอร์ชุดเดิม (why-cheek, n-gamer) ให้ทั้งเว็บเป็นงานอาร์ตชุดเดียวกัน
+  - รูป flat vector (ham-point-down, ham-camp-*) เก็บไว้ใช้กับอย่างอื่น
+- ข้อความป้ายค่ายเทียบกับหน้า Portfolio Camp แล้ว: Project Track เป็น "ได้เกม 1 เกม" และแฮมสเตอร์พูดว่า "ยังไม่มีผลงาน อยากทำเกมชิ้นแรก" รูปพอร์ตติดป้าย "ภาพตัวอย่าง" ส่วนคลิปติด "ผลงานจริง: COMMAND SELECT" ตามที่หน้าค่ายเขียนไว้
+- 2026-11-30: removed pale boxes behind top menu links (html.nv-top) and hid the page scrollbar (globals.css).
+- 2026-11-30: camp heading swap word now eases to each word's own width (no gaps); map iframe bottom fade cut from 110px to 18px (south no longer washed white).
+- 2026-11-30: activity heading back to the original "ปี 2569 เราจัดไปแล้ว 17 งาน" (owner); the "กิจกรรมทั้งปี 2569" heading + sub-line removed.
+- 2026-11-30 (friend's clips): map 'ดูทั้งประเทศ' moved to bottom-right (was on top of the page's down arrow); phone name tag cream + square (was dark navy, unreadable); failed competition logo hides its bubble (title spilled out); iframe title → aria-label (no hover tooltip); map top fade 36→72px.
+- 2026-11-30 (owner phone shots): map card fully opaque (pins ghosted through at 97%); project clips: no browser controls, muted loop autoplay, tap or corner button for sound, square/no frame (embed.ts tune()); map posts hh-busy → page hides the down arrow while zoomed/card open; map top fade eased over 150px; ดูโปรเจกต์เต็ม square.
+- 2026-11-30: phones now use the computer's tilted home camera (-10,19,12) (owner); phone portrait camera patch removed.
+- 2026-11-30 (พี่อุ้ย via friend: card too narrow, drop ดูทั้งประเทศ, bigger clip): .map-home hidden; phone clip full 16:9 (no 112–190px cap); phone kid card runs to 12px above map bottom in embed (AwardDiscovery patch).
+- 2026-11-30: the top/bottom fade moved from the page's iframe mask onto the map canvas only (embed.css), 56px eased; names/cards are never faded (owner: white wash hid the name tag).
+- 2026-11-30: back-to-top square button (.hh-top, parts/to_top.js; legacy .to-top stays hidden) shows near the page bottom; map edge fade only while zoomed/card open (html[data-busy] set by embed.ts), none at the whole-country view.
+- 2026-11-30: zoomed-map fade lengthened: top 72px, bottom eased over 160px (the 18px bottom fade read as a hard cut).
+- 2026-11-30: map down arrow is a client component (map/DownArrow.tsx) that scrolls to #join without touching the hash (href=#join triggered the legacy router's brand intro).
+- 2026-11-30: map card shadow shortened to ~6px reach (+1px hairline) so it never gets clipped by the frame's bottom edge.
+- 2026-11-30: ortho camera depth range -400..400 (near 0.1 could slice the land nearest the camera into a straight horizontal cut when zoomed).
+- 2026-11-30: map edge fade now driven by real geometry: ThailandMap projects sampled land points each frame and sets <html data-edge> when land crosses the frame top/bottom; embed.css fades canvas only then; page arrow hides on data-edge too.
+- 2026-11-30 (friend: display แคบมาก): kid card is now a docked sheet (Apple/Google Maps, Airbnb, Material pattern): desktop = full-height right side sheet min(620px,46vw), portrait+name inline at top-left; phone = full-width bottom sheet. embed.css only.
+- 2026-11-30: phone kid sheet = 85% of map frame (AwardDiscovery patch y=15%), portrait+name inside sheet top; clips/posters always full 16:9 (no squeeze), sheet content scrolls.
+- 2026-11-30: poster slides shown whole at their own shape (no 16:9 crop, max 62vh); sheet button follows the text (no pinned gap); wandering hamster hidden while a sheet is open.
+- 2026-11-30 (phone: เต็มทั้งหน้า): embed posts hh-sheet; on ≤720px the page makes the map iframe position:fixed full screen while a sheet is open (map.css .mp-map[data-sheet]), sheet = 100% inside; full descriptions (no 4-line clamp / อ่านเพิ่มเติม); inner lists fade instead of hard clip; explainer hamster hidden while busy.
+- 2026-11-30: phone/tablet breakpoint for full-screen sheet raised to 900px (page + embed); list rows flat (hairline, no big hover shadow that got clipped, no orange ring except keyboard focus).
+- 2026-11-30: phone home camera looks from the south (-2.5,19,13) when portrait so Thailand fills the tall screen; phone sheet = full screen with zoomed map in top 36% melting (cream gradient ::before) into the sheet below.
+- 2026-11-30 (owner: show all info): sheet parts never shrink/clip; content area starts under photo+name header and scrolls as one page (soft top fade); whole posters, full descriptions.
+- 2026-11-30: phone sheet starts at 32% (map strip shows tapped pin), 68% sheet.
+- 2026-11-30: slim sheet header (52px photo, nickname+full name on one line, content starts 76px down); 'เลื่อนดูต่อ ↓' chip only when the sheet has more to scroll (embed.ts sets data-more).
+- 2026-12-01 (friend stuck on zoomed map): 'ดูทั้งประเทศ' back, bottom centre, only while zoomed and no sheet open.
+- 2026-12-01 perf (owner: TGS + AFO lag most): TGS wipe moved from clip-path to composited transforms (raster during a turn 484ms→50ms in a trace); wheel outer cards dim instead of blur; spinning ring paused off screen; dev/builds/thumbs.py makes poster-s/-m.webp (240/720px), used by shelf spines and wheel cards via lib/site.ts thumb(); shelf has no 3D context. map_app.py runs thumbs.py at the end.
+- 2026-12-01 (owner: sheet hard to read): Thai labels (น้อง N คน / จังหวัดไทย / ปิด / กลับ), one type scale 22/18/15/13, secondary text #5e4e42, quiet light back/close buttons, nickname over full name; phone kids list sheet sizes to content (max 68%, friend's idea); Guide chat panel restyled cream/square. Tried phone maxZoom 2.2 — breaks cluster tap (zooms back home), reverted.
+- 2026-12-01 Guide AI: server counts stats in code (students/projects/provinces/per-award) and passes them + page facts (camp, TGS, AFO, LINE) to the model; tighter Thai answer style (answer first, 2–3 picks with reason, ครับ), thinking budget 768, temp 0.4. Deployed to hamsterhub-guide.
+- 2026-12-01 (owner: everything looks equally important; no dots): one lead per level (province name / kid nickname / competition name), the rest small #8a786a; competition list heading+instruction, star, award badges, hover photo removed; ' · ' split into a small second line (embed.ts undot); back button = .hh-back in sheet header (presses the app's own .discovery-back; a mask on the scrolling part had hidden it); Guide answers with no •/·/— symbols.
+- 2026-12-01 (พี่เก้น): camp strip has 'อ่านรายละเอียดค่าย' (outline, before the apply button; under it on phones); menu's hover line no longer says 'เพิ่งจบ 14 พ.ย.' (nvNext renamed so old scripts can't rewrite it). Open: พี่เก้น's 'Content ภาพขายกิจกรรมไม่รู้เรื่อง' — which images is unclear.
+- 2026-12-01 (พี่เก้น: camp tiles 'ไม่รู้เรื่อง'): each track shows 3 numbered steps from the PortfolioCamp page (Portfolio: เล่าเรื่องผลงาน/เขียน SOP/จัดหน้าพอร์ต; Project: คิดไอเดียเกม/ออกแบบวิธีเล่น/ฝึกนำเสนอ — build steps left out per owner's concept-only rule); strip adds 'ทุกคืน คุยกับรุ่นพี่มหาลัย'.
+- 2026-12-01 (owner: redraw camp tiles; concept only so no Unity/Roblox): tracks now .cq cards — track name, who it's for, outcome (TCAS logo on Portfolio only), 3 numbered steps, then picture with tag + hamster; nothing overlaps; phones swipe 86% cards. Old .cp-t markup no longer rendered (CSS left).
+- 2026-12-01 (feedback: took 4–5 reads to see it's 2 tracks): heading 'ค่าย 3 วัน เลือกได้ 2 แบบ' (swap word removed), lead 'ค่ายเดียว ราคาเดียว เลือกแบบที่ตรงกับน้อง', cards tagged แบบที่ 1 / แบบที่ 2 with a 'หรือ' block between; phones stack the two cards (no swipe) so both are seen.
+- 2026-12-01: camp steps removed; each track's hamster speaks its line again (.cq-who bubble); Project Track media = 2x2 grid of concept sheets the owner sent (img/concept-*.webp, third-party art, tagged ภาพตัวอย่างคอนเซ็ปเกม — replace with the camp's own when there is some).
+- 2026-12-01: Guide intro block was the dark box (.guide-chat__intro) — now cream with dark/orange text; map-home no shadow/animation; phones show 'อ่านรายละเอียดค่าย' before the apply button.
+- 2026-12-01 (owner: content first): แบบที่ badges removed; each track has a short picture-able story (camp-page facts), a shared line about HamsVillage / nightly seniors / last-day booth; Project media = one composed concept board (img/concept-board.webp, made from the 4 sheets the owner sent; third-party art).
+- 2026-12-01 (owner: straight cut at map bottom again): computers only — map section taller (100svh+60px, max 1160), camera keeps an empty band (≤150px / 16%) at the frame bottom, canvas always fades over the bottom 150px; top fade still only on data-edge. Phones unchanged.
+- 2026-12-01 (owner + team brief): camp = one box .hhc (two halves + 'หรือ' seam + shared footer), few words: grades chips (Dek 70/เด็กใน, Dek 71/72), track name, one line of what you do, Project chips เกม Roblox Unity / เว็บไซต์ แอปพลิเคชัน, picture with small hamster; footer = name, date, 'วันสุดท้าย เปิดบูธนำเสนอผลงานออนไลน์', buttons. Prefixes cx/ck clash with legacy CSS — use hhc-. Map app navy/blue UI recoloured to site palette (patch.py swap list over guides/discovery/styles.css).
+- 2026-12-01 (owner: banner should be ~10% words, picture-led; ref = full-bleed card with title top-left and stat row bottom): camp tracks are now .hhb cards — full-bleed picture, track name + one line, grades pill top-right, 3 short stats along the bottom, small hamster; orange 'หรือ' square between; heading swap word restored. Desktop map section back to 100svh-60 so the arrow and roaming hamster stay on screen (bottom fade band kept).
+- 2026-12-01: camp cards — no stat dividers, no picture labels, 'เด็กใน' dropped; Portfolio picture = composed board (img/camp-portfolio-board.webp: cut pages on a warm desk); hamster speaks the hook ('…?') bottom-right; desktop shows 'ชี้ดูว่า 3 วันได้อะไร' and pointing slides the 3 stats up (dark wash, hamster lifts); phones show stats always.
+- 2026-12-01: hover hint chip removed; camp card pictures = img/folio.webp (open portfolio book by a laptop) and img/g-quest.webp (game level map on a tablet), both already on the site; the composed boards kept unused.
+- 2026-12-01: camp cards back to the owner's pictures (portfolio board, concept board); grade pills removed; cards separated by a gap with 'หรือ' in it (no touching seam); logos in the bottom row (TCAS70 on Portfolio, Roblox Studio + Unity on Project). Waiting on owner for icon pictures to replace the remaining stat words.
+- 2026-12-01: camp cards taller (desktop clamp(560px,78vh,820px), phones 4/5.4); bg object-position tuned.
+- 2026-12-01: camp cards run edge to edge (.hhb width 100%), desktop height clamp(520px,72vh,760px).
+- 2026-12-01: phones get a full-width 'Portfolio | หรือ | Project' switch and one big card (swipe also switches) — components/map/CampCards.tsx; computer unchanged (two wide cards).
+- 2026-12-01: Portfolio card picture = img/camp-portfolio-board2.webp, composed from owner's refs (interview illustration cropped without logos, portfolio template pages สารบัญ/จดหมายแสดงเจตจำนง(SOP)/เกียรติบัตร/Transcript; no faces). Third-party art — replace with own when available.
+- 2026-12-01: camp cards — no hover reveal; title on a cream square label top-left; logos always visible; stat words removed; callouts (orange pulsing dot + line + dark label) pop in when the section is seen: Portfolio ซ้อมสัมภาษณ์กับกรรมการ/จัดหน้าพอร์ต/เขียน SOP, Project ออกแบบด่าน/ออกแบบฉาก/ออกแบบตัวละคร (points in map.ts, % of a 16:10 art box sized with container units so dots stay on target); labels flip left past 55%; phones: hamster bubble above the hamster.
+- 2026-12-01 (owner liked the old 'ได้พอร์ต 1 เล่ม' look): card label = small track name above a big outcome headline (TCAS70 logo + ได้พอร์ต 1 เล่ม / ได้คอนเซ็ปเกม); Project label dark.
+- 2026-12-01 (owner: too busy, boxes behind headline): headline sits on the picture (top gradient, white text, no white/black box), Roblox/Unity logos removed, callouts quieter (small cream chips, 10px dot, no pulse).
+- 2026-12-01: TCAS70 logo cut out (img/st-tcas70-cut.webp, sticker border flood-filled away); Project board = img/concept-board2.webp with the owner's CONCEPT box in the middle (callout คิดไอเดียเกม); hamster questions now orange bubbles, bigger hamster, gentle bob.
+- 2026-12-01: callout dots placed on their subjects (coords measured from the 1600x1000 boards); TCAS logo 1.7em; hamster question = orange strip along each card's bottom with the hamster at its right (checked: no label/strip/headline overlap at 1280/1440/1920/390).
+- 2026-12-01: TCAS logo = owner's clean file (img/st-tcas70-clean.webp, white bg removed); Portfolio card top uses a cream wash + dark headline so the navy logo reads; Project board = img/concept-board3.webp with the owner's game loop chart (callout วางระบบเกม); 'คิดไอเดียเกม' callout removed.
+- 2026-12-01: all map speech bubbles / captions / chat bubbles / chat bar white with dark text, orange highlights (embed.css override).
+- 2026-12-01: menu 'ผลงาน' (top nav + phone drawer) opens https://www.hamsterhub.co/nest in a new tab (legacy_next.py NEST); other in-page #works links unchanged.
+- 2026-12-01: SwapWord no longer measures widths (stale after returning to home left a gap); inactive words are absolute, so the box always fits the current word.
+- 2026-12-01: hamsters removed from camp cards (question strip stays); outcome headline bigger (clamp 38–60px), TCAS logo 1.45em, track name as small orange tag, stronger top wash.
+- 2026-12-02: shelf wraps around with real works (no plain ALL FOR ONE spines); body overflow-x clip so the about-page TV sticky stage works again
+- 2026-12-06: home camp section is now the AI KICKSTARTER 3 banner (components/map/KickBanner.tsx, KICK in lib/map.ts; Portfolio Camp ended 6 ธ.ค., CampCards kept). One message "ทำผลงาน[เกม/เว็บ]ใน 3 วัน", real work from the camp page (img/kk-*.webp), หรือ sits in the gap between the two tracks. Links go to pepesx231.github.io/AIKICKKK-3 (#register for สมัคร) — swap if the team has a hamsterhub.co camp URL.
+- 2026-12-06: bigger nav logo (พี่เก้น). All for One shelf: works with `star` get a gold-foil book (spine, cover seal, one fleck burst). Only SmartParkin' has a prize on the live Hall of Fame sheet (All for One University 2026 trophy); TripOra relabelled to its sheet value (IoTE KMITL 2026 Showcase).
+- 2026-12-06 (2): KK banner: pictures cleaned (baked shadows cut at the image edge removed, cropped), bigger; phones get a สายเกม|หรือ|สายเว็บ switch over one picture. สมัคร opens the team LINE (camp FAQ: "สมัครโดยทัก LINE ทีมงาน"). Checked all 38 shelf works against the live Hall of Fame sheet (match). Game Show: Potatogame + The Last Host awards from the sheet. OPEN: sheet says "Apocalypse Building" by มิกกี้ with "ทุน Depa 200,000"; site says Apocalypis Building by น้องฟาร์ "ชนะเลิศ depa 2026" (owner earlier). RE//SLASH: sheet "Asian Game Talent Showcase 5", site "TGGS 2026 Top 12". Waiting for owner.
+- 2026-12-06 (3): map-app rebuilt from น้องไอดิน's latest (1d76eef = the folder the owner sent, checked byte sizes). New from him: Hamster Studio script (hamster's words + promo events, e.g. AI Kickstarter 3 pitch linking hamsterhub.co/aikick3), live Hamster Nest titles/media in the hall-of-fame data. Our side: snapshot of /api/mascot-script → map-app/mascot-script-api.json (VITE_MASCOT_URL), Studio editor off in our copy (it saves through his server), promo boxes in site style (embed.css), Thai pin label ("… มีผลงาน 2 ชิ้น"), /portraits and /logos now prefixed (they 404'd before), map_app.py keeps clips web/lib uses (the Nest data no longer references them). Guide (Netlify) unchanged: contract is the same. Banner "ดูรายละเอียดค่าย" → hamsterhub.co/aikick3.
+- 2026-12-06 (4): nav logo bigger again (60px desktop, 46/42px phones; owner)
+- 2026-12-13: map-app rebuilt from น้องไอดิน's latest folder (the owner's download, no git): 5 living-map events (TripOra, The Last Host, Re//Slash, PROJECT NONE X, Escape Rolling), follow/zoom camera, secret toast, mascot reactions, zoom-only event SFX (map-app/audio/events, 15 files). Our patches (map_patches) applied as before; clips the shelves use restored from our own processed copies. Hamster promo now AI Kickoff (dev/builds/map_promos.json overrides the snapshot's promo items on every rebuild; links hamsterhub.co/kickoff). Home banner = AI Kickoff (components/map/KickoffBanner.tsx, KICKOFF in lib/map.ts): owner asked for the team's winter banner as is — scene img/ko-scene.webp (team art, baked text painted out), wordmark img/ko-logo.webp, holly img/ko-holly.webp, live copy and buttons on top; the apply button is a CSS red pill with the banner's own snow cut out (img/ko-snowcap.webp; owner: drawn snow looked fake, whole-button picture had a cut edge and was soft); banner is a rounded card inside the page margins (max 1360px wide, 12:5, 500–600px tall; owner: not edge to edge); phones end on the banner's snow (img/ko-snow.webp). Scene, wordmark, holly, snow cap and snow ground were upscaled 4x with Real-ESRGAN anime 6B (owner: picture not sharp; the source banner was only 1920 wide) — swap in the team's full-size art if they send it. Rounded corners are this banner's look; written with 50% (max/min) so legacy/js/042.js does not square them. KickBanner (AI KICKSTARTER 3) kept unused.
+- 2026-12-20: HamsQuest in the menu (desktop pill + phone drawer), opens village.hamsterquest.com in a new tab (owner: just the tab bar)
+- 2026-12-20: HamsQuest menu hover: letters hop once (8-bit steps), gold pixel '!' quest marker pops and bobs, pixel underline marches (site_extra.css nq-*)
+- 2026-12-20: activity page is driven by one list, dev/builds/parts/events.js (ISO dates). Runtime picks the big card (ongoing > next > latest), its tag/countdown/colour, the year, the count and filters from the visitor's date. Added Portfolio Camp (4–6 ธ.ค.), AI Kickstarter 3 (11–13 ธ.ค.), AI Kickoff (18 ธ.ค.) with img/ev-*.webp. New event = one entry in events.js.
+
+## 22 ธ.ค. 2569: หน้าทดลอง Home 2026 (ลิงก์แยก ยังไม่แทน Home เดิม)
+- `/next/home2026/` = Home ตามโครงพี่ไอดิน (app/home2026/page.tsx, components/home26/, app/home26.css) และ `/next/start/<id>/` = หน้าคอร์สแบบเดียวใช้ทุกคอร์ส ข้อมูลอยู่ที่ lib/pathway.ts
+- ค่าที่ครอบด้วย `S(...)` ใน lib/pathway.ts เป็นตัวอย่าง (ขีดเส้นประบนหน้าเว็บ) รอทีมยืนยัน ก่อนใช้จริงต้องแก้ และเอา `robots: { index: false }` ออก
+- จอแรก (22 ธ.ค. รอบ 2) = components/home26/HeroStage.tsx: คำบนพาดหัวสลับ เกม/เว็บ/แอป/IoT และรูปผลงานประเภทนั้นสว่างบนแผนที่ หมุดเป็นรูปผลงาน (lib/pins.ts) แตะแล้วข้อความหาย แผนที่เต็มจอ
+- Home 2026 รอบ 22 ธ.ค. ค่ำ (เจ้าของสั่ง): เอาแถบทางลัดแฮมสเตอร์ออก; แผนที่โชว์รูปผลงานครบทุกประเภท 1 รอบแล้วพับเป็นหมุด (สี+ไอคอน = ประเภท); คอร์สเป็นบันไดตามขนาดงาน (`h26-ladder`); "ติดมหาลัย" คำเดียวตัวใหญ่; รูปบรรยากาศกลับไปแบบโพลารอยด์ (`PRINTS`); กระบวนการ = 4 คำ ลอง ทำ ตรวจ โชว์ (`home26/Panels.tsx`)
+- Pathway คืออะไร (โพสต์ Course 2027 + Miro พี่ไอดิน): Free = part of project, Pathway 990 = small to mini project, Starways 1990 = mini project + เมนเทอร์, Star_up x12 = commercial product. Path ทดลองฟรี > ซื้อ Pathway > ต้องการ skill > ซื้อกลุ่มดาว. คนสร้าง Path ตรวจเควส, Trainer ช่วยใน community. เสาร์ Tutorial / อาทิตย์ First Meet 19:00-21:00 (ยังไม่ได้ลงเว็บ). ระยะเวลาและราคา Star_up ยังไม่มี ห้ามแต่ง
+- รูปจริง `win-*.webp` จากเจ้าของ: Bangkok Bank x MIT Media Lab AI & Robotics Hackathon 2026 (AI Game Making: Winner, 2nd Runner-up), Rising Star Student (Game Talent Showcase 5, depa), บูท RE//SLASH, ถ้วย NSC 2025 ของไอดิน. ยังไม่รู้ชื่อทีมและชื่อเกม
+- ลำดับตอนเปิด (เจ้าของ 22 ธ.ค.): หน้าโหลดเปิด > แผนที่ตก > ผลงานผุดจากพื้น > คำเริ่มสลับ (HeroStage ค้างเฟรมของแผนที่ไว้จนหน้าโหลดเปิด) ไม่เอาแบบผลงานตกลงมา
+- แผนที่เปิดด้วย ?photo เพื่อซ่อนหมุดตัวเลข 3D (แก้ใน map-app/assets/ThailandMap-*.js และ dev/builds/map_app.py) หน้า Home เดิมไม่ใช้
+- เจ้าของไม่ชอบคำว่า "ไม่มีใครดุ" และไม่เอาเกมให้ลองทำบนหน้า (คนงงว่าเกี่ยวกับยื่นมหาลัยยังไง)
+- เรื่องไอดิน = Story.tsx ข้อมูลมาจากคลิป story-nsc และสไลด์ s-showcase1
+- ห้ามใช้ลิงก์ #courses, #works ในหน้านี้ ระบบเมนูเก่าจะพาไปหน้าอื่น ใช้ปุ่มใน Cuts.tsx แทน
+- ใน next/ รอบนี้เพิ่มเฉพาะไฟล์ของหน้าใหม่ หน้าเดิมไม่ได้ build ทับ
+
+## Wireframe Home (23 ธ.ค. 2569) - ทำก่อน แก้หน้าจริงทีหลัง
+จากคลิปคุยกับพี่ไอดิน 2 คลิป (01:00 และ 01:08). ไฟล์: `wire/` (HTML ธรรมดา ไม่ผ่าน Next)
+- รอบนี้ขอแค่ wireframe กล่องเทา ไม่ใส่คอนเทนต์ ดูว่า layout อ่านแล้วเครียดไหม ผ่านแล้วค่อยลงหน้าจริง
+- คอร์ส = แถบยาวเรียงลง 4 แถบ จบใน 1 จอ ไม่ต้องเลื่อน: โลโก้ | ชื่อ + คำอธิบาย | ราคา | วันที่เรียน | ปุ่มสมัคร, ใต้สุดปุ่มดูเพิ่ม, กดแถบเข้าหน้ารายละเอียด. 4 แถบนี้คือตัวเด่นที่เลือกมาแล้ว ไม่ต้องมีหัวข้อ "แนะนำ"
+- แต่ละแถบคือคอร์ส/โปรเจกต์ที่เปิดอยู่ (เกม เว็บ ฯลฯ เรียนผ่าน HamsQuest) เลือกอันไหนก่อนก็ได้ ห้ามทำเป็นขั้นบันได คนเข้าใจว่าต้องเรียน 1 2 3 4 ตามลำดับ
+- ผลลัพธ์เรียงลง: งานแข่ง > มหาลัย > ผลงานเด่น. รูปเป็น preview ไม่เต็มจอ ตัวหนังสือไม่ใหญ่เกิน
+- เมนูใช้คำอังกฤษง่ายๆ: Activity, Award, About. LINE ไม่อยู่ในเมนู ไปอยู่ล่างสุดหรือในโปรไฟล์
+
+### Path แทนคอร์ส (23 ธ.ค. 2569 เจ้าของสั่ง "ขอแบบ apple", "มันไม่ใช่คอร์ส เป็น path ๆ ไป")
+- แทนแถบ 4 แถบ: การ์ดใหญ่เลื่อนเองแบบไฮไลต์ของ Apple (`web/components/home26/Paths.tsx`), แถบล่างเป็นชื่อประเภท เกม เว็บ แอป IoT ให้เห็นครบ 4 อันทีเดียว, มีปุ่มหยุด, จบใน 1 จอ
+- ข้อมูลอยู่ที่ `PATHS` ใน `web/lib/pathway.ts` หน้ารายละเอียด `/start/<id>` ใช้ template เดียว. ชื่อ Path ทั้ง 4 เป็นชื่อที่เราเสนอ ทีมยังไม่ยืนยันว่าเปิดจริง และยังไม่มีวันเรียน
+- หน้า start/pathway, starways, starup เอาออกแล้ว: Pathway 990 กับ Starways 1,990 เป็นราคาในหน้า Path, Star_up รอทีม
+
+### หน้า Home 2026 ลงตาม wireframe แล้ว (23 ธ.ค. 2569)
+- ทุกช่วงเหลือประมาณ 1 จอ, ของที่เกินอยู่หลังปุ่มลูกศร (`web/components/home26/Slides.tsx` ใช้กับงานแข่ง มหาลัย ผลงานเด่น). ปุ่มหายเองถ้าของพอดีจอ
+- ช่วง Thailand Game Show เต็มจอ ยุบเป็นสไลด์หนึ่งใน "งานแข่ง" (ของเดิมยังอยู่หน้า Home เก่า)
+- เมนูของหน้าทดลอง: Activity, Award, About, HamsQuest และไม่มี LINE (`Menu.tsx`). หน้าเดิมทุกหน้าไม่เปลี่ยน
+
+### ตัดคำ การ์ดเส้นทาง หมุด 3D (23 ธ.ค. 2569)
+- เจ้าของ: "text เยอะมาก เครียด ไม่ hook". หัวข้อช่วงเหลือบรรทัดเดียว ไม่มีคำโปรย คำอธิบายใต้รูปไม่เกิน 1 บรรทัด. อย่าเติมกลับ
+- จอแรก: "[เกม/เว็บ/แอป/เครื่อง] นี้ เด็กทำ" + "ชิ้นต่อไป ของน้อง" + ปุ่ม ลองฟรี ปุ่มเดียว
+- "เลือกเส้นทางของน้อง" = แถวการ์ดแบบ Apple Store (สี ชื่อ ราคา ผลงานจริงตัดพื้นหลัง `img/p-*.webp`); สีอยู่ใน `web/lib/pathway.ts` (`tint`, `floor`, `cut`). `Paths.tsx` เลิกใช้
+- หมุดบนแผนที่ = รูปเรนเดอร์ 3D หมุน 16 เฟรม (`img/pin3d-*.webp`). ผลงานโผล่ตามคำบนพาดหัว แล้วพับกลับเป็นหมุด
+- `Slides.tsx` เลื่อนไปที่ขอบใบจริง (เดิมคิดระยะคงที่ แถว 2 ชั้นกับรูปกว้างบนมือถือทำให้ปุ่มค้าง)
+
+### รื้อหน้าทดลอง 5 ช่วง (24 ธ.ค. 2569) แทนของเดิมด้านบนทั้งหมด
+- ลำดับ: hook > แผนที่ > เส้นทาง > เวที > มหาลัย > นี่ไม่ใช่การบ้าน > เรียนกันแบบนี้แหละ > ฉากจบ. แต่ละช่วงมีสีพื้นของตัวเอง หัวข้อละไม่กี่คำ
+- `Hook.tsx`: "เล่นมาเยอะแล้ว สร้างเองบ้าง" ผลงานจริงพุ่งออกจากจอยแฮมสเตอร์ กดแฮมสเตอร์แล้วพุ่งอีก. ไม่มีแผนที่ในจอแรกแล้ว
+- `MapStage.tsx`: ผลงานยืนขึ้นครั้งเดียว แล้วกลายเป็นหมุดถาวร ไม่กลับเป็นรูปอีก (เจ้าของสั่ง). ชี้หมุดเห็นรูปขนาดเดียว หมุดไม่ขยับ. แผนที่โหลดหลังจอแรก
+- `Stage.tsx` งานแข่ง: คำว่าได้อะไรอยู่ซ้าย ภาพเวทีเต็มขวา. เจ้าของไม่ชอบคำ "แข่งแล้วชนะ"
+- `Shelf.tsx` มหาลัย: แกนคือมหาลัยของเด็กทุกคน เล่มกลางเป็นพอร์ตเปล่า "ของน้อง" มีรุ่นพี่ขนาบ
+- ฉากจบ `Credit.tsx`: จอไตเติลเกม "สร้างโดย [ชื่อน้อง]" พิมพ์ชื่อได้ ไม่ส่งและไม่เก็บ
+- `Slides.tsx` เหลือใช้แค่แถวเส้นทาง
+- ระวัง: ใน `transform` อย่าคูณ `var(--s) * var(--bw)` ต่อกันหรือใช้ `min(var(--a),1)*px` เบราว์เซอร์ตีเป็น none
+
+## ทำหน้าทดลองใหม่ตามโครงพี่ไอดินทีละบรรทัด (24 ธ.ค. 2569 รอบ 2) - ใช้แทนหัวข้อ "รื้อหน้าทดลอง 5 ช่วง"
+- เจ้าของไม่ชอบรอบก่อน: พื้นสีเต็มจอทุกช่วง (ให้กลับเป็นพื้นครีมเดิม), คำที่ต้องตีความ ("นี่ไม่ใช่การบ้าน", "ขึ้นเวทีจริง"), แผนที่ที่ไม่วางแบบหน้าเก่า, รูปถูกตัดตอนย่อเว็บ
+- ลำดับ: Banner (ทางลัด 4 ใบ เลื่อนเองจนกว่าจะมีคนกด) > เลือกเส้นทางของน้อง > แผนที่ (วางแบบหน้า Home เดิม) > Wins (งานแข่ง) > มหาลัย > ผลงานเด่น > รูปบรรยากาศ > 4 ขั้นจากศูนย์จนมีผลงาน > Voice (คำของน้องไอดินเองในคลิป) > จอ "สร้างโดย [ชื่อน้อง]"
+- หัวข้อต้องเป็นประโยคที่คุณป้าอ่านแล้วเข้าใจทันที ห้ามเล่นคำ
+- ขนาดทุกอย่างอิงคอลัมน์ 1240px ไม่อิงความสูงจอ ต้องเช็กตอนย่อเว็บ 50% (จอ 3826x1842) ด้วย
+- รูปบรรยากาศที่มีกว้างแค่ 450-540px ขยายใหญ่ไม่ได้ ถ้าได้ไฟล์ใหญ่ให้เปลี่ยนใน PLACE (page.tsx)
+
+## หน้าทดลอง รอบ 25 ธ.ค. 2569 - ใช้แทนรายการลำดับของรอบก่อน
+- ลำดับ: Hero (หนังสือเรียนเล่มยักษ์ "เปลี่ยนการศึกษาไทย ให้เด็กได้สร้างของจริง") > เลือกเส้นทาง > แผนที่ปักธง > Wins (โปสเตอร์ที่ 1) > มหาลัย > ขายได้จริง > เรียนกันแบบนี้แหละ (Scrap) > Road (น้องไปได้ไกลกว่าที่คิด)
+- เจ้าของสั่ง: ไม่เอาแถบทางลัดใต้จอแรก, ไม่เอาหมุดไอคอนแยกเกม/เว็บ (จังหวัดหนึ่งมีหลายประเภท), ไม่เขียน 48 คน, ไม่เอา 4 ขั้นจากศูนย์, ตอนจบเป็นเส้นทาง
+- พาดหัวต้องบอกตัวตน Hamster Hub ไม่ใช่แค่ "เด็กชอบเล่น" (กลุ่มลูกค้าคือเด็กที่สนใจอยู่แล้ว)
+- img/h26-book.webp เป็นภาพเจน (Figma) พื้นโปร่งใส; img/h26-idin-cut.webp คือรูปจริงของไอดิน ตัดพื้นหลังออกอย่างเดียว ไม่แก้ตัวคน
+- ref ของเจ้าของ: มุมกล้องสูง ตัวเล็กบนพื้นใหญ่ เงายาว ถนนโค้ง, ภาพวาดเต็มจอขยับตามเมาส์, กระดาษตัดแปะ, ปาดพู่กัน
+
+## หน้าทดลอง รอบ 25 ธ.ค. (2) - ใช้แทนรอบก่อนตรงจุดเหล่านี้
+- จอแรก: ห้ามใช้ภาพเจน, ไม่มีบรรทัดรอง. พาดหัว "เด็กไทยเก่งกว่าที่ข้อสอบวัดได้" (เจ้าของชอบมาก ห้ามแก้คำ) + กระดาษคำตอบข้อสอบระเบิดออก น้องจริง (พิมพ์จุด h26-k1..3) พุ่งออกมากับเศษกระดาษที่เป็นผลงานจริง (h26-w1..12)
+- แผนที่: ธงโบก ปักลงมาจากข้างบน แต่เนื้อต้องเหมือนแผนที่: สีเรียบ ขอบขาวบาง ด้านข้างสีน้ำตาล ไม่มีลายพับผ้า
+- "ขายได้จริง มีคนซื้อจริง" เป็นตัวตรง ไม่เอาป้ายราคาเอียง
+- Scrap: เอาคลิป "ผมเคยเป็นตัวถ่วง" ออก (ไม่เกี่ยวกับการเรียน) เหลือ 6 รูป
+- ตอนจบ (Road.tsx): วิวหุบเขากระดาษตัดจากภาพเจน Figma (เจ้าของเลือกเอง 25 ธ.ค. รอบ 5 ไม่เอาพื้นขาวโล่ง) แยกเป็นชั้น h26-sun / h26-land / h26-crest + หนู h26-ham ตัวเล็ก (เจ้าของบอกตัวใหญ่ดูเครียด) แสงวาดด้วยโค้ด ห้ามมีวงคลื่นพลังตอนพระอาทิตย์ขยาย. ทุกตำแหน่งเป็นพิกเซลของภาพ 1536x864 (--u) ธงบอกจุดแก้ที่ STOPS (คอม/มือถือ)
+- แผนที่ (25 ธ.ค. รอบ 6): ไม่มีธง ป้าย หรือเส้นโยงแล้ว (เจ้าของบอกรกและไม่เข้ากับแผนที่) จังหวัดที่มีผลงานนูนขึ้นเป็นบล็อกส้มจากแผ่น 3D จริงของแผนที่ คนเยอะนูนสูง ทั้งแผ่นคือปุ่ม กดกลุ่มแล้วซูมลึกจนชื่อวางบนจังหวัดได้. ใช้ hook window.__hhMap ที่ map_app.py ใส่ให้ตอน build แผนที่ (Home เดิมไม่ได้เปิดใช้ จึงไม่เปลี่ยน)
+- แผนที่ตอนซูม: หัวข้อ "2026 Ham's Projects" หายไป (เจ้าของสั่ง) และหนูในแผนที่หลบ. แผนที่วิ่งอยู่ใต้หัวข้อโดยเว้นที่ด้วย data-room บน iframe จึงไม่กระตุก
+- ฉากจบ (รอบ 9, Finale.tsx + beam.ts): คำเดียวบรรทัดเดียว "ทุกความฝัน [หนู] มีวันแรก" ลงพร้อมกัน (เจ้าของ: ให้ความหวัง ให้คิดถึงตัวเองโดยไม่พูดเจาะจงว่า "น้อง"; ไม่ชอบ "คนต่อไปคือน้อง", "โลกรอน้องอยู่", "อนาคตสร้างเองได้"; คำของเจ้าของเอง "พร้อมคว้าโอกาสรึยัง" เป็นตัวสำรอง) ห้ามมีบรรทัดรอง (เจ้าของสั่ง). เล่นเอง 2.6 วิ ระหว่างนั้นล็อกจอ เลื่อนลงข้ามไม่ได้ (เลื่อนขึ้น = ปล่อย). แสงจางหมดก่อนถึงท้ายเว็บ และหัวเว็บใช้สีเดียวกับฉาก จะได้ไม่มีขอบตัด. ไม่มีรูปผลงาน. หนู h26-back.webp คือตัวที่เจ้าของเลือกเอง อย่าเปลี่ยน
+- เส้นทาง (รอบ 11, Paths.tsx + Bend.tsx, webgl): หัวข้อ "เส้นทางของน้อง" การ์ดแบบหน้าร้าน Apple (เจ้าของสั่ง: สองสีเรียบ ชื่อกับราคาบน ของใหญ่ล่าง มุมมน ปุ่มกลม) บวกลูกเล่นแก้วโค้งของ pin.it/3uurtDf8k เฉพาะที่ขอบจอขวา (รอบ 12 เจ้าของ: ไม่ต้องมีฝั่งซ้าย) แถวเริ่มชิดซ้าย ไม่วน ห้ามใส่แถบชื่อ เกม/เว็บ/แอป กลับ (เจ้าของสั่งลบ) และไม่เอาการ์ดพื้นมืดไล่แสง
+- ผลงานพิสูจน์ (รอบ 10, Proof.tsx): หัวข้อ "เด็ก Hamster Hub ทำได้จริง" เป็น "ถนน" สีส้มวาดตัวเองตามการเลื่อน คำใหญ่อยู่ในถนน รูปสลับซ้ายขวา รูปสีเต็มเสมอ พุ่งออกมาจากถนนเมื่อถนนถึง (ห้ามขาวดำ เจ้าของว่าทุเรศ) (ref โปสเตอร์ไทม์ไลน์แถบแดง) เจ้าของสั่งเอาออก ห้ามใส่กลับ: หนูนั่งขอบรูป, แถวรูปย่อ, ปุ่ม "ดูรายละเอียดผลงาน", รูปซ้ำ มี "2026" เล็กๆ เหนือหัวข้อ ที่ 1 = "การแข่งขันเทคโนโลยีระดับประเทศ" (คำของเจ้าของ) เจ้าของยืนยัน (ธ.ค. 2026): ที่ 1 ของน้องไอดินเป็นปี 2026 (lib/site.ts กับ lib/works.ts ของหน้าเดิมยังเขียน NSC 2025)
+- แสงฉากจบขยับตลอดนิดๆ (รอบ 10, beam.ts)
+- หัวข้อทุกช่วงใช้ Noto Sans Thai 800 (--font-head) เจ้าของบอก Kanit 900 อ่านยาก ลายกระดาษข้อสอบจอแรกจาง
+- รอบ 25 ธ.ค. (3): จอแรกปิดขอบล่างด้วยขอบกระดาษฉีก (.h26-tear). ลำดับผลงาน: แผนที่ > ที่ 1 ของประเทศ > Thailand Game Show (จอเล็ก .h26-tgs) > ขายได้จริง > น้องก็ติดมหาลัยได้
+- แผนที่หล่น: ต้องเห็นแผนที่ 66% ก่อนถึงปล่อยให้หล่น และ MapFrame ห้ามบอกแผนที่ว่า "อยู่นอกจอ" ก่อนหล่นเสร็จ ไม่งั้นแผนที่ข้ามท่าหล่น. ธงไม่ทับกัน: spread() ใน MapStage ยืดเสา/กลับด้านธง ทำใหม่ทุกครั้งที่ซูม
+
+## Home 2026 รอบ 30 ธ.ค. 2569 - แก้ตามรีวิวพี่เก้นใน Discord
+- จอแรก: พาดหัวบอกของที่ขาย "ยังไม่มีผลงานยื่นพอร์ต มาสร้างเกมของตัวเองใน 2 สัปดาห์" + 2 ปุ่ม (ค่าย, งานวันเด็ก). เอาคลิปแอนิเมชันของโมออก (ไฟล์ mo* ยังอยู่ใน public/home26 แต่ไม่มีหน้าไหนโหลด) ใช้ `works.mp4` ที่ตัดจากคลิปเกมจริงของน้องๆ ชื่อเกมกับคนทำเปลี่ยนตามเวลาใน `FILMS` (Premiere.tsx) ถ้าตัดคลิปใหม่ต้องแก้ `at` ให้ตรง
+- โซนขาย (.hh-offers): เริ่มและจบด้วยขอบกระดาษฉีก. Camp เป็นแถวกว้าง 2 แถว (Camps.tsx) มีวันเรียน ราคา ปุ่ม แทนการ์ด WebGL (Paths.tsx, Bend.tsx เลิกใช้)
+- ข้อมูลค่ายเกมมาจาก hamsterhub.co/aib: 28 ธ.ค. – 8 ม.ค., Discord, 990 เหลือ 490. หลัง 8 ม.ค. ต้องแก้การ์ด พาดหัว และปุ่ม
+- Thailand Game Show: เอาแผ่นสีที่วิ่งบังจอออก เหลือเฟดสั้นจากเฟรมสุดท้าย และใช้คลิป Apocalypis ที่ตัดช่วง glitch "ZOMBIE" ต้นคลิปออก (home26/apocalypis.mp4) เฉพาะหน้านี้
+- มหาลัย: ปกวนเป็นวง ไม่มีฝั่งว่างแล้ว. พี่เก้นให้ถามทีม Data ว่าช่วงนี้ดีไหม ยังไม่มีคำตอบ

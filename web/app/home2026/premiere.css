@@ -392,3 +392,90 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hh-edition .hh-offers #h26-courses > h2 {color:#fff7e9}
 .hh-offers .h26-bend {filter:drop-shadow(0 14px 16px #0002)}
 @media(max-width:600px){.hh-offers-label{font-size:10px}}
+
+/* 30 ธ.ค. 2569, พี่เก้น's review. The opening says what is on offer and has the two buttons; the reel is the students' own games. */
+.hh-edition .hh-open {padding:clamp(18px,3.6svh,44px) 0 84px}
+.hh-edition .hh-open h1 {font-size:clamp(25px,min(3.7vw,6.4svh),58px);line-height:1.3}
+.hh-edition .hh-open em {margin:0 .34em;rotate:-2deg}
+.hh-sub {position:relative;margin-top:10px!important;font:500 clamp(16px,1.35vw,20px)/1.5 var(--font-display);color:#5d524a}
+.hh-cta {position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(14px,2.2svh,22px)}
+.hh-cta button {min-height:54px;padding:0 28px;font:700 clamp(17px,1.3vw,19px)/1.2 var(--font-display);transition:background .2s,color .2s}
+.hh-buy {background:var(--ink);color:#fff}
+.hh-buy:hover {background:#b8460c}
+.hh-free {background:var(--sun);color:var(--ink)}
+.hh-free:hover {background:#ffb700}
+.hh-edition .hh-stage {display:block;position:relative;width:min(56vw,calc((100svh - 390px)*1.7778),900px);min-width:480px;margin:clamp(24px,3.8svh,40px) auto 0;padding:0}
+.hh-edition .hh-stage .hh-frame {width:100%;padding:8px}
+.hh-credit {position:absolute;left:8px;bottom:8px;padding:7px 14px;background:#1d1712;color:#fff;font:500 clamp(13px,1.05vw,16px)/1.4 var(--font-display)}
+.hh-credit b {margin-right:.35em;color:var(--sun)}
+.hh-edition .hh-stage .hh-pause {right:20px;top:20px;width:38px;height:38px}
+.hh-edition .hh-stage .hh-print {position:absolute;inset:auto;width:27%;max-width:none;padding:9px 9px 0;translate:none;z-index:1;margin:0}
+.hh-edition .hh-stage .hh-print-0 {right:calc(100% - 26px);top:9%;rotate:-5deg}
+.hh-edition .hh-stage .hh-print-1 {left:calc(100% - 26px);bottom:7%;rotate:4deg}
+.hh-print figcaption {padding:9px 2px 11px;font:700 clamp(13px,1.1vw,17px)/1.3 var(--font-hand)}
+.hh-edition .hh-print img {aspect-ratio:1.25;object-position:50% 70%}
+@media(hover:hover) {.hh-print:hover {transform:translateY(-6px)}}
+@media(max-width:860px) {
+ .hh-edition .hh-open {padding:16px 0 76px}
+ .hh-edition .hh-open h1 {font-size:clamp(23px,7.1vw,42px)}
+ .hh-cta {gap:10px;padding:0 5vw}
+ .hh-cta {gap:8px}
+ .hh-cta button {flex:1 1 auto;max-width:260px;padding:0 8px;font-size:clamp(14px,4.1vw,17px);white-space:nowrap}
+ .hh-edition .hh-stage {width:min(91vw,560px);min-width:0;margin-top:26px;padding-bottom:min(36vw,220px)}
+ .hh-edition .hh-stage .hh-print {width:43%;padding:6px 6px 0}
+ .hh-edition .hh-stage .hh-print img {aspect-ratio:1.6}
+ .hh-edition .hh-stage .hh-print-0 {left:3%;right:auto;top:auto;bottom:0}
+ .hh-edition .hh-stage .hh-print-1 {right:3%;left:auto;bottom:0}
+ .hh-print figcaption {padding:6px 0 8px;font-size:clamp(12px,3.4vw,16px)}
+ .hh-edition .hh-stage .hh-pause {right:16px;top:16px;width:36px;height:36px}
+}
+@media(max-height:560px) and (min-width:561px) {.hh-edition .hh-stage {width:300px;min-width:0}}
+
+/* The selling block runs from torn edge to torn edge. */
+.hh-offers {padding-top:clamp(20px,2.6vw,40px);padding-bottom:clamp(110px,10vw,150px);overflow:clip}
+.hh-edition .hh-offers .hh-live-events {padding-top:clamp(12px,1.6vw,24px)}
+.hh-edition .hh-offers #h26-courses {max-width:none;padding-inline:0}
+.hh-camps {display:grid;gap:18px;width:78%;max-width:1260px;margin:clamp(22px,2.4vw,34px) auto 0;text-align:left;pointer-events:auto}
+.hh-camp {display:grid;grid-template-columns:54% 1fr;min-height:clamp(290px,25vw,350px);color:var(--ink)}
+.hh-camp-game {background:var(--sun)}
+.hh-camp-web {background:#c3e2f8}
+.hh-camp-pic {position:relative;overflow:hidden;min-height:0}
+.hh-camp-pic :is(video,img) {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hh-camp-web .hh-camp-pic {background:#2273b5}
+.hh-camp-web .hh-camp-pic img {object-fit:contain;padding:22px 26px 0;object-position:50% 100%}
+.hh-camp-pic small {position:absolute;left:0;bottom:0;padding:5px 12px;background:#1d1712;color:#fff;font:500 13px/1.4 var(--font-display)}
+.hh-camp-info {display:flex;flex-direction:column;padding:clamp(20px,2.3vw,34px) clamp(20px,2.6vw,38px)}
+.hh-camp-kind {font:700 clamp(14px,1.1vw,16px)/1.4 var(--font-display)}
+.h26 .hh-camp h3 {margin-top:4px;font:800 clamp(25px,2.6vw,38px)/1.25 var(--head);letter-spacing:-.02em}
+.h26 .hh-camp ul {margin:12px 0 18px;font:500 clamp(16px,1.25vw,18px)/1.65 var(--font-display)}
+.hh-camp-buy {margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.hh-camp-buy p {font:700 18px/1.1 var(--font-display);white-space:nowrap}
+.hh-camp-buy s {margin-right:4px;opacity:.62;font-weight:500}
+.h26 .hh-camp-buy strong {font:800 clamp(38px,3.5vw,50px)/1 var(--head)}
+.h26 .hh-camp-buy a {display:grid;place-items:center;min-height:54px;padding:0 26px;background:var(--ink);color:#fff;font:700 18px/1.2 var(--font-display);transition:background .2s}
+.h26 .hh-camp-buy a:hover {background:#b8460c}
+.hh-offers a:focus-visible {outline-color:#fff!important}
+@media(max-width:999px) {.hh-camps {width:86%}}
+@media(max-width:760px) {
+ .hh-camps {width:calc(100% - 36px)}
+ .hh-camp {grid-template-columns:1fr;min-height:0}
+ .hh-camp-pic {aspect-ratio:16/9}
+ .h26 .hh-camp-buy a {flex:1;padding:0 12px;white-space:nowrap}
+}
+
+/* Game Show: a short dissolve from the last frame, no colour wall, and the cards move in half the time. */
+.hh-edition .tgf-band {display:none}
+.hh-edition .tgf-cur,.hh-edition .tgf-cur[data-dir="-1"] {animation:hh-cut .38s ease-out both}
+.hh-edition .tgf-cur video,.hh-edition .tgf-cur[data-dir="-1"] video {animation:none}
+.hh-edition .tgf-cur[data-first] {animation:none}
+.hh-edition .tgf-under[hidden] {display:none}
+.hh-edition .tgf-label {animation:hh-cut .3s .16s ease-out both}
+.hh-edition .tgw-card {transition-duration:.55s;transition-timing-function:cubic-bezier(.3,.7,.2,1)}
+.hh-edition .tgw-in {transition:transform .55s cubic-bezier(.3,.7,.2,1),opacity .2s}
+.hh-edition .tgw-card[data-playing] .tgw-in {transform:none;opacity:0;transition-duration:.12s}
+@keyframes hh-cut {from {opacity:0}}
+@media(prefers-reduced-motion:reduce) {.hh-edition :is(.tgf-cur,.tgf-label,.tgw-card,.tgw-in) {animation:none!important;transition:none!important}}
+
+/* University covers: the ring's far ends stay out of sight while they change sides. */
+.hh-edition .h26-book {transition-property:transform,opacity}
+.hh-edition .h26-book[data-end] {opacity:0;pointer-events:none}

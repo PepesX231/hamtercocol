@@ -36,6 +36,7 @@ export function ClipStage({ works }: { works: Work[] }) {
   const root = useRef<HTMLDivElement>(null);
   const near = useNear(root);
   const video = useRef<HTMLVideoElement>(null);
+  const still = useRef<HTMLCanvasElement>(null);
   const chip = useRef<HTMLSpanElement>(null);
   const atRef = useRef(0);
   const lastSlot = useRef<Record<string, number>>({});
@@ -45,6 +46,9 @@ export function ClipStage({ works }: { works: Work[] }) {
     const k = ((i % n) + n) % n;
     const from = atRef.current;
     if (k === from) return;
+    // keep the frame that is on screen under the next clip, so the old game does not jump back to its poster
+    const v = video.current, c = still.current;
+    if (c) { c.hidden = !v || v.readyState < 2; if (v && !c.hidden) { c.width = v.videoWidth; c.height = v.videoHeight; c.getContext("2d")!.drawImage(v, 0, 0); } }
     const d = wrap(k - from, n);
     setPrev(from);
     setDir(d > 0 ? 1 : -1);
@@ -137,6 +141,7 @@ export function ClipStage({ works }: { works: Work[] }) {
       {/* 1. the big box */}
       <div className="tgf">
         {p && <img className="tgf-under" src={p.poster} alt="" aria-hidden="true" />}
+        <canvas ref={still} className="tgf-under" hidden aria-hidden="true" />
         <div key={at} className="tgf-cur" data-dir={dir} data-first={prev === null || undefined}>
           <video ref={video} src={near ? w.clip : undefined} poster={w.poster} muted playsInline preload={near ? "auto" : "none"}
             onEnded={() => { if (!paused) go(at + 1); }} aria-label={`คลิป ${w.name} โดย ${w.by}`} />

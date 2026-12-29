@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
 import { Finale } from "@/components/home26/Finale";
-import { Paths } from "@/components/home26/Paths";
-import { Premiere, EventTicket, Yearbook } from "@/components/home26/Premiere";
+import { Camps } from "@/components/home26/Camps";
+import { Premiere, EventTicket, OffersEnd, Yearbook } from "@/components/home26/Premiere";
 import { MapStage } from "@/components/home26/MapStage";
 import { Menu } from "@/components/home26/Menu";
 import { Shelf } from "@/components/home26/Shelf";
@@ -16,18 +16,21 @@ import "./premiere.css";
 
 export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hub", description: "เริ่มทำผลงานชิ้นแรกสำหรับพอร์ต เข้าค่ายสร้างเกม แล้วดูผลงานจริงของรุ่นพี่" };
 
+// This page's cut of Apocalypis Building starts after the clip's red "ZOMBIE" glitch, which looked like a broken picture.
+const GAMES = GAME_SHOW.map(g => g.id === "apocalypis" ? { ...g, clip: "/hamtercocol/next/home26/apocalypis.mp4", poster: "/hamtercocol/next/home26/apocalypis.webp" } : g);
+
 export default function Home2026() {
   return (
     <main className="h26 h26-home hh-edition">
       <Menu />
       <Premiere />
       <div className="hh-offers">
-      <div className="hh-offers-label" aria-hidden="true"><span />EVENTS & CAMPS<span /></div>
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
         <h2>Camp</h2>
-        <Paths />
+        <Camps />
       </section>
+      <OffersEnd />
       </div>
       <Yearbook />
       <section id="h26-uni" className="h26-sec">
@@ -39,7 +42,7 @@ export default function Home2026() {
         <p className="hh-tgs-intro">น้อง ๆ ลงแข่งกับ <span>บุคคลทั่วไปและรุ่นพี่มหาลัย</span></p>
         <h2 className="hh-tgs-title" aria-label="Thailand Game Show">Thailand Game Sh<D20 />w</h2>
         <Guide at="tgs" label="Thailand Game Show" text="เกมเหล่านี้น้อง ๆ ทำเองนะ ลองเลือกเกมด้านล่างดูสิ!" />
-        <ClipStage works={GAME_SHOW} />
+        <ClipStage works={GAMES} />
       </section>
       <div className="hh-map-scroll"><MapStage /></div>
       <Finale />
