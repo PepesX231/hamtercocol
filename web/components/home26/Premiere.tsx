@@ -6,7 +6,7 @@ import { goTo } from "./goTo";
 import { TEAR } from "./tear";
 
 const media = "/hamtercocol/next/home26/";
-const PROJECTS = ["tripora", "reslash"].map(id => GAME_SHOW.find(game => game.id === id)!);
+const PROJECTS = ["reslash", "tripora"].map(id => GAME_SHOW.find(game => game.id === id)!);
 const FILMS = [
   { title: "จากเด็กธรรมดาสู่รั้วมหาวิทยาลัย", by: "แอนิเมชันโดย โม", src: media+"mo.mp4", poster: media+"mo.jpg" },
   ...PROJECTS.map(p => ({ title: p.name, by: "ผลงานของ"+p.by, src: p.clip!, poster: p.poster! }))
@@ -117,7 +117,7 @@ export function EventTicket(){
    ro.observe(el);io.observe(el);
    return()=>{ro.disconnect();io.disconnect()};
  },[]);
- const scale=size.w>860?size.w/1700:1;
+ const scale=size.w>760?size.w/1700:size.w>680?1:0.94;
  return <section id="join" className="hh-live-events" aria-label={b.label}>
   <Countdown/>
   <div className="hh-live-banner" ref={ref}>
