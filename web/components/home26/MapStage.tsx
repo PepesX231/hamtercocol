@@ -32,8 +32,8 @@ body:has(.map-home) .character-guides{opacity:0!important}body:has(.map-home) .c
 .pp-n b{display:none;font-weight:700}.pp-n em{font-style:normal;font-size:var(--fs,19px)}.pp-n i{display:none;font-style:normal}
 .map-markers[data-pins]{z-index:9}[data-pins] .pp-n{opacity:1;pointer-events:auto;cursor:pointer}[data-zoomed] .pp-n b{display:block;font-size:var(--ns,22px)}[data-zoomed] .pp-n em{margin-top:4px;font-size:15px;color:#8f3d0c}[data-zoomed] .pp-n i{display:inline}.map-markers[data-shift] .pp-n{opacity:0;transition:none}
 .map-marker{overflow:visible!important;-webkit-tap-highlight-color:transparent}
-.pp{position:absolute;left:50%;bottom:50%;width:0;height:calc(12px + var(--lift,0px));perspective:420px;pointer-events:none}
-.pp::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:100%;background:#1d1712;transition:opacity .2s var(--d,0s)}
+.pp{position:absolute;left:50%;bottom:50%;width:0;height:calc(12px + var(--lift,0px));perspective:420px;transform-origin:bottom center;pointer-events:none}
+.pp::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:var(--length,100%);transform-origin:bottom;rotate:var(--angle,0rad);background:#1d1712;transition:opacity .2s var(--d,0s)}
 .pp-c{position:absolute;left:calc(-42px + var(--dx,0px));bottom:100%;width:84px;height:57px;padding:3px;box-sizing:border-box;background:#fff;box-shadow:0 8px 16px -8px rgba(60,35,10,.7);transform-origin:50% 100%;transition:scale .35s cubic-bezier(.5,0,.8,.4) var(--d,0s),translate .35s cubic-bezier(.5,0,.8,.4) var(--d,0s)}
 .pp-c img,.pp-v img{display:block;width:100%;height:100%;object-fit:cover}
 .pp-v{position:absolute;left:calc(-100px + var(--vx,0px));bottom:calc(var(--h,0px) + var(--ly,0px) + 26px);width:200px;box-sizing:border-box;padding:4px;background:#fff;box-shadow:0 18px 30px -14px rgba(60,35,10,.7);opacity:0;visibility:hidden;translate:0 6px;transition:opacity .12s,translate .16s ease-out,visibility 0s .16s}
@@ -46,23 +46,29 @@ body:has(.map-home) .character-guides{opacity:0!important}body:has(.map-home) .c
 [data-pins] .map-marker:is(:hover,:focus-visible) .pp[data-look] .pp-v{opacity:1;visibility:visible;translate:none;transition-delay:0s}}
 .map-markers:not([data-up]) .pp{visibility:hidden}
 @media (max-width:699px){.pp-n{font-size:15px}[data-zoomed] .pp-n b{font-size:var(--ns,16px)}[data-zoomed] .pp-n em{font-size:13px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}}
-@media (prefers-reduced-motion:reduce){.pp *{transition:none!important}}`;
 
-// The map falls into place on its first frames. They are held until the map is really on screen, so people see the fall.
-type Frames = Window & { __hhHeld?: boolean };
-function holdFrames(win: Frames, wait4: () => boolean) {
-  if (win.__hhHeld !== undefined || !wait4()) return;
-  win.__hhHeld = true;
-  const raf = win.requestAnimationFrame.bind(win), caf = win.cancelAnimationFrame.bind(win), wait = new Map<number, FrameRequestCallback>(), real = new Map<number, number>();
-  let id = -1;
-  win.requestAnimationFrame = (cb) => { if (!win.__hhHeld) return raf(cb); wait.set(--id, cb); return id; };
-  win.cancelAnimationFrame = (n) => { if (wait.delete(n)) return; caf(real.get(n) ?? n); };
-  const t = setInterval(() => {
-    if (wait4()) return;
-    clearInterval(t); win.__hhHeld = false;
-    wait.forEach((cb, n) => real.set(n, raf(cb))); wait.clear();
-  }, 30);
-}
+.map-stage{isolation:isolate;overflow:clip}
+.map-markers:not([data-up]) .map-marker,.map-markers:not([data-up]) .map-marker *{pointer-events:none!important;visibility:hidden!important}
+body:has(.map-markers:not([data-pins])) :is(.character-guides,.map-events),
+body:has(.map-home,.student-preview,.province-recipients:not([hidden])) .map-events{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+body:has(.map-markers:not([data-pins])) :is(.character-guides,.map-events) *,
+body:has(.map-home,.student-preview,.province-recipients:not([hidden])) .map-events *{pointer-events:none!important;visibility:hidden!important}
+.character-guides{transition:opacity .22s}
+.character-guides .explainer__caption{max-width:min(260px,calc(100vw - 100px));overflow-wrap:anywhere}
+.map-markers[data-pins] .map-marker[data-edge] *{pointer-events:none!important}
+.map-events{z-index:10}
+body:has(.student-preview,.province-recipients:not([hidden]),.guide-panel) .map-markers,
+body:has(.student-preview,.province-recipients:not([hidden]),.guide-panel) .map-markers *{pointer-events:none!important}
+:is(.student-preview,.province-recipients,.guide-panel,.guide-chat__messages){overscroll-behavior:contain}
+.explainer[data-visible=false] *{pointer-events:none!important}
+.character-guides[data-stage=welcome] .guide-launcher{translate:0 var(--guide-shift,0px)}
+.character-guides .guide-intro-bubble{pointer-events:none;max-width:min(260px,calc(100vw - 36px))}
+.character-guides:has(.guide-panel){z-index:15}
+body:has(.guide-panel) .map-events *{pointer-events:none!important}
+.map-events .map-event-marker{isolation:isolate}
+.pp-v{pointer-events:none}
+.map-markers:not([data-pins]) .pp-c{pointer-events:auto;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.pp *{transition:none!important}}`;
 
 export function MapStage() {
   const root = useRef<HTMLElement>(null);
@@ -70,11 +76,16 @@ export function MapStage() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    // on the first scroll towards it, or once the hook has had its moment
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) setNear(true); }, { threshold: 0.02 });
-    io.observe(root.current!);
-    const t = setTimeout(() => setNear(true), 5000);
-    return () => { io.disconnect(); clearTimeout(t); };
+    // Let the embedded map run its own province landing while it is visible.
+    const node = root.current!;
+    const threshold = Math.min(0.48, innerHeight * 0.48 / Math.max(1,node.offsetHeight));
+    const io = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < threshold) return;
+      setNear(true);
+      io.disconnect();
+    }, { threshold });
+    io.observe(node);
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -83,6 +94,7 @@ export function MapStage() {
     const provOf = new Map<string, string>(), title = el.querySelector<HTMLElement>(".mp-title")!;
     // the map runs under the title and keeps that much room free; so when the title leaves, nothing has to change size
     const room = () => { const f = el.querySelector("iframe"); if (f) f.dataset.room = String(title.offsetHeight); }; room(); const ro = new ResizeObserver(room); ro.observe(title);
+    let stop = () => {};
     let loaded = false, dead = false, up = false, lay = 0, fold = 0, sig = "", mo: MutationObserver | null = null, mo2: MutationObserver | null = null;
     const file = fetch("/hamtercocol/map-app/hall-of-fame.json").then((r) => r.json())
       .then((d: { kids: { id: string; province: string }[] }) => d.kids.forEach((k) => provOf.set(k.id, k.province))).catch(() => {});
@@ -125,17 +137,30 @@ export function MapStage() {
       const layout = () => {
         if (box.hasAttribute("data-pins")) return;
         const ms = all().map((m) => ({ m, x: parseFloat(m.style.left), y: parseFloat(m.style.top) })).filter((p) => pp(p.m));
-        const now = ms.map((p) => `${Math.round(p.x)},${Math.round(p.y)}`).join();
+        const now = canvas.clientWidth + ":" + title.offsetHeight + ":" + ms.map((p) => `${Math.round(p.x)},${Math.round(p.y)}`).join();
         if (now === sig) return;
         sig = now;
         const W = canvas.clientWidth, [w, h] = size(W), TALL = W < 700 ? 90 : 170, put: { x: number; b: number }[] = [];
         for (const p of ms.sort((a, b) => b.y - a.y)) {
-          const room = Math.max(0, p.y - h - title.offsetHeight - 24); let lift = 0;
-          while (lift < TALL && put.some((q) => Math.abs(q.x - p.x) < w + 3 && p.y - lift - h < q.b + 5 && q.b - h < p.y - lift + 5)) lift += 7;
-          if (lift > room || lift >= TALL) lift = 0;
-          put.push({ x: p.x, b: p.y - lift });
-          pp(p.m)!.style.setProperty("--lift", `${lift}px`);
-          pp(p.m)!.style.setProperty("--dx", `${p.x > 0 && p.x < W ? Math.max(0, w / 2 + 4 - p.x) - Math.max(0, p.x + w / 2 + 4 - W) : 0}px`);
+          const ceiling = title.offsetHeight + 12;
+          const initial = Math.min(canvas.clientHeight - 6, Math.max(ceiling + h, p.y - 12));
+          let best = Infinity, x = p.x, b = initial;
+          for (let offset = -3; offset <= 3; offset++) {
+            const cx = Math.min(W - w/2 - 5, Math.max(w/2 + 5, p.x + offset * (w + 8) / 2));
+            for (let dy = 0; dy <= TALL; dy += h + 9) {
+              const bottom = initial - dy;
+              if (bottom < ceiling + h) break;
+              const cost = Math.abs(cx - p.x) + dy;
+              if (cost >= best || put.some(q => Math.abs(q.x - cx) < w + 6 && Math.abs(q.b - bottom) < h + 6)) continue;
+              best = cost; x = cx; b = bottom;
+            }
+          }
+          put.push({x,b});
+          const pin = pp(p.m)!;
+          pin.style.setProperty("--lift", (p.y - b - 12) + "px");
+          pin.style.setProperty("--dx", (x - p.x) + "px");
+          pin.style.setProperty("--angle", Math.atan2(x - p.x, p.y - b) + "rad");
+          pin.style.setProperty("--length", Math.hypot(x - p.x,p.y - b) + "px");
         }
       };
       // where a point of the map is on the screen
@@ -196,48 +221,97 @@ export function MapStage() {
         const W = canvas.clientWidth, H = canvas.clientHeight;
         const ms = all().filter(pp).map((m) => ({ e: pp(m)!, x: parseFloat(m.style.left), far: Math.hypot(parseFloat(m.style.left) - W / 2, parseFloat(m.style.top) - H / 2) })).sort((a, b) => a.far - b.far);
         if (calm) { box.dataset.pins = ""; tidy(); return; }
-        el.dataset.dropping = "";
         ms.forEach(({ e }, i) => {
-          const delay = 80 + i * 55;
-          // Let each photo land on its own pin before the province rises.
-          const drop = Math.max(90, Math.min(320, H * 0.38));
           e.animate([
-            { transform: "translateY(-" + drop + "px)", opacity: 0, easing: "ease-in" },
-            { transform: "translateY(-" + drop * .88 + "px)", opacity: 1, offset: .2, easing: "ease-in" },
-            { transform: "translateY(0)", offset: .70, easing: "ease-out" },
-            { transform: "translateY(-12px)", offset: .83, easing: "ease-in" },
-            { transform: "translateY(0)", offset: .94 },
-            { transform: "translateY(-2px)", offset: .97 },
-            { transform: "translateY(0)" }
-          ], {duration: 820, delay, fill: "backwards"});
+            {transform:"scale(0.08)",opacity:0},
+            {transform:"scale(1.06)",opacity:1,offset:0.74},
+            {transform:"scale(1)",opacity:1}
+          ], {duration:380,delay:60+i*38,easing:"ease-out",fill:"backwards"});
         });
         fold = window.setTimeout(() => {
-          delete el.dataset.dropping;
+
           ms.sort((a, b) => a.x - b.x).forEach(({ e }, i) => {
             e.style.setProperty("--d", `${(i * 0.065).toFixed(2)}s`);
             provs(e.parentElement).forEach((c) => { const l = land.get(c); if (l) l.at = performance.now() + i * 65 + 300; }); // the work has sunk in, its province jumps up
           });
           box.dataset.pins = ""; tidy();
           fold = window.setTimeout(() => ms.forEach(({ e }) => e.style.removeProperty("--d")), 2600);
-        }, 80 + ms.length * 55 + 820 + HOLD);
+        }, 60 + ms.length * 38 + 380 + HOLD);
       };
-      const tick = () => { if (dead || !loaded) return; layout(); tidy(); if (!up && canvas.dataset.landing === "settled" && all().some(pp) && !away()) rise(); };
+      let inView = true;
+      // The embedded renderer can already be settled after a resize or a restored tab.
+      let entered = calm || canvas.dataset.landing === "falling";
+      let landing: Animation | undefined;
+      const tick = () => {
+        if (dead || !loaded || document.hidden || !inView) return;
+        if (up) { tidy(); return; }
+        if (away()) return;
+        layout();
+        if (canvas.dataset.landing === "falling") entered = true;
+        if (canvas.dataset.landing !== "settled" || !all().some(pp)) return;
+        if (!entered) {
+          entered = true;
+          landing = canvas.animate([{transform:"translateY(-55%)", opacity:0},{transform:"translateY(1%)", opacity:1,offset:0.8},{transform:"none"}],{duration:740,easing:"ease-out"});
+        }
+        if (!landing || landing.playState === "finished") rise();
+      };
       file.then(() => { if (dead) return; loaded = true; all().forEach(dress); tick(); });
       mo = new MutationObserver(() => { if (loaded) { all().forEach(dress); tick(); } }); mo.observe(box, { childList: true });
-      lay = window.setInterval(() => { tick(); }, 120);
-      const look = () => { const o = !!doc.querySelector(".map-home, .student-preview, .province-recipients:not([hidden])"); setOpen(o); el.toggleAttribute("data-zoom", !!doc.querySelector(".map-home")); };
+      const watch = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        clearInterval(lay);
+        if (inView) { adjust(); tick(); lay = window.setInterval(tick, 140); }
+      });
+      watch.observe(el);
+      // The stage extends below the sticky viewport. Keep the guide and its speech together.
+      let guide: HTMLElement | null = null;
+      let shift = 0, guideFrame = 0;
+      const placeGuide = () => {
+        guideFrame = 0;
+        if (!guide || !inView || dead || guide.closest(".character-guides")?.getAttribute("data-stage") !== "welcome") return;
+        const bottom = guide.getBoundingClientRect().bottom - shift;
+        const limit = Math.min(canvas.clientHeight, innerHeight - 76) - 16;
+        shift = Math.min(0, Math.round(limit - bottom));
+        guide.parentElement?.style.setProperty("--guide-shift", shift + "px");
+      };
+      const adjust = () => { if (!guideFrame && inView) guideFrame = requestAnimationFrame(placeGuide); };
+      const position = new MutationObserver(adjust);
+      const attachGuide = () => {
+        if (guide?.isConnected) return;
+        guide = doc.querySelector<HTMLElement>(".guide-launcher");
+        if (!guide) return;
+        shift = 0;
+        position.disconnect();
+        position.observe(guide, {attributes:true, attributeFilter:["style","data-moving","data-dragging"]});
+        guide.addEventListener("transitionend", adjust);
+        adjust();
+      };
+      window.addEventListener("resize", adjust);
+      stop = () => {
+        position.disconnect(); cancelAnimationFrame(guideFrame);
+        guide?.removeEventListener("transitionend", adjust);
+        window.removeEventListener("resize", adjust);
+        watch.disconnect(); landing?.cancel(); cancelAnimationFrame(spring);
+        doc.removeEventListener("keydown",esc);
+
+      };
+      let previousOpen = false;
+      const look = () => { attachGuide(); const o = !!doc.querySelector(".map-home, .student-preview, .province-recipients:not([hidden])"); if(o !== previousOpen){previousOpen = o; setOpen(o);} el.toggleAttribute("data-zoom", !!doc.querySelector(".map-home")); };
       look(); mo2 = new MutationObserver(look); mo2.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
       doc.addEventListener("keydown", esc);
     };
     const wait = window.setInterval(() => {
       const frame = el.querySelector("iframe"), doc = frame?.contentDocument;
-      if (doc?.URL.includes("map-app")) holdFrames(frame!.contentWindow as Frames, away);
+
       const box = doc?.querySelector<HTMLElement>(".map-markers"), canvas = doc?.querySelector<HTMLElement>(".map-canvas");
       const hook = (frame?.contentWindow as (Window & { __hhMap?: Hook }) | null)?.__hhMap;
-      if (doc && box && canvas && hook && provOf.size) { clearInterval(wait); setup(doc, box, canvas, hook); }
+      if (doc && box && canvas && hook && provOf.size) {
+        clearInterval(wait);
+        setup(doc, box, canvas, hook);
+      }
     }, 25);
     window.addEventListener("keydown", esc);
-    return () => { dead = true; ro.disconnect(); clearInterval(wait); clearInterval(lay); clearTimeout(fold); mo?.disconnect(); mo2?.disconnect(); window.removeEventListener("keydown", esc); };
+    return () => { dead = true; stop(); ro.disconnect(); clearInterval(wait); clearInterval(lay); clearTimeout(fold); mo?.disconnect(); mo2?.disconnect(); window.removeEventListener("keydown", esc); };
   }, [near]);
 
   // laid out as on the current home (owner, 24 ธ.ค.): the title above, the map in the middle under it

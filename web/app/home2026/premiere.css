@@ -167,8 +167,8 @@ html:has(.hh-screen[open]) { overflow:hidden; }
 .hh-success-film svg {width:56px;height:56px}
 .hh-success-film strong {font:700 clamp(22px,3vw,38px) var(--font-display)}
 .hh-success-film span {font-size:17px}
-.hh-success h3 {font:800 clamp(21px,2.3vw,34px)/1.4 var(--head);margin:0 0 12px}
-.hh-success p {font-size:clamp(16px,1.5vw,21px);color:#6e6259;line-height:1.6}
+.hh-success h3 {font:700 clamp(18px,1.65vw,25px)/1.32 var(--head);margin:0 0 5px}
+.hh-success p {font-size:clamp(15px,1.2vw,18px);color:#6e6259;line-height:1.5}
 .hh-games h2.hh-tgs-title {font:800 clamp(30px,4.75vw,74px)/1.25 var(--head);display:flex;align-items:center;justify-content:center;gap:0;white-space:nowrap}
 .hh-tgs-title .mp-d20 {display:inline-block;width:.85em;height:.95em;flex:none;margin:0 .05em;vertical-align:middle}
 .hh-edition .h26-mapsec {height:calc(115svh - 60px);max-height:1250px;min-height:720px}
@@ -216,7 +216,9 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
   .hh-edition #tgs .gd { padding-top:74px; }
 }
 @media(max-width:440px){ .hh-tgs-intro span { display:block; } }
-.hh-edition .h26-mapsec[data-dropping] .mp-title { background:var(--paper); pointer-events:none; }
+.hh-edition .h26-mapsec[data-sheet] {z-index:1000}
+.hh-edition .h26-mapsec[data-sheet] .mp-title {visibility:hidden}
+.hh-edition .hh-success-film {margin-bottom:16px}
 
 /* Align the hamster with the inset video and keep the game picker attached. */
 .hh-edition #tgs :is(.gd,.tgx) {width:min(82vw,1240px);margin-inline:auto}
