@@ -390,3 +390,60 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-cover::backdrop {background:#120c08e0}
 .hh-cover img {display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .hh-cover button {position:absolute;top:0;right:0;width:48px;height:48px;background:#1d1712;color:#fff;font:400 28px/1 var(--font-display)}
+
+/* Thailand Game Show: a wall of old televisions (components/home26/TvWall.tsx, pictures from dev/tvwall) */
+.hh-edition #tgs .gd {width:100%}
+.hh-edition #tgs .gd-tgs {--gx:clamp(20px,9vw,240px)}
+.tvw {position:relative;z-index:2;width:100%;height:min(53.125vw,calc(100svh - 60px));scroll-margin-top:60px;overflow:hidden;background:#0d0a14;isolation:isolate}
+.tvw-room {position:absolute;left:0;width:100%;aspect-ratio:2560/1360;top:50%;translate:0 -50%;transform-origin:47.38% 58.9%;transition:transform .9s cubic-bezier(.6,0,.15,1)}
+.tvw-hole {position:absolute;margin:0;padding:0;border:0;overflow:hidden;background:#07070b;border-radius:0;cursor:pointer}
+.tvw-hole video {display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tvw-s video {filter:brightness(.82);transition:filter .25s}
+/* the glass: darker towards its rim, as a curved tube is */
+.tvw-hole:not(.tvw-name)::after {content:"";position:absolute;inset:0;box-shadow:inset 0 0 3.2vw .5vw #05040acc;pointer-events:none}
+.tvw-snow {position:absolute;inset:0;background:var(--snow) 0 0/190px;animation:tvw-snow .16s steps(1) infinite;image-rendering:pixelated}
+@keyframes tvw-snow {0%{background-position:0 0}25%{background-position:71px 38px}50%{background-position:-47px 83px}75%{background-position:19px -61px}}
+.tvw-pic,.tvw-spill {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tvw-spill {background:#463c6e url(/hamtercocol/next/home26/tv/spill.webp) 0 0/100% 100%;background-blend-mode:multiply;mix-blend-mode:screen}
+.tvw p.tvw-name {background:none;pointer-events:none;color:#fff;font:700 clamp(13px,1.15vw,22px)/1.3 var(--head);text-shadow:0 1px 3px #000c,0 0 14px #000a;padding:clamp(8px,.95vw,18px) clamp(11px,1.2vw,24px)}
+.tvw-name b {display:block;font-weight:700;letter-spacing:-.01em}
+.tvw p.tvw-main.tvw-name {padding:2vw 2.3vw}
+.tvw-main.tvw-name b {font-size:clamp(20px,2.5vw,50px);line-height:1.15}
+.tvw-main.tvw-name span {display:block;margin-top:.3em;font-weight:500;font-size:clamp(14px,1.2vw,24px)}
+.tvw-name em {font-style:normal;margin-left:.9em}
+.hh-edition .tvw button.tvw-hole:focus-visible {outline:5px solid #ffc93c;outline-offset:-12px}
+.tvw-pp {position:absolute;right:16px;bottom:16px;width:48px;height:48px;padding:0;border:0;border-radius:0;background:#fff;color:#1d1712;display:grid;place-items:center;cursor:pointer}
+.tvw-pp svg {width:18px;height:18px}
+.tvw-pp:focus-visible {outline:3px solid #ffc93c;outline-offset:3px}
+.tvw[data-close] .tvw-room {transform:translate(2.6%,-8.9%) scale(2.02)}
+.tvw[data-close] .tvw-main {cursor:zoom-out}
+.tvw:not([data-close]) button.tvw-main {cursor:zoom-in}
+.tvw[data-close] .tvw-main.tvw-name b {font-size:clamp(14px,1.5vw,30px)}
+.tvw[data-close] .tvw-main.tvw-name span {font-size:clamp(9px,.75vw,15px)}
+@media(min-aspect-ratio:2/1) {.tvw[data-close] .tvw-room {transform:translate(2.6%,-8.9%) scale(1.72)}}
+@media(hover:hover) {.tvw-s:hover video {filter:brightness(1.12)}}
+/* tvw holes */
+.tvw-main {left:25.90%;top:36.35%;width:42.96%;height:45.09%}
+.tvw-a {left:3.60%;top:65.53%;width:17.00%;height:20.66%}
+.tvw-b {left:4.66%;top:37.37%;width:18.70%;height:22.41%}
+.tvw-c {left:76.95%;top:60.02%;width:18.93%;height:22.98%}
+.tvw-d {left:76.03%;top:37.14%;width:16.87%;height:20.21%}
+@media(max-width:760px){
+ .tvw-c {left:3.49%;top:71.04%;width:43.24%;height:18.49%}
+ .tvw-d {left:53.27%;top:71.04%;width:43.24%;height:18.49%}
+ .tvw-main {left:5.28%;top:33.06%;width:89.45%;height:31.67%}
+ .tvw-a {left:5.01%;top:11.16%;width:40.66%;height:17.70%}
+ .tvw-b {left:53.28%;top:10.74%;width:41.64%;height:18.03%}
+}
+/* tvw holes end */
+@media(max-width:760px) {
+ .tvw {height:160vw;scroll-margin-top:0}
+ .tvw-room {aspect-ratio:1200/1920}
+ .tvw-spill {background-image:url(/hamtercocol/next/home26/tv/spill-tall.webp)}
+ .tvw p.tvw-name {padding:3vw 3.6vw}
+ .tvw p.tvw-main.tvw-name {padding:4.4vw 5vw}
+ .tvw-pp {right:0;bottom:0}
+ .tvw[data-close] .tvw-room {transform:none}
+ .tvw:not([data-close]) button.tvw-main {cursor:pointer}
+}
+@media(prefers-reduced-motion:reduce) {.tvw-room {transition:none} .tvw-snow {display:none}}
