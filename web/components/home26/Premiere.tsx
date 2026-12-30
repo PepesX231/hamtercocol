@@ -11,9 +11,9 @@ const media = "/hamtercocol/next/home26/", art = media + "world/";
 // art/<id>.mp4 = small silent cut for the side, <id>-l / -m = the same cut sharp, for the middle on a computer / phone. full = what opens.
 // TripOra: Ter in the team's data, and Mo in Mo's own clip ("ทำแอป Trip Ora อยู่").
 const FILMS = [
-  { id: "mo", title: "เรื่องของโม", by: "จากไม่มีผลงาน จนได้เข้าวิศวะ", short: "โม จากไม่มีผลงาน จนติดวิศวะ", full: media + "mo-960.mp4" },
-  { id: "reslash", title: "RE//SLASH", by: "เกมของน้องดินสอ Top 12 TGGS 2026", short: "RE//SLASH เกมของน้องดินสอ", full: GAME_SHOW.find(g => g.id === "reslash")!.clip! },
-  { id: "tripora", title: "TripOra", by: "แอปจัดทริปของน้องเตอร์กับโม", short: "TripOra แอปของน้องเตอร์กับโม", full: "/hamtercocol/map-app/projects/tripora/video.mp4", at: .74 },
+  { id: "mo", title: "เรื่องของโม", by: "จากไม่มีผลงาน จนได้เข้าวิศวะ", kind: "ติดวิศวะแล้ว", short: "โม จากไม่มีผลงาน จนติดวิศวะ", full: media + "mo-960.mp4" },
+  { id: "reslash", title: "RE//SLASH", by: "เกมของน้องดินสอ Top 12 TGGS 2026", kind: "เกม", short: "RE//SLASH เกมของน้องดินสอ", full: GAME_SHOW.find(g => g.id === "reslash")!.clip! },
+  { id: "tripora", title: "TripOra", by: "แอปจัดทริปของน้องเตอร์กับโม", kind: "แอปจัดทริป", short: "TripOra แอปของน้องเตอร์กับโม", full: "/hamtercocol/map-app/projects/tripora/video.mp4", at: .74 },
 ];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phone = () => innerWidth / innerHeight < .92;

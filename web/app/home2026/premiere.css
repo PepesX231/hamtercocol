@@ -234,13 +234,11 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-clip {position:absolute;z-index:1;padding:0;background:none;user-select:none;-webkit-user-drag:none}
 .hs[data-live] {cursor:grab}
 .hs[data-grab],.hs[data-grab] * {cursor:grabbing!important;user-select:none}
-.hs-mo {left:32.6%;top:27.6%;width:34.9%;height:34.9%}
-.hs-reslash {left:73.4%;top:54.1%;width:19.9%;height:23.4%;transform:rotate(28deg)}
-.hs-tripora {left:6.7%;top:54.1%;width:19.9%;height:23.4%;transform:rotate(-28deg)}
+.hs-mo {left:31.4%;top:29.6%;width:37.1%;height:37.1%}
+.hs-reslash {left:70%;top:49.5%;width:26.7%;height:32.8%;transform:rotate(9.2deg)}
+.hs-tripora {left:3.3%;top:49.5%;width:26.7%;height:32.8%;transform:rotate(-9.2deg)}
 .hs-clip:focus-visible {outline:4px solid #fff;outline-offset:4px}
 .hs-say {position:absolute;z-index:3;left:0;right:0;top:calc(var(--h)*.735);pointer-events:none}
-.hs-say {transition:opacity .5s}
-.hs[data-live]:not([data-up]) .hs-say {opacity:0}
 .hs-say p {margin:0;font:600 calc(var(--u)*2.5)/1.5 var(--font-display);text-shadow:0 0 14px #d9fbffd9,0 0 5px #d9fbffb3}
 .hs-say b {font:800 1.3em/1 var(--head)}
 .hs-want {pointer-events:auto;margin-top:calc(var(--u)*1.4);min-height:max(46px,calc(var(--u)*6));padding:0 calc(var(--u)*4.4);background:var(--sun);color:var(--ink);font:700 max(18px,calc(var(--u)*2.5))/1.2 var(--font-display);transition:background .2s,color .2s}
@@ -252,13 +250,13 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs {--u:min(1vw,var(--h)/216)}
  .hs h1 {top:calc(58px + (var(--h) - 600px)*.05);font-size:calc(var(--u)*6.4);line-height:1.62}
  .hs h1 span {display:block}
- .hs-say {top:calc(var(--h)*.70)}
+ .hs-say {top:calc(var(--h)*.675)}
  .hs-say p {font-size:calc(var(--u)*4.3);line-height:1.5}
  .hs-say p .nw {display:block}
  .hs-say b {display:block;font-size:1.7em}
  .hs-pause {top:calc(var(--h)*.88);right:4px}
  .hs-want {margin-top:calc(var(--h)*.014);width:calc(var(--u)*78);min-height:max(56px,calc(var(--u)*11));font-size:max(20px,calc(var(--u)*4.4))}
- .hs-mo {left:8%;top:36.2%;width:84%;height:21.8%}
+ .hs-mo {left:13.1%;top:35.7%;width:73.8%;height:19.1%}
  .hs-reslash {display:none}
  .hs[data-live] .hs-reslash {display:block}
  .hs-tripora {display:none}
@@ -477,7 +475,7 @@ html[data-bar=paper] {--bar:#f8ecd2cc;--sheet:#f8ecd2}
 @media(max-width:860px) {.hh-edition .hh-clock .hh-kids {order:-1;width:100%;margin:0;font-size:clamp(34px,10vw,58px)}}
 
 /* The words under the clip: white with the headline's dark edge, so they never sink into the water. */
-.hs-say p {color:#fff;font-weight:700;paint-order:stroke fill;-webkit-text-stroke:.24em var(--edge);text-shadow:none}
+.hs-say p {color:#fff;font-weight:700;paint-order:stroke fill;stroke-linejoin:round;text-shadow:0.115em 0.000em 0 var(--edge),0.109em 0.036em 0 var(--edge),0.093em 0.068em 0 var(--edge),0.068em 0.093em 0 var(--edge),0.036em 0.109em 0 var(--edge),0.000em 0.115em 0 var(--edge),-0.036em 0.109em 0 var(--edge),-0.068em 0.093em 0 var(--edge),-0.093em 0.068em 0 var(--edge),-0.109em 0.036em 0 var(--edge),-0.115em 0.000em 0 var(--edge),-0.109em -0.036em 0 var(--edge),-0.093em -0.068em 0 var(--edge),-0.068em -0.093em 0 var(--edge),-0.036em -0.109em 0 var(--edge),-0.000em -0.115em 0 var(--edge),0.036em -0.109em 0 var(--edge),0.068em -0.093em 0 var(--edge),0.093em -0.068em 0 var(--edge),0.109em -0.036em 0 var(--edge)}
 .hs-say b {color:#ffd43b}
 
 /* New Year pop-up */
