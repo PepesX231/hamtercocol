@@ -232,9 +232,9 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs h1 em {font-style:normal;color:#ffd43b}
 .hs-reel {position:absolute;top:50%;width:2px;height:2px;opacity:0;pointer-events:none}
 .hs-clip {position:absolute;z-index:1;padding:0;background:none}
-.hs-mo {left:30%;top:30%;width:40%;height:34%}
-.hs-reslash {left:69%;top:24%;width:21%;height:21%}
-.hs-tripora {left:10%;top:24%;width:21%;height:21%}
+.hs-mo {left:26.5%;top:27%;width:47%;height:40%}
+.hs-reslash {left:75%;top:30%;width:24.6%;height:41%}
+.hs-tripora {left:.4%;top:30%;width:24.6%;height:41%}
 .hs-clip:focus-visible {outline:4px solid #fff;outline-offset:4px}
 .hs-say {position:absolute;z-index:3;left:0;right:0;top:calc(var(--h)*.735);pointer-events:none}
 .hs-say p {margin:0;font:600 calc(var(--u)*2.5)/1.5 var(--font-display);text-shadow:0 0 14px #d9fbffd9,0 0 5px #d9fbffb3}
@@ -254,8 +254,8 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs-say b {display:block;font-size:1.7em}
  .hs-pause {top:calc(var(--h)*.88);right:4px}
  .hs-want {margin-top:calc(var(--h)*.014);width:calc(var(--u)*78);min-height:max(56px,calc(var(--u)*11));font-size:max(20px,calc(var(--u)*4.4))}
- .hs-mo {left:9%;top:36%;width:82%;height:22%}
- .hs-reslash {left:91%;top:37%;width:9%;height:14%}
+ .hs-mo {left:7%;top:35%;width:86%;height:23%}
+ .hs-reslash {left:96%;top:38%;width:4%;height:20%}
  .hs-tripora {display:none}
  .hs[data-live] .hs-tripora {display:block}
 }

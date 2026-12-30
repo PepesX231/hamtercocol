@@ -6,20 +6,20 @@ import { goTo } from "./goTo";
 import { startPool, type Pool } from "./pool";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
-// The clips are the sails of three boats (owner + review, 30 ธ.ค.): Mo's story big in the middle, then a game and an app from our students. Pressing a side one brings it to the
+// The clips are one curved wall of screens in the sea (pool.ts): Mo's story big in the middle, then a game and an app from our students. Pressing a side one brings it to the
 // middle with its own line under it; pressing the middle one opens the full clip.
 // art/<id>.mp4 = small silent cut for the side, <id>-l / -m = the same cut sharp, for the middle on a computer / phone. full = what opens.
 // TripOra: Ter in the team's data, and Mo in Mo's own clip ("ทำแอป Trip Ora อยู่").
 const FILMS = [
   { id: "mo", title: "เรื่องของโม", by: "จากไม่มีผลงาน จนได้เข้าวิศวะ", short: "โม จากไม่มีผลงาน จนติดวิศวะ", full: media + "mo-960.mp4" },
   { id: "reslash", title: "RE//SLASH", by: "เกมของน้องดินสอ Top 12 TGGS 2026", short: "RE//SLASH เกมของน้องดินสอ", full: GAME_SHOW.find(g => g.id === "reslash")!.clip! },
-  { id: "tripora", title: "TripOra", by: "แอปจัดทริปของน้องเตอร์กับโม", short: "TripOra แอปของน้องเตอร์กับโม", full: "/hamtercocol/map-app/projects/tripora/video.mp4" },
+  { id: "tripora", title: "TripOra", by: "แอปจัดทริปของน้องเตอร์กับโม", short: "TripOra แอปของน้องเตอร์กับโม", full: "/hamtercocol/map-app/projects/tripora/video.mp4", at: .74 },
 ];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phone = () => innerWidth / innerHeight < .92;
 
 export function Premiere() {
-  const [film, setFilm] = useState<number | null>(null), [paused, setPaused] = useState(false), [front, setFront] = useState(0), [live, setLive] = useState(false);
+  const [film, setFilm] = useState<number | null>(null), [paused, setPaused] = useState(false), [front, setFront] = useState(0), [live, setLive] = useState(false), [flat, setFlat] = useState(false);
   const root = useRef<HTMLElement>(null), dialog = useRef<HTMLDialogElement>(null), stage = useRef<HTMLCanvasElement>(null), pool = useRef<Pool | null>(null);
   useEffect(() => { if (calm()) setPaused(true); }, []);
   useEffect(() => {
@@ -27,14 +27,15 @@ export function Premiere() {
     const timer = window.setTimeout(() => goTo("h26-courses", false), 750);
     return () => clearTimeout(timer);
   }, []);
-  // The scene itself (pool.ts). Without WebGL the still picture behind it stays, and the buttons keep their places from the css.
+  // The scene itself (pool.ts). The still picture behind it is the same sea before the screens come up; without WebGL (flat) it is one with the screens standing, and the buttons keep their places from the css.
   useEffect(() => {
     const el = root.current!, keys = [...el.querySelectorAll<HTMLElement>(".hs-clip")];
     pool.current = startPool(stage.current!, {
-      art, clips: FILMS, videos: [...el.querySelectorAll<HTMLVideoElement>(".hs-reel")], calm: calm(), hero: el, font: getComputedStyle(el).fontFamily,
+      art, clips: FILMS, keys, videos: [...el.querySelectorAll<HTMLVideoElement>(".hs-reel")], calm: calm(), hero: el, font: getComputedStyle(el).fontFamily,
       place: (i, r) => { Object.assign(keys[i].style, { left: r.x * 100 + "%", top: r.y * 100 + "%", width: r.w * 100 + "%", height: r.h * 100 + "%", zIndex: String(r.z) }); },
       onFront: setFront, onReady: () => setLive(true),
     });
+    if (!pool.current) setFlat(true);
     return () => { pool.current?.destroy(); pool.current = null; };
   }, []);
   // Everything here stops when the scene is off screen, the tab is hidden, a clip is open, or the visitor pauses it. A phone plays one clip at a time.
@@ -45,7 +46,7 @@ export function Premiere() {
       const run = seen && !document.hidden && film === null && !paused, one = phone();
       pool.current?.run(run);
       clips.forEach((v, i) => { if (!run || (one && i !== front)) v.pause(); else {
-        if (i === front && !v.dataset.big) { v.dataset.big = "1"; v.src = v.dataset.src!.replace(".mp4", one ? "-m.mp4" : "-l.mp4"); } else if (!v.src) v.src = v.dataset.src!.replace("/mo.mp4", "/mo-m.mp4"); // mo has no small cut: it starts in the middle
+        if (i === front && !v.dataset.big) { v.dataset.big = "1"; v.src = v.dataset.src!.replace(".mp4", one ? "-m.mp4" : "-l.mp4"); } else if (!v.src) v.src = one ? v.dataset.src!.replace("/mo.mp4", "/mo-m.mp4") : v.dataset.src!.replace(".mp4", "-m.mp4"); // the side screens are large on a computer
         v.play().catch(() => {});
       } });
     };
@@ -59,7 +60,7 @@ export function Premiere() {
   const up = (e: React.PointerEvent) => {
     const a = from.current; from.current = null; if (!a || !phone()) return;
     const dx = e.clientX - a.x; if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(e.clientY - a.y) * 1.3) return;
-    swiped.current = true; pool.current?.go(Math.max(0, Math.min(FILMS.length - 1, front + (dx < 0 ? 1 : -1))));
+    swiped.current = true; pool.current?.go(front + (dx < 0 ? 1 : -1));
   };
   const mouse = useRef(false); // pressed with a pointer: no keyboard frame is left on the clip after its film closes
   const press = (i: number) => { if (swiped.current) { swiped.current = false; return; } if (pool.current && i !== front) pool.current.go(i); else setFilm(i); };
@@ -67,7 +68,7 @@ export function Premiere() {
   const active = film === null ? null : FILMS[film];
   return (
     <section ref={root} className="hs" aria-labelledby="hs-title" data-live={live || undefined} onPointerDown={down} onPointerUp={up}>
-      <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "still-tall.webp"} /><img className="hs-still" src={art + "still-wide.webp"} alt="" fetchPriority="high" /></picture>
+      <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + (flat ? "flat" : "still") + "-tall.webp"} /><img className="hs-still" src={art + (flat ? "flat" : "still") + "-wide.webp"} alt="" fetchPriority="high" /></picture>
       <canvas ref={stage} className="hs-stage" aria-hidden="true" />
       <h1 id="hs-title"><span>ยังไม่มีพอร์ต</span> <span>ยื่นมหาลัยปีนี้<em>ทันไหม?</em></span></h1>
       {FILMS.map((f, i) => <video key={f.id} className="hs-reel" data-src={art + f.id + ".mp4"} muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} />)}
