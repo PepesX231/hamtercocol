@@ -10,7 +10,7 @@
   @keyframes hh-paper { from { opacity:.5; transform:translateY(18px) } }
   @keyframes hh-slide { from { opacity:0; scale:.8; transform:translateX(35%) } }
 }
-html:has(.hh-screen[open]) { overflow:hidden; }
+html:has(.hh-screen[open],.hh-cover[open]) { overflow:hidden; }
 .hh-screen { width:min(94vw,calc(148svh - 80px),1280px); margin:auto; padding:0; background:#16120f; color:white; border:none; overflow:auto; max-height:95svh; }
 .hh-screen::backdrop { background:#120c08e8; }
 .hh-screen video { width:100%; display:block; aspect-ratio:16/9; background:black; }
@@ -237,7 +237,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-tripora {left:86%;top:26%;width:14%;height:16%}
 .hs-clip:focus-visible {outline:4px solid #fff;outline-offset:4px}
 .hs-say {position:absolute;z-index:3;left:0;right:0;top:calc(var(--h)*.735);pointer-events:none}
-.hs-say p {margin:0;font:500 calc(var(--u)*2.5)/1.5 var(--font-display);text-shadow:0 0 14px #d9fbffd9,0 0 5px #d9fbffb3}
+.hs-say p {margin:0;font:600 calc(var(--u)*2.5)/1.5 var(--font-display);text-shadow:0 0 14px #d9fbffd9,0 0 5px #d9fbffb3}
 .hs-say b {font:800 1.3em/1 var(--head)}
 .hs-want {pointer-events:auto;margin-top:calc(var(--u)*1.4);min-height:max(46px,calc(var(--u)*6));padding:0 calc(var(--u)*4.4);background:var(--sun);color:var(--ink);font:700 max(18px,calc(var(--u)*2.5))/1.2 var(--font-display);transition:background .2s,color .2s}
 .hs-want:hover {background:var(--ink);color:#fff}
@@ -292,20 +292,35 @@ html[data-bar=night] {--bar:#0b071080;--sheet:#0b0710}
 /* Camp: two small product cards. Words on top, the product large and cut by the card's edge. */
 .hh-camps {display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:clamp(20px,2vw,30px) auto 0}
 .h26 .hh-camp {position:relative;isolation:isolate;overflow:hidden;width:310px;height:400px;padding:24px 22px;text-align:left}
-.hh-camp-game {color:#fff!important;background:#12090b}
-.hh-camp-web {color:var(--ink)!important;background:#fff}
-.h26 .hh-camp small {display:block;font:600 13px/1.4 var(--font-display);color:#ff8a3d}
-.h26 .hh-camp-web small {color:#b34700}
+.hh-camp-game {color:#fff!important;background:#070304;box-shadow:0 0 70px -6px #ff4a1a70}
+.hh-camp-web {color:#141210!important;background:#f6f6f5}
+.h26 .hh-camp small {display:block;font:600 13px/1.4 var(--font-display);color:#ff9a55}
 .h26 .hh-camp h3 {margin:3px 0 5px;font:800 23px/1.3 var(--head);letter-spacing:-.01em}
 .h26 .hh-camp p {margin:0;font:600 15px/1.5 var(--font-display)}
 .h26 .hh-camp .hh-camp-price {font-weight:400;font-size:14px}
 .hh-camp-price span {margin-left:6px}
-.hh-camp img {position:absolute;z-index:-1;max-width:none;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.hh-camp-game img {width:366px;left:-52px;bottom:0;transform-origin:62% 30%}
-.hh-camp-web img {width:470px;left:-150px;bottom:-26px;transform:rotate(-5deg);transform-origin:70% 60%}
-@media(hover:hover) {.hh-camp-game:hover img {transform:scale(1.07)} .hh-camp-web:hover img {transform:rotate(-2deg) scale(1.06)}}
+.hh-camp video {position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1);transform-origin:55% 45%}
+.h26 .hh-camp-web h3 {margin:0 0 8px;font-size:19px;line-height:1.35}
+.hh-camp-web h3 b {display:block;margin:-14px 0 -6px -28px;font-size:164px;line-height:1.16;letter-spacing:-.045em;white-space:nowrap}
+.hh-camp-web h3 span {display:block}
+.h26 .hh-camp-web p {font-size:13px}
+.h26 .hh-camp-web .hh-camp-price {margin-top:5px;font-size:13px}
+.hh-camp-out {position:absolute;left:22px;bottom:20px;display:flex;align-items:center;gap:18px;padding:7px 10px;border:1.5px solid #141210;font:600 13px/1.3 var(--font-display);transition:background .2s,color .2s}
+.hh-camp-out svg {width:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+.hh-camp-web:hover .hh-camp-out {background:#141210;color:#fff}
+.hh-camp-web i {position:absolute;z-index:1;transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.hh-camp-web i img {display:block;width:100%;animation:hh-hover 7s ease-in-out infinite alternate}
+.hh-shop-phone {width:158px;right:-14px;top:148px}
+.hh-shop-orange {width:128px;left:112px;top:104px}
+.hh-shop-green {width:168px;right:-53px;top:-55px}
+.hh-camp-web .hh-shop-blue {width:200px;left:113px;bottom:-161px;z-index:2}
+.hh-shop-orange img {animation-duration:5.6s!important;animation-delay:-2s!important;--r:5deg}
+.hh-shop-green img {animation-duration:8.4s!important;animation-delay:-5s!important;--r:-4deg}
+.hh-shop-blue img {animation-duration:9s!important;animation-delay:-3s!important;--r:4deg}
+@keyframes hh-hover {from{transform:translateY(-5px) rotate(calc(var(--r,2deg)*-1))}to{transform:translateY(6px) rotate(var(--r,2deg))}}
+@media(prefers-reduced-motion:reduce) {.hh-camp-web i img{animation:none}}
+@media(hover:hover) {.hh-camp-game:hover video {transform:scale(1.05)} .hh-camp-web:hover .hh-shop-phone {transform:translate(-4px,-8px)} .hh-camp-web:hover .hh-shop-orange {transform:translate(-8px,-16px)} .hh-camp-web:hover .hh-shop-green {transform:translate(-12px,16px)} .hh-camp-web:hover .hh-shop-blue {transform:translate(6px,-30px)}}
 .hh-camp-go {position:absolute;right:14px;bottom:14px;width:36px;height:36px;padding:9px;background:#fff;fill:none;stroke:#1d1712;stroke-width:3;transition:background .2s}
-.hh-camp-web .hh-camp-go {background:#1d1712;stroke:#fff}
 .hh-camp:hover .hh-camp-go {background:var(--sun);stroke:#1d1712}
 .hh-offers a:focus-visible {outline-color:#fff!important}
 /* Game Show: a short dissolve from the last frame, no colour wall, and the cards move in half the time. */
@@ -369,3 +384,9 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 }
 /* The banner is a whole little site in a frame; its own animation rests while it is off screen. */
 .hh-live-slide iframe {content-visibility:auto}
+
+/* a senior's cover, large */
+.hh-cover {width:min(92vw,68svh,560px);margin:auto;padding:0;border:0;background:none;overflow:visible;cursor:zoom-out}
+.hh-cover::backdrop {background:#120c08e0}
+.hh-cover img {display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.hh-cover button {position:absolute;top:0;right:0;width:48px;height:48px;background:#1d1712;color:#fff;font:400 28px/1 var(--font-display)}

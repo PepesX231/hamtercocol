@@ -16,7 +16,7 @@ type Hook = {
   groups: Map<string, { scale: V3; children: { geometry: { getAttribute(n: string): { count: number; getX(i: number): number; getY(i: number): number; getZ(i: number): number } } }[] }>;
   camera: { zoom: number; top: number; bottom: number; left: number; right: number; matrixWorld: { elements: number[] }; matrixWorldInverse: { elements: number[] }; projectionMatrix: { elements: number[] } };
   controls: { maxZoom: number }; draw(): void; near?: number;
-  paint?(all: { code: string; material: { color: { setHex(n: number): void }; emissive: { setHex(n: number): void } } }[]): void; fit?(ids: string[]): number; aim?(at: V3, ids: string[]): void;
+  paint?(all: { code: string; material: { color: { setHex(n: number): void }; emissive: { setHex(n: number): void } } }[]): void; ground?(x: number, z: number, id: string): number; fit?(ids: string[]): number; aim?(at: V3, ids: string[]): void;
 };
 const THICK = 0.24; // how thick the map's pieces are, in its own units
 const size = (w: number) => (w < 700 ? [54, 38] : [84, 57]);
@@ -41,7 +41,7 @@ body:has(.map-home) .character-guides{opacity:0!important}body:has(.map-home) .c
 .pp-v img{height:128px;background:#f3e6d3 center/cover}.pp-v b{display:block;padding:5px 6px 3px;color:#1d1712;font:700 16px/1.35 "IBM Plex Sans Thai",sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [data-pins] .pp{height:0}[data-pins] .pp::before{opacity:0}
 [data-pins] .pp-c{scale:0;translate:0 12px}
-.map-marker:focus-visible{outline:0!important}
+.map-marker:focus-visible,.map-canvas:focus-visible{outline:0!important}
 @media (hover:hover){[data-pins] .map-marker:is(:hover,:focus-visible){z-index:60!important}
 [data-pins] .map-marker:is(:hover,:focus-visible) .pp[data-look] .pp-v{opacity:1;visibility:visible;translate:none;transition-delay:0s}}
 .map-markers:not([data-up]) .pp{visibility:hidden}
@@ -196,6 +196,16 @@ export function MapStage() {
       };
       // the outlines of a province, as the map draws them, on the screen (top of the block)
       const rings = (code: string, y: number) => { const p = hook.groups.get(code)?.children[1]?.geometry.getAttribute("position"), out: number[][][] = []; if (!p) return out; let ex = NaN, ez = NaN; for (let i = 0; i < p.count; i += 2) { const x = p.getX(i), z = p.getZ(i); if (x !== ex || z !== ez) out.push([see(x, y, z)]); ex = p.getX(i + 1); ez = p.getZ(i + 1); out[out.length - 1].push(see(ex, y, ez)); } return out; };
+      // the little scenes on the map (car, zombie, katana...) ask how high the ground under them is, so a raised province carries them on top.
+      // Under a scene's whole footprint the highest province counts; it goes up at once with the land and comes down softly at a border.
+      const shapes = new Map<string, number[][][]>(), shapeOf = (c: string) => { let o = shapes.get(c); if (o) return o; o = []; const p = hook.groups.get(c)?.children[1]?.geometry.getAttribute("position"); if (p) { let ex = NaN, ez = NaN; for (let i = 0; i < p.count; i += 2) { const x = p.getX(i), z = p.getZ(i); if (x !== ex || z !== ez) o.push([[x, z]]); ex = p.getX(i + 1); ez = p.getZ(i + 1); o[o.length - 1].push([ex, ez]); } } shapes.set(c, o); return o; };
+      const inside = (c: string, x: number, z: number) => shapeOf(c).some((r) => { let odd = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > z !== r[j][1] > z && x < ((r[j][0] - r[i][0]) * (z - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) odd = !odd; return odd; });
+      const stood = new Map<string, { y: number; x: number; z: number; under: string[] }>(), FOOT = [[0, 0], [.26, 0], [-.26, 0], [0, .26], [0, -.26], [.18, .18], [-.18, .18], [.18, -.18], [-.18, -.18]];
+      hook.ground = (x, z, id) => {
+        let s = stood.get(id); if (!s) stood.set(id, s = { y: 0, x: NaN, z: NaN, under: [] });
+        if (!(Math.hypot(x - s.x, z - s.z) < .03)) { s.x = x; s.z = z; s.under = [...land.keys()].filter((c) => FOOT.some(([a, b]) => inside(c, x + a, z + b))); }
+        let top = 0; for (const c of s.under) top = Math.max(top, THICK * (hook.groups.get(c)!.scale.y - 1)); s.y = top >= s.y ? top : top + (s.y - top) * .82; return s.y;
+      };
       // pressing a crowded spot goes in until its provinces fill the frame, and puts them in the middle of it
       const frame = (ids: string[]) => {
         let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;

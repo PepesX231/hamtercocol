@@ -184,3 +184,5 @@ if __name__ == "__main__":
     main()
     # small poster copies for the page's shelf and wheel (see thumbs.py)
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "thumbs.py")], check=True)
+    # the map's little scenes stand on raised provinces (see map_event_lift.py)
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "map_event_lift.py")], check=True)

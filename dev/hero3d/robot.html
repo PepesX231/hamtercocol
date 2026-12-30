@@ -1,0 +1,58 @@
+<!-- The game camp's clip, one picture at a time: frame(t) with t 0..1 round the loop. robot.js saves them, robot.sh makes the clip. -->
+<canvas id=c width=776 height=1000></canvas><script>
+const FS=`#version 300 es
+precision highp float; out vec4 o; uniform float t; uniform sampler2D rob,plate,soft; const float TT=5.; const vec2 R=vec2(776.,1000.);
+float h1(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float n2(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y); }
+float fbm(vec2 p){ float a=.5,s=0.; for(int i=0;i<6;i++){ s+=a*n2(p); p=mat2(1.6,1.2,-1.2,1.6)*p+7.; a*=.5; } return s; }
+// rising noise that comes round without a jump
+float rise(vec2 p,float v){ float s=t*TT; float a=fbm(p+vec2(0.,s*v)), b=fbm(p+vec2(31.7,(s-TT)*v)); return mix(a,b,smoothstep(0.,1.,t)); }
+float swirl(vec2 p,float v){ vec2 q=vec2(rise(p*.7+3.,v*.7),rise(p*.7+19.,v*.6)); return rise(p+q*1.9,v); }
+vec3 fire(float x){ return vec3(1.5,.23,.035)*pow(x,1.5)*1.25+vec3(.75,.42,.08)*pow(x,3.4)*1.1+vec3(.7,.7,.45)*pow(x,9.)*.9; }
+void main(){
+  vec2 p=gl_FragCoord.xy/R; p.y=1.-p.y; float ar=R.x/R.y, tau=6.28318;
+  // one burst of power per loop, at t=.30: quick up, slow down
+  float b=t<.30?smoothstep(.20,.30,t):exp(-(t-.30)*5.5); float gather=smoothstep(.02,.28,t)*(1.-smoothstep(.28,.32,t));
+  float breathe=.5-.5*cos(t*tau); vec2 shake=vec2(sin(t*tau*31.),cos(t*tau*37.))*.0035*b*step(.27,t);
+  const vec4 M=vec4(-.305,.285,1.32,1.32*1640./2256.*.776); vec2 L=M.xy+vec2(.6205,.373)*M.zw; vec2 C=vec2(.53,1.); float zoom=1.+.05*breathe+.035*b; vec2 q=(p-C)/zoom+C+shake;             // robot layer
+  vec2 qb=(p-C)/(1.+.018*breathe+.015*b)+C+shake*.4;                                             // far layer
+  // ---- behind: the gate, far and burning
+  vec3 g=texture(plate,vec2(.10+qb.x*.80,qb.y*.98-.08)).rgb; float lum=dot(g,vec3(.35,.5,.15)); vec3 c=mix(vec3(lum),g,.75)*vec3(.62,.16,.12)*(.62+.5*b)*smoothstep(.05,.42,p.y+.10);
+  vec2 S=vec2(.535,.485); vec2 d=(qb-S)*vec2(ar,1.); float l=length(d), ang=atan(d.y,d.x);
+  float rad=.285+.012*b; float edge=(fbm(d/max(l,.01)*4.+l*8.)-.5)*.012; float disc=smoothstep(.006,-.006,l-rad-edge);
+  float tex2=swirl(d*5.+9.,.10); vec3 sun=mix(vec3(.58,.035,.02),vec3(1.05,.20,.045),smoothstep(.25,.75,tex2)+.45*smoothstep(rad*.55,rad,l)); c=mix(c,sun*(.80+.65*b),disc);
+  float cor=max(l-rad,0.); float lick=swirl(d/max(l,.01)*(2.2+cor*3.)+4.,.22); c+=fire(clamp(exp(-cor*15.)*(.35+1.1*lick),0.,1.)*.62)*(1.-disc)*(.75+.6*b);
+  float ray=pow(.5+.5*sin(ang*7.+1.5*sin(t*tau)),3.)*.6+pow(.5+.5*sin(ang*13.-1.1*sin(t*tau)+2.),4.)*.5; c+=vec3(1.,.25,.07)*ray*exp(-cor*4.2)*(1.-disc)*(.14+.55*b);
+  // ---- fire round the robot
+  vec2 u=(q-M.xy)/M.zw; vec2 us=(u*vec2(2256.,1640.)+300.)/vec2(2856.,2240.);
+  vec2 wob=vec2(rise(q*vec2(6.,4.),1.1)-.5,rise(q*vec2(5.,4.)+8.,.9)-.5)*.035; vec3 near=texture(soft,us+wob+vec2(0.,.05)).rgb;     // b,g,r = 150,60,18
+  float wide=near.b, mid=near.g, close=near.r; float n=swirl(q*vec2(7.,3.6),1.25), n3=swirl(q*vec2(15.,6.5)+5.,2.0);
+  float n4=1.-abs(2.*swirl(q*vec2(10.,3.2)+21.,1.5)-1.); float hot=(mid*.9+wide*.8)*(4.6*n*n3)*(.35+1.1*pow(n4,3.))-.10+.05*b*wide; float f=1.-exp(-max(hot,0.)*1.15); f*=smoothstep(.16,.42,p.y+.16*mid); c=c*(1.-.35*mid)+fire(f*(.90+.22*b+.10*gather));
+  c+=vec3(1.,.30,.08)*wide*(.16+.36*b);
+  // shock ring of the burst
+  float k=clamp((t-.29)/.24,0.,1.); vec2 e=(q-L)*vec2(ar,1.); float ring=exp(-pow((length(e)-k*.95)/(.012+.05*k),2.))*(1.-k)*step(.29,t); c+=vec3(1.,.55,.22)*ring*1.1;
+  // ---- the robot
+  vec4 r=vec4(0.); if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){ vec2 px=1./vec2(2256.,1640.); float a=texture(rob,u).a; vec3 s=texture(rob,u).rgb;
+    float rl=a-texture(rob,u+px*vec2(8.,-4.)).a*1., rr=a-texture(rob,u+px*vec2(-8.,-4.)).a, rt=a-texture(rob,u+px*vec2(0.,-7.)).a; float w1=pow(clamp((1.-texture(soft,us).r)*1.7,0.,1.),1.6);
+    float fl=.75+.5*rise(q*vec2(5.,5.)+2.,1.6); float red=smoothstep(.12,.42,s.r-max(s.g,s.b)); float beat=.5+.5*cos(t*tau*2.);
+    s=pow(s,vec3(1.35))*1.25; s*=vec3(1.05,.93,.90)*(.86+.30*b); s+=red*vec3(1.4,.22,.10)*(.22+.35*beat+1.5*b+.5*gather);
+    float body=fbm(u*9.); s+=vec3(1.,.36,.10)*(max(rl,0.)+max(rr,0.))*fl*fl*(.55+1.0*b)+vec3(1.,.72,.35)*max(rt,0.)*fl*fl*(.40+.9*b)+vec3(1.,.22,.05)*w1*(.18+1.7*dot(s,vec3(.33)))*fl*(1.0+1.0*b);
+    s=mix(s,s*vec3(.55,.30,.26)+vec3(.10,.02,.01),smoothstep(.72,1.02,q.y)*.75); r=vec4(s,1.)*a; }
+  c=c*(1.-r.a)+r.rgb;
+  // glow of the core, the eyes and the blade over everything
+  vec2 core=(q-L)*vec2(ar,1.); float beat=.5+.5*cos(t*tau*2.); c+=vec3(1.,.20,.08)*(exp(-dot(core,core)*620.)*(.30+.35*beat+1.5*b+.7*gather)+exp(-dot(core,core)*26.)*(.05+.40*b));
+  c+=vec3(1.,.45,.16)*exp(-abs(core.y)*95.)*exp(-abs(core.x)*4.2)*(.9*b+.10*gather);
+  // ---- in front: low fire, smoke, sparks
+  float s1=swirl(p*vec2(4.6,3.)+11.,.85); float low=clamp((s1*1.7-.45)*smoothstep(.70,1.05,p.y+.05*b),0.,1.); c=c*(1.-.35*low)+fire(low*.72)*.9;
+  float sm=swirl(p*vec2(2.6,2.2)+40.,.28); c=mix(c,vec3(.10,.018,.012),smoothstep(.45,.85,sm)*smoothstep(.62,1.,p.y)*.55);
+  for(int i=0;i<70;i++){ float j=float(i), sp=floor(1.+h1(vec2(j,1.))*2.99), z=h1(vec2(j,2.)); float ph=fract(t*sp+h1(vec2(j,3.))); vec2 a=vec2(h1(vec2(j,4.))*1.1-.05+.05*sin(ph*9.+j)+.05*ph*(z-.5),1.06-ph*(.75+.4*z)); a+=normalize(a-vec2(.55,.5))*b*.10*z;
+    vec2 w=(p-a)*vec2(ar,1.); w=mat2(.97,.24,-.24,.97)*w; float sz=mix(.0011,.0042,z*z*z); float g2=exp(-(w.x*w.x+w.y*w.y*.22)/(sz*sz)); float tw=.6+.4*sin(ph*40.+j); c+=vec3(1.,.50,.16)*g2*(1.-ph)*smoothstep(0.,.08,ph)*tw*2.2; }
+  // room for the words at the top, and a film-like finish
+  c*=mix(.10,1.,smoothstep(.02,.40,p.y+.05*b)); c*=1.-.45*pow(length((p-vec2(.5,.56))*vec2(1.1,.95)),2.2)*1.4; c+=vec3(1.,.35,.12)*b*.05*smoothstep(.2,.5,p.y);
+  c=max(c,0.); c=c*(1.+c*.12)/(1.+c*.62); c=pow(c,vec3(1.10)); c=mix(vec3(.022,.010,.012),vec3(1.),c); o=vec4(c+(h1(p*R+fract(t*77.))-.5)*.010,1.);
+}`;
+const gl=c.getContext('webgl2',{preserveDrawingBuffer:true}),P=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,'#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}'],[gl.FRAGMENT_SHADER,FS]]){const h=gl.createShader(k);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.log('ERR '+gl.getShaderInfoLog(h));gl.attachShader(P,h)}gl.linkProgram(P);gl.useProgram(P);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const A=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(A);gl.vertexAttribPointer(A,2,gl.FLOAT,false,0,0);
+window.ready=Promise.all(['rob','plate','soft'].map(async(n,i)=>{const im=new Image();im.src='out/'+(n=='rob'?'robot':n)+'.png';await im.decode();const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.generateMipmap(gl.TEXTURE_2D);gl.uniform1i(gl.getUniformLocation(P,n),i)}));
+window.frame=t=>{gl.uniform1f(gl.getUniformLocation(P,'t'),t);gl.drawArrays(gl.TRIANGLES,0,3);return c.toDataURL('image/png')};
+</script>

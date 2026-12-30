@@ -6,12 +6,14 @@ import { goTo } from "./goTo";
 import { startPool, type Pool } from "./pool";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
-// The clips in a row (owner, 30 ธ.ค.): Mo's story big in the middle, then a game and an app from our students, one after the other.
-// art/<id>.mp4 = the short silent cut that loops in the scene, full = what opens with a click.
+// The clips in a row (owner, 30 ธ.ค.): Mo's story big in the middle, then a game and an app from our students. Pressing a side one brings it to the
+// middle with its own line under it; pressing the middle one opens the full clip.
+// art/<id>.mp4 = small silent cut for the side, <id>-l / -m = the same cut sharp, for the middle on a computer / phone. full = what opens.
+// TripOra: Ter in the team's data, and Mo in Mo's own clip ("ทำแอป Trip Ora อยู่").
 const FILMS = [
   { id: "mo", title: "เรื่องของโม", by: "จากไม่มีผลงาน จนได้เข้าวิศวะ", short: "โม จากไม่มีผลงาน จนติดวิศวะ", full: media + "mo-960.mp4" },
-  { id: "reslash", title: "RE//SLASH", by: "เกมของน้องดินสอ", full: GAME_SHOW.find(g => g.id === "reslash")!.clip! },
-  { id: "tripora", title: "TripOra", by: "แอปของน้องเตอร์", full: "/hamtercocol/map-app/projects/tripora/video.mp4" },
+  { id: "reslash", title: "RE//SLASH", by: "เกมของน้องดินสอ Top 12 TGGS 2026", short: "RE//SLASH เกมของน้องดินสอ", full: GAME_SHOW.find(g => g.id === "reslash")!.clip! },
+  { id: "tripora", title: "TripOra", by: "แอปจัดทริปของน้องเตอร์กับโม", short: "TripOra แอปของน้องเตอร์กับโม", full: "/hamtercocol/map-app/projects/tripora/video.mp4" },
 ];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phone = () => innerWidth / innerHeight < .92;
@@ -42,7 +44,10 @@ export function Premiere() {
     const sync = () => {
       const run = seen && !document.hidden && film === null && !paused, one = phone();
       pool.current?.run(run);
-      clips.forEach((v, i) => { if (!run || (one && i !== front)) v.pause(); else { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); } });
+      clips.forEach((v, i) => { if (!run || (one && i !== front)) v.pause(); else {
+        if (i === front && !v.dataset.big) { v.dataset.big = "1"; v.src = v.dataset.src!.replace(".mp4", one ? "-m.mp4" : "-l.mp4"); } else if (!v.src) v.src = v.dataset.src!.replace("/mo.mp4", "/mo-m.mp4"); // mo has no small cut: it starts in the middle
+        v.play().catch(() => {});
+      } });
     };
     const io = new IntersectionObserver(([e]) => { seen = e.intersectionRatio >= .12; sync(); }, { threshold: .12 });
     const off = afterLoader(() => io.observe(el)); document.addEventListener("visibilitychange", sync);
@@ -56,25 +61,26 @@ export function Premiere() {
     const dx = e.clientX - a.x; if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(e.clientY - a.y) * 1.3) return;
     swiped.current = true; pool.current?.go(Math.max(0, Math.min(FILMS.length - 1, front + (dx < 0 ? 1 : -1))));
   };
-  const press = (i: number) => { if (swiped.current) { swiped.current = false; return; } if (phone() && pool.current && i !== front) pool.current.go(i); else setFilm(i); };
+  const mouse = useRef(false); // pressed with a pointer: no keyboard frame is left on the clip after its film closes
+  const press = (i: number) => { if (swiped.current) { swiped.current = false; return; } if (pool.current && i !== front) pool.current.go(i); else setFilm(i); };
   useEffect(() => { if (film !== null) dialog.current?.showModal(); }, [film]);
   const active = film === null ? null : FILMS[film];
   return (
     <section ref={root} className="hs" aria-labelledby="hs-title" data-live={live || undefined} onPointerDown={down} onPointerUp={up}>
       <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "still-tall.webp"} /><img className="hs-still" src={art + "still-wide.webp"} alt="" fetchPriority="high" /></picture>
       <canvas ref={stage} className="hs-stage" aria-hidden="true" />
-      <h1 id="hs-title"><span>ยังไม่มีพอร์ต</span> <span>ยื่นมหาลัยปีนี้ <em>ทันไหม?</em></span></h1>
+      <h1 id="hs-title"><span>ยังไม่มีพอร์ต</span> <span>ยื่นมหาลัยปีนี้<em>ทันไหม?</em></span></h1>
       {FILMS.map((f, i) => <video key={f.id} className="hs-reel" data-src={art + f.id + ".mp4"} muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} />)}
-      {FILMS.map((f, i) => <button key={f.id} type="button" className={"hs-clip hs-" + f.id} aria-label={`ดูคลิปเต็ม ${f.title} ${f.by}`} onClick={() => press(i)} />)}
+      {FILMS.map((f, i) => <button key={f.id} type="button" className={"hs-clip hs-" + f.id} aria-label={`${i === front ? "ดูคลิปเต็ม" : "เลือกคลิป"} ${f.title} ${f.by}`} onClick={(e) => { mouse.current = e.detail > 0; press(i); }} />)}
       <div className="hs-say">
         <p><b>ทัน!</b> <span className="nw">เกรดไม่สวย ไม่เคยแข่ง ก็ติดมาแล้ว</span></p>
         <p className="hs-why">เพราะเอาผลงานจาก Hamster Hub ไปยื่น</p>
-        <button type="button" className="hs-want" onClick={() => goTo("join", !calm())}>อยากทำบ้าง</button>
+        <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>อยากทำบ้าง</button>
       </div>
       <button type="button" className="hs-pause" aria-label={paused ? "เล่นภาพเคลื่อนไหวต่อ" : "หยุดภาพเคลื่อนไหว"} onClick={() => setPaused(!paused)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={paused ? "M6 3 21 12 6 21Z" : "M5 4h5v16H5zm9 0h5v16h-5z"} /></svg>
       </button>
-      <dialog ref={dialog} className="hh-screen" aria-label={active?.title} onClose={() => setFilm(null)} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
+      <dialog ref={dialog} className="hh-screen" aria-label={active?.title} onClose={() => { setFilm(null); if (mouse.current) (document.activeElement as HTMLElement | null)?.blur(); }} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
         {active && <div>
           <div className="hh-bar"><strong>{active.title}</strong><span>{active.by}</span><button autoFocus type="button" aria-label="ปิดวิดีโอ" onClick={() => dialog.current?.close()}>×</button></div>
           <video key={active.full} src={active.full} poster={art + active.id + ".webp"} controls autoPlay playsInline aria-label={active.title} />

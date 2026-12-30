@@ -1,7 +1,7 @@
 // The first screen as one live scene (owner, 30 ธ.ค., round 7): a sky, a clear pool, three flat clips in a row that starts in the middle and
 // runs off to the right, one mascot sunbathing in a swim ring, two tumbling through the air, and the things Hamster Hub is about on clouds and
-// floats. Plain WebGL2, no library. Everything is drawn twice: first upside down into a small picture that the water then shows as its
-// reflection. Units: the hero's half height is 1 on screen; the water is the plane y = 0, z goes away from us.
+// floats. Plain WebGL2, no library. Three passes: the world upside down into a small picture (the water's reflection), sky and water into a picture of
+// their own (every second frame, and coarser on a slow device), then that picture with the clips and mascots on top, always at the screen's own sharpness. Units: the hero's half height is 1 on screen; the water is the plane y = 0, z goes away from us.
 const HAZE = "vec3(.86,.96,1.)"; // same colour as the last row of sky.webp, so sea and sky meet without a line
 const VS = `#version 300 es
 in vec2 a; uniform vec4 cam; uniform vec2 res; uniform vec3 p,ux,uy; uniform float mir; uniform vec4 uvr; out vec2 q,uv; out vec3 w;
@@ -43,10 +43,11 @@ void main(){
     c+=vec3(1.)*min(foam,1.)*.55*near+vec3(.8,1.,1.)*ring*.5;
     c=mix(c,${HAZE},smoothstep(.0,1.,far)*smoothstep(7.,34.,z));
     o=vec4(c,1.); } }`;
-const SPRITE = HEAD + `in vec2 q,uv; in vec3 w; uniform sampler2D tx; uniform float alpha,mir,wet; uniform vec2 bend; void main(){ vec2 u=uv; u.x+=bend.x*sin(q.y*3.1+t*2.)*q.y; vec4 c=texture(tx,u); if(u.x<uv.x-1.)discard;
+const SPRITE = HEAD + `in vec2 q,uv; in vec3 w; uniform sampler2D tx; uniform float alpha,mir,wet; uniform vec2 bend; void main(){ vec2 u=uv; u.x+=bend.x*sin(q.y*3.1+t*2.)*q.y; vec4 c=texture(tx,u,-.75);
   if(wet>0.){ float y=w.y-.018*sin(w.x*7.+t*1.7)-.010*sin(w.x*15.-t*2.3); if(mir<0.){ if(y<0.)discard; } else { float k=exp(min(y,0.)*5.5), e=fwidth(y)*.8; vec4 b=vec4(mix(vec3(.12,.70,.82)*c.a,c.rgb,.62*k),c.a)*k*.92; c.rgb+=vec3(.7,.95,1.)*c.a*.40*exp(-max(y,0.)*30.); c=mix(b,c,smoothstep(-e,e,y)); } } o=c*alpha; }`;
 const SCREEN = HEAD + `in vec2 q,uv; in vec3 w; uniform sampler2D tx; uniform float mir,ar,fit,dim; void main(){ if(w.y<0.)discard; vec2 v=q; float a=ar/fit; if(a>1.)v.y=(v.y-.5)/a+.5; else v.x=(v.x-.5)*a+.5;
-  vec3 c=texture(tx,vec2(v.x,1.-v.y)).rgb; vec2 e=min(q,1.-q)/fwidth(q); float k=clamp(min(e.x,e.y),0.,1.); o=vec4(mix(c,${HAZE},dim)*k,k); }`;
+  v.y=1.-v.y; vec2 X=dFdx(v),Y=dFdy(v); vec3 n=texture(tx,v+X*.125+Y*.375).rgb+texture(tx,v-X*.125-Y*.375).rgb+texture(tx,v+X*.375-Y*.125).rgb+texture(tx,v-X*.375+Y*.125).rgb;
+  vec3 f=texture(tx,v+X).rgb+texture(tx,v-X).rgb+texture(tx,v+Y).rgb+texture(tx,v-Y).rgb; vec3 c=clamp(n*.25+(n-f)*.09,0.,1.); vec2 e=min(q,1.-q)/fwidth(q); float k=clamp(min(e.x,e.y),0.,1.); o=vec4(mix(c,${HAZE},dim)*k,k); }`;
 const SHADE = HEAD + `in vec2 q; in vec3 w; uniform vec4 box; uniform float amp; void main(){ vec2 P=(q-.5)*box.xy; vec2 d=abs(P)-box.zw; float l=length(max(d,0.)); o=vec4(vec3(.0,.10,.26),1.)*exp(-l*4.2)*smoothstep(1.,.7,max(abs(q.x-.5),abs(q.y-.5))*2.)*amp; }`;
 const GLOW = HEAD + `in vec2 q; in vec3 w; uniform vec4 box; uniform float mir,amp; void main(){ if(w.y<0.){o=vec4(0);return;} vec2 P=(q-.5)*box.xy; vec2 d=abs(P)-box.zw; float l=length(max(d,0.))+min(max(d.x,d.y),0.);
   float br=.88+.12*sin(t*.9); float g=.62*exp(-max(l,0.)*4.6)+.24*exp(-max(l,0.)*1.5); g*=smoothstep(1.,.55,max(abs(q.x-.5),abs(q.y-.5))*2.);
@@ -61,7 +62,7 @@ type V3 = [number, number, number];
 type Opt = { art: string; clips: Clip[]; videos: HTMLVideoElement[]; calm: boolean; font: string; place: (i: number, r: { x: number; y: number; w: number; h: number; z: number }) => void; onFront: (i: number) => void; onReady: () => void; hero: HTMLElement };
 
 export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
-  const got = el.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "high-performance" });
+  const got = el.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: "high-performance" });
   if (!got) return null;
   const gl = got, dead = { v: false };
   // --- programs
@@ -83,7 +84,8 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const blank = (): Tex => { const t = gl.createTexture()!; gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); return { t, w: 1, h: 1, ok: false }; };
   const wait: Promise<void>[] = [];
   const fill = (x: Tex, src: TexImageSource, w: number, h: number, repeat = false, mips = true) => {
-    gl.bindTexture(gl.TEXTURE_2D, x.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); const r = repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+    gl.bindTexture(gl.TEXTURE_2D, x.t); if (x.ok && !mips && x.w === w && x.h === h) { gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, src); return; }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); const r = repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE;
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, r); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, r); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mips) gl.generateMipmap(gl.TEXTURE_2D); x.w = w; x.h = h; x.ok = true;
   };
@@ -91,44 +93,47 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   let tall = false;
   const measure = () => { const r = opt.hero.getBoundingClientRect(); tall = r.width / r.height < .92; };
   measure();
-  let named = tall;
-  const T = { sky: pic("sky"), water: pic("water", true), sun: pic("ham-sun"), sun2: pic("ham-sun2"), a1: pic("ham-fly"), a2: pic("ham-tumble"), b1: pic("ham-star"), b2: pic("ham-sleepy"), iot: pic("thing-iot"), tcas: pic("thing-tcas") };
+  const T = { sky: pic("sky"), water: pic("water", true), sun: pic("ham-sun"), sun2: pic("ham-sun2"), a1: pic("ham-fly"), a2: pic("ham-tumble"), b1: pic("ham-star"), b2: pic("ham-sleepy"), tcas: pic("thing-tcas") };
   const films = opt.clips.map((c) => pic(c.id));
   // the names on the clips: white letters with a thick dark edge, like the headline
-  const CW = 1200, CH = 170, cap = blank(), names = () => {
-    const c = document.createElement("canvas"); c.width = CW; c.height = CH * opt.clips.length; const g = c.getContext("2d")!; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#332b63"; g.fillStyle = "#fff";
-    opt.clips.forEach((f, i) => { const y = i * CH + CH / 2; let s = 96, x = 0; const put = (pass: number) => { g.lineWidth = s * .24; let at = x; for (const w of tall && f.short ? [f.short] : [f.title, f.by]) { g.font = `700 ${s}px ${opt.font}`; if (pass === 1) g.strokeText(w, at, y); if (pass === 2) g.fillText(w, at, y); at += g.measureText(w).width + s * .38; } const all = at - x - s * .38 + s * .34; x = (CW - all) / 2 + s * .17; return all; }; while (put(0) > CW - 40) s -= 2; put(1); put(0); put(2); });
-    fill(cap, c, CW, CH * opt.clips.length);
+  let CW = 1200, CH = 170; const NAME = () => (tall ? .9 : .86), cap = blank(), names = () => {
+    CW = Math.max(320, Math.min(2048, Math.round(step(0).w * NAME() * H / 2))); CH = Math.round(CW * (tall ? .13 : .10));
+    const c = document.createElement("canvas"); c.width = CW; c.height = CH * N; const g = c.getContext("2d")!; g.textBaseline = "middle"; g.lineJoin = "round"; g.strokeStyle = "#332b63"; g.fillStyle = "#fff";
+    opt.clips.forEach((f, i) => { const y = i * CH + CH / 2; let s = CH * .58, x = 0; const put = (pass: number) => { g.lineWidth = s * .24; let at = x; for (const w of tall && f.short ? [f.short] : [f.title, f.by]) { g.font = `700 ${s}px ${opt.font}`; if (pass === 1) g.strokeText(w, at, y); if (pass === 2) g.fillText(w, at, y); at += g.measureText(w).width + s * .38; } const all = at - x - s * .38 + s * .34; x = (CW - all) / 2 + s * .17; return all; }; while (put(0) > CW - 8) s *= .97; put(1); put(0); put(2); });
+    fill(cap, c, CW, CH * N);
   };
   wait.push(document.fonts.ready.then(() => { if (!dead.v) names(); }));
-  // --- the mirror picture
-  const mt = gl.createTexture()!, fb = gl.createFramebuffer()!; let mw = 0, mh = 0;
+  // --- pictures we draw into: the mirror, and sky + water
+  const buffer = () => ({ t: gl.createTexture()!, f: gl.createFramebuffer()!, w: 0, h: 0 }), mirror = buffer(), back = buffer();
+  const fit2 = (b: typeof back, w: number, h: number) => {
+    b.w = Math.max(2, Math.round(w)); b.h = Math.max(2, Math.round(h)); gl.bindTexture(gl.TEXTURE_2D, b.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, b.w, b.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, b.t, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
   // --- size and camera
-  let W = 0, H = 0, asp = 1, q = 1, fit = 1; // fit = headline and clip share the height of a squarer phone or tablet
+  let W = 0, H = 0, asp = 1, q = 1, sharp = 1, fit = 1; // fit = headline and clip share the height of a squarer phone or tablet
   const cam = { f: 1.4, h: 1.52, y: .02 };
   const size = () => {
-    measure(); const r = el.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, tall ? 2 : 1.75, Math.sqrt((tall ? 1.5e6 : 3.2e6) / Math.max(1, r.width * r.height))) * q;
+    measure(); const r = el.getBoundingClientRect(), area = Math.max(1, r.width * r.height), d = Math.min((devicePixelRatio || 1) * sharp, tall ? 2.5 : 2, Math.sqrt((tall ? 2.6e6 : 7e6) / area));
     W = el.width = Math.max(2, Math.round(r.width * d)); H = el.height = Math.max(2, Math.round(r.height * d)); asp = r.width / r.height; fit = Math.min(1, .46 / asp);
     if (tall) { cam.h = 1.12; cam.y = .06; } else { cam.h = 1.52; cam.y = .02; }
-    mw = Math.max(2, W >> 1); mh = Math.max(2, H >> 1);
-    gl.bindTexture(gl.TEXTURE_2D, mt); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, mw, mh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, mt, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    if (named !== tall && cap.ok) names(); named = tall; places(); draw();
+    const k = Math.min(1, Math.sqrt((tall ? 1.1e6 : 2.1e6) / (W * H))) * q; fit2(back, W * k, H * k); fit2(mirror, W * k / 2, H * k / 2);
+    if (cap.ok) names(); cur.forEach((c, i) => Object.assign(c, step(slot(i)), { v: [0, 0, 0, 0, 0] })); places(); draw(true);
   };
   // --- the clips: one big in the middle, the next ones follow it to the right, corner to corner (owner's sketch). turn = which one is in the middle
-  let turn = 0, goal = 0; const N = opt.clips.length, slotOf = (i: number) => i - turn;
-  const front = () => Math.max(0, Math.min(N - 1, Math.round(turn)));
-  const mix = (a: number, b: number, k: number) => a + (b - a) * k;
-  // sizes and places on the screen for a whole step along the row; in between they are mixed. w = width, x y = middle, r = tilt
+  // Computer: a press brings a clip to the middle and the others close up behind it on the right. Phone: a row to swipe through.
+  let goal = 0; const N = opt.clips.length, slot = (i: number) => (tall ? i - goal : (i - goal + N) % N), front = () => goal;
+  // sizes and places on the screen for a whole step along the row. w = width, x y = middle, r = tilt, k = how far from the middle one
   const step = (n: number) => {
-    const w0 = tall ? 1.66 * asp * fit : Math.min(1.36, asp * .86), a = Math.abs(n), sg = Math.sign(n), my = tall ? .15 : .075; if (!a) return { w: w0, x: 0, y: my, r: 0 };
-    const w1 = w0 * (tall ? .62 : .33), w2 = w1 * .96, x1 = w0 / 2 + w1 * .485; if (a === 1) return { w: w1, x: sg * x1, y: my + w0 * (tall ? .06 : .10), r: sg * .085 };
-    return { w: w2, x: sg * (x1 + (w1 + w2) * .475 * (a - 1)), y: my + w0 * (tall ? .10 : .155), r: sg * -.13 };
+    const w0 = tall ? 1.66 * asp * fit : Math.min(1.36, asp * .86), a = Math.abs(n), sg = Math.sign(n), my = tall ? .15 : .075; if (!a) return { w: w0, x: 0, y: my, r: 0, k: 0 };
+    const w1 = w0 * (tall ? .62 : .33), w2 = w1 * .96, x1 = w0 / 2 + w1 * .485; if (a === 1) return { w: w1, x: sg * x1, y: my + w0 * (tall ? .06 : .10), r: sg * .085, k: 1 };
+    return { w: w2, x: sg * (x1 + (w1 + w2) * .475 * (a - 1)), y: my + w0 * (tall ? .10 : .155), r: sg * -.13, k: a };
   };
+  const cur = opt.clips.map((_, i) => ({ ...step(slot(i)), v: [0, 0, 0, 0, 0] })), KEYS = ["w", "x", "y", "r", "k"] as const; let busy = false;
+  const glide = (dt: number) => { busy = false; cur.forEach((c, i) => { const to = step(slot(i)); KEYS.forEach((n, j) => { const a = (to[n] - c[n]) * 120 - c.v[j] * 21; c.v[j] += a * dt; c[n] += c.v[j] * dt; if (Math.abs(to[n] - c[n]) + Math.abs(c.v[j]) > .0008) busy = true; else { c[n] = to[n]; c.v[j] = 0; } }); }); };
   const shape = (i: number, t: number) => {
-    const s = slotOf(i), f = Math.floor(s), k = s - f, a = step(f), b = step(f + 1), z = 6 + .25 * Math.min(1, Math.abs(s)) + .1 * Math.max(0, Math.abs(s) - 1), u = z / cam.f;
-    const sy = mix(a.y, b.y, k) + .010 * Math.sin(t * .8 + i * 2.1), w = mix(a.w, b.w, k) * u;
-    return { i, k: Math.min(1, Math.abs(s)), x: mix(a.x, b.x, k) * u, y: cam.h + (sy - cam.y) * u, z, w, h: w * 9 / 16, roll: mix(a.r, b.r, k) + .010 * Math.sin(t * .6 + i * 1.7) }; // y = middle
+    const c = cur[i], k = Math.max(0, c.k), z = 6 + .25 * Math.min(1, k) + .1 * Math.max(0, k - 1), u = z / cam.f, sy = c.y + .010 * Math.sin(t * .8 + i * 2.1), w = c.w * u;
+    return { i, k: Math.min(1, k), x: c.x * u, y: cam.h + (sy - cam.y) * u, z, w, h: w * 9 / 16, roll: c.r + .010 * Math.sin(t * .6 + i * 1.7) }; // y = middle
   };
   const pt = (x: number, y: number, z: number) => ({ x: x * cam.f / z, y: cam.y + (y - cam.h) * cam.f / z });
   const places = () => { for (let i = 0; i < N; i++) { const s = shape(i, 0), a = pt(s.x - s.w / 2, s.y - s.h / 2, s.z), b = pt(s.x + s.w / 2, s.y + s.h / 2, s.z); opt.place(i, { x: (a.x / asp + 1) / 2, y: (1 - b.y) / 2, w: (b.x - a.x) / asp / 2, h: (b.y - a.y) / 2, z: s.k < .5 ? 2 : 1 }); } };
@@ -142,12 +147,12 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     if (!s.t.ok) return; const u = use(P.sprite), uv = s.uv ?? [0, 0, 1, 1], ar = s.t.w * (uv[2] - uv[0]) / (s.t.h * (uv[3] - uv[1])), h = s.h * (s.sq ?? 1), w = (s.w ?? s.h * ar) / Math.sqrt(s.sq ?? 1) * (s.flip ?? 1), c = Math.cos(s.r ?? 0), n = Math.sin(s.r ?? 0);
     tex(u.tx, s.t.t); gl.uniform1f(u.alpha, s.a ?? 1); gl.uniform1f(u.wet, s.wet ?? 0); gl.uniform2f(u.bend, s.bend ?? 0, 0); quad(u, [s.x, s.y, s.z], [w * c, w * n, 0], [-h * n, h * c, 0], uv);
   };
-  const screen = (s: ReturnType<typeof shape>) => {
+  const screen = (s: ReturnType<typeof shape>, glow = false) => {
     const c = Math.cos(s.roll), n = Math.sin(s.roll), rect = (u: Prog["u"], w: number, h: number, dx = 0, dy = 0, uv?: number[]) => quad(u, [s.x + dx * c - (dy - h / 2) * n, s.y + dx * n + (dy - h / 2) * c, s.z], [w * c, w * n, 0], [-h * n, h * c, 0], uv);
-    if (mir > 0) { const u = use(P.shade), G = 1.6; gl.uniform4f(u.box, s.w + G, s.h + G, s.w / 2 - .1, s.h / 2 - .1); gl.uniform1f(u.amp, .30); rect(u, s.w + G, s.h + G, 0, -.10); }
-    if (s.i === 0) { const u = use(P.glow), G = 5; gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); gl.uniform4f(u.box, s.w + G, s.h + G, s.w / 2, s.h / 2); gl.uniform1f(u.amp, 1 - .55 * s.k); rect(u, s.w + G, s.h + G); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); }
+    if (mir > 0 && !glow) { const u = use(P.shade), G = 1.6; gl.uniform4f(u.box, s.w + G, s.h + G, s.w / 2 - .1, s.h / 2 - .1); gl.uniform1f(u.amp, .30); rect(u, s.w + G, s.h + G, 0, -.10); }
+    if (glow) { const u = use(P.glow), G = 5; gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); gl.uniform4f(u.box, s.w + G, s.h + G, s.w / 2, s.h / 2); gl.uniform1f(u.amp, 1 - s.k); rect(u, s.w + G, s.h + G); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); return; }
     const u = use(P.screen); tex(u.tx, films[s.i].t); gl.uniform1f(u.ar, s.w / s.h); gl.uniform1f(u.fit, films[s.i].w / films[s.i].h); gl.uniform1f(u.dim, 0); rect(u, s.w, s.h);
-    if (cap.ok && mir > 0) { const v = use(P.sprite), w = s.w * (tall ? .84 : .62); tex(v.tx, cap.t); gl.uniform1f(v.alpha, 1 - s.k); gl.uniform1f(v.wet, 0); gl.uniform2f(v.bend, 0, 0); rect(v, w, w * CH / CW, 0, -s.h / 2 - (tall ? .05 : .02), [0, s.i / N, 1, (s.i + 1) / N]); }
+    if (cap.ok && mir > 0 && s.k < .35) { const v = use(P.sprite), w = s.w * NAME(); tex(v.tx, cap.t); gl.uniform1f(v.alpha, 1 - s.k / .35); gl.uniform1f(v.wet, 0); gl.uniform2f(v.bend, 0, 0); rect(v, w, w * CH / CW, 0, -s.h / 2 - w * CH / CW * (tall ? .62 : .46), [0, s.i / N, 1, (s.i + 1) / N]); }
   };
   // --- the mascots and the things. hop = seconds since someone tapped it
   const hop = [9, 9, 9], rip: number[][] = [0, 1, 2, 3, 4].map(() => [0, 0, 9, 0]); let rn = 0;
@@ -175,8 +180,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const flies = (c: Cast, i: number) => { const p = c.fly[i], t = i ? (p.dizzy ? T.b2 : T.b1) : (p.dizzy ? T.a2 : T.a1); mid(t, p.x, p.y + up(i + 1) * .3, p.z, p.h, p.r, { sq: p.sq, bend: .010 }); };
   // what we make with the kids, floating about. Small and quiet on purpose: the clip comes first. [picture, screen x, size, depth]
   type Thing = [Tex, number, number, number];
-  const goods = (): Thing[] => tall ? [[T.iot, -.88, .085, 2.62], [T.tcas, .82, .165, 3.12]]
-    : [[T.iot, -.50, .13, 6.6], [T.tcas, .84, .27, 3.7]];
+  const goods = (): Thing[] => tall ? [[T.tcas, .82, .165, 3.12]] : [[T.tcas, .84, .27, 3.7]];
   const thing = ([t, sx, s, z]: Thing, i: number) => { if (!t.ok) return; const k = z / cam.f, h = s * k; sprite({ t, x: sx * asp * k + .05 * Math.sin(now * .3 + i), y: -h * .13 + .03 * Math.sin(now * (.7 + i * .09) + i * 1.9), z, h, r: .07 * Math.sin(now * .85 + i), wet: 1 }); };
   const world = () => {
     { const u = use(P.sky); tex(u.tx, T.sky.t); gl.uniform1f(u.span, Math.max(asp * 2.02, 2.6)); gl.uniform1f(u.mid, tall ? .22 : .5); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
@@ -185,31 +189,36 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     const c = cast(), list: [number, () => void][] = [[c.sun.z, () => sun(c)], [c.fly[0].z, () => flies(c, 0)], [c.fly[1].z, () => flies(c, 1)]];
     for (let i = 0; i < N; i++) { const s = shape(i, now); list.push([s.z, () => screen(s)]); }
     goods().forEach((g, i) => list.push([g[3], () => thing(g, i)]));
-    if (mir > 0) for (const [z, y, h, al, sd] of [[24, -.9, 3.2, .75, .1], [11, -.35, 1.25, .42, .5]]) list.push([z, () => { const u = use(P.mist); tex(u.tx, T.water.t); gl.uniform1f(u.seed, sd); gl.uniform1f(u.alpha, al); const w = asp * 2.4 * z / cam.f; quad(u, [0, y, z], [w, 0, 0], [0, h, 0]); }]);
     list.sort((a, b) => b[0] - a[0]).forEach((e) => e[1]());
   };
-  const draw = () => {
+  const mist = () => { for (const [z, y, h, al, sd] of [[24, -.9, 3.2, .75, .1], [11, -.35, 1.25, .42, .5]]) { const u = use(P.mist); tex(u.tx, T.water.t); gl.uniform1f(u.seed, sd); gl.uniform1f(u.alpha, al); const w = asp * 2.4 * z / cam.f; quad(u, [0, y, z], [w, 0, 0], [0, h, 0]); } };
+  const into = (b: { f: WebGLFramebuffer | null; w: number; h: number }, m: number) => { gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.viewport(0, 0, b.w, b.h); mir = m; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); };
+  const draw = (all: boolean) => {
     if (!W || dead.v) return;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, mw, mh); mir = -1; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); world(); things();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); mir = 1; gl.clear(gl.COLOR_BUFFER_BIT); world();
-    const u = use(P.water), c = cast(), ob: number[] = []; tex(u.tx, T.water.t); tex(u.mirr, mt);
-    ob.push(c.sun.x, c.sun.z + .02, c.sun.w * .47, c.sun.w * .24); goods().forEach(([t, sx, s, z], i) => { const k = z / cam.f; ob.push(sx * asp * k + .05 * Math.sin(now * .3 + i), z, s * k * t.w / t.h * .42, s * k * .20); });
-    while (ob.length < 24) ob.push(0, 0, 0, 0);
-    gl.uniform4fv(u.ob, ob); gl.uniform4fv(u.rip, rip.flat()); gl.uniform4f(u.calm, 0, tall ? -.56 : -.52, tall ? .36 : .86, tall ? .20 : .16); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (all) {
+      into(mirror, -1); world(); things();
+      into(back, 1); world();
+      const u = use(P.water), c = cast(), ob: number[] = []; tex(u.tx, T.water.t); tex(u.mirr, mirror.t);
+      ob.push(c.sun.x, c.sun.z + .02, c.sun.w * .47, c.sun.w * .24); goods().forEach(([t, sx, s, z], i) => { const k = z / cam.f; ob.push(sx * asp * k + .05 * Math.sin(now * .3 + i), z, s * k * t.w / t.h * .42, s * k * .20); });
+      while (ob.length < 24) ob.push(0, 0, 0, 0);
+      gl.uniform4fv(u.ob, ob); gl.uniform4fv(u.rip, rip.flat()); gl.uniform4f(u.calm, 0, tall ? -.56 : -.52, tall ? .36 : .86, tall ? .20 : .16); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      mist(); for (let i = 0; i < N; i++) if (cur[i].k < 1) screen(shape(i, now), true);
+    }
+    into({ f: null, w: W, h: H }, 1); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, back.f); gl.blitFramebuffer(0, 0, back.w, back.h, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.LINEAR); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     things();
   };
   // --- films: a new picture is copied only when the video has one
   const fresh = opt.videos.map(() => false); const has = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
   opt.videos.forEach((v, i) => { if (!has) return; const f = () => { if (dead.v) return; fresh[i] = true; v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); });
   const film = () => opt.videos.forEach((v, i) => { if (v.readyState < 2 || v.paused || (has && !fresh[i])) return; fresh[i] = false; fill(films[i], v, v.videoWidth, v.videoHeight, false, false); });
-  // --- clock. If the device cannot keep up, the picture gets a little coarser instead of slower
-  let raf = 0, last = 0, on = false, held = false, slow = 0, count = 0, was = 0;
+  // --- clock. If the device cannot keep up, only the sky and water get coarser; the clips and mascots stay sharp until nothing else is left to give
+  let raf = 0, last = 0, on = false, held = false, slow = 0, count = -40, beat = 0;
   const tick = (ms: number) => {
     raf = requestAnimationFrame(tick); const dt = Math.min(.05, (ms - last) / 1000 || .016), real = ms - last; last = ms; now += dt;
-    if (real < 200) { slow += real; if (++count === 50) { const m = slow / 50; if (m > 24 && q > .5) { q = Math.max(.5, q * .82); size(); } slow = count = 0; } }
-    if (Math.abs(goal - turn) > .001) { turn += (goal - turn) * (1 - Math.exp(-dt * 7)); const f = front(); if (f !== was) { was = f; opt.onFront(f); } if (Math.abs(goal - turn) <= .001) { turn = goal; } places(); }
+    if (real < 200 && ++count > 0) { slow += real; if (count === 50) { if (slow / 50 > 24) { if (q > .5) { q = Math.max(.5, q * .8); size(); } else if (sharp > .7) { sharp = .7; size(); } } slow = count = 0; } }
+    if (busy) { glide(dt); places(); }
     hop.forEach((a, i) => { if (a < 2) { hop[i] = a + dt; if (a < .9 && hop[i] >= .9 && !i) { const c = cast(); drop(c.sun.x, c.sun.z, 1.4); } } }); rip.forEach((r) => { r[2] += dt; if (r[2] > 4) r[3] = 0; });
-    film(); draw();
+    film(); draw(++beat % 2 === 1 || busy || real > 30);
   };
   const set = () => { const go = on && !held && !opt.calm && !dead.v; if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } };
   // --- touch: ripples under the finger, a hop for a tapped mascot, a swipe turns the screens on the phone
@@ -219,9 +228,9 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const tapped = (e: PointerEvent) => { if (!raf) return; wave(e, 1, .1); const s = at(e), c = cast(), S = pt(c.sun.x, c.sun.y + c.sun.w * .3, c.sun.z); [[S.x, S.y, tall ? .2 : .3], ...c.fly.map((p) => { const m = pt(p.x, p.y, p.z); return [m.x, m.y, tall ? .15 : .2]; })].forEach(([x, y, d], i) => { if (Math.hypot(x - s.x, y - s.y) < d && hop[i] > .9) hop[i] = 0; }); };
   opt.hero.addEventListener("pointermove", moved, { passive: true }); opt.hero.addEventListener("pointerdown", tapped, { passive: true });
   const ro = new ResizeObserver(size); ro.observe(el);
-  Promise.all(wait).then(() => { if (dead.v) return; draw(); opt.onReady(); });
+  Promise.all(wait).then(() => { if (dead.v) return; draw(true); opt.onReady(); });
   return {
-    front, go: (i) => { let d = slotOf(i); if (Math.abs(d) < .3) return; goal = i; if (!raf) { turn = goal; places(); opt.onFront(front()); draw(); } },
+    front, go: (i) => { if (i === goal) return; goal = i; opt.onFront(goal); if (raf) busy = true; else { cur.forEach((c, n) => Object.assign(c, step(slot(n)))); places(); draw(true); } },
     run: (v) => { on = v; set(); }, pause: (v) => { held = v; set(); },
     destroy: () => { dead.v = true; cancelAnimationFrame(raf); ro.disconnect(); opt.hero.removeEventListener("pointermove", moved); opt.hero.removeEventListener("pointerdown", tapped); },
   };

@@ -1,0 +1,4 @@
+// node robot.js folder n [first step] : saves the n pictures of the loop from robot.html (needs playwright); then robot.sh
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs');(async()=>{const [out,n,a=0,s=1]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
+const srv=http.createServer((q,r)=>{try{r.end(fs.readFileSync(__dirname+q.url))}catch{r.statusCode=404;r.end()}}).listen(0);const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:800,height:1010}});p.on('console',m=>/ERR/.test(m.text())&&console.log(m.text()));
+await p.goto('http://localhost:'+srv.address().port+'/robot.html');await p.evaluate(()=>window.ready);for(let i=+a;i<+n;i+=+s){const u=await p.evaluate(t=>window.frame(t),i/n);fs.writeFileSync(out+'/'+String(i).padStart(3,'0')+'.png',Buffer.from(u.split(',')[1],'base64'))}await b.close();srv.close()})()

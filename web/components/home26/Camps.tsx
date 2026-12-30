@@ -1,27 +1,27 @@
 import { START } from "@/lib/pathway";
+import { InView } from "./InView";
 
-// Two small product cards (owner, 30 ธ.ค., ref: Apple's row of products, but smaller): few words on top, the product big under them,
-// seen from a low or close camera and cut by the card's edge. Facts: hamsterhub.co/aib and lib/pathway.ts (the web camp has no class dates yet).
+// Two small product cards (owner, 30 ธ.ค.). The game camp is a film: the robot of Path of AI Battlefield burning, made by dev/hero3d/robot.sh.
+// The web camp follows his ref pin.it/8vcSYy8Fl: white, one huge black word cut by the edges, things of a shop floating near and far
+// (dev/hero3d/shop). Facts: hamsterhub.co/aib and lib/pathway.ts (the web camp has no class dates yet).
 const art = "/hamtercocol/next/home26/camp/";
-const Go = () => <svg className="hh-camp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>;
 export function Camps() {
   return (
     <div className="hh-camps">
       <a className="hh-camp hh-camp-game" href="https://www.hamsterhub.co/aib">
+        <InView src={art + "robot.mp4"} poster={art + "robot.webp"} />
         <small>Path of AI Battlefield</small>
         <h3>สร้างเกมใน 2 สัปดาห์</h3>
         <p>เหมาะกับคนไม่เคยทำเกม</p>
         <p className="hh-camp-price">490 บาท <span className="nw">28 ธ.ค. ถึง 8 ม.ค.</span></p>
-        <img src={art + "robot.webp"} alt="" loading="lazy" />
-        <Go />
+        <svg className="hh-camp-go" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
       </a>
       <a className="hh-camp hh-camp-web" href={START("web")}>
-        <small>เว็บ</small>
-        <h3>ร้านออนไลน์ของตัวเอง</h3>
-        <p>เหมาะกับคนมีของอยากขาย</p>
-        <p className="hh-camp-price">990 บาท <span className="nw">รอประกาศวันเรียน</span></p>
-        <img src={art + "web.webp"} alt="" loading="lazy" />
-        <Go />
+        <h3><b>ร้าน</b>ออนไลน์<span>ของตัวเอง</span></h3>
+        <p>เหมาะกับคน<br />มีของอยากขาย</p>
+        <p className="hh-camp-price">990 บาท<br />รอประกาศวันเรียน</p>
+        <span className="hh-camp-out" aria-hidden="true">ดูแคมป์<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></span>
+        {(["green", "orange", "phone", "blue"] as const).map((n) => <i key={n} className={"hh-shop-" + n}><img src={art + n + ".webp"} alt="" loading="lazy" /></i>)}
       </a>
     </div>
   );
