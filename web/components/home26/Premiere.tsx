@@ -6,7 +6,7 @@ import { goTo } from "./goTo";
 import { startPool, type Pool } from "./pool";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
-// The clips are one curved wall of screens in the sea (pool.ts): Mo's story big in the middle, then a game and an app from our students. Pressing a side one brings it to the
+// The clips stand on Hamster Hub's own small planet, which turns by hand (pool.ts): Mo's story big in the middle, then a game and an app from our students. Pressing a side one brings it to the
 // middle with its own line under it; pressing the middle one opens the full clip.
 // art/<id>.mp4 = small silent cut for the side, <id>-l / -m = the same cut sharp, for the middle on a computer / phone. full = what opens.
 // TripOra: Ter in the team's data, and Mo in Mo's own clip ("ทำแอป Trip Ora อยู่").
@@ -32,7 +32,7 @@ export function Premiere() {
     const el = root.current!, keys = [...el.querySelectorAll<HTMLElement>(".hs-clip")];
     pool.current = startPool(stage.current!, {
       art, clips: FILMS, keys, videos: [...el.querySelectorAll<HTMLVideoElement>(".hs-reel")], calm: calm(), hero: el, font: getComputedStyle(el).fontFamily,
-      place: (i, r) => { Object.assign(keys[i].style, { left: r.x * 100 + "%", top: r.y * 100 + "%", width: r.w * 100 + "%", height: r.h * 100 + "%", zIndex: String(r.z) }); },
+      place: (i, r) => { Object.assign(keys[i].style, { left: r.x * 100 + "%", top: r.y * 100 + "%", width: r.w * 100 + "%", height: r.h * 100 + "%", zIndex: String(r.z), transform: `rotate(${r.r}rad)` }); },
       onFront: setFront, onReady: () => setLive(true),
     });
     if (!pool.current) setFlat(true);
@@ -54,20 +54,12 @@ export function Premiere() {
     const off = afterLoader(() => io.observe(el)); document.addEventListener("visibilitychange", sync);
     return () => { off(); io.disconnect(); document.removeEventListener("visibilitychange", sync); };
   }, [film, paused, front]);
-  // Phone: swipe sideways to turn the screens; up and down still scrolls the page.
-  const from = useRef<{ x: number; y: number } | null>(null), swiped = useRef(false);
-  const down = (e: React.PointerEvent) => { from.current = { x: e.clientX, y: e.clientY }; swiped.current = false; };
-  const up = (e: React.PointerEvent) => {
-    const a = from.current; from.current = null; if (!a || !phone()) return;
-    const dx = e.clientX - a.x; if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(e.clientY - a.y) * 1.3) return;
-    swiped.current = true; pool.current?.go(front + (dx < 0 ? 1 : -1));
-  };
   const mouse = useRef(false); // pressed with a pointer: no keyboard frame is left on the clip after its film closes
-  const press = (i: number) => { if (swiped.current) { swiped.current = false; return; } if (pool.current && i !== front) pool.current.go(i); else setFilm(i); };
+  const press = (i: number) => { if (pool.current?.dragged()) return; if (pool.current && i !== front) pool.current.go(i); else setFilm(i); };
   useEffect(() => { if (film !== null) dialog.current?.showModal(); }, [film]);
   const active = film === null ? null : FILMS[film];
   return (
-    <section ref={root} className="hs" aria-labelledby="hs-title" data-live={live || undefined} onPointerDown={down} onPointerUp={up}>
+    <section ref={root} className="hs" aria-labelledby="hs-title" data-live={live || undefined}>
       <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + (flat ? "flat" : "still") + "-tall.webp"} /><img className="hs-still" src={art + (flat ? "flat" : "still") + "-wide.webp"} alt="" fetchPriority="high" /></picture>
       <canvas ref={stage} className="hs-stage" aria-hidden="true" />
       <h1 id="hs-title"><span>ยังไม่มีพอร์ต</span> <span>ยื่นมหาลัยปีนี้<em>ทันไหม?</em></span></h1>
