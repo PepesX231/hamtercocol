@@ -234,9 +234,9 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-clip {position:absolute;z-index:1;padding:0;background:none;user-select:none;-webkit-user-drag:none}
 .hs[data-live] {cursor:grab}
 .hs[data-grab],.hs[data-grab] * {cursor:grabbing!important;user-select:none}
-.hs-mo {left:31.4%;top:29.6%;width:37.1%;height:37.1%}
-.hs-reslash {left:70%;top:49.5%;width:26.7%;height:32.8%;transform:rotate(9.2deg)}
-.hs-tripora {left:3.3%;top:49.5%;width:26.7%;height:32.8%;transform:rotate(-9.2deg)}
+.hs-mo {left:30.6%;top:28.2%;width:38.8%;height:42%}
+.hs-reslash {left:70.6%;top:51.9%;width:25.8%;height:33.6%;transform:rotate(9.8deg)}
+.hs-tripora {left:3.5%;top:51.9%;width:25.8%;height:33.6%;transform:rotate(-9.8deg)}
 .hs-clip:focus-visible {outline:4px solid #fff;outline-offset:4px}
 .hs-say {position:absolute;z-index:3;left:0;right:0;top:calc(var(--h)*.735);pointer-events:none}
 .hs-say p {margin:0;font:600 calc(var(--u)*2.5)/1.5 var(--font-display);text-shadow:0 0 14px #d9fbffd9,0 0 5px #d9fbffb3}
@@ -256,7 +256,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs-say b {display:block;font-size:1.7em}
  .hs-pause {top:calc(var(--h)*.88);right:4px}
  .hs-want {margin-top:calc(var(--h)*.014);width:calc(var(--u)*78);min-height:max(56px,calc(var(--u)*11));font-size:max(20px,calc(var(--u)*4.4))}
- .hs-mo {left:13.1%;top:35.7%;width:73.8%;height:19.1%}
+ .hs-mo {left:15.6%;top:36.8%;width:68.8%;height:19.5%}
  .hs-reslash {display:none}
  .hs[data-live] .hs-reslash {display:block}
  .hs-tripora {display:none}
