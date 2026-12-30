@@ -22,6 +22,7 @@ export function MapFrame({ photo }: { photo?: boolean } = {}) {
     if (!el) return;
     const send = (msg: object) => el.contentWindow?.postMessage(msg, location.origin);
     let visible = true;
+    const here = () => Object.fromEntries(Object.entries(sections).filter(([, s]) => document.getElementById(s.target)));
     // a map told that it is off screen skips its fall. On the trial home it loads early and waits (home26/MapStage.tsx), so it is not told before it has fallen
     const shown = () => visible || (!!photo && el.contentDocument?.querySelector<HTMLElement>(".map-canvas")?.dataset.landing !== "settled");
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; send({ type: "hh-visible", visible: shown() }); }, { threshold: 0.02 });
@@ -36,7 +37,7 @@ export function MapFrame({ photo }: { photo?: boolean } = {}) {
         document.documentElement.classList.toggle("hh-sheet-open", open && window.matchMedia("(max-width: 900px)").matches);
       }
       if (data?.type === "hh-busy") el.closest(".mp-map")?.toggleAttribute("data-busy", !!(data as { busy?: boolean }).busy);
-      if (data?.type === "hh-map-ready") { send({ type: "hh-sections", sections }); send({ type: "hh-visible", visible: shown() }); }
+      if (data?.type === "hh-map-ready") { send({ type: "hh-sections", sections: here() }); send({ type: "hh-visible", visible: shown() }); }
       if (data?.type === "hh-goto" && data.target) {
         el.closest(".mp-map")?.removeAttribute("data-sheet");
         document.documentElement.classList.remove("hh-sheet-open");
@@ -45,7 +46,7 @@ export function MapFrame({ photo }: { photo?: boolean } = {}) {
       }
     };
     window.addEventListener("message", onMessage);
-    const onLoad = () => send({ type: "hh-sections", sections });
+    const onLoad = () => send({ type: "hh-sections", sections: here() });
     el.addEventListener("load", onLoad);
     return () => { io.disconnect(); window.removeEventListener("message", onMessage); el.removeEventListener("load", onLoad); };
   }, [photo]);

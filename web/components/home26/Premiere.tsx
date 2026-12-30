@@ -6,7 +6,7 @@ import { goTo } from "./goTo";
 import { startPool, type Pool } from "./pool";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
-// The clips in a row (owner, 30 ธ.ค.): Mo's story big in the middle, then a game and an app from our students. Pressing a side one brings it to the
+// The clips are the sails of three boats (owner + review, 30 ธ.ค.): Mo's story big in the middle, then a game and an app from our students. Pressing a side one brings it to the
 // middle with its own line under it; pressing the middle one opens the full clip.
 // art/<id>.mp4 = small silent cut for the side, <id>-l / -m = the same cut sharp, for the middle on a computer / phone. full = what opens.
 // TripOra: Ter in the team's data, and Mo in Mo's own clip ("ทำแอป Trip Ora อยู่").
@@ -75,7 +75,7 @@ export function Premiere() {
       <div className="hs-say">
         <p><b>ทัน!</b> <span className="nw">เกรดไม่สวย ไม่เคยแข่ง ก็ติดมาแล้ว</span></p>
         <p className="hs-why">เพราะเอาผลงานจาก Hamster Hub ไปยื่น</p>
-        <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>อยากทำบ้าง</button>
+        <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>สมัครทำผลงาน</button>
       </div>
       <button type="button" className="hs-pause" aria-label={paused ? "เล่นภาพเคลื่อนไหวต่อ" : "หยุดภาพเคลื่อนไหว"} onClick={() => setPaused(!paused)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={paused ? "M6 3 21 12 6 21Z" : "M5 4h5v16H5zm9 0h5v16h-5z"} /></svg>
@@ -110,6 +110,7 @@ function Countdown(){
  return <div className="hh-clock">
   <b>Event <em>Starts In</em></b>
   <div role="timer">{["ชั่วโมง","นาที","วินาที"].map((unit,i)=><span key={unit}><strong>{String(values[i]??"--").padStart(2,"0")}</strong>{unit}</span>)}</div>
+  <h2 className="hh-kids">กิจกรรมวันเด็ก</h2>
  </div>
 }
 export function EventTicket(){

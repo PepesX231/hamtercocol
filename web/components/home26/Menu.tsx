@@ -6,7 +6,7 @@ import { useEffect } from "react";
 const WORDS: [string, string][] = [[".nv-a .roll > span:first-child, .drawer a:nth-child(1)", "Activity"], [".nv-w span, .drawer a:nth-child(2)", "Award"], [".nv-b span, .drawer a:nth-child(3)", "About"]];
 // The bar takes the colour of whatever is under it (owner, 30 ธ.ค.): clear over the sky, dark glass over the water and the night, warm
 // glass over the paper. html[data-bar] carries the name, premiere.css paints it. Only the section crossing the bar's middle counts.
-const BARS: [string, string][] = [[".hs", "sky"], [".hh-offers", "deep"], [".hh-story", "paper"], ["#h26-uni", "paper"], ["#tgs", "paper"], [".hh-map-scroll", "paper"], [".h26-fin", "night"], ["main.hh-edition footer, body > footer", "paper"]];
+const BARS: [string, string][] = [[".hs", "sky"], [".hh-offers", "paper"], [".hh-map-scroll", "paper"], ["#h26-uni", "paper"], [".h26-fin", "night"], ["main.hh-edition footer, body > footer", "paper"]];
 export function Menu() {
   useEffect(() => {
     const t = setInterval(() => {

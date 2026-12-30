@@ -23,6 +23,7 @@ const size = (w: number) => (w < 700 ? [54, 38] : [84, 57]);
 const PIN_CSS = `
 .map-marker :is(.award-decoration,.marker-core,.marker-ribbon,.building-label){opacity:0!important;visibility:hidden!important}
 .map-stage{height:100%!important;min-height:0!important}
+html,html[data-theme],html body,html[data-theme] body,html[data-theme] .map-preview{background:none!important}
 .map-canvas canvas{-webkit-mask:linear-gradient(#0000,#000 var(--f,0px),#000 calc(100% - var(--f,0px)),#0000),linear-gradient(90deg,#0000,#000 var(--f,0px),#000 calc(100% - var(--f,0px)),#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
 [data-zoom] .map-canvas canvas,.map-canvas[data-zoom] canvas{--f:90px}
 body:has(.map-home) .character-guides{opacity:0!important}body:has(.map-home) .character-guides *{pointer-events:none!important}
@@ -337,7 +338,7 @@ export function MapStage() {
   return (
     <section className="mp-map h26-mapsec" id="map" ref={root} data-open={open || undefined}>
       {near ? <MapFrame photo /> : <span className="h26-wait" />}
-      <div className="mp-title"><h2>2026 <i>Ham<span>&apos;s</span></i> Projects</h2></div>
+      <div className="mp-title"><h2><i>Hams</i> for Thailand</h2></div>
     </section>
   );
 }

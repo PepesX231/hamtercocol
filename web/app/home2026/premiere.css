@@ -10,7 +10,7 @@
   @keyframes hh-paper { from { opacity:.5; transform:translateY(18px) } }
   @keyframes hh-slide { from { opacity:0; scale:.8; transform:translateX(35%) } }
 }
-html:has(.hh-screen[open],.hh-cover[open]) { overflow:hidden; }
+html:has(.hh-screen[open],.hh-cover[open],.hh-newyear[open]) { overflow:hidden; }
 .hh-screen { width:min(94vw,calc(148svh - 80px),1280px); margin:auto; padding:0; background:#16120f; color:white; border:none; overflow:auto; max-height:95svh; }
 .hh-screen::backdrop { background:#120c08e8; }
 .hh-screen video { width:100%; display:block; aspect-ratio:16/9; background:black; }
@@ -233,8 +233,8 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-reel {position:absolute;top:50%;width:2px;height:2px;opacity:0;pointer-events:none}
 .hs-clip {position:absolute;z-index:1;padding:0;background:none}
 .hs-mo {left:30%;top:30%;width:40%;height:34%}
-.hs-reslash {left:69%;top:31%;width:17%;height:16%}
-.hs-tripora {left:86%;top:26%;width:14%;height:16%}
+.hs-reslash {left:69%;top:24%;width:21%;height:21%}
+.hs-tripora {left:10%;top:24%;width:21%;height:21%}
 .hs-clip:focus-visible {outline:4px solid #fff;outline-offset:4px}
 .hs-say {position:absolute;z-index:3;left:0;right:0;top:calc(var(--h)*.735);pointer-events:none}
 .hs-say p {margin:0;font:600 calc(var(--u)*2.5)/1.5 var(--font-display);text-shadow:0 0 14px #d9fbffd9,0 0 5px #d9fbffb3}
@@ -447,3 +447,66 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
  .tvw:not([data-close]) button.tvw-main {cursor:pointer}
 }
 @media(prefers-reduced-motion:reduce) {.tvw-room {transition:none} .tvw-snow {display:none}}
+
+/* Review 30 ธ.ค. (3). The events and camps lie on a burnt treasure map (Sheet.tsx) instead of black water, so all words there are dark ink. */
+.hh-offers {--over:64px;background:none;color:#2f1a08;padding:clamp(36px,4vw,64px) 0 clamp(96px,9vw,140px);overflow:visible}
+/* .hh-land = events, camps, map and seniors on one sheet. The night of the ending shows through its burnt lower edge. */
+.hh-land {--paper:#f8ecd2;--over:64px;position:relative;color:#2f1a08;background:linear-gradient(#0b0710,#0b0710) bottom/100% 90px no-repeat}
+.hh-sheet {position:absolute;left:0;top:calc(var(--over)*-1);width:100%;height:calc(100% + var(--over));pointer-events:none}
+.hh-sheet canvas {position:absolute;left:0;width:100%}
+.hh-sheet:not([data-on]) {background:var(--paper);top:0;height:100%}
+.hh-land > :not(.hh-sheet) {position:relative}
+.hh-land .h26-mapsec,.hh-land .h26-mapsec iframe {background:none}
+.hh-land .h26-mapsec[data-sheet] iframe {background:var(--paper)}
+.hh-land :is(h2,.hh-kids) {color:#2f1a08}
+html[data-bar=paper] {--bar:#f8ecd2cc;--sheet:#f8ecd2}
+.hh-offers .hh-clock {color:#2f1a08}
+.hh-offers .hh-clock em {color:#2f1a08}
+.hh-offers .hh-clock strong {background:#3b2110;box-shadow:none}
+.hh-offers .hh-live-banner {box-shadow:0 20px 34px -20px #3b2110b3;outline:0}
+.hh-edition .hh-offers #h26-courses > h2 {color:#2f1a08;text-shadow:none}
+.hh-camp-game {box-shadow:0 20px 34px -20px #3b2110b3}
+.hh-camp-web {box-shadow:0 20px 34px -20px #3b211099}
+.hh-offers a:focus-visible {outline-color:#2f1a08!important}
+.hh-edition .hh-clock .hh-kids {margin:0 0 0 auto;font:800 clamp(28px,3.9vw,58px)/1.2 var(--head);letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:860px) {.hh-edition .hh-clock .hh-kids {order:-1;width:100%;margin:0;font-size:clamp(34px,10vw,58px)}}
+
+/* The words under the clip: white with the headline's dark edge, so they never sink into the water. */
+.hs-say p {color:#fff;font-weight:700;paint-order:stroke fill;-webkit-text-stroke:.24em var(--edge);text-shadow:none}
+.hs-say b {color:#ffd43b}
+
+/* New Year pop-up */
+.hh-newyear {width:min(86vw,calc((100svh - 48px)*.5625),420px);margin:auto;padding:0;border:0;background:#1d1712;overflow:visible}
+.hh-newyear::backdrop {background:#120c08c9}
+.hh-newyear > div {position:relative}
+.hh-newyear video {display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
+.hh-newyear button {position:absolute;top:0;height:48px;background:#fff;color:var(--ink);font:700 16px/1 var(--font-display)}
+.hh-newyear button:hover {background:var(--sun)}
+.hh-newyear-sound {left:0;padding:0 16px}
+.hh-newyear-x {right:0;width:48px;font-size:28px!important}
+
+/* the seniors close the page. Room to read: the ending takes over as soon as it touches the bottom of the screen */
+.hh-edition #h26-uni {max-width:none;min-height:112svh;display:flex;flex-direction:column;justify-content:center;padding-block:76px 12svh}
+.hh-uni-say {margin:10px 0 clamp(8px,1.6vw,24px);font:600 clamp(17px,1.5vw,22px)/1.5 var(--font-display)}
+.hh-edition #h26-uni .h26-shelf {width:100%}
+@media(min-width:861px) {.hh-edition #h26-uni .h26-shelf {--bw:clamp(170px,min(21vw,34svh),290px)}}
+/* fewer covers, further apart: every face can be seen, and the pictures are the proof */
+@media(min-width:861px) {
+ .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.52 + var(--d)*.43))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-34deg))}
+}
+
+/* The camps: together as wide as the event above. The one with class dates is the big one, the other waits beside it. */
+.hh-edition .hh-camps {width:var(--wrap);margin-inline:auto}
+.hh-camp-game .hh-camp-out {background:var(--sun);border-color:var(--sun);color:#1d1712}
+.hh-camp-game:hover .hh-camp-out {background:#fff;border-color:#fff}
+@media(min-width:1000px) {
+ .hh-edition .hh-camps {display:grid;grid-template-columns:1fr auto;gap:20px}
+ .h26 .hh-camp-web {zoom:1.28}
+ .h26 .hh-camp-game {width:auto;height:512px;padding:44px 46px}
+ .h26 .hh-camp-game video {left:auto;right:0;width:66%;object-position:50% 30%;-webkit-mask:linear-gradient(90deg,#0000,#000 42%);mask:linear-gradient(90deg,#0000,#000 42%)}
+ .h26 .hh-camp-game small {font-size:17px}
+ .h26 .hh-camp-game h3 {margin:8px 0 14px;font-size:clamp(34px,3.3vw,50px);line-height:1.25;max-width:7em}
+ .h26 .hh-camp-game p {font-size:20px}
+ .h26 .hh-camp-game .hh-camp-price {font-size:19px;margin-top:4px}
+ .hh-camp-game .hh-camp-out {left:46px;bottom:42px;padding:13px 20px;font-size:18px}
+}

@@ -45,10 +45,9 @@ export function Finale({ autoScroll = true }: { autoScroll?: boolean }) {
     // lights out when the scene has come up far enough, lights on again when the visitor goes back up
     let returnTimer = 0;
     const settleMap = () => {
-      const map = document.querySelector<HTMLElement>(".hh-map-scroll");
-      if (!map || hold || !on || el.getBoundingClientRect().top <= 64) return;
-      const end = scrollY + map.getBoundingClientRect().bottom - innerHeight - 2;
-      scrollTo({ top: Math.min(scrollY, end, scrollY + map.getBoundingClientRect().top - 76 + innerHeight * .35), behavior: "smooth" });
+      const before = document.getElementById("h26-uni"); // the section right above this one
+      if (!before || hold || !on || el.getBoundingClientRect().top <= 64) return;
+      scrollTo({ top: Math.min(scrollY, scrollY + before.getBoundingClientRect().bottom - innerHeight - 2), behavior: "smooth" });
     };
     const look = () => {
       const top = el.getBoundingClientRect().top / innerHeight;
