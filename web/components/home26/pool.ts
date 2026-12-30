@@ -98,21 +98,18 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     g.translate(128, 134); g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 47 : 92; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath();
     g.lineWidth = 50; g.stroke(); g.strokeStyle = g.fillStyle = "#ffd43b"; g.lineWidth = 26; g.stroke(); g.fill();
   });
-  const balloon = (col: string, lit: string) => paint(256, 512, (g) => { g.lineWidth = 9; g.beginPath(); g.moveTo(128, 262); g.bezierCurveTo(160, 340, 92, 410, 126, 508); g.stroke(); g.beginPath(); g.moveTo(128, 236); g.lineTo(106, 270); g.lineTo(150, 270); g.closePath(); g.fillStyle = col; g.lineWidth = 14; g.stroke(); g.fill(); g.beginPath(); g.ellipse(128, 126, 98, 114, 0, 0, 7); g.fill(); g.stroke(); g.strokeStyle = lit; g.lineWidth = 17; g.beginPath(); g.ellipse(128, 126, 66, 80, 0, Math.PI * 1.08, Math.PI * 1.40); g.stroke(); });
-  const BALL = [balloon("#ff5f57", "#ffc4bd"), balloon("#ffd43b", "#fff4c2")];
+  // PAW = where on the picture the string goes through the hand; a short end hangs out under it
+  const BW = 300, BH = 640, PAW = [150, 580], balloon = (col: string, dark: string, lit: string) => paint(BW, BH, (g) => {
+    const INK = "#4a2b55"; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.moveTo(150, 290); g.bezierCurveTo(158, 380, 142, 480, PAW[0], PAW[1]); g.quadraticCurveTo(156, 612, 172, 630); g.stroke();
+    const body = () => { g.beginPath(); g.moveTo(150, 278); g.bezierCurveTo(60, 236, 22, 176, 22, 128); g.bezierCurveTo(22, 58, 78, 16, 150, 16); g.bezierCurveTo(222, 16, 278, 58, 278, 128); g.bezierCurveTo(278, 176, 240, 236, 150, 278); g.closePath(); };
+    g.beginPath(); g.moveTo(150, 268); g.lineTo(126, 304); g.quadraticCurveTo(150, 294, 174, 304); g.closePath(); g.fillStyle = dark; g.lineWidth = 16; g.stroke(); g.fill();
+    body(); g.lineWidth = 18; g.stroke(); g.fillStyle = col; g.fill(); g.save(); body(); g.clip(); g.fillStyle = dark; g.beginPath(); g.moveTo(300, 60); g.bezierCurveTo(262, 190, 190, 236, 96, 246); g.lineTo(150, 300); g.lineTo(300, 300); g.closePath(); g.fill(); g.restore();
+    g.fillStyle = lit; g.save(); g.translate(92, 88); g.rotate(-.62); g.beginPath(); g.ellipse(0, 0, 34, 17, 0, 0, 7); g.fill(); g.restore(); g.beginPath(); g.arc(62, 134, 8, 0, 7); g.fill();
+  });
+  const BALL = [balloon("#ff6f6a", "#ee4f5a", "#ffe3df"), balloon("#ffd24a", "#f7b52c", "#fff8dc")];
   const note = (col: string, two: boolean) => paint(256, 256, (g) => { const draw = (c: string, w: number) => { g.strokeStyle = g.fillStyle = c; g.lineWidth = w; const path = (f: () => void, fill: boolean) => { g.beginPath(); f(); if (fill) g.fill(); g.stroke(); };
     path(() => g.ellipse(two ? 72 : 104, 196, 26, 19, -.35, 0, 7), true); if (two) path(() => g.ellipse(180, 178, 26, 19, -.35, 0, 7), true); g.lineWidth = w + 14; path(() => { if (two) { g.moveTo(96, 188); g.lineTo(96, 74); g.lineTo(204, 54); g.lineTo(204, 170); } else { g.moveTo(128, 188); g.lineTo(128, 56); g.quadraticCurveTo(142, 92, 186, 108); } }, false); }; draw(LINE, 34); draw(col, 8); });
   const NOTES = [note("#ffd43b", true), note("#ff7a6e", false), note("#ffffff", true)];
-  // small islands between the clips, so the planet is somewhere: a palm, a tent with a flag, a lighthouse. 400 x 480, water line at 440
-  const isle = (f: (g: CanvasRenderingContext2D, shape: (path: () => void, col: string) => void) => void) => paint(400, 480, (g) => {
-    const shape = (path: () => void, col: string) => { g.beginPath(); path(); g.closePath(); g.fillStyle = col; g.lineWidth = 15; g.strokeStyle = LINE; g.stroke(); g.fill(); };
-    f(g, shape); shape(() => { g.moveTo(24, 480); g.quadraticCurveTo(70, 392, 200, 386); g.quadraticCurveTo(330, 392, 376, 480); }, "#ffe08a"); g.fillStyle = "#6fce73"; g.beginPath(); g.moveTo(92, 416); g.quadraticCurveTo(130, 390, 200, 388); g.quadraticCurveTo(290, 392, 316, 420); g.quadraticCurveTo(262, 408, 232, 424); g.quadraticCurveTo(190, 408, 158, 424); g.quadraticCurveTo(130, 410, 92, 416); g.fill();
-  });
-  const ISLES = [
-    isle((g, shape) => { shape(() => { g.moveTo(186, 410); g.quadraticCurveTo(178, 280, 226, 172); g.lineTo(250, 182); g.quadraticCurveTo(212, 290, 226, 410); }, "#c98a45"); for (const [a, l] of [[-2.95, 150], [-.25, 140], [-2.35, 158], [-.85, 150], [-1.6, 140]]) { const c = Math.cos(a), n = Math.sin(a), x = 238 + c * l, y = 172 + n * l + 62; shape(() => { g.moveTo(238, 176); g.quadraticCurveTo(238 + c * l * .55 - 6, 172 + n * l * .8 - 34, x, y); g.quadraticCurveTo(238 + c * l * .5, 172 + n * l * .6 + 24, 238, 176); }, "#35b86b"); } shape(() => g.arc(226, 186, 15, 0, 7), "#e8743b"); shape(() => g.arc(254, 190, 15, 0, 7), "#e8743b"); }),
-    isle((g, shape) => { g.lineWidth = 12; g.beginPath(); g.moveTo(200, 210); g.lineTo(200, 90); g.stroke(); shape(() => { g.moveTo(206, 92); g.quadraticCurveTo(244, 78, 290, 104); g.quadraticCurveTo(250, 120, 206, 144); }, "#ffd43b"); shape(() => { g.moveTo(200, 200); g.lineTo(334, 404); g.lineTo(66, 404); }, "#ff6b5e"); shape(() => { g.moveTo(200, 206); g.lineTo(250, 404); g.lineTo(150, 404); }, "#fff"); shape(() => { g.moveTo(200, 270); g.lineTo(228, 404); g.lineTo(172, 404); }, "#4a3f86"); }),
-    isle((g, shape) => { shape(() => { g.moveTo(158, 404); g.lineTo(174, 176); g.lineTo(226, 176); g.lineTo(242, 404); }, "#fff"); g.save(); g.beginPath(); g.moveTo(158, 404); g.lineTo(174, 176); g.lineTo(226, 176); g.lineTo(242, 404); g.closePath(); g.clip(); g.fillStyle = "#ff6b5e"; g.fillRect(100, 214, 200, 44); g.fillRect(100, 304, 200, 44); g.restore(); shape(() => g.rect(158, 156, 84, 22), "#ffc93c"); shape(() => g.rect(176, 108, 48, 46), "#fff4b8"); shape(() => { g.moveTo(200, 62); g.lineTo(240, 108); g.lineTo(160, 108); }, "#ff6b5e"); }),
-  ];
   // the names stand on top of the screens like the letters on a cinema: [title, who made it]
   const signs = opt.clips.map(() => [blank(), blank()]), names = () => opt.clips.forEach((f, i) => (tall ? [f.short ?? f.title, " "] : [f.title, f.by]).forEach((w, j) => {
     const c = document.createElement("canvas"), g = c.getContext("2d")!, S = j ? 74 : 104, font = `700 ${S}px ${opt.font}`; g.font = font; const wide = Math.ceil(g.measureText(w).width) + 36; c.width = wide; c.height = 176;
@@ -162,9 +159,8 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     tex(u.tx, s.t.t); gl.uniform1f(u.alpha, s.a ?? 1); gl.uniform1f(u.wet, s.wet ?? 0); gl.uniform1f(u.sea, s.y); gl.uniform2f(u.bend, s.bend ?? 0, 0); quad(u, [s.x + n * sink, s.y - c * sink, 1], [w * c, w * n, 0], [-h * n, h * c, 0]);
   };
   const onEdge = (a: number, up = 0) => { const o = orb(); return { x: Math.sin(a) * (o.R + up), y: o.y + Math.cos(a) * (o.R + up) }; };
-  const isles = () => { const T0 = spin(), S = tall ? .20 : .27; for (let j = Math.floor(T0) - 2; j <= Math.floor(T0) + 2; j++) { const n = j + .5 - T0, e = Math.min(1, Math.max(-1, n * 2)), a = (n + e * (G.w0 - G.w1) / 4 / G.R / G.step * (Math.abs(n) <= .5 ? 1 : 1)) * G.step + look, p = onEdge(a, -S * .085); if (Math.abs(a) < 2) sprite({ t: ISLES[((j % N) + N) % N], ...p, h: S, r: -a }); } };
   const stage = (all: boolean) => {
-    const o = orb(), stars: Pose[] = []; isles();
+    const o = orb(), stars: Pose[] = [];
     // one that turns away sinks into the water and comes up again on the other side, so the same clip never stands there twice
     for (const { i, n } of row().sort((a, b) => Math.abs(b.n) - Math.abs(a.n))) {
       const s = stand(i, n), away = Math.min(1, Math.max(0, (Math.abs(n) - 1.12) / .6)), low = away * away * (3 - 2 * away) * (s.h + .1), c = Math.cos(s.a), m = Math.sin(s.a), X = (dx: number, up: number): [number, number] => [m * (o.R + up - low) + c * dx, o.y + c * (o.R + up - low) - m * dx], put = (u: Prog["u"], w: number, h: number, dx: number, up: number) => quad(u, [...X(dx, up), 1], [w * c, -w * m, 0], [h * m, h * c, 0]);
@@ -189,7 +185,13 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   type Cast = ReturnType<typeof cast>;
   const mid = (t: Tex, x: number, y: number, h: number, r: number, o: Partial<Pose> = {}) => sprite({ t, x: x + h / 2 * Math.sin(r), y: y - h / 2 * Math.cos(r), h, r, ...o });
   const sun = (c: Cast) => { const p = c.sun, h = p.w * T.sun.h / T.sun.w, laugh = hop[0] < 1.4 || now % 13 > 9.5; sprite({ t: laugh && T.sun2.ok ? T.sun2 : T.sun, x: p.x, y: p.y + up(0) * .06, h, r: p.r, wet: 1, bend: .004, sq: 1 + .012 * Math.sin(now * 1.6) + (hop[0] < .9 ? .06 * Math.cos(hop[0] * 8) : 0) }, h * .16); };
-  const flies = (c: Cast, i: number) => { const p = c.fly[i], y = p.y + up(i + 1) * .08, f = i ? -1 : 1; sprite({ t: BALL[i], x: p.x + f * p.h * .40, y: y + p.h * .12, h: p.h * 1.12, r: p.r * .5 - f * .06, bend: .012 }); mid(i ? T.b1 : T.a1, p.x, y, p.h, p.r, { sq: p.sq, bend: .010 }); };
+  // The hand holds the string: the balloon stands over the hand, the string runs down behind the paw, and the body hangs from it and swings a little.
+  const HAND = [[.945, .43], [.055, .53]]; // the lifted paw on each picture, from its top left corner
+  const flies = (c: Cast, i: number) => {
+    const p = c.fly[i], t = i ? T.b1 : T.a1; if (!t.ok) return; const w = p.h * t.w / t.h, hx = (HAND[i][0] - .5) * w, hy = (.5 - HAND[i][1]) * p.h, r = (i ? -.20 : .20) + p.r * .5, y = p.y + up(i + 1) * .08, cs = Math.cos(r), sn = Math.sin(r);
+    const px = p.x + hx * cs - hy * sn, py = y + hx * sn + hy * cs, bh = p.h * 1.62, lean = -p.r * .35, dx = (PAW[0] / BW - .5) * bh * BW / BH, dy = (1 - PAW[1] / BH) * bh;
+    sprite({ t: BALL[i], x: px - dx * Math.cos(lean) + dy * Math.sin(lean), y: py - dx * Math.sin(lean) - dy * Math.cos(lean), h: bh, r: lean }); mid(t, p.x, y, p.h, r);
+  };
   // a tune from the one in the swim ring (review 30 ธ.ค.: notes running out of it, "ให้ดูแล้วมีความสุข")
   const tune = (c: Cast) => { const s = c.sun; for (let i = 0; i < 3; i++) { const p = opt.calm ? .3 + i * .2 : (now * .16 + i / 3) % 1; sprite({ t: NOTES[i], x: s.x + s.w * (.30 + .40 * p + .05 * Math.sin(p * 9 + i)), y: s.y + s.w * (.40 + .16 * p), h: s.w * (.15 + .05 * p), r: .22 * Math.sin(p * 8 + i * 2), a: Math.min(1, p * 7, (1 - p) * 4) }); } };
   const into = (b: { f: WebGLFramebuffer | null; w: number; h: number }) => { gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.viewport(0, 0, b.w, b.h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); };
