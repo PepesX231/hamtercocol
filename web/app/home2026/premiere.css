@@ -230,10 +230,10 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-reel {position:absolute;top:50%;width:2px;height:2px;opacity:0;pointer-events:none}
 /* the log's place; pool.ts cuts these words into the wood, so the html ones are clear once the scene runs */
 .hs-board {--bh:calc(var(--u)*17.4);position:absolute;z-index:3;left:max(2.6vw,16px);top:calc(var(--h)*var(--line) + var(--u)*8);width:calc(var(--bh)*5.6);height:var(--bh);color:#fff7e6;pointer-events:none}
-.hs-board > * {text-shadow:0 0 .1em #4a2616,0 .03em .06em #4a2616}
+.hs-board > * {text-shadow:0 0 .12em #22100a,0 -.03em .04em #22100a}
 .hs[data-live] .hs-board {opacity:0}
-.hs-board > * {position:absolute;left:8%;right:11.5%;display:flex;align-items:center;justify-content:center;margin:0}
-.hs h1 {top:17%;height:44%;gap:.28em;white-space:nowrap;font:600 calc(var(--u)*5.35)/1.3 var(--head);letter-spacing:0;color:inherit}
+.hs-board > * {position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:center;margin:0}
+.hs h1 {top:17%;height:44%;gap:.28em;white-space:nowrap;font:600 calc(var(--u)*5.6)/1.3 var(--head);letter-spacing:0;color:inherit}
 .hs h1 em {font-style:normal;color:#ffd23f}
 .hs-board p {top:62%;height:25%;gap:.35em;white-space:nowrap;font:600 max(14px,calc(var(--u)*2.85))/1.3 var(--head)}
 .hs-board b {font-weight:600;color:#ffd23f;font-size:1.15em}
@@ -251,7 +251,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs-board > * {left:5%;right:5%;text-align:center}
  .hs h1 {display:block;top:14%;height:46%;font-size:calc(var(--u)*7);line-height:1.24}
  .hs h1 span {display:block}
- .hs-board p {display:block;top:61%;height:30%;font-size:max(14px,calc(var(--u)*4));line-height:1.4}
+ .hs-board p {display:block;top:63%;height:30%;font-size:max(14px,calc(var(--u)*4));line-height:1.4}
  .hs-board p .nw:last-child {display:block}
  .hs-board b {font-size:1em}
  .hs-do {left:24px;right:24px;top:calc(var(--h)*var(--line) + var(--u)*49);align-items:center;gap:4px}
