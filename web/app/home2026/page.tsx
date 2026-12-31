@@ -6,6 +6,7 @@ import { Premiere, EventTicket } from "@/components/home26/Premiere";
 import { MapStage } from "@/components/home26/MapStage";
 import { Menu } from "@/components/home26/Menu";
 import { NewYear } from "@/components/home26/NewYear";
+import { Sea } from "@/components/home26/Sea";
 import { Sheet } from "@/components/home26/Sheet";
 import { Shelf } from "@/components/home26/Shelf";
 import "../map.css";
@@ -14,23 +15,24 @@ import "./premiere.css";
 
 export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hub", description: "Hamster Hub พาน้องมัธยมทำเกม เว็บ และแอปของตัวเอง ตั้งแต่ยังไม่เป็น จนมีผลงานไว้แข่งและยื่นพอร์ต" };
 
-// Order from the review of 30 ธ.ค. (3): the sea, then a burnt treasure map with the event and the camps, the map of Thailand, the seniors.
-// One sheet of paper runs from under the sea to the ending (.hh-land + Sheet.tsx), so everything after the first screen is one place.
+// One sea from the first screen to the last thing for sale: the clips, the event, the camps (owner, 31 ธ.ค.; Sea.tsx). Then a burnt treasure map lies
+// on the water (.hh-land + Sheet.tsx) with the map of Thailand and the seniors.
 // Thailand Game Show left the page (owner: "เอาออก"). The "Success Story" section waits for the team's clip of the year's works.
 export default function Home2026() {
   return (
     <main className="h26 h26-home hh-edition">
       <Menu />
       <Premiere />
-      <div className="hh-land">
-      <Sheet />
       <div className="hh-offers">
+      <Sea />
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
         <h2>แคมป์สร้างเกมและเว็บ <span className="nw">ต้อนรับปีใหม่</span></h2>
         <Camps />
       </section>
       </div>
+      <div className="hh-land">
+      <Sheet />
       <div className="hh-map-scroll"><MapStage /></div>
       <section id="h26-uni" className="h26-sec">
         <h2>Hamster in Top University</h2>

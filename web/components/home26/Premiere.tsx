@@ -41,16 +41,16 @@ export function Premiere() {
   // Everything here stops when the scene is off screen, the tab is hidden, a clip is open, or the visitor pauses it. A phone plays one clip at a time.
   useEffect(() => {
     const el = root.current!, clips = [...el.querySelectorAll<HTMLVideoElement>(".hs-reel")];
-    let seen = false;
+    let seen = false, near = false;
     const sync = () => {
       const run = seen && !document.hidden && film === null && !paused, one = phone();
-      pool.current?.run(run);
+      pool.current?.run(near && !document.hidden && film === null && !paused); // the water runs on while any of it shows: it is one with the sea below
       clips.forEach((v, i) => { if (!run || (one && i !== front)) v.pause(); else {
         if (i === front && !v.dataset.big) { v.dataset.big = "1"; v.src = v.dataset.src!.replace(".mp4", one ? "-m.mp4" : "-l.mp4"); } else if (!v.src) v.src = one ? v.dataset.src!.replace("/mo.mp4", "/mo-m.mp4") : v.dataset.src!.replace(".mp4", "-m.mp4"); // the side screens are large on a computer
         v.play().catch(() => {});
       } });
     };
-    const io = new IntersectionObserver(([e]) => { seen = e.intersectionRatio >= .12; sync(); }, { threshold: .12 });
+    const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; seen = e.intersectionRatio >= .12; sync(); }, { threshold: [0, .12] });
     const off = afterLoader(() => io.observe(el)); document.addEventListener("visibilitychange", sync);
     return () => { off(); io.disconnect(); document.removeEventListener("visibilitychange", sync); };
   }, [film, paused, front]);
@@ -120,7 +120,7 @@ export function EventTicket(){
  const scale=size.w>760?size.w/1700:size.w>680?1:0.94;
  return <section id="join" className="hh-live-events" aria-label={b.label}>
   <Countdown/>
-  <div className="hh-live-banner" ref={ref}>
+  <div className="hh-live-banner" data-float="" ref={ref}>
    <div className="hh-live-slide">
      {size.w>0 && near && <iframe title={b.label} src={media+"live/"+b.src} tabIndex={-1} scrolling="no" aria-hidden="true"
       style={{width:size.w/scale,height:size.h/scale,scale:String(scale)}}

@@ -8,7 +8,7 @@ const art = "/hamtercocol/next/home26/camp/";
 export function Camps() {
   return (
     <div className="hh-camps">
-      <a className="hh-camp hh-camp-game" href="https://www.hamsterhub.co/aib">
+      <a data-float="" className="hh-camp hh-camp-game" href="https://www.hamsterhub.co/aib">
         <InView src={art + "robot.mp4"} poster={art + "robot.webp"} />
         <small>Path of AI Battlefield</small>
         <h3>สร้างเกมใน 2 สัปดาห์</h3>
@@ -16,7 +16,7 @@ export function Camps() {
         <p className="hh-camp-price">490 บาท <span className="nw">28 ธ.ค. ถึง 8 ม.ค.</span></p>
         <span className="hh-camp-out" aria-hidden="true">ดูแคมป์<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></span>
       </a>
-      <a className="hh-camp hh-camp-web" href={START("web")}>
+      <a data-float="" className="hh-camp hh-camp-web" href={START("web")}>
         <h3><b>ร้าน</b>ออนไลน์<span>ของตัวเอง</span></h3>
         <p>เหมาะกับคน<br />มีของอยากขาย</p>
         <p className="hh-camp-price">990 บาท<br />รอประกาศวันเรียน</p>
