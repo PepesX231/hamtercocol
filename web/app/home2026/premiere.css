@@ -608,8 +608,6 @@ html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
 .hh-ham {position:absolute;z-index:3;display:block;width:var(--hw);transform-origin:50% 100%;animation:hhBreathe 3.4s ease-in-out infinite}
 .hh-ham img {display:block;width:100%;height:auto}
 .hh-ham:is(:hover,:active) img {animation:hhHop .7s cubic-bezier(.3,0,.4,1)}
-.hh-ledge {position:relative;z-index:3;width:var(--wrap);height:0;margin:0 auto}
-.hh-ham-nap {--hw:clamp(84px,8.4vw,136px);left:50%;bottom:-7px}
 /* sits on the top edge of the cover in the middle, and hops once when that cover changes; the dark patch is where it touches */
 .hh-ham-grad {--hw:calc(var(--bw)*.40);z-index:40;left:calc(50% - var(--bw)*.44);bottom:calc(100% - 24px - var(--bw)*.022);pointer-events:none}
 .hh-ham-grad::before {content:"";position:absolute;left:12%;right:10%;bottom:-1.5%;height:6%;border-radius:50%;background:#0a1030;opacity:.5}
@@ -627,5 +625,4 @@ html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
 @keyframes hhHop {25% {transform:scale(1.08,.88)} 55% {transform:translateY(-22%) scale(.96,1.05)} 85% {transform:scale(1.06,.92)}}
 @keyframes hhSwim {from {transform:translateX(-90px)} to {transform:translateX(calc(100vw + 30px))}}
 @keyframes hhFin {from {transform:translateY(-5px) rotate(-3deg)} to {transform:translateY(5px) rotate(3deg)}}
-@media(max-width:700px) {.hh-ham-nap {left:auto;right:10px}}
 @media(prefers-reduced-motion:reduce) {:is(.hh-ham,.hh-ham img,.hh-shoal img) {animation:none!important} .hh-shoal {display:none}}

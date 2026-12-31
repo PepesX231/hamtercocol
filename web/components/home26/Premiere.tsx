@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { afterLoader } from "@/lib/afterLoader";
 import { Arrow } from "./Arrow";
-import { Ham } from "./Life";
 import { goTo } from "./goTo";
 import { startPool, type Pool } from "./pool";
 
@@ -108,7 +107,6 @@ export function EventTicket(){
  const scale=size.w>760?size.w/1700:size.w>680?1:0.94;
  return <section id="join" className="hh-live-events" aria-label={b.label}>
   <Countdown/>
-  <div className="hh-ledge"><Ham who="nap"/></div>
   <div className="hh-live-banner" data-float="" ref={ref}>
    <div className="hh-live-slide">
      {size.w>0 && near && <iframe title={b.label} src={media+"live/"+b.src} tabIndex={-1} scrolling="no" aria-hidden="true"
