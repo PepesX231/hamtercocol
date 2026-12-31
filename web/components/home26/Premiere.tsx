@@ -8,11 +8,11 @@ import { startPool, type Pool } from "./pool";
 const media = "/hamtercocol/next/home26/", art = media + "world/";
 // The students' films fill the first screen in turn and the sea stands over the lens (pool.ts); a wave covers each change (owner, 31 ธ.ค.: not Mo alone, and less to read:
 // only his question is on the wood). The small button carries the name of the film on screen and opens that one; the other two are in the same window.
-// world/mo-now-* = Mo in front of the faculty and the friends cheering, cut from mo.mp4 without the game's level sign. -m is for phones. at = the part a tall screen looks at.
+// world/mo-now-* = Mo in front of the faculty and the friends cheering, cut from mo.mp4 without the game's level sign. -m is for phones, cut for a tall picture by dev/hero3d/tall/tall.py. The button answers the question on the wood (owner: "แล้วตกลงทันไหม").
 const FILMS = [
-  { name: "เรื่องของโม", clip: "mo-now", at: .5, full: "mo-960.mp4", poster: "mo.webp" },
-  { name: "RE//SLASH", clip: "reslash", at: .5, full: "reslash.mp4" },
-  { name: "TripOra", clip: "tripora", at: .74, full: "tripora.mp4" },
+  { name: "เรื่องของโม", clip: "mo-now", full: "mo-960.mp4", poster: "mo.webp" },
+  { name: "RE//SLASH", clip: "reslash", full: "reslash.mp4" },
+  { name: "TripOra", clip: "tripora", full: "tripora.mp4" },
 ];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phone = () => innerWidth / innerHeight < .92;
@@ -29,7 +29,7 @@ export function Premiere() {
   // The still picture behind the scene is the same place under water, before the camera comes up; without WebGL or with less motion (flat) it is the scene itself.
   useEffect(() => {
     const reels = [reelA.current!, reelB.current!], s = show.current;
-    const load = (v: HTMLVideoElement, n: number) => { const f = FILMS[n % FILMS.length]; v.dataset.at = String(f.at); v.src = `${art}${f.clip}-${phone() ? "m" : "l"}.mp4`; };
+    const load = (v: HTMLVideoElement, n: number) => { const f = FILMS[n % FILMS.length]; v.src = `${art}${f.clip}-${phone() ? "m" : "l"}.mp4`; };
     const film = () => reels[s.b ? 1 : 0];
     // the next film waits on its first picture; a short silent start is what makes an iPhone fetch it
     const ready = () => { const v = reels[s.b ? 0 : 1]; load(v, s.at + 1); v.play().then(() => { if (v !== film()) { v.pause(); v.currentTime = 0; } }).catch(() => {}); };
@@ -65,7 +65,7 @@ export function Premiere() {
         <h1 id="hs-title"><span>ยังไม่มีพอร์ต</span> <span>ยื่นมหาลัยปีนี้<em>ทันไหม?</em></span></h1>
       </div>
       <div className="hs-do">
-        <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button>
+        <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}><b>ทัน!</b> เริ่มเลย<Arrow /></button>
         <button type="button" className="hs-see" aria-label={"ดูคลิป " + FILMS[now].name} onClick={(e) => { mouse.current = e.detail > 0; setPick(now); setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg><span key={now}>{FILMS[now].name}</span></button>
       </div>
       <button type="button" className="hs-pause" aria-label={paused ? "เล่นภาพเคลื่อนไหวต่อ" : "หยุดภาพเคลื่อนไหว"} onClick={() => setPaused(!paused)}>

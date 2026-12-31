@@ -80,7 +80,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const DROP = paint(96, 96, (g) => { g.beginPath(); g.arc(48, 48, 34, 0, 7); g.fillStyle = "#2aa9da"; g.fill(); g.beginPath(); g.arc(47, 46, 30, 0, 7); g.fillStyle = "#b9f6fb"; g.fill(); g.beginPath(); g.arc(38, 37, 11, 0, 7); g.fillStyle = "#fff"; g.fill(); });
   const BUB = paint(96, 96, (g) => { g.beginPath(); g.arc(48, 48, 34, 0, 7); g.fillStyle = "#ffffff30"; g.fill(); g.strokeStyle = "#ffffffcc"; g.lineWidth = 6; g.stroke(); g.beginPath(); g.arc(36, 36, 8, 0, 7); g.fillStyle = "#fff"; g.fill(); });
   // --- size
-  let W = 0, H = 0, asp = 1, tall = false, q = 1; const WL = () => (tall ? -.06 : -.30); // the water line, as in premiere.css (--line)
+  let W = 0, H = 0, asp = 1, tall = false, q = 1; const WL = () => (tall ? -.20 : -.30); // the water line, as in premiere.css (--line)
   const size = () => {
     const r = opt.hero.getBoundingClientRect(), d = Math.min((devicePixelRatio || 1) * q, 2, Math.sqrt((r.width < 700 ? 1.6e6 : 4.2e6) / Math.max(1, r.width * r.height))); asp = r.width / r.height; tall = asp < .92;
     W = el.width = Math.max(2, Math.round(r.width * d)); H = el.height = Math.max(2, Math.round(r.height * d)); place(); draw();
@@ -131,13 +131,13 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     opt.board.style.transform = `translate3d(0,${(-B.dy * opt.hero.clientHeight / 2).toFixed(2)}px,0) rotate(${(-B.r).toFixed(5)}rad)`;
   };
   // the one in the ring floats on the line, over the button; on a phone over the far end of the log
-  const ring = (top: number) => { const w = tall ? .27 : .38, x = asp * (tall ? .66 : .76) + .012 * Math.sin(now * .5), y = top + read(x) + (tall ? .02 : 0); return { w, h: w * T.hum.h / T.hum.w, x, y, sl: (read(x + w * .4) - read(x - w * .4)) / (w * .8) }; };
+  const ring = (top: number) => { const w = tall ? .25 : .38, x = asp * (tall ? .66 : .76) + .012 * Math.sin(now * .5), y = top + read(x) + (tall ? .02 : 0); return { w, h: w * T.hum.h / T.hum.w, x, y, sl: (read(x + w * .4) - read(x - w * .4)) / (w * .8) }; };
   const FISH = [[2, -.90, .12, .05, 1.2]]; // which, height, size, speed, start. Only the turtle: the first screen has one thing to read
-  const swim = (top: number) => FISH.forEach(([n, yw, h0, v0, s0]) => { const y0 = tall ? -.90 : yw, span = asp * 2 + .6, x = (((now * v0 + s0 + 40 * span) % span) - span / 2), y = y0 + .02 * Math.sin(now * .9 + s0 * 3), wag = Math.sin(now * (n === 2 ? 2.4 : 6) + s0); sprite({ t: T.turtle, x, y, h: h0 * (tall ? .8 : 1) * (1 + .02 * wag), r: .05 * wag * (n === 2 ? 1.6 : 1), flip: v0 < 0, top, keep: .93, foam: 0 }); });
+  const swim = (top: number) => tall || FISH.forEach(([n, yw, h0, v0, s0]) => { const y0 = tall ? -.90 : yw, span = asp * 2 + .6, x = (((now * v0 + s0 + 40 * span) % span) - span / 2), y = y0 + .02 * Math.sin(now * .9 + s0 * 3), wag = Math.sin(now * (n === 2 ? 2.4 : 6) + s0); sprite({ t: T.turtle, x, y, h: h0 * (tall ? .8 : 1) * (1 + .02 * wag), r: .05 * wag * (n === 2 ? 1.6 : 1), flip: v0 < 0, top, keep: .93, foam: 0 }); });
   let bits: number[][] = []; // drops over the water, bubbles in it: [x, y, vx, vy, size, 0 drop / 1 bubble, age]
   const draw = () => {
     if (!W || dead.v) return; const top = lineAt(), o = over(); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    const u = use(P.scene); tex(u.tx, T.water.t); tex(u.film, FILM.t); gl.uniform1fv(u.hs, line); gl.uniform1f(u.wl, top); gl.uniform1f(u.wl0, WL()); gl.uniform1f(u.foot, .87); gl.uniform1f(u.fa, FILM.w / FILM.h); gl.uniform1f(u.at, look); gl.uniform1f(u.cover, Math.min(1, o * 1.6));
+    const u = use(P.scene); tex(u.tx, T.water.t); tex(u.film, FILM.t); gl.uniform1fv(u.hs, line); gl.uniform1f(u.wl, top); gl.uniform1f(u.wl0, WL()); gl.uniform1f(u.foot, .87); gl.uniform1f(u.fa, FILM.w / FILM.h); gl.uniform1f(u.at, .5); gl.uniform1f(u.cover, Math.min(1, o * 1.6));
     gl.uniform2f(u.page, el.clientHeight / 2, seaTime()); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     bits.forEach((b) => sprite({ t: b[5] ? BUB : DROP, x: b[0], y: b[1], h: b[4], a: Math.min(1, b[6] * 8) * (b[5] ? Math.max(0, 1 - b[6] / 2.6) * .8 : 1) }));
     const log = () => sprite({ t: T.log, x: B.x, y: B.y + B.dy, h: B.h, r: B.r, top, keep: .995, foam: 1, lit: 1 });
@@ -148,9 +148,9 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     if (o < .1 && (hop > 2 || hop > 8)) for (let i = 0; i < 3; i++) { const p = opt.calm ? .3 + i * .2 : (now * .17 + i / 3) % 1; sprite({ t: NOTES[i], x: s.x - s.w * (.46 + .22 * p + .07 * Math.sin(p * 9 + i)), y: s.y + s.w * (.42 + .52 * p), h: s.w * (.15 + .06 * p), r: .24 * Math.sin(p * 8 + i * 2), a: Math.min(1, p * 7, (1 - p) * 4) }); }
   };
   // --- the film: a new picture is copied only when the video has one. It is hidden by the wave at the moment it starts over
-  let fresh = true, look = .5; const has = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
+  let fresh = true; const has = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
   if (has) opt.reels.forEach((v) => { const f = () => { if (dead.v) return; if (v === opt.film()) fresh = true; v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); });
-  const film = () => { const m = opt.film(); if (m.readyState < 2 || m.paused || (has && !fresh)) return; fresh = false; fill(FILM, m, m.videoWidth, m.videoHeight, false, false); look = tall ? Number(m.dataset.at) : .5; if (wash > 3 && rise > 3 && m.duration - m.currentTime < UP + .08) { wash = 0; splash(asp * -.6, 1.4, 14); } };
+  const film = () => { const m = opt.film(); if (m.readyState < 2 || m.paused || (has && !fresh)) return; fresh = false; fill(FILM, m, m.videoWidth, m.videoHeight, false, false); if (wash > 3 && rise > 3 && m.duration - m.currentTime < UP + .08) { wash = 0; splash(asp * -.6, 1.4, 14); } };
   const splash = (x: number, p: number, many: number) => { push(x, p, 3); const y = WL() + read(x); for (let j = 0; j < (tall ? many * .6 : many); j++) { const a = Math.random() * 2 - 1; bits.push([x + a * .10, y, a * .5, .5 + Math.random() * .9 * Math.min(1.3, p), .014 + Math.random() * .026, 0, 0]); if (j % 2) bits.push([x + a * .14, y - .03 - Math.random() * .10, a * .05, .05 + Math.random() * .08, .012 + Math.random() * .022, 1, 0]); } };
   // --- clock. If the device cannot keep up, the picture gets coarser
   let raf = 0, last = 0, on = false, slow = 0, count = -40, idle = 2;
