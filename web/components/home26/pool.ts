@@ -32,7 +32,7 @@ in vec2 a; uniform vec2 res; uniform vec2 p,ux,uy; out vec2 q; out vec2 w; void 
 const SPRITE = HEAD + `in vec2 q,w; uniform sampler2D tx,wt; uniform float alpha,wet,bend,keep,lit,foam,hs[${N}],wl; ${LINEF}
 ${SEA}
 void main(){ vec2 u=vec2(q.x+bend*sin(q.y*3.1+t*2.)*q.y,1.-q.y); if(lit>0.){ float D=max(line(w.x)-w.y,0.); u.x+=.0011*sin(w.y*20.+t*1.7)*smoothstep(0.,.10,D); } vec4 c=texture(tx,u,-.6); // lit = the log: under water it wavers and sunlight plays on it. keep = how much of its own colour is left deep down; foam = the white rim where the surface meets it
-  if(wet>0.){ float y=w.y-line(w.x), e=fwidth(y)*.8, k=max(keep,exp(min(y,0.)*7.)); vec4 b=vec4(mix(vec3(.08,.60,.80)*c.a,c.rgb,mix(.70,.98,keep)*k),c.a)*(.35+.65*k); if(lit>0.){ float a=seaLit(wt,w*vec2(3.0,3.6),t); b.rgb*=mix(vec3(1.),vec3(.95,.99,1.),smoothstep(0.,-.03,y)); b.rgb+=vec3(.80,1.,.95)*b.a*min(a*a*.24,.17)*k; } c=mix(b,c,smoothstep(-e,e,y));
+  if(wet>0.){ float y=w.y-line(w.x), e=fwidth(y)*.8, k=max(keep,exp(min(y,0.)*7.)); vec4 b=vec4(mix(vec3(.08,.60,.80)*c.a,c.rgb,mix(.70,.98,keep)*k),c.a)*(.35+.65*k); if(lit>0.){ float a=seaLit(wt,w*vec2(3.0,3.6),t); b.rgb*=mix(vec3(1.),vec3(.95,.99,1.),smoothstep(0.,-.03,y)); b.rgb+=vec3(.80,1.,.95)*b.a*smoothstep(.55,.80,a)*.10*k; } c=mix(b,c,smoothstep(-e,e,y));
     c.rgb=mix(c.rgb,vec3(c.a),foam*(.95*smoothstep(.0052+e,.0052-e,abs(y))+(1.-lit)*.45*smoothstep(.003+e,.003-e,abs(y+.026+.008*sin(w.x*7.+t))))); } o=c*alpha; }`;
 
 export type Pool = { run: (on: boolean) => void; destroy: () => void };
@@ -67,7 +67,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mips) gl.generateMipmap(gl.TEXTURE_2D); x.w = w; x.h = h; x.ok = true;
   };
   const pic = (name: string, repeat = false, mips = true) => { const x = blank(), im = new Image(); im.src = opt.art + name + ".webp"; wait.push(im.decode().then(() => { if (!dead.v) fill(x, im, im.naturalWidth, im.naturalHeight, repeat, mips); }).catch(() => {})); return x; };
-  const T = { water: pic("water", true), hum: pic("ham-hum"), smile: pic("ham-smile"), log: blank(), fish: [pic("fish-clown"), pic("fish-sun"), pic("fish-turtle")] }, FILM = pic("mo-first", false, false); // no small copies of this one: they would keep the first picture under the running film
+  const T = { water: pic("water", true), hum: pic("ham-hum"), smile: pic("ham-smile"), log: blank(), turtle: pic("fish-turtle") }, FILM = pic("mo-first", false, false); // no small copies of this one: they would keep the first picture under the running film
   // what we draw ourselves, in the flat colours and dark line of the mascots: stars, balloons, notes. (Never a hamster.)
   const LINE = "#332b63", paint = (w: number, h: number, f: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d")!; g.lineJoin = g.lineCap = "round"; g.strokeStyle = LINE; f(g); const x = blank(); fill(x, c, w, h); return x; };
   const STAR = paint(256, 256, (g) => {
@@ -117,11 +117,10 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
       put.push({ s, x: (a.left - o.left) * k, y: ((a.top + a.bottom) / 2 - o.top) * k + (g.measureText(s).fontBoundingBoxAscent - g.measureText(s).fontBoundingBoxDescent) / 2, f: g.font, z, c: y.color });
     }
     b.style.transform = was;
-    // a groove: its upper wall in the shade, its lower lip in the sun, old cream paint on its floor with the grain still showing
-    const all = (x: CanvasRenderingContext2D, dx: number, dy: number, col?: string, line = 0) => put.forEach((p) => { x.font = p.f; x.fillStyle = x.strokeStyle = col ?? p.c; x.lineJoin = "round"; if (line) { x.lineWidth = p.z * line; x.strokeText(p.s, p.x + p.z * dx, p.y + p.z * dy); } x.fillText(p.s, p.x + p.z * dx, p.y + p.z * dy); });
-    all(g, .012, .040, "rgba(255,205,140,.55)", .07); all(g, 0, -.012, "#22100a", .10);
-    const d = document.createElement("canvas"), e = d.getContext("2d")!; d.width = w; d.height = hh; all(e, 0, 0); e.globalCompositeOperation = "source-atop"; e.globalAlpha = .06; e.drawImage(im, 0, 0);
-    g.drawImage(d, 0, 0); fill(T.log, c, w, hh);
+    // flat like the mascots: one dark brown edge, one colour, nothing else (owner, 31 ธ.ค.: real wood grain beside flat drawings was a strain on the eyes)
+    const all = (line: number, dy: number, col?: string) => put.forEach((p) => { g.font = p.f; g.fillStyle = g.strokeStyle = col ?? p.c; g.lineJoin = "round"; if (line) { g.lineWidth = p.z * line; g.strokeText(p.s, p.x, p.y + p.z * dy); } g.fillText(p.s, p.x, p.y + p.z * dy); });
+    all(.15, .02, "#4a2616"); all(0, 0);
+    fill(T.log, c, w, hh);
   };
   const surf = (x: number) => { const k = Math.max(0, Math.min(N - 1.001, (x / asp * .5 + .5) * (N - 1))), i = Math.floor(k), f = k - i; return h[i] * (1 - f) + h[i + 1] * f + swell(x); };
   const place = () => { const b = opt.board, u = 2 / opt.hero.clientHeight; B.w = b.offsetWidth * u; B.h = b.offsetHeight * u; B.x = (b.offsetLeft + b.offsetWidth / 2) * u - asp; B.y = 1 - (b.offsetTop + b.offsetHeight / 2) * u; carve(); };
@@ -132,8 +131,8 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   };
   // the one in the ring floats on the line, over the button; on a phone over the far end of the log
   const ring = (top: number) => { const w = tall ? .27 : .38, x = asp * (tall ? .66 : .76) + .012 * Math.sin(now * .5), y = top + read(x) + (tall ? .02 : 0); return { w, h: w * T.hum.h / T.hum.w, x, y, sl: (read(x + w * .4) - read(x - w * .4)) / (w * .8) }; };
-  const FISH = [[0, -.80, .10, .10, 0], [1, -.88, .078, -.075, 2.1], [2, -.90, .12, .05, 1.2]]; // which, height, size, speed, start
-  const swim = (top: number) => FISH.forEach(([n, yw, h0, v0, s0]) => { if (tall && n === 1) return; const y0 = tall ? -.90 : yw, span = asp * 2 + .6, x = (((now * v0 + s0 + 40 * span) % span) - span / 2), y = y0 + .02 * Math.sin(now * .9 + s0 * 3), wag = Math.sin(now * (n === 2 ? 2.4 : 6) + s0); sprite({ t: T.fish[n], x, y, h: h0 * (tall ? .8 : 1) * (1 + .02 * wag), r: .05 * wag * (n === 2 ? 1.6 : 1), flip: v0 < 0, top, keep: .93, foam: 0 }); });
+  const FISH = [[2, -.90, .12, .05, 1.2]]; // which, height, size, speed, start. Only the turtle: the first screen has one thing to read
+  const swim = (top: number) => FISH.forEach(([n, yw, h0, v0, s0]) => { const y0 = tall ? -.90 : yw, span = asp * 2 + .6, x = (((now * v0 + s0 + 40 * span) % span) - span / 2), y = y0 + .02 * Math.sin(now * .9 + s0 * 3), wag = Math.sin(now * (n === 2 ? 2.4 : 6) + s0); sprite({ t: T.turtle, x, y, h: h0 * (tall ? .8 : 1) * (1 + .02 * wag), r: .05 * wag * (n === 2 ? 1.6 : 1), flip: v0 < 0, top, keep: .93, foam: 0 }); });
   let bits: number[][] = []; // drops over the water, bubbles in it: [x, y, vx, vy, size, 0 drop / 1 bubble, age]
   const draw = () => {
     if (!W || dead.v) return; const top = lineAt(), o = over(); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
