@@ -6,7 +6,7 @@ import { Arrow } from "./Arrow";
 import { goTo } from "./goTo";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
-// The first screen answers three things at a glance (31 ธ.ค., owner: "หน้าแรกคืออะไร มีไว้ทำไม"; เก้น: "สวยแต่ไม่สื่อ"): what this place is (the sentence), that it is true (a student,
+// The first screen answers three things at a glance (31 ธ.ค., owner: "หน้าแรกคืออะไร มีไว้ทำไม"; เก้น: "สวยแต่ไม่สื่อ"): what Hamster Hub is (asked and answered in the title; owner, 1 ม.ค.), that it is true (a student,
 // his cup and certificate, his own photo with only the background taken away), where to go (one button). The sea of the page below runs up round him (Sea.tsx), which is why one scrolls.
 // No film plays here, so a phone has almost nothing to do; the films open from the white button.
 const FILMS = [
@@ -34,7 +34,7 @@ export function Premiere() {
         <figcaption><b>ไอดิน</b><span>ทำแอปช่วยฝึกพูด</span><span>จนได้แชมป์ประเทศ</span></figcaption>
       </figure>
       <div className="hs-say">
-        <h1 id="hs-title"><span>เด็กมัธยมที่นี่</span> <span>ทำเกม ทำแอปเอง</span> <span>แล้วเอาไปยื่นมหาลัย</span></h1>
+        <h1 id="hs-title"><small>Hamster Hub คืออะไร</small> <span>ที่นี่สอนเด็กมัธยม</span> <span>ทำเกม ทำแอปเอง</span> <span>จนมีผลงานยื่นมหาลัย</span></h1>
         <div className="hs-do">
           <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button>
           <button type="button" className="hs-see" onClick={(e) => { mouse.current = e.detail > 0; setPick(0); setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg>ดูคลิป</button>
