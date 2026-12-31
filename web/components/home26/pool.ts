@@ -31,9 +31,9 @@ const VS = `#version 300 es
 in vec2 a; uniform vec2 res; uniform vec2 p,ux,uy; out vec2 q; out vec2 w; void main(){ q=a; w=p+ux*(a.x-.5)+uy*a.y; gl_Position=vec4(w.x/res.x,w.y,0.,1.); }`;
 const SPRITE = HEAD + `in vec2 q,w; uniform sampler2D tx,wt; uniform float alpha,wet,bend,keep,lit,foam,hs[${N}],wl; ${LINEF}
 ${SEA}
-void main(){ vec2 u=vec2(q.x+bend*sin(q.y*3.1+t*2.)*q.y,1.-q.y); if(lit>0.){ float D=max(line(w.x)-w.y,0.); u.x+=.0032*sin(w.y*26.+t*1.7)*smoothstep(0.,.10,D); } vec4 c=texture(tx,u,-.6); // lit = the sign: under water it wavers, sunlight plays on the wood, and its posts go down out of sight. keep = how much of its own colour is left deep down; foam = the white rim where the surface meets it
-  if(wet>0.){ float y=w.y-line(w.x), e=fwidth(y)*.8, k=max(keep,exp(min(y,0.)*7.)); float gone=lit>0.?smoothstep(.0,.34,q.y)*smoothstep(-.97,-.62,w.y):1.; vec4 b=vec4(mix(vec3(.08,.60,.80)*c.a,c.rgb,mix(.70,.98,keep)*k),c.a)*(.35+.65*k); if(lit>0.){ float a=seaLit(wt,w*vec2(3.0,3.6),t); b.rgb*=mix(vec3(1.),vec3(.92,.95,.97),smoothstep(0.,-.03,y)); b.rgb+=vec3(.80,1.,.95)*b.a*min(a*a*.30,.26)*k; } b*=gone; c=mix(b,c,smoothstep(-e,e,y));
-    c.rgb=mix(c.rgb,vec3(c.a),foam*(.95*smoothstep(.0052+e,.0052-e,abs(y))+.45*smoothstep(.003+e,.003-e,abs(y+.026+.008*sin(w.x*7.+t))))); } o=c*alpha; }`;
+void main(){ vec2 u=vec2(q.x+bend*sin(q.y*3.1+t*2.)*q.y,1.-q.y); if(lit>0.){ float D=max(line(w.x)-w.y,0.); u.x+=.0011*sin(w.y*20.+t*1.7)*smoothstep(0.,.10,D); } vec4 c=texture(tx,u,-.6); // lit = the log: under water it wavers and sunlight plays on it. keep = how much of its own colour is left deep down; foam = the white rim where the surface meets it
+  if(wet>0.){ float y=w.y-line(w.x), e=fwidth(y)*.8, k=max(keep,exp(min(y,0.)*7.)); vec4 b=vec4(mix(vec3(.08,.60,.80)*c.a,c.rgb,mix(.70,.98,keep)*k),c.a)*(.35+.65*k); if(lit>0.){ float a=seaLit(wt,w*vec2(3.0,3.6),t); b.rgb*=mix(vec3(1.),vec3(.95,.99,1.),smoothstep(0.,-.03,y)); b.rgb+=vec3(.80,1.,.95)*b.a*min(a*a*.24,.17)*k; } c=mix(b,c,smoothstep(-e,e,y));
+    c.rgb=mix(c.rgb,vec3(c.a),foam*(.95*smoothstep(.0052+e,.0052-e,abs(y))+(1.-lit)*.45*smoothstep(.003+e,.003-e,abs(y+.026+.008*sin(w.x*7.+t))))); } o=c*alpha; }`;
 
 export type Pool = { run: (on: boolean) => void; destroy: () => void };
 type Opt = { art: string; film: HTMLVideoElement; calm: boolean; hero: HTMLElement; board: HTMLElement; onReady: () => void };
@@ -67,7 +67,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mips) gl.generateMipmap(gl.TEXTURE_2D); x.w = w; x.h = h; x.ok = true;
   };
   const pic = (name: string, repeat = false, mips = true) => { const x = blank(), im = new Image(); im.src = opt.art + name + ".webp"; wait.push(im.decode().then(() => { if (!dead.v) fill(x, im, im.naturalWidth, im.naturalHeight, repeat, mips); }).catch(() => {})); return x; };
-  const T = { water: pic("water", true), hum: pic("ham-hum"), smile: pic("ham-smile"), sign: [pic("sign-wide"), pic("sign-tall")], fish: [pic("fish-clown"), pic("fish-sun"), pic("fish-turtle")] }, FILM = pic("mo-first", false, false); // no small copies of this one: they would keep the first picture under the running film
+  const T = { water: pic("water", true), hum: pic("ham-hum"), smile: pic("ham-smile"), log: blank(), fish: [pic("fish-clown"), pic("fish-sun"), pic("fish-turtle")] }, FILM = pic("mo-first", false, false); // no small copies of this one: they would keep the first picture under the running film
   // what we draw ourselves, in the flat colours and dark line of the mascots: stars, balloons, notes. (Never a hamster.)
   const LINE = "#332b63", paint = (w: number, h: number, f: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d")!; g.lineJoin = g.lineCap = "round"; g.strokeStyle = LINE; f(g); const x = blank(); fill(x, c, w, h); return x; };
   const STAR = paint(256, 256, (g) => {
@@ -80,7 +80,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const DROP = paint(96, 96, (g) => { g.beginPath(); g.arc(48, 48, 34, 0, 7); g.fillStyle = "#2aa9da"; g.fill(); g.beginPath(); g.arc(47, 46, 30, 0, 7); g.fillStyle = "#b9f6fb"; g.fill(); g.beginPath(); g.arc(38, 37, 11, 0, 7); g.fillStyle = "#fff"; g.fill(); });
   const BUB = paint(96, 96, (g) => { g.beginPath(); g.arc(48, 48, 34, 0, 7); g.fillStyle = "#ffffff30"; g.fill(); g.strokeStyle = "#ffffffcc"; g.lineWidth = 6; g.stroke(); g.beginPath(); g.arc(36, 36, 8, 0, 7); g.fillStyle = "#fff"; g.fill(); });
   // --- size
-  let W = 0, H = 0, asp = 1, tall = false, q = 1; const WL = () => (tall ? -.10 : -.32); // the water line, as in premiere.css (--line)
+  let W = 0, H = 0, asp = 1, tall = false, q = 1; const WL = () => (tall ? -.12 : -.36); // the water line, as in premiere.css (--line)
   const size = () => {
     const r = opt.hero.getBoundingClientRect(), d = Math.min((devicePixelRatio || 1) * q, 2, Math.sqrt((r.width < 700 ? 1.6e6 : 4.2e6) / Math.max(1, r.width * r.height))); asp = r.width / r.height; tall = asp < .92;
     W = el.width = Math.max(2, Math.round(r.width * d)); H = el.height = Math.max(2, Math.round(r.height * d)); place(); draw();
@@ -91,9 +91,11 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const push = (x: number, p: number, wide = 2) => { const c = (x / asp * .5 + .5) * (N - 1); for (let i = 0; i < N; i++) v[i] += p * Math.exp(-(((i - c) / wide) ** 2)); };
   const move = (dt: number) => { for (let n = 0; n < 2; n++) { const s = dt / 2; for (let i = 0; i < N; i++) { const l = h[Math.max(0, i - 1)], r = h[Math.min(N - 1, i + 1)]; v[i] += ((l + r - 2 * h[i]) * 420 - h[i] * 7) * s; v[i] *= 1 - 1.5 * s; } for (let i = 0; i < N; i++) h[i] += v[i] * s; } };
   const swell = (x: number) => (tall ? .7 : 1) * (.020 * Math.sin(x * 1.9 - now * .9) + .011 * Math.sin(x * 4.3 + now * 1.3 + 1) + .005 * Math.sin(x * 9.1 - now * 2.1));
+  const B = { x: 0, y: 0, h: 1, w: 1, dy: 0, r: 0 };
+  // the log keeps the water flat along itself, so no wave crosses the words in it
   // over = how far a wave stands over the lens: on the way in the camera comes up out of the water, and later each time the film starts over
   const IN = 1.5, UP = .62, HOLD = .16, DOWN = 1.15, over = () => Math.max(1 - ease(.15, IN, rise), wash > 3 ? 0 : ease(0, UP, wash) * (1 - ease(UP + HOLD, UP + HOLD + DOWN, wash)));
-  const lineAt = () => { const o = over(), side = Math.sin(o * Math.PI); for (let i = 0; i < N; i++) { const x = X(i), k = x / asp; line[i] = h[i] + swell(x) * (1 + 1.5 * side) + side * (.16 * Math.sin(k * 2.6 + 1.2) + .05 * Math.sin(k * 8 - now * 4)); } return WL() + o * (1.35 - WL()) + dive * 1.7; };
+  const lineAt = () => { const o = over(), side = Math.sin(o * Math.PI); for (let i = 0; i < N; i++) { const x = X(i), k = x / asp; line[i] = h[i] + swell(x) * (1 + 1.5 * side) + side * (.16 * Math.sin(k * 2.6 + 1.2) + .05 * Math.sin(k * 8 - now * 4)); const calm = .86 * (1 - side) * (1 - ease(B.w * .42, B.w * .60, Math.abs(x - B.x))); line[i] += (B.dy + B.r * (x - B.x) - line[i]) * calm; } return WL() + o * (1.35 - WL()) + dive * 1.7; };
   const read = (x: number) => { const k = Math.max(0, Math.min(N - 1.001, (x / asp * .5 + .5) * (N - 1))), i = Math.floor(k), f = k - i; return line[i] * (1 - f) + line[i + 1] * f; };
   // --- drawing
   let unit = 0; const use = (g: Prog) => { gl.useProgram(g.p); gl.uniform2f(g.u.res, asp, 1); gl.uniform1f(g.u.t, now); unit = 0; return g.u; };
@@ -104,17 +106,33 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     tex(u.tx, s.t.t); gl.uniform1f(u.alpha, s.a ?? 1); gl.uniform1f(u.wet, s.top === undefined ? 0 : 1); gl.uniform1f(u.keep, s.keep ?? 0); gl.uniform1f(u.lit, s.lit ?? 0); tex(u.wt, T.water.t); gl.uniform1f(u.foam, s.foam ?? 0); gl.uniform1fv(u.hs, line); gl.uniform1f(u.wl, s.top ?? 0); gl.uniform1f(u.bend, s.bend ?? 0);
     gl.uniform2f(u.p, s.x + n * hh / 2, s.y - c * hh / 2); gl.uniform2f(u.ux, w * c, w * n); gl.uniform2f(u.uy, -hh * n, hh * c); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
-  // The board: its place comes from the page (.hs-board), a little give from the water: it is planted, the posts go down to the sea floor. The planks hang under the surface behind the words, the posts come up through it, and the film stays free. The words lie on it in the page and get the same movement.
+  // The log: old ship timber lying low in the water, only its bleached top is dry (owner, 31 ธ.ค.: wood, but no posts, no sign that pops up like an event banner, and words that do not hang in the air).
+  // The words of the page (.hs-board) are cut into the wood here, letter by letter where the page has them, so the water, the light and the movement go over wood and words together. The html stays for readers and search.
+  const LOGS = ["log-wide", "log-tall"].map((n) => { const im = new Image(); im.src = opt.art + n + ".webp"; wait.push(im.decode().catch(() => {})); return im; }); wait.push(document.fonts.ready.then(() => {}));
+  let cutAs = ""; const carve = () => {
+    const im = LOGS[tall ? 1 : 0], b = opt.board; if (!im.complete || !im.naturalWidth) return; const key = [tall, b.offsetWidth, b.offsetHeight, b.textContent].join(); if (key === cutAs) return; cutAs = key;
+    const c = document.createElement("canvas"), g = c.getContext("2d")!, w = c.width = im.naturalWidth, hh = c.height = im.naturalHeight; g.drawImage(im, 0, 0);
+    const was = b.style.transform; b.style.transform = "none"; const o = b.getBoundingClientRect(), k = w / o.width, walk = document.createTreeWalker(b, NodeFilter.SHOW_TEXT), put: { s: string; x: number; y: number; f: string; z: number; c: string }[] = [];
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const s = n.textContent!; if (!s.trim()) continue; const q = document.createRange(); q.selectNodeContents(n); const a = q.getBoundingClientRect(), y = getComputedStyle(n.parentElement!), z = parseFloat(y.fontSize) * k; g.font = `${y.fontWeight} ${z}px ${y.fontFamily}`;
+      put.push({ s, x: (a.left - o.left) * k, y: ((a.top + a.bottom) / 2 - o.top) * k + (g.measureText(s).fontBoundingBoxAscent - g.measureText(s).fontBoundingBoxDescent) / 2, f: g.font, z, c: y.color });
+    }
+    b.style.transform = was;
+    // a groove: its upper wall in the shade, its lower lip in the sun, old cream paint on its floor with the grain still showing
+    const all = (x: CanvasRenderingContext2D, dx: number, dy: number, col?: string, line = 0) => put.forEach((p) => { x.font = p.f; x.fillStyle = x.strokeStyle = col ?? p.c; x.lineJoin = "round"; if (line) { x.lineWidth = p.z * line; x.strokeText(p.s, p.x + p.z * dx, p.y + p.z * dy); } x.fillText(p.s, p.x + p.z * dx, p.y + p.z * dy); });
+    all(g, .012, .040, "rgba(255,205,140,.55)", .07); all(g, 0, -.012, "#22100a", .10);
+    const d = document.createElement("canvas"), e = d.getContext("2d")!; d.width = w; d.height = hh; all(e, 0, 0); e.globalCompositeOperation = "source-atop"; e.globalAlpha = .06; e.drawImage(im, 0, 0);
+    g.drawImage(d, 0, 0); fill(T.log, c, w, hh);
+  };
   const surf = (x: number) => { const k = Math.max(0, Math.min(N - 1.001, (x / asp * .5 + .5) * (N - 1))), i = Math.floor(k), f = k - i; return h[i] * (1 - f) + h[i + 1] * f + swell(x); };
-  const SIGN = () => (tall ? { all: 2.470, over: .4746 } : { all: 3.021, over: .75 }); // the picture against its two planks: how high, and how far the posts go up through the surface
-  const B = { x: 0, y: 0, h: 1, w: 1, dy: 0, r: 0 };
-  const place = () => { const b = opt.board, u = 2 / opt.hero.clientHeight; B.w = b.offsetWidth * u; B.h = b.offsetHeight * u; B.x = (b.offsetLeft + b.offsetWidth / 2) * u - asp; B.y = 1 - (b.offsetTop + b.offsetHeight / 2) * u; };
+  const place = () => { const b = opt.board, u = 2 / opt.hero.clientHeight; B.w = b.offsetWidth * u; B.h = b.offsetHeight * u; B.x = (b.offsetLeft + b.offsetWidth / 2) * u - asp; B.y = 1 - (b.offsetTop + b.offsetHeight / 2) * u; carve(); };
   const float = (dt: number) => {
     const a = Math.max(-asp, B.x - B.w * .4), b = Math.min(asp, B.x + B.w * .4), l = (surf(a) + surf(a * .75 + b * .25)) / 2, m = surf((a + b) / 2), n = (surf(b) + surf(a * .25 + b * .75)) / 2, k = Math.min(1, dt * 3.2);
-    B.dy += (Math.max(-.012, Math.min(.012, (l + m + n) / 6)) - B.dy) * k; B.r += (Math.max(-.006, Math.min(.006, (n - l) / (b - a) * .3)) - B.r) * k;
+    B.dy += (Math.max(-.028, Math.min(.028, (l + m + n) / 3)) - B.dy) * k; B.r += (Math.max(-.012, Math.min(.012, (n - l) / (b - a) * .7)) - B.r) * k;
     opt.board.style.transform = `translate3d(0,${(-B.dy * opt.hero.clientHeight / 2).toFixed(2)}px,0) rotate(${(-B.r).toFixed(5)}rad)`;
   };
-  const ring = (top: number) => { const w = tall ? .26 : .38, x = asp * (tall ? .68 : .74) + .012 * Math.sin(now * .5), y = top + read(x); return { w, h: w * T.hum.h / T.hum.w, x, y, sl: (read(x + w * .4) - read(x - w * .4)) / (w * .8) }; };
+  // the one in the ring floats beside the log, on a phone behind its far end
+  const ring = (top: number) => { const w = tall ? .27 : .38, x = asp * (tall ? .66 : .76) + .012 * Math.sin(now * .5), y = top + read(x) + (tall ? .045 : 0); return { w, h: w * T.hum.h / T.hum.w, x, y, sl: (read(x + w * .4) - read(x - w * .4)) / (w * .8) }; };
   const FISH = [[0, -.80, .10, .10, 0], [1, -.62, .078, -.075, 2.1], [2, -.90, .12, .05, 1.2]]; // which, height, size, speed, start
   const swim = (top: number) => FISH.forEach(([n, yw, h0, v0, s0]) => { if (tall && n === 1) return; const y0 = tall ? -.90 : yw, span = asp * 2 + .6, x = (((now * v0 + s0 + 40 * span) % span) - span / 2), y = y0 + .02 * Math.sin(now * .9 + s0 * 3), wag = Math.sin(now * (n === 2 ? 2.4 : 6) + s0); sprite({ t: T.fish[n], x, y, h: h0 * (tall ? .8 : 1) * (1 + .02 * wag), r: .05 * wag * (n === 2 ? 1.6 : 1), flip: v0 < 0, top, keep: .93, foam: 0 }); });
   let bits: number[][] = []; // drops over the water, bubbles in it: [x, y, vx, vy, size, 0 drop / 1 bubble, age]
@@ -123,10 +141,11 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     const u = use(P.scene); tex(u.tx, T.water.t); tex(u.film, FILM.t); gl.uniform1fv(u.hs, line); gl.uniform1f(u.wl, top); gl.uniform1f(u.wl0, WL()); gl.uniform1f(u.foot, .87); gl.uniform1f(u.fa, FILM.w / FILM.h); gl.uniform1f(u.at, .5); gl.uniform1f(u.cover, Math.min(1, o * 1.6));
     gl.uniform2f(u.page, el.clientHeight / 2, seaTime()); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     bits.forEach((b) => sprite({ t: b[5] ? BUB : DROP, x: b[0], y: b[1], h: b[4], a: Math.min(1, b[6] * 8) * (b[5] ? Math.max(0, 1 - b[6] / 2.6) * .8 : 1) }));
-    const g = SIGN(); swim(top); sprite({ t: T.sign[tall ? 1 : 0], x: B.x, y: B.y + B.dy + B.h * (.5 + g.over - g.all / 2), h: B.h * g.all, r: B.r, top, keep: .98, foam: 1, lit: 1 });
-    const s = ring(top), jump = hop < .9 ? Math.sin(hop / .9 * Math.PI) * .10 : 0, smile = hop < 2 || now % 14 > 11; if (s.y > 1.4) return; const beat = Math.sin(now * 3.4), lift = s.h * .24;
+    const log = () => sprite({ t: T.log, x: B.x, y: B.y + B.dy, h: B.h, r: B.r, top, keep: .995, foam: 1, lit: 1 });
+    swim(top); if (!tall) log();
+    const s = ring(top), jump = hop < .9 ? Math.sin(hop / .9 * Math.PI) * .10 : 0, smile = hop < 2 || now % 14 > 11; if (s.y > 1.4) { if (tall) log(); return; } const beat = Math.sin(now * 3.4), lift = s.h * .24;
     // humming: eyes shut, swaying with the tune, a note now and then. Every few bars, or when patted, a smile
-    sprite({ t: smile ? T.smile : T.hum, x: s.x + .006 * beat, y: s.y + lift + jump, h: s.h, r: Math.atan(s.sl) * .7 + .045 * Math.sin(now * 1.7), sq: 1 + .014 * beat, top, foam: 1, keep: .8 });
+    sprite({ t: smile ? T.smile : T.hum, x: s.x + .006 * beat, y: s.y + lift + jump, h: s.h, r: Math.atan(s.sl) * .7 + .045 * Math.sin(now * 1.7), sq: 1 + .014 * beat, top, foam: 1, keep: .8 }); if (tall) log();
     if (o < .1 && (hop > 2 || hop > 8)) for (let i = 0; i < 3; i++) { const p = opt.calm ? .3 + i * .2 : (now * .17 + i / 3) % 1; sprite({ t: NOTES[i], x: s.x - s.w * (.46 + .22 * p + .07 * Math.sin(p * 9 + i)), y: s.y + s.w * (.42 + .52 * p), h: s.w * (.15 + .06 * p), r: .24 * Math.sin(p * 8 + i * 2), a: Math.min(1, p * 7, (1 - p) * 4) }); }
   };
   // --- the film: a new picture is copied only when the video has one. It is hidden by the wave at the moment it starts over
