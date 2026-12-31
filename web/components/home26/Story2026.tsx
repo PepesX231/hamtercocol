@@ -2,8 +2,9 @@
 import { useEffect, useRef } from "react";
 
 // 2026 Success Story (owner, 31 ธ.ค.: off the water, a display that is easy and still striking). The number of the year is cut through the treasure
-// map, and what lies under the map is the year itself: the kids at work and with their prizes, all from the team's own clip. The film runs by itself through
-// all four figures as one picture (owner, 31 ธ.ค.: "ให้เล่นวิดีโอเลย อัตโนมัติ"); on a phone each row is its own window on it, half the film apart. Browsers only
+// map, and what lies under the map is the year itself: the kids at work and with their prizes, all from the team's own clip. The film runs by itself (owner, 31 ธ.ค.: "ให้เล่นวิดีโอเลย อัตโนมัติ",
+// "ตัดให้มันเท่ๆ"): every figure is a window of its own with one kid framed in it, and the four change one after another on the beat (dev/y26/reel.py). reel.mp4 = four in a
+// row, reel-m.mp4 = two and two for a phone. It loads well before the section comes, and if a phone refuses to start it by itself the first touch does. Browsers only
 // let it start silent, so pressing plays the
 // whole clip with sound, in the same window the New Year pop-up uses (NewYear.tsx listens for "hh-newyear").
 // DIGITS = the middle line of each figure in a 300 x 480 box, drawn with a brush W wide. The same line cuts the pictures (css mask) and draws the rim.
@@ -17,20 +18,23 @@ const DIGITS: [string, string[]][] = [
 const line = (d: string, w: number, more = "") => `<path d='${d}' fill='none' stroke='%23000' stroke-width='${w}' stroke-linecap='round' stroke-linejoin='round'${more}/>`;
 const mask = (d: string) => `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 480'>${line(d, W)}</svg>")`;
 export function Story2026() {
-  const ref = useRef<HTMLElement>(null), reels = useRef<(HTMLVideoElement | null)[]>([]);
+  const ref = useRef<HTMLElement>(null), reel = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const el = ref.current!, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0, on = false; const two = matchMedia("(max-width:760px)");
-    const play = () => reels.current.forEach((v, i) => { if (!v) return; if (!on || calm || document.hidden || document.querySelector("dialog[open]") || (i && !two.matches)) { v.pause(); return; }
-      if (!v.src) { v.src = ART + "reel.mp4"; if (i) v.addEventListener("loadedmetadata", () => { v.currentTime = v.duration / 2; }, { once: true }); v.addEventListener("playing", () => { v.dataset.live = ""; el.dataset.live = ""; }, { once: true }); }
-      v.play().catch(() => {}); }); // without it the still faces stay
+    let raf = 0, on = false; const small = matchMedia("(max-width:760px)"), v = reel.current!;
+    const load = () => { const src = ART + (small.matches ? "reel-m.mp4" : "reel.mp4"); if (calm || v.getAttribute("src") === src) return; delete v.dataset.live; v.preload = "auto"; v.src = src; };
+    const play = () => { if (!on || calm || document.hidden || document.querySelector("dialog[open]")) { v.pause(); return; } load(); v.play().catch(() => {}); }; // without it the still faces stay
+    const live = () => { v.dataset.live = ""; }, touch = () => { if (on && v.paused) play(); };
+    const early = new IntersectionObserver(([e]) => { if (e.isIntersecting) { early.disconnect(); load(); } }, { rootMargin: "1600px 0px" });
+    early.observe(el); v.addEventListener("playing", live); small.addEventListener("change", play);
+    addEventListener("touchend", touch, { passive: true }); addEventListener("click", touch);
     // the pictures lie deeper than the paper: they slide a little against it as the page moves
     const move = () => { raf = 0; const r = el.getBoundingClientRect(); el.style.setProperty("--deep", String(Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight)).toFixed(3))); };
     const ask = () => { if (on && !raf && !calm) raf = requestAnimationFrame(move); };
     const later = () => setTimeout(play, 60); // the big window is open: this one waits
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; el.toggleAttribute("data-on", on); play(); if (on) { el.dataset.seen = ""; ask(); } }, { rootMargin: "0px 0px -18% 0px" });
-    io.observe(el); addEventListener("scroll", ask, { passive: true }); document.addEventListener("visibilitychange", play); two.addEventListener("change", play); document.addEventListener("close", play, true); addEventListener("hh-newyear", later);
-    return () => { io.disconnect(); removeEventListener("scroll", ask); document.removeEventListener("visibilitychange", play); two.removeEventListener("change", play); document.removeEventListener("close", play, true); removeEventListener("hh-newyear", later); cancelAnimationFrame(raf); };
+    io.observe(el); addEventListener("scroll", ask, { passive: true }); document.addEventListener("visibilitychange", play); document.addEventListener("close", play, true); addEventListener("hh-newyear", later);
+    return () => { io.disconnect(); removeEventListener("scroll", ask); document.removeEventListener("visibilitychange", play); early.disconnect(); v.removeEventListener("playing", live); small.removeEventListener("change", play); removeEventListener("touchend", touch); removeEventListener("click", touch); document.removeEventListener("close", play, true); removeEventListener("hh-newyear", later); cancelAnimationFrame(raf); };
   }, []);
   return (
     <section ref={ref} className="hh-year" aria-labelledby="hh-success-title">
@@ -51,7 +55,7 @@ export function Story2026() {
             </svg>
           </span>
         ))}
-        {[0, 1].map((i) => <video key={i} ref={(v) => { reels.current[i] = v; }} className="hh-reel" muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />)}
+        <video ref={reel} className="hh-reel" muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
       </button>
       <h2 id="hh-success-title" onClick={() => dispatchEvent(new Event("hh-newyear"))}><svg className="hh-year-play" viewBox="0 0 100 100" aria-hidden="true"><path d="M32 22 78 50 32 78Z" fill="#fff" stroke="#332b63" strokeWidth="22" strokeLinejoin="round" /><path d="M32 22 78 50 32 78Z" fill="#fff" stroke="#fff" strokeWidth="10" strokeLinejoin="round" /></svg><span className="hh-sr">2026 </span>Success Story</h2>
     </section>

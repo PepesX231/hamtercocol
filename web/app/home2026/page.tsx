@@ -1,53 +1,10 @@
-import type { Metadata } from "next";
-import { LegacyRuntime } from "@/components/LegacyRuntime";
-import { Finale } from "@/components/home26/Finale";
-import { Camps } from "@/components/home26/Camps";
-import { Premiere, EventTicket } from "@/components/home26/Premiere";
-import { MapStage } from "@/components/home26/MapStage";
-import { Shoal } from "@/components/home26/Life";
-import { Menu } from "@/components/home26/Menu";
-import { NewYear } from "@/components/home26/NewYear";
-import { Sea } from "@/components/home26/Sea";
-import { Sheet } from "@/components/home26/Sheet";
-import { Shelf } from "@/components/home26/Shelf";
-import { Story2026 } from "@/components/home26/Story2026";
-import "../map.css";
-import "../home26.css";
-import "./premiere.css";
-
-export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hub", description: "Hamster Hub พาน้องมัธยมทำเกม เว็บ และแอปของตัวเอง ตั้งแต่ยังไม่เป็น จนมีผลงานไว้แข่งและยื่นพอร์ต" };
-
-// One sea from the first screen to the last thing for sale: the clips, the event, the camps (owner, 31 ธ.ค.; Sea.tsx). Its waves run up on a treasure map that lies
-// under it (.hh-land + Sheet.tsx) with 2026 Success Story, the map of Thailand and the seniors.
-// Thailand Game Show left the page (owner: "เอาออก"). Success Story shows the thank-you clip until the team's clip of the year's works comes.
-export default function Home2026() {
+// The trial home page became the home page (owner, 31 ธ.ค.). Links already shared land here and move on, with their ?to=.
+export default function Page() {
   return (
-    <main className="h26 h26-home hh-edition">
-      <Menu />
-      <Premiere />
-      <div className="hh-offers">
-      <Sea />
-      <Shoal />
-      <EventTicket />
-      <section id="h26-courses" className="h26-sec">
-        <h2>แคมป์สร้างเกมและเว็บ <span className="nw">ต้อนรับปีใหม่</span></h2>
-        <Camps />
-      </section>
-      </div>
-      <div className="hh-land">
-      <Sheet />
-      <Story2026 />
-      <div className="hh-map-scroll"><MapStage /></div>
-      <section id="h26-uni" className="h26-sec">
-        <h2>Hamster in Top University</h2>
-        <p className="hh-uni-say">รุ่นพี่ DEK69 17 คน <span className="nw">กดดูชื่อกับคณะได้ทุกคน</span></p>
-        <Shelf />
-      </section>
-      <div className="hh-dusk" aria-hidden="true"><i /></div>
-      </div>
-      <Finale />
-      <NewYear />
-      <LegacyRuntime view="shell" current="nv-none" />
+    <main style={{ padding: "140px 16px", textAlign: "center" }}>
+      <script dangerouslySetInnerHTML={{ __html: "location.replace('/hamtercocol/next/' + location.search + location.hash)" }} />
+      <noscript><meta httpEquiv="refresh" content="0; url=/hamtercocol/next/" /></noscript>
+      <a href="/hamtercocol/next/">ไปหน้าแรก</a>
     </main>
   );
 }

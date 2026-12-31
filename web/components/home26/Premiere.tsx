@@ -6,14 +6,20 @@ import { goTo } from "./goTo";
 import { startPool, type Pool } from "./pool";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
-// Mo's film fills the first screen and the sea stands over the lens (pool.ts). world/mo-first-l / -m.mp4 = seconds 94.6-106.6 and 109.2-112.6 of mo.mp4, silent, without the game's
-// level sign in the corner: Mo flies, lands in front of the faculty, and the friends cheer. "ดูเรื่องของโม" opens the whole film with sound.
+// The students' films fill the first screen in turn and the sea stands over the lens (pool.ts); a wave covers each change (owner, 31 ธ.ค.: not Mo alone, and less to read:
+// only his question is on the wood). The small button carries the name of the film on screen and opens that one; the other two are in the same window.
+// world/mo-now-* = Mo in front of the faculty and the friends cheering, cut from mo.mp4 without the game's level sign. -m is for phones. at = the part a tall screen looks at.
+const FILMS = [
+  { name: "เรื่องของโม", clip: "mo-now", at: .5, full: "mo-960.mp4", poster: "mo.webp" },
+  { name: "RE//SLASH", clip: "reslash", at: .5, full: "reslash.mp4" },
+  { name: "TripOra", clip: "tripora", at: .74, full: "tripora.mp4" },
+];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phone = () => innerWidth / innerHeight < .92;
 
 export function Premiere() {
-  const [open, setOpen] = useState(false), [paused, setPaused] = useState(false), [live, setLive] = useState(false), [flat, setFlat] = useState(false);
-  const root = useRef<HTMLElement>(null), dialog = useRef<HTMLDialogElement>(null), stage = useRef<HTMLCanvasElement>(null), board = useRef<HTMLDivElement>(null), reel = useRef<HTMLVideoElement>(null), pool = useRef<Pool | null>(null);
+  const [open, setOpen] = useState(false), [paused, setPaused] = useState(false), [live, setLive] = useState(false), [flat, setFlat] = useState(false), [now, setNow] = useState(0), [pick, setPick] = useState(0);
+  const root = useRef<HTMLElement>(null), dialog = useRef<HTMLDialogElement>(null), stage = useRef<HTMLCanvasElement>(null), board = useRef<HTMLDivElement>(null), reelA = useRef<HTMLVideoElement>(null), reelB = useRef<HTMLVideoElement>(null), show = useRef({ at: 0, b: false, run: false }), pool = useRef<Pool | null>(null);
   useEffect(() => { if (calm()) { setPaused(true); setFlat(true); } }, []);
   useEffect(() => {
     if (new URLSearchParams(location.search).get("to") !== "h26-courses") return;
@@ -22,24 +28,30 @@ export function Premiere() {
   }, []);
   // The still picture behind the scene is the same place under water, before the camera comes up; without WebGL or with less motion (flat) it is the scene itself.
   useEffect(() => {
-    pool.current = startPool(stage.current!, { art, film: reel.current!, calm: calm(), hero: root.current!, board: board.current!, onReady: () => setLive(true) });
+    const reels = [reelA.current!, reelB.current!], s = show.current;
+    const load = (v: HTMLVideoElement, n: number) => { const f = FILMS[n % FILMS.length]; v.dataset.at = String(f.at); v.src = `${art}${f.clip}-${phone() ? "m" : "l"}.mp4`; };
+    const film = () => reels[s.b ? 1 : 0];
+    // the next film waits on its first picture; a short silent start is what makes an iPhone fetch it
+    const ready = () => { const v = reels[s.b ? 0 : 1]; load(v, s.at + 1); v.play().then(() => { if (v !== film()) { v.pause(); v.currentTime = 0; } }).catch(() => {}); };
+    const turn = () => { const old = film(), v = reels[s.b ? 0 : 1]; if (!s.run || v.readyState < 3) return; s.b = !s.b; s.at = (s.at + 1) % FILMS.length; v.play().catch(() => {}); old.pause(); setNow(s.at); setTimeout(ready, 900); };
+    load(reels[0], 0); s.at = 0; s.b = false; reels[0].addEventListener("playing", ready, { once: true });
+    pool.current = startPool(stage.current!, { art, film, reels, turn, calm: calm(), hero: root.current!, board: board.current!, onReady: () => setLive(true) });
     if (!pool.current) setFlat(true);
     return () => { pool.current?.destroy(); pool.current = null; };
   }, []);
   // Everything here stops when the scene is off screen, the tab is hidden, the film is open, or the visitor pauses it.
   useEffect(() => {
-    const el = root.current!, v = reel.current!;
+    const el = root.current!, film = () => (show.current.b ? reelB : reelA).current!;
     let near = false;
     const sync = () => {
       const run = near && !document.hidden && !open && !paused;
-      pool.current?.run(run);
-      if (!run) { v.pause(); return; }
-      if (!v.src) v.src = art + (phone() ? "mo-first-m.mp4" : "mo-first-l.mp4");
-      v.play().catch(() => {});
+      show.current.run = run; pool.current?.run(run);
+      if (run) film().play().catch(() => {}); else film().pause();
     };
     const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; sync(); });
     const off = afterLoader(() => io.observe(el)); document.addEventListener("visibilitychange", sync);
-    return () => { off(); io.disconnect(); document.removeEventListener("visibilitychange", sync); };
+    const touch = () => { if (show.current.run && film().paused) film().play().catch(() => {}); }; addEventListener("touchend", touch, { passive: true }); // a phone that saves power starts films only on a touch
+    return () => { removeEventListener("touchend", touch); off(); io.disconnect(); document.removeEventListener("visibilitychange", sync); };
   }, [open, paused]);
   const mouse = useRef(false); // pressed with a pointer: no keyboard frame is left on the button after the film closes
   useEffect(() => { if (open) dialog.current?.showModal(); }, [open]);
@@ -48,22 +60,21 @@ export function Premiere() {
     <section ref={root} className="hs" aria-labelledby="hs-title" data-live={live || undefined}>
       <picture><source media="(max-aspect-ratio:92/100)" srcSet={pic + "-tall.webp"} /><img className="hs-still" src={pic + "-wide.webp"} alt="" fetchPriority="high" /></picture>
       <canvas ref={stage} className="hs-stage" aria-hidden="true" />
-      <video ref={reel} className="hs-reel" muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} />
+      {[reelA, reelB].map((r, i) => <video key={i} ref={r} className="hs-reel" muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} />)}
       <div ref={board} className="hs-board">
         <h1 id="hs-title"><span>ยังไม่มีพอร์ต</span> <span>ยื่นมหาลัยปีนี้<em>ทันไหม?</em></span></h1>
-        <p><b>ทัน!</b> <span className="nw">โมเริ่มจากไม่มีผลงาน</span> <span className="nw">ทำกับ Hamster Hub จนติดวิศวะ</span></p>
       </div>
       <div className="hs-do">
         <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button>
-        <button type="button" className="hs-see" onClick={(e) => { mouse.current = e.detail > 0; setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg>ดูเรื่องของโม</button>
+        <button type="button" className="hs-see" aria-label={"ดูคลิป " + FILMS[now].name} onClick={(e) => { mouse.current = e.detail > 0; setPick(now); setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg><span key={now}>{FILMS[now].name}</span></button>
       </div>
       <button type="button" className="hs-pause" aria-label={paused ? "เล่นภาพเคลื่อนไหวต่อ" : "หยุดภาพเคลื่อนไหว"} onClick={() => setPaused(!paused)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={paused ? "M6 3 21 12 6 21Z" : "M5 4h5v16H5zm9 0h5v16h-5z"} /></svg>
       </button>
-      <dialog ref={dialog} className="hh-screen" aria-label="เรื่องของโม" onClose={() => { setOpen(false); if (mouse.current) (document.activeElement as HTMLElement | null)?.blur(); }} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
+      <dialog ref={dialog} className="hh-screen" aria-label="คลิปของนักเรียน" onClose={() => { setOpen(false); if (mouse.current) (document.activeElement as HTMLElement | null)?.blur(); }} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
         {open && <div>
-          <div className="hh-bar"><strong>เรื่องของโม</strong><span>จากไม่มีผลงาน จนได้เข้าวิศวะ</span><button autoFocus type="button" aria-label="ปิดวิดีโอ" onClick={() => dialog.current?.close()}>×</button></div>
-          <video src={media + "mo-960.mp4"} poster={art + "mo.webp"} controls autoPlay playsInline aria-label="เรื่องของโม" />
+          <div className="hh-bar">{FILMS.map((f, i) => <button key={f.name} type="button" className="hh-pick" aria-pressed={i === pick} onClick={() => setPick(i)}>{f.name}</button>)}<button autoFocus type="button" className="hh-shut" aria-label="ปิดวิดีโอ" onClick={() => dialog.current?.close()}>×</button></div>
+          <video key={pick} src={media + FILMS[pick].full} poster={FILMS[pick].poster && art + FILMS[pick].poster} controls autoPlay playsInline loop={pick > 0} aria-label={FILMS[pick].name} />
         </div>}
       </dialog>
     </section>

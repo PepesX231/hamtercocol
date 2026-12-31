@@ -62,8 +62,9 @@ export function Sea() {
     const ask = () => { if (!still) still = requestAnimationFrame(lay); }, ro = new ResizeObserver(ask);
     im.src = "/hamtercocol/next/home26/world/water.webp";
     const off = afterLoader(() => im.decode().then(() => { if (dead) return; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); ready = true; ro.observe(host); host.querySelectorAll("[data-float]").forEach((b) => ro.observe(b)); lay(); sync(); }).catch(() => {}));
+    host.addEventListener("scroll", ask, { capture: true, passive: true }); // the row of camps slides sideways on a phone: its foam goes with it
     document.addEventListener("visibilitychange", sync);
-    return () => { dead = true; off(); cancelAnimationFrame(raf); cancelAnimationFrame(still); ro.disconnect(); io.disconnect(); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
+    return () => { dead = true; off(); cancelAnimationFrame(raf); cancelAnimationFrame(still); ro.disconnect(); io.disconnect(); host.removeEventListener("scroll", ask, true); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
   }, []);
   return <div ref={ref} className="hh-sea" aria-hidden="true" />;
 }

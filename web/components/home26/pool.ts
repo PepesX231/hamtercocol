@@ -1,6 +1,6 @@
-// The first screen (owner, 31 ธ.ค.: "ชอบสุดคงเป็นอันนี้"): Mo's film fills it, and the lens is half in the sea, like an over-and-under photograph. Above the water line the film; below it
+// The first screen (owner, 31 ธ.ค.: "ชอบสุดคงเป็นอันนี้"): the films of Mo, RE//SLASH and TripOra fill it in turn, and the lens is half in the sea, like an over-and-under photograph. Above the water line the film; below it
 // clear water with the film bending into it. The words are on a wooden sign planted in the sea (owner: "ให้มันฝังไปในน้ำเท่ๆ"). The water line is alive: it swells, the pointer pushes it, the one in the swim ring rides on it.
-// When the film starts over, a wave washes up over the lens and hides the cut. Scrolling down is diving in: the line climbs past the film, and the page goes on in the same sea (sea.ts, Sea.tsx).
+// When a film ends, a wave washes up over the lens and the next one is there when it falls (turn). Scrolling down is diving in: the line climbs past the film, and the page goes on in the same sea (sea.ts, Sea.tsx).
 // Plain WebGL2, no library. Units: the half height of the first screen is 1, y goes up, the middle is 0.
 import { SEA, seaTime } from "./sea";
 const N = 48; // points of the moving water line
@@ -36,7 +36,7 @@ void main(){ vec2 u=vec2(q.x+bend*sin(q.y*3.1+t*2.)*q.y,1.-q.y); if(lit>0.){ flo
     c.rgb=mix(c.rgb,vec3(c.a),foam*(.95*smoothstep(.0052+e,.0052-e,abs(y))+(1.-lit)*.45*smoothstep(.003+e,.003-e,abs(y+.026+.008*sin(w.x*7.+t))))); } o=c*alpha; }`;
 
 export type Pool = { run: (on: boolean) => void; destroy: () => void };
-type Opt = { art: string; film: HTMLVideoElement; calm: boolean; hero: HTMLElement; board: HTMLElement; onReady: () => void };
+type Opt = { art: string; film: () => HTMLVideoElement; reels: HTMLVideoElement[]; turn: () => void; calm: boolean; hero: HTMLElement; board: HTMLElement; onReady: () => void };
 
 export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const got = el.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: "high-performance" });
@@ -137,7 +137,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   let bits: number[][] = []; // drops over the water, bubbles in it: [x, y, vx, vy, size, 0 drop / 1 bubble, age]
   const draw = () => {
     if (!W || dead.v) return; const top = lineAt(), o = over(); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    const u = use(P.scene); tex(u.tx, T.water.t); tex(u.film, FILM.t); gl.uniform1fv(u.hs, line); gl.uniform1f(u.wl, top); gl.uniform1f(u.wl0, WL()); gl.uniform1f(u.foot, .87); gl.uniform1f(u.fa, FILM.w / FILM.h); gl.uniform1f(u.at, .5); gl.uniform1f(u.cover, Math.min(1, o * 1.6));
+    const u = use(P.scene); tex(u.tx, T.water.t); tex(u.film, FILM.t); gl.uniform1fv(u.hs, line); gl.uniform1f(u.wl, top); gl.uniform1f(u.wl0, WL()); gl.uniform1f(u.foot, .87); gl.uniform1f(u.fa, FILM.w / FILM.h); gl.uniform1f(u.at, look); gl.uniform1f(u.cover, Math.min(1, o * 1.6));
     gl.uniform2f(u.page, el.clientHeight / 2, seaTime()); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     bits.forEach((b) => sprite({ t: b[5] ? BUB : DROP, x: b[0], y: b[1], h: b[4], a: Math.min(1, b[6] * 8) * (b[5] ? Math.max(0, 1 - b[6] / 2.6) * .8 : 1) }));
     const log = () => sprite({ t: T.log, x: B.x, y: B.y + B.dy, h: B.h, r: B.r, top, keep: .995, foam: 1, lit: 1 });
@@ -148,16 +148,16 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     if (o < .1 && (hop > 2 || hop > 8)) for (let i = 0; i < 3; i++) { const p = opt.calm ? .3 + i * .2 : (now * .17 + i / 3) % 1; sprite({ t: NOTES[i], x: s.x - s.w * (.46 + .22 * p + .07 * Math.sin(p * 9 + i)), y: s.y + s.w * (.42 + .52 * p), h: s.w * (.15 + .06 * p), r: .24 * Math.sin(p * 8 + i * 2), a: Math.min(1, p * 7, (1 - p) * 4) }); }
   };
   // --- the film: a new picture is copied only when the video has one. It is hidden by the wave at the moment it starts over
-  let fresh = true; const has = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
-  if (has) { const f = () => { if (dead.v) return; fresh = true; opt.film.requestVideoFrameCallback(f); }; opt.film.requestVideoFrameCallback(f); }
-  const film = () => { const m = opt.film; if (m.readyState < 2 || m.paused || (has && !fresh)) return; fresh = false; fill(FILM, m, m.videoWidth, m.videoHeight, false, false); if (wash > 3 && rise > 3 && m.duration - m.currentTime < UP + .08) { wash = 0; splash(asp * -.6, 1.4, 14); } };
+  let fresh = true, look = .5; const has = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
+  if (has) opt.reels.forEach((v) => { const f = () => { if (dead.v) return; if (v === opt.film()) fresh = true; v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); });
+  const film = () => { const m = opt.film(); if (m.readyState < 2 || m.paused || (has && !fresh)) return; fresh = false; fill(FILM, m, m.videoWidth, m.videoHeight, false, false); look = tall ? Number(m.dataset.at) : .5; if (wash > 3 && rise > 3 && m.duration - m.currentTime < UP + .08) { wash = 0; splash(asp * -.6, 1.4, 14); } };
   const splash = (x: number, p: number, many: number) => { push(x, p, 3); const y = WL() + read(x); for (let j = 0; j < (tall ? many * .6 : many); j++) { const a = Math.random() * 2 - 1; bits.push([x + a * .10, y, a * .5, .5 + Math.random() * .9 * Math.min(1.3, p), .014 + Math.random() * .026, 0, 0]); if (j % 2) bits.push([x + a * .14, y - .03 - Math.random() * .10, a * .05, .05 + Math.random() * .08, .012 + Math.random() * .022, 1, 0]); } };
   // --- clock. If the device cannot keep up, the picture gets coarser
   let raf = 0, last = 0, on = false, slow = 0, count = -40, idle = 2;
   const tick = (ms: number) => {
     raf = requestAnimationFrame(tick); const dt = Math.max(0, Math.min(.05, (ms - last) / 1000 || .016)), real = ms - last; last = ms; now += dt;
     if (real < 200 && ++count > 0) { slow += real; if (count === 50) { if (slow / 50 > 24 && q > .5) { q = Math.max(.5, q * .8); size(); } slow = count = 0; } }
-    if (rise < 9) { const a = rise; rise += dt; if (a < IN && rise >= IN) { splash(-asp * .3, .9, 10); splash(asp * .35, .7, 8); } } if (wash < 9) { const a = wash; wash += dt; const e = UP + HOLD + DOWN * .85; if (a < e && wash >= e) { splash(asp * .2, .8, 9); splash(-asp * .5, .6, 7); } } if (hop < 9) { const a = hop; hop += dt; if (a < .9 && hop >= .9) splash(ring(WL()).x, -1.1, 9); }
+    if (rise < 9) { const a = rise; rise += dt; if (a < IN && rise >= IN) { splash(-asp * .3, .9, 10); splash(asp * .35, .7, 8); } } if (wash < 9) { const a = wash; wash += dt; if (a < UP + .1 && wash >= UP + .1) opt.turn(); const e = UP + HOLD + DOWN * .85; if (a < e && wash >= e) { splash(asp * .2, .8, 9); splash(-asp * .5, .6, 7); } } if (hop < 9) { const a = hop; hop += dt; if (a < .9 && hop >= .9) splash(ring(WL()).x, -1.1, 9); }
     if ((idle -= dt) < 0) { idle = 1.6 + Math.random() * 2.4; const x = (Math.random() * 1.8 - .9) * asp; push(x, .16 + Math.random() * .16, 3); bits.push([x, -.98, 0, .16 + Math.random() * .1, .012 + Math.random() * .02, 1, 0]); }
     const r = opt.hero.getBoundingClientRect(); dive += (Math.max(0, Math.min(1, -r.top / r.height)) - dive) * Math.min(1, dt * 14); move(dt); float(dt); film();
     const top = lineAt(); bits = bits.filter((b) => { b[0] += b[2] * dt; b[1] += b[3] * dt; b[6] += dt; if (b[5]) { b[0] += Math.sin(b[6] * 5 + b[4] * 900) * .02 * dt; return b[6] < 2.6 && b[1] < top + read(b[0]) - .01; } b[3] -= 3 * dt; return b[1] > top + read(b[0]) - .02 || b[3] > 0; }); draw();

@@ -143,6 +143,7 @@ export function LegacyRuntime({ view, hide = [], current = "nv-c", move = [] }: 
       if (shell && ROUTES[v]) {
         e.preventDefault();
         e.stopImmediatePropagation();
+        if (BASE + ROUTES[v] === location.pathname) { scrollTo({ top: 0, behavior: "smooth" }); return; } // already here: the logo goes to the top
         location.href = BASE + ROUTES[v];
         return;
       }

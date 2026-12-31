@@ -1,15 +1,32 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
 import { START } from "@/lib/pathway";
+import { Arrow } from "./Arrow";
 import { InView } from "./InView";
 
-// Two product cards (owner, 30 ธ.ค.), as wide together as the event above; the one with class dates is the big one. The game camp is a film: the robot of Path of AI Battlefield burning, made by dev/hero3d/robot.sh.
-// The web camp follows his ref pin.it/8vcSYy8Fl: white, one huge black word cut by the edges, things of a shop floating near and far
-// (dev/hero3d/shop). Facts: hamsterhub.co/aib and lib/pathway.ts (the web camp has no class dates yet).
+// Two product cards (owner, 30 ธ.ค.). The game card: the robot stands in front of its own game being played (owner, 31 ธ.ค.: only the clip behind it, no console or other
+// decoration, and words on plain ground, never on the picture). camp/play.mp4 = the fight in Save The (real)World by Pun, กร, อัด, ปลื้ม, from hero.mp4 of the camp's page; robot.webp = dev/hero3d/robot.py.
+// The web camp follows his ref pin.it/8vcSYy8Fl: white, one huge black word cut by the edges, things of a shop floating near and far (dev/hero3d/shop).
+// On a phone the cards are one row that slides sideways: the next one shows its edge, the row nudges once, an arrow moves it.
+// Facts: hamsterhub.co/aib and lib/pathway.ts (the web camp has no class dates yet).
 const art = "/hamtercocol/next/home26/camp/";
 export function Camps() {
+  const row = useRef<HTMLDivElement>(null), [end, setEnd] = useState(false);
+  const go = () => { const r = row.current!; r.scrollTo({ left: end ? 0 : r.scrollWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  useEffect(() => {
+    const r = row.current!, see = () => setEnd(r.scrollLeft > (r.scrollWidth - r.clientWidth) / 2 && r.scrollWidth > r.clientWidth + 4);
+    r.addEventListener("scroll", see, { passive: true });
+    let t = 0; // once, when it is in full view: a small nudge that says there is more to the side
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; io.disconnect(); if (r.scrollWidth < r.clientWidth + 4 || r.scrollLeft || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      t = window.setTimeout(() => { if (r.scrollLeft) return; r.style.scrollSnapType = "none"; r.scrollTo({ left: 64, behavior: "smooth" }); t = window.setTimeout(() => { if (r.scrollLeft < 90) r.scrollTo({ left: 0, behavior: "smooth" }); t = window.setTimeout(() => { r.style.scrollSnapType = ""; }, 500); }, 520); }, 700); }, { threshold: .8 });
+    io.observe(r); return () => { io.disconnect(); clearTimeout(t); r.removeEventListener("scroll", see); };
+  }, []);
   return (
-    <div className="hh-camps">
+    <div className="hh-rail">
+    <div className="hh-camps" ref={row}>
       <a data-float="" className="hh-camp hh-camp-game" href="https://www.hamsterhub.co/aib">
-        <InView src={art + "robot.mp4"} poster={art + "robot.webp"} />
+        <InView src={art + "play.mp4"} poster={art + "play.webp"} />
+        <img className="hh-robot" src={art + "robot.webp"} alt="" loading="lazy" width={1100} height={796} />
         <small>Path of AI Battlefield</small>
         <h3>สร้างเกมใน 2 สัปดาห์</h3>
         <p>เหมาะกับคนไม่เคยทำเกม</p>
@@ -23,6 +40,8 @@ export function Camps() {
         <span className="hh-camp-out" aria-hidden="true">ดูแคมป์<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></span>
         {(["green", "orange", "phone", "blue"] as const).map((n) => <i key={n} className={"hh-shop-" + n}><img src={art + n + ".webp"} alt="" loading="lazy" /></i>)}
       </a>
+    </div>
+    <button type="button" className="hh-rail-go" data-end={end || undefined} aria-label={end ? "กลับไปแคมป์สร้างเกม" : "ดูแคมป์ถัดไป"} onClick={go}><Arrow back={end} /></button>
     </div>
   );
 }

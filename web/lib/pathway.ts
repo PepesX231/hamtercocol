@@ -53,4 +53,4 @@ export const PATHS: Course[] = [
 export const COURSES: Course[] = [FREE, ...PATHS];
 
 export const START = (id: string) => `/hamtercocol/next/start/${id}/`;
-export const HOME26 = "/hamtercocol/next/home2026/";
+export const HOME26 = "/hamtercocol/next/";
