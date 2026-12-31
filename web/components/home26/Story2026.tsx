@@ -2,7 +2,9 @@
 import { useEffect, useRef } from "react";
 
 // 2026 Success Story (owner, 31 ธ.ค.: off the water, a display that is easy and still striking). The number of the year is cut through the treasure
-// map, and what lies under the map is the year itself: the kids at work and with their prizes, all from the team's own clip. Pressing it plays the
+// map, and what lies under the map is the year itself: the kids at work and with their prizes, all from the team's own clip. The film runs by itself through
+// all four figures as one picture (owner, 31 ธ.ค.: "ให้เล่นวิดีโอเลย อัตโนมัติ"); on a phone each row is its own window on it, half the film apart. Browsers only
+// let it start silent, so pressing plays the
 // whole clip with sound, in the same window the New Year pop-up uses (NewYear.tsx listens for "hh-newyear").
 // DIGITS = the middle line of each figure in a 300 x 480 box, drawn with a brush W wide. The same line cuts the pictures (css mask) and draws the rim.
 const W = 126, ART = "/hamtercocol/next/home26/y26/";
@@ -15,20 +17,24 @@ const DIGITS: [string, string[]][] = [
 const line = (d: string, w: number, more = "") => `<path d='${d}' fill='none' stroke='%23000' stroke-width='${w}' stroke-linecap='round' stroke-linejoin='round'${more}/>`;
 const mask = (d: string) => `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 480'>${line(d, W)}</svg>")`;
 export function Story2026() {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLElement>(null), reels = useRef<(HTMLVideoElement | null)[]>([]);
   useEffect(() => {
     const el = ref.current!, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0, on = false;
+    let raf = 0, on = false; const two = matchMedia("(max-width:760px)");
+    const play = () => reels.current.forEach((v, i) => { if (!v) return; if (!on || calm || document.hidden || document.querySelector("dialog[open]") || (i && !two.matches)) { v.pause(); return; }
+      if (!v.src) { v.src = ART + "reel.mp4"; if (i) v.addEventListener("loadedmetadata", () => { v.currentTime = v.duration / 2; }, { once: true }); v.addEventListener("playing", () => { v.dataset.live = ""; el.dataset.live = ""; }, { once: true }); }
+      v.play().catch(() => {}); }); // without it the still faces stay
     // the pictures lie deeper than the paper: they slide a little against it as the page moves
     const move = () => { raf = 0; const r = el.getBoundingClientRect(); el.style.setProperty("--deep", String(Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight)).toFixed(3))); };
     const ask = () => { if (on && !raf && !calm) raf = requestAnimationFrame(move); };
-    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; el.toggleAttribute("data-on", on); if (on) { el.dataset.seen = ""; ask(); } }, { rootMargin: "0px 0px -18% 0px" });
-    io.observe(el); addEventListener("scroll", ask, { passive: true });
-    return () => { io.disconnect(); removeEventListener("scroll", ask); cancelAnimationFrame(raf); };
+    const later = () => setTimeout(play, 60); // the big window is open: this one waits
+    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; el.toggleAttribute("data-on", on); play(); if (on) { el.dataset.seen = ""; ask(); } }, { rootMargin: "0px 0px -18% 0px" });
+    io.observe(el); addEventListener("scroll", ask, { passive: true }); document.addEventListener("visibilitychange", play); two.addEventListener("change", play); document.addEventListener("close", play, true); addEventListener("hh-newyear", later);
+    return () => { io.disconnect(); removeEventListener("scroll", ask); document.removeEventListener("visibilitychange", play); two.removeEventListener("change", play); document.removeEventListener("close", play, true); removeEventListener("hh-newyear", later); cancelAnimationFrame(raf); };
   }, []);
   return (
     <section ref={ref} className="hh-year" aria-labelledby="hh-success-title">
-      <button type="button" aria-label="เล่นคลิป 2026 Success Story" onClick={() => dispatchEvent(new Event("hh-newyear"))}>
+      <button type="button" aria-label="เล่นคลิป 2026 Success Story" style={Object.fromEntries(DIGITS.map(([d], i) => [`--m${i}`, mask(d)])) as React.CSSProperties} onClick={() => dispatchEvent(new Event("hh-newyear"))}>
         {DIGITS.map(([d, pics], i) => (
           <span key={i} className="hh-fig" style={{ "--i": i } as React.CSSProperties}>
             <span className="hh-hole" style={{ maskImage: mask(d), WebkitMaskImage: mask(d) }}>{pics.map((p) => <img key={p} src={`${ART}${p}.webp`} alt="" loading="lazy" decoding="async" width={480} height={768} />)}</span>
@@ -45,6 +51,7 @@ export function Story2026() {
             </svg>
           </span>
         ))}
+        {[0, 1].map((i) => <video key={i} ref={(v) => { reels.current[i] = v; }} className="hh-reel" muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />)}
       </button>
       <h2 id="hh-success-title" onClick={() => dispatchEvent(new Event("hh-newyear"))}><svg className="hh-year-play" viewBox="0 0 100 100" aria-hidden="true"><path d="M32 22 78 50 32 78Z" fill="#fff" stroke="#332b63" strokeWidth="22" strokeLinejoin="round" /><path d="M32 22 78 50 32 78Z" fill="#fff" stroke="#fff" strokeWidth="10" strokeLinejoin="round" /></svg><span className="hh-sr">2026 </span>Success Story</h2>
     </section>

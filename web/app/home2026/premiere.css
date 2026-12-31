@@ -552,7 +552,7 @@ html[data-bar] header.nav:not(:has(.menu[aria-expanded=true]))::before {content:
 /* 2026 Success Story (11): the year cut through the map. */
 .hh-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hh-year {--deep:0;padding:clamp(10px,2vw,30px) 0 clamp(30px,3vw,56px);text-align:center}
-.hh-year button {position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.1vw,18px);width:min(var(--wrap),(100svh - 250px)*2.62);margin:auto;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.hh-year button {position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);--g:clamp(6px,1.1vw,18px);isolation:isolate;width:min(var(--wrap),(100svh - 250px)*2.62);margin:auto;padding:0;border:0;background:none;color:inherit;cursor:pointer}
 .hh-year button:focus-visible {outline:4px solid #332b63;outline-offset:14px}
 .hh-fig {position:relative;display:block;aspect-ratio:300/480;opacity:0;transform:scale(.72)}
 .hh-year[data-seen] .hh-fig {opacity:1;transform:none;transition:transform .7s cubic-bezier(.2,1.5,.4,1) calc(var(--i)*.09s),opacity .25s calc(var(--i)*.09s)}
@@ -567,8 +567,32 @@ html[data-bar] header.nav:not(:has(.menu[aria-expanded=true]))::before {content:
 :is(.hh-year button:hover + h2,.hh-year h2:hover) .hh-year-play {transform:scale(1.16)}
 .h26-home.hh-edition .hh-year h2 {display:flex;align-items:center;justify-content:center;gap:.12em;width:fit-content;margin:clamp(14px,2vw,30px) auto 0;translate:-.3em 0;cursor:pointer;font-family:var(--head);font-size:clamp(38px,4.6vw,68px);line-height:1.15;color:#2f1a08}
 @media(max-width:760px) {
- .hh-year button {grid-template-columns:1fr 1fr;gap:8px 10px;width:min(80vw,(100svh - 210px)*.62)}
+ .hh-year button {--g:10px;grid-template-columns:1fr 1fr;gap:10px;width:min(80vw,(100svh - 210px)*.62)}
  .hh-edition .h26-mapsec {height:calc(96svh - 60px);min-height:560px}
  .hh-map-scroll {margin-top:20px;height:calc(clamp(560px,96svh - 60px,1250px) + 30svh)}
 }
 @media(prefers-reduced-motion:reduce) {.hh-fig {opacity:1;transform:none} .hh-hole img + img {animation:none}}
+
+/* The film of the year runs through the four figures as one picture (Story2026.tsx); the still faces lie under it until it plays. */
+.hh-fig > svg {z-index:2}
+.hh-reel {position:absolute;z-index:1;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%;opacity:0;transition:opacity .7s .5s;pointer-events:none;--mi:var(--m0),var(--m1),var(--m2),var(--m3);-webkit-mask-image:var(--mi);mask-image:var(--mi);-webkit-mask-size:calc((100% - 3*var(--g))/4) 100%;mask-size:calc((100% - 3*var(--g))/4) 100%;-webkit-mask-position:0 0,33.3333% 0,66.6667% 0,100% 0;mask-position:0 0,33.3333% 0,66.6667% 0,100% 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.hh-reel + .hh-reel {display:none}
+.hh-reel[data-live] {opacity:1}
+@media(max-width:760px) {
+ .hh-reel {height:calc((100% - var(--g))/2);--mi:var(--m0),var(--m1);-webkit-mask-size:calc((100% - var(--g))/2) 100%;mask-size:calc((100% - var(--g))/2) 100%;-webkit-mask-position:0 0,100% 0;mask-position:0 0,100% 0;object-position:50% 40%}
+ .hh-reel + .hh-reel {display:block;top:auto;bottom:0;--mi:var(--m2),var(--m3)}
+}
+
+/* The one button of the page: thick, with an edge you can push down, in the mascots' own dark line. The same in the first screen and at the end. */
+.hh-edition :is(.hs-want,.h26-fin button.h26-btn) {--lift:clamp(6px,.5vw,9px);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.7em;padding:0 .7em 0 1.15em;border:3px solid #332b63!important;background:linear-gradient(#ffe07a 0 9%,#ffc93c 9%)!important;color:#2b2358!important;font:600 max(21px,calc(var(--u,8px)*2.9))/1.2 var(--head);white-space:nowrap;box-shadow:0 var(--lift) 0 #332b63,0 calc(var(--lift) + 12px) 22px -6px #0a4d8a66!important;transform:none;transition:transform .12s,box-shadow .12s,background .2s!important;cursor:pointer}
+.hh-edition :is(.hs-want,.h26-fin button.h26-btn) svg {width:1.5em;height:1.5em;flex:none;padding:.28em;background:#332b63;color:#fff;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.hh-edition :is(.hs-want,.h26-fin button.h26-btn):hover {background:linear-gradient(#ffeb9e 0 9%,#ffd75c 9%)!important;transform:translateY(-2px)!important;box-shadow:0 calc(var(--lift) + 2px) 0 #332b63,0 calc(var(--lift) + 16px) 26px -6px #0a4d8a66!important}
+.hh-edition :is(.hs-want,.h26-fin button.h26-btn):hover svg {transform:translateX(5px)}
+.hh-edition :is(.hs-want,.h26-fin button.h26-btn):active {transform:translateY(var(--lift))!important;box-shadow:0 0 0 #332b63!important}
+.hs-want {min-height:max(56px,calc(var(--u)*7))}
+@media(max-aspect-ratio:92/100) {.hs-want {width:auto;min-height:max(60px,calc(var(--u)*13.5));font-size:max(21px,calc(var(--u)*5.2))!important}}
+@media(max-width:860px) {
+ .hh-edition .h26-fin .h26-go {gap:10px!important;padding:0 14px}
+ .hh-edition .h26-fin button.h26-btn {font-size:clamp(16px,4.7vw,21px)!important;gap:.45em;padding:0 .5em 0 .7em!important;min-height:58px}
+ .hh-edition .h26-fin a.h26-line {font-size:clamp(15px,4.2vw,19px);padding:0 12px;min-height:58px}
+}

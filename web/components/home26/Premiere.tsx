@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { GAME_SHOW } from "@/lib/map";
 import { afterLoader } from "@/lib/afterLoader";
+import { Arrow } from "./Arrow";
 import { goTo } from "./goTo";
 import { startPool, type Pool } from "./pool";
 
@@ -67,8 +68,8 @@ export function Premiere() {
       {FILMS.map((f, i) => <button key={f.id} type="button" className={"hs-clip hs-" + f.id} aria-label={`${i === front ? "ดูคลิปเต็ม" : "เลือกคลิป"} ${f.title} ${f.by}`} onClick={(e) => { mouse.current = e.detail > 0; press(i); }} />)}
       <div className="hs-say">
         <p><b>ทัน!</b> <span className="nw">เกรดไม่สวย ไม่เคยแข่ง ก็ติดมาแล้ว</span></p>
-        <p className="hs-why">เพราะเอาผลงานจาก Hamster Hub ไปยื่น</p>
-        <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>สมัครทำผลงาน</button>
+        <p className="hs-why">รุ่นพี่เอาผลงานจาก Hamster Hub ไปยื่น</p>
+        <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button>
       </div>
       <button type="button" className="hs-pause" aria-label={paused ? "เล่นภาพเคลื่อนไหวต่อ" : "หยุดภาพเคลื่อนไหว"} onClick={() => setPaused(!paused)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={paused ? "M6 3 21 12 6 21Z" : "M5 4h5v16H5zm9 0h5v16h-5z"} /></svg>
@@ -101,7 +102,7 @@ function Countdown(){
  if(left!==null && left<=0) return <div className="hh-clock"><b>{left>-7200?"งานวันเด็กเริ่มแล้ว!":"กิจกรรมวันเด็กจบแล้ว"}</b></div>;
  const values=left===null?[]:[Math.floor(left/3600),Math.floor(left/60)%60,left%60];
  return <div className="hh-clock">
-  <b>Event <em>Starts In</em></b>
+  <b><em>เริ่มในอีก</em></b>
   <div role="timer">{["ชั่วโมง","นาที","วินาที"].map((unit,i)=><span key={unit}><strong>{String(values[i]??"--").padStart(2,"0")}</strong>{unit}</span>)}</div>
   <h2 className="hh-kids">กิจกรรมวันเด็ก</h2>
  </div>
