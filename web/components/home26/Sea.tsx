@@ -6,7 +6,7 @@ import { SEA, seaTime } from "./sea";
 // The first screen's sea goes on under the event and the camps, slowly deeper, until the last thing for sale; then the treasure map begins (owner, 31 ธ.ค.).
 // It is painted in strips that lie in the page, so the water never slides against what floats on it. Only strips on screen are drawn. Whatever has
 // data-float (the event, the two camps) lies in the water: foam round it, a ring that comes and goes, its shadow under it. Without WebGL: plain blue.
-const STRIP = 700, MAX = 4;
+const STRIP = 360, MAX = 4;
 const FRAG = `#version 300 es
 precision highp float; out vec4 o; uniform sampler2D tx; uniform vec2 r,at; uniform float k,T,H; uniform vec4 box[${MAX}]; uniform float rad;
 ${SEA}
@@ -31,19 +31,20 @@ export function Sea() {
     let W = 0, H = 0, raf = 0, last = 0, ready = false, dead = false, soft = 1, slow = 0, n = 0, still = 0; const seen = new Set<HTMLCanvasElement>();
     const paint = (c: HTMLCanvasElement) => {
       const top = Number(c.dataset.top), h = Math.min(STRIP, H - top), k = Math.min(devicePixelRatio || 1, W < 700 ? 1.6 : 1.25, 2400 / W) * soft, w1 = Math.round(W * k), h1 = Math.round(h * k);
-      if (c.width !== w1 || c.height !== h1) { c.width = w1; c.height = h1; } if (pen.width !== w1 || pen.height !== h1) { pen.width = w1; pen.height = h1; } gl.viewport(0, 0, w1, h1);
-      gl.uniform2f(U.r, w1, h1); gl.uniform1f(U.k, k); gl.uniform2f(U.at, -W / 2, top); gl.uniform1f(U.T, seaTime()); gl.uniform1f(U.H, H); gl.drawArrays(gl.TRIANGLES, 0, 3); c.getContext("2d", { alpha: false })!.drawImage(pen, 0, 0);
+      if (c.width !== w1 || c.height !== h1) { c.width = w1; c.height = h1; } const full = Math.round(STRIP * k); if (pen.width !== w1 || pen.height !== full) { pen.width = w1; pen.height = full; gl.viewport(0, 0, w1, full); } // one size for every strip: a new size each time is dear
+      gl.uniform2f(U.r, w1, full); gl.uniform1f(U.k, k); gl.uniform2f(U.at, -W / 2, top); gl.uniform1f(U.T, seaTime()); gl.uniform1f(U.H, H); gl.drawArrays(gl.TRIANGLES, 0, 3); c.getContext("2d", { alpha: false })!.drawImage(pen, 0, 0);
     };
     const all = () => { if (ready && !gl.isContextLost()) seen.forEach(paint); };
     const tick = (ms: number) => { raf = requestAnimationFrame(tick); const d = ms - last; if (d < 30) return; last = ms; all(); if (d < 200 && ++n > 0) { slow += d; if (n === 40) { if (slow / 40 > 52 && soft > .5) soft *= .75; n = slow = 0; } } };
     const sync = () => { const go = ready && seen.size > 0 && !document.hidden && !calm; if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } if (!go) all(); };
-    const io = new IntersectionObserver((es) => { es.forEach((e) => { const c = e.target as HTMLCanvasElement; if (e.isIntersecting) seen.add(c); else seen.delete(c); }); sync(); }, { rootMargin: "80px 0px" });
+    const io = new IntersectionObserver((es) => { es.forEach((e) => { const c = e.target as HTMLCanvasElement; if (e.isIntersecting) seen.add(c); else seen.delete(c); }); sync(); }, { rootMargin: "8px 0px" });
     const lay = () => {
       still = 0; const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; const o = el.getBoundingClientRect(), f = new Float32Array(MAX * 4);
       host.querySelectorAll("[data-float]").forEach((b, i) => { if (i >= MAX) return; const r = b.getBoundingClientRect(); f.set([r.left + r.width / 2 - o.left - w / 2, r.top + r.height / 2 - o.top, r.width / 2, r.height / 2], i * 4); });
       gl.uniform4fv(U.box, f); gl.uniform1f(U.rad, w < 700 ? 24 : 34);
       if (w !== W || h !== H) { W = w; H = h; io.disconnect(); seen.clear(); const m = Math.ceil(H / STRIP); while (el.children.length > m) el.lastChild!.remove(); while (el.children.length < m) el.append(document.createElement("canvas"));
-        [...el.children].forEach((c, i) => { const s = c as HTMLCanvasElement; s.dataset.top = String(i * STRIP); s.style.top = i * STRIP + "px"; s.style.height = Math.min(STRIP, H - i * STRIP) + "px"; io.observe(s); }); }
+        [...el.children].forEach((c, i) => { const s = c as HTMLCanvasElement; s.dataset.top = String(i * STRIP); s.style.top = i * STRIP + "px"; s.style.height = Math.min(STRIP, H - i * STRIP) + "px"; io.observe(s); });
+        if (ready && !gl.isContextLost()) ([...el.children] as HTMLCanvasElement[]).forEach(paint); } // every strip once, so none is blank when it scrolls in
       all();
     };
     const ask = () => { if (!still) still = requestAnimationFrame(lay); }, ro = new ResizeObserver(ask);

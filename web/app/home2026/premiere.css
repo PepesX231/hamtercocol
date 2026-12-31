@@ -234,9 +234,9 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-clip {position:absolute;z-index:1;padding:0;background:none;user-select:none;-webkit-user-drag:none}
 .hs[data-live] {cursor:grab}
 .hs[data-grab],.hs[data-grab] * {cursor:grabbing!important;user-select:none}
-.hs-mo {left:30.6%;top:28.2%;width:38.8%;height:42%}
-.hs-reslash {left:70.6%;top:51.9%;width:25.8%;height:33.6%;transform:rotate(9.8deg)}
-.hs-tripora {left:3.5%;top:51.9%;width:25.8%;height:33.6%;transform:rotate(-9.8deg)}
+.hs-mo {left:31.2%;top:25.6%;width:37.7%;height:39.7%}
+.hs-reslash {left:72.7%;top:43.5%;width:25.3%;height:30.6%;transform:rotate(3.3deg)}
+.hs-tripora {left:2%;top:43.5%;width:25.3%;height:30.6%;transform:rotate(-3.3deg)}
 .hs-clip:focus-visible {outline:4px solid #fff;outline-offset:4px}
 .hs-say {position:absolute;z-index:3;left:0;right:0;top:calc(var(--h)*.735);pointer-events:none}
 .hs-say p {margin:0;font:600 calc(var(--u)*2.5)/1.5 var(--font-display);text-shadow:0 0 14px #d9fbffd9,0 0 5px #d9fbffb3}
@@ -256,7 +256,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs-say b {display:block;font-size:1.7em}
  .hs-pause {top:calc(var(--h)*.88);right:4px}
  .hs-want {margin-top:calc(var(--h)*.014);width:calc(var(--u)*78);min-height:max(56px,calc(var(--u)*11));font-size:max(20px,calc(var(--u)*4.4))}
- .hs-mo {left:15.6%;top:36.8%;width:68.8%;height:19.5%}
+ .hs-mo {left:17.3%;top:36.2%;width:65.3%;height:17.9%}
  .hs-reslash {display:none}
  .hs[data-live] .hs-reslash {display:block}
  .hs-tripora {display:none}
@@ -536,3 +536,7 @@ html[data-bar=sea] {--bar:#1f62b8b8;--glass:blur(12px) saturate(1.3)}
 /* (clip-path, not border-radius: the shared old style sheet sets every radius on the site back to 0) */
 .hh-offers .hh-clock span {text-shadow:none;font-weight:500}
 .hh-offers .hh-clock :is(b,.hh-kids) {font-weight:500!important}
+.hh-offers .hh-camp-game {background:#0b1440}
+.hh-offers .hh-camp-game video {mix-blend-mode:screen}
+.hh-offers .hh-clock span {font-size:15px}
+.hh-offers .hh-clock > span,.hh-offers .hh-clock span {color:var(--edge)}

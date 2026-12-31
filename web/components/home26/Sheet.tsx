@@ -28,8 +28,8 @@ void main(){
   // scorched towards the edge
   float e=max(d,0.), w=.6+.8*f5(p*.02);
   c=mix(c,vec3(.55,.32,.13),.78*exp(-e/(30.*w))); c=mix(c,vec3(.17,.08,.035),exp(-e/(10.*w))); c=mix(c,vec3(.05,.025,.015),exp(-e/(3.5*w)));
-  float sh=.34*exp(min(d,0.)/9.);
-  gl_FragColor=mix(vec4(vec3(.05,.03,.02)*sh,sh),vec4(c,1.),on);
+  float sh=.42*exp(min(d,0.)/11.)*smoothstep(0.,14.,min(p.y,H-p.y)); // gone before the canvas ends
+  gl_FragColor=mix(vec4(vec3(.02,.09,.22)*sh,sh),vec4(c,1.),on);
 }`;
 export function Sheet() {
   const ref = useRef<HTMLDivElement>(null);

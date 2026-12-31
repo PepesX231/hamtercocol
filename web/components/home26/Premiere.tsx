@@ -31,7 +31,7 @@ export function Premiere() {
   useEffect(() => {
     const el = root.current!, keys = [...el.querySelectorAll<HTMLElement>(".hs-clip")];
     pool.current = startPool(stage.current!, {
-      art, clips: FILMS, keys, videos: [...el.querySelectorAll<HTMLVideoElement>(".hs-reel")], calm: calm(), hero: el, font: getComputedStyle(el).fontFamily,
+      art, clips: FILMS, keys, videos: [...el.querySelectorAll<HTMLVideoElement>(".hs-reel")], calm: calm(), hero: el, font: getComputedStyle(el.querySelector("h1")!).fontFamily,
       place: (i, r) => { Object.assign(keys[i].style, { left: r.x * 100 + "%", top: r.y * 100 + "%", width: r.w * 100 + "%", height: r.h * 100 + "%", zIndex: String(r.z), transform: `rotate(${r.r}rad)` }); },
       onFront: setFront, onReady: () => setLive(true),
     });

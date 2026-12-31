@@ -22,7 +22,7 @@ void main(){ float y=s.y+1.-lift, n=span*.4*.42; float v=y<n?y/n*.42:.42+(y-n)/(
 const PLANET = HEAD + SEA + `in vec2 s; uniform sampler2D tx,mirr; uniform vec3 orb; uniform vec4 foot[5]; uniform vec4 ob[2]; uniform vec4 rip[5]; uniform vec4 calm; uniform vec2 page;
 float N1(vec2 p){ return texture(tx,p,2.2).g; }
 float net(vec2 p){ vec2 d=(vec2(texture(tx,p*.09+t*.006,2.).g,texture(tx,p*.09-t*.007+.5,2.).g)-.5)*.55; p+=d;
-  float a=texture(tx,p*.21+t*vec2(.005,.007),.6).r, b=texture(tx,p*.17+vec2(.37,.11)-t*vec2(.006,.004),.6).r; return a*.62+b*.62+a*b*1.4; }
+  float a=texture(tx,p*.21+t*vec2(.005,.007),2.).r, b=texture(tx,p*.17+vec2(.37,.11)-t*vec2(.006,.004),2.).r; return a*.62+b*.62+a*b*1.4; }
 void main(){
   vec2 p=s-vec2(0.,orb.x); float R=orb.y, r=length(p), a=atan(p.x,p.y); vec2 dir=p/max(r,.001);
   float edge=R+.0050*sin(a*R*20.+t*1.4)+.0030*sin(a*R*37.-t*1.9), d=edge-r, e=fwidth(r)*.9, sun=.35+.65*clamp(dot(dir,normalize(vec2(-.55,.83))),0.,1.);
@@ -31,7 +31,7 @@ void main(){
   float ring=0., foam=0., shade=0., refl=0., c0=0.;
   for(int i=0;i<5;i++){ if(rip[i].w<=0.)continue; vec2 v=(s-rip[i].xy)*3.4; float l=length(v),f=rip[i].z*1.3, k=rip[i].w*exp(-rip[i].z*1.4); ring+=k*(smoothstep(.10,.05,abs(l-f))+.6*smoothstep(.06,.03,abs(l-f*.62))); }
   float w1=N1(b*.31+t*.01), w2=N1(b*.17-t*.008);
-  for(int i=0;i<5;i++){ if(foot[i].w<=0.)continue; vec2 v=s-foot[i].xy, up=vec2(sin(foot[i].z),cos(foot[i].z)); float x=dot(v,vec2(up.y,-up.x)), y=-dot(v,up), k=smoothstep(.022,-.004,abs(x)-foot[i].w), g=e*1.2;
+  for(int i=0;i<5;i++){ if(foot[i].w<=0.)continue; vec2 v=s-foot[i].xy, up=vec2(sin(foot[i].z),cos(foot[i].z)); float x=dot(v,vec2(up.y,-up.x)), y=-dot(v,up), k=smoothstep(.022,-.004,abs(x)-foot[i].w)*smoothstep(.0,.16,foot[i].w), g=e*1.2;
     c0=max(c0,k*smoothstep(.034,.0,y)*step(-.02,y)); float f0=.004+.005*w1+.002*sin(x*21.+t*1.7), f1=.036+.016*sin(x*9.-t*.9)+.02*(w2-.4), th=.0045+.004*w1; foam=max(foam,k*smoothstep(f0+g,f0-g,y)*step(-.03,y)); foam=max(foam,.60*k*smoothstep(th+g,th-g,abs(y-f1))*smoothstep(.30,.42,w1+.1*sin(x*13.+t)));
     float yy=max(y,0.); shade=max(shade,smoothstep(.03,-.03,abs(x-.02)-foot[i].w)*exp(-yy/.055)*.55*step(-.01,y)); refl=max(refl,smoothstep(.01,-.11,abs(x)-foot[i].w)*exp(-yy/.13)*step(-.01,y)); }
   for(int i=0;i<2;i++){ if(ob[i].z<=0.)continue; vec2 v=(s-ob[i].xy)/ob[i].zw; float l=length(v), k=(l-1.)*l/max(length(v/ob[i].zw),.001), g=e*1.2, f2=.045+.010*sin(t*1.4+float(i)+atan(v.y,v.x)*2.); foam=max(foam,smoothstep(.007+.005*w1+g,.007+.005*w1-g,abs(k))*.9); foam=max(foam,.45*smoothstep(.005+g,.005-g,abs(k-f2)));
@@ -40,7 +40,7 @@ void main(){
   vec3 lit=vec3(.49,.93,.95), main_=vec3(.20,.80,.92), midc=vec3(.12,.66,.87), deep=vec3(.11,.54,.81);
   float tone=.30+.75*(1.-z)*0.+.62*dot(u,normalize(vec2(-.35,.94)))+ (w2-.45)*.55 +.10*(1.-qt), sf=.030; tone+=.10*exp(-max(d,0.)/.10);
   vec3 c=mix(deep,midc,smoothstep(.36-sf,.36+sf,tone)); c=mix(c,main_,smoothstep(.60-sf,.60+sf,tone)); c=mix(c,lit,smoothstep(.99-sf,.99+sf,tone)*.75); c=mix(c,main_,.55*qt);
-  float k=net(b*2.3), ln=smoothstep(.86,.93,k); c=mix(c,vec3(.93,1.,1.),ln*(.16+.42*smoothstep(.45,.95,tone))*(1.-.92*qt)*(1.-.6*refl));
+  float k=net(b*1.5), kw=fwidth(k)*1.2+.002, ln=smoothstep(.020+kw,.012-kw,abs(k-.84))*smoothstep(.36,.52,w2); c=mix(c,vec3(.93,1.,1.),ln*(.16+.42*smoothstep(.45,.95,tone))*(1.-.92*qt)*(1.-.6*refl));
   c=mix(c,sea(tx,vec2(s.x,-1.-s.y)*page.x,page.y,0.),smoothstep(-.60,-.97,s.y)*smoothstep(.0,.05,d)); // the foot of the picture is already the sea of the page below
   vec2 q=s+vec2((sin(s.y*95.+t*2.1)+.6*sin(s.y*57.-t*1.6))*.0042*(1.+3.*(1.-refl)),0.); q=vec2(q.x/res.x,q.y)*.5+.5; vec4 M=texture(mirr,q)*.4+texture(mirr,q+vec2(0.,.010))*.3+texture(mirr,q-vec2(0.,.010))*.3; vec3 mc=M.rgb/max(M.a,.01); float l0=dot(mc,vec3(.3,.6,.1)); mc=clamp(mix(vec3(l0),mc,1.45),0.,1.); mc=mix(mc,vec3(.36,.88,.96),.50);
   c=mix(c,vec3(.10,.50,.74),max(shade*.5,c0*.75)); c=mix(c,mc,refl*.60*min(1.,M.a*1.4)*(1.-.75*qt));
@@ -55,21 +55,24 @@ const SCREEN = HEAD + `in vec2 q; in vec3 w; uniform sampler2D tx,wt; uniform ve
 float box(vec2 p,vec2 b,float r){ vec2 a=abs(p)-b+r; return length(max(a,0.))+min(max(a.x,a.y),0.)-r; }
 float melt(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
 void main(){ vec2 p=pad.xy+q*pad.zw; float C=cos(tilt), S=sin(tilt), D=2.3, den=C+p.y*S/D; if(p.y<-.045||den<.015)discard; float Y=p.y/den, X=p.x*(1.-Y*S/D), hw=sz.x*.5, H=sz.y, T=rim, f=clamp(tilt/1.5708,0.,1.);
-  float tp=.013*sin(X*8.+t*1.5+seed)+.008*sin(X*19.-t*2.4+seed*2.), sd=.009*sin(Y*12.-t*2.4+sign(X)*1.7+seed)+.005*sin(Y*27.-t*3.6), fl=.050*exp(-max(Y,0.)/.038);
-  float d=box(vec2(X,Y-H*.5+.15),vec2(hw+sd+fl,H*.5+.15+tp),.13);
-  for(int i=0;i<3;i++){ float fi=float(i), ph=fract(t*(.23+.05*fi)+fi*.37+seed*.3), sx=(fi<1.?-1.:1.)*(hw-(fi>1.?.30:.07)), up=ph*(1.-ph)*4.; d=melt(d,length(vec2(X-sx-(ph-.5)*.10*(fi<1.?-1.:1.),Y-H+.012-up*.075))-.017*(1.-.35*ph),.035); } // drops jump off the crest
+  float up_=clamp(Y/H,0.,1.), tp=.017*sin(X*5.2+t*1.1+seed)+.007*sin(X*12.-t*1.9+seed*2.), sd=.004*sin(Y*9.-t*2.+sign(X)*1.7+seed), low_=1.-up_, fl=.022*low_*low_+.075*pow(max(0.,1.-Y/.13),2.6);
+  float d=box(vec2(X,Y-H*.5+.15),vec2(hw+sd+fl,H*.5+.15+tp),.12);
+  for(int i=0;i<3;i++){ float fi=float(i), ph=fract(t*(.23+.05*fi)+fi*.37+seed*.3), sx=(fi<1.?-1.:1.)*(hw-(fi>1.?.30:.07)), up=ph*(1.-ph)*4.; d=melt(d,length(vec2(X-sx-(ph-.5)*.10*(fi<1.?-1.:1.),Y-H+.012-up*.046))-.015*(1.-.35*ph),.035); } // drops jump off the crest
   d=-d; float e=max(length(vec2(dFdx(d),dFdy(d))),.0008)*.8; if(d<-e)discard;
-  float wob=.007*sin(X*17.+t*1.9+seed)+.006*sin(Y*21.-t*2.6)+.004*sin((X+Y)*37.+t*2.), foot=.045+.010*sin(X*11.+t*1.8+seed)+.006*sin(X*27.-t*2.7), in_=min(d-T-wob,Y-foot), e2=max(length(vec2(dFdx(in_),dFdy(in_))),.0008)*.8;
-  vec2 a0=vec2(-hw+T*.8,.03), a1=vec2(hw-T*.8,H-T*.8), v=(vec2(X,Y)-a0)/(a1-a0); v+=vec2(sin(Y*60.+t*3.),cos(X*52.-t*2.6))*(.0009+.011*exp(-max(in_,0.)/.022)); v=clamp(v,0.,1.);
+  float edge=T*(.55+.75*low_*low_), in_=min(d-edge-fl*.8-.003*sin(Y*17.-t*2.4+seed),Y-.018); // in_ = how far inside the picture we are
+  vec2 a0=vec2(-hw+T*.8,.03), a1=vec2(hw-T*.8,H-T*.8), v=(vec2(X,Y)-a0)/(a1-a0); v+=vec2(sin(Y*60.+t*3.),cos(X*52.-t*2.6))*(.0006+.010*exp(-max(in_,0.)/.026)); v=clamp(v,0.,1.);
   float r=(a1.x-a0.x)/(a1.y-a0.y)/fit; if(r<1.){ float k=clamp(at-r*.5,0.,1.-r); v.x=v.x*r+k; } else v.y=(v.y-.5)/r+.5; v.y=1.-v.y; vec2 gx=dFdx(v),gy=dFdy(v);
   vec3 n=texture(tx,v+gx*.125+gy*.375).rgb+texture(tx,v-gx*.125-gy*.375).rgb+texture(tx,v+gx*.375-gy*.125).rgb+texture(tx,v-gx*.375+gy*.125).rgb, g=texture(tx,v+gx).rgb+texture(tx,v-gx).rgb+texture(tx,v+gy).rgb+texture(tx,v-gy).rgb;
   vec3 film=clamp(n*.25+(n-g)*.09,0.,1.); film+=.05*smoothstep(.10,.0,abs(X-Y*.45-hw*(fract(t*.07+seed*.2)*4.-2.))); // a slow gleam runs over the wet picture
   float run=texture(wt,vec2(X*.55+seed*.31,Y*.13+t*.055),1.).r*.6+texture(wt,vec2(X*.95-.2,Y*.21+t*.085),1.).r*.6, lt=run+.30*clamp(dot(vec2(X/hw,Y/H*2.-1.),vec2(-.55,.6)),-1.,1.);
-  vec3 c=mix(vec3(.10,.58,.85),vec3(.20,.78,.93),smoothstep(.34,.39,lt)); c=mix(c,vec3(.52,.93,.97),smoothstep(.62,.67,lt)); c=mix(c,vec3(1.),smoothstep(.90,.95,lt)*.9);
-  float gloss=smoothstep(.0045,.0025,abs(d-T*.42-.004*sin(X*9.+Y*13.)))*smoothstep(-.15,.35,dot(vec2(X/hw,Y/H*2.-1.),vec2(-.6,.55))); c=mix(c,vec3(1.),gloss*.95);
-  float fm=smoothstep(-e2,e2,in_)*(1.-smoothstep(.50,.92,f)); film=mix(film,vec3(.12,.50,.74),.45*exp(-max(in_,0.)/.014)); c=mix(c,film,fm); c=mix(c,vec3(.95,1.,1.),smoothstep(.0052+e2,.0052-e2,abs(in_+.004))*(1.-smoothstep(.5,.9,f)));
-  c=mix(c,vec3(.75,.92,1.),haze); c=mix(vec3(.07,.45,.76),c,smoothstep(.0045-e,.0045+e,d)); c*=1.-.16*S*(1.-f); float fn=texture(wt,vec2(X*.9+seed,t*.03),1.).g, lo=-.020+.014*sin(X*13.+t*1.3+seed)+.007*sin(X*31.-t*2.1), fo=lo+.007+.016*fn; c=mix(c,vec3(1.),smoothstep(fo+.003,fo-.003,Y*C)*.95);
-  float k=smoothstep(-e,e,d)*(1.-smoothstep(.93,1.,f))*smoothstep(lo-.002,lo+.002,p.y)*smoothstep(hw+.075,hw+.03,abs(X)-.02*fn+.6*max(0.,.0-Y)); o=vec4(c*k,k); }`;
+  float swl=clamp((Y*C)/.16,0.,1.); vec3 body=mix(vec3(.22,.79,.92),vec3(.30,.83,.95),up_), dark=mix(vec3(.17,.72,.90),vec3(.10,.62,.88),swl);
+  vec3 c=mix(dark,body,smoothstep(.32,.42,lt)); c=mix(c,vec3(.62,.95,.98),smoothstep(.60,.68,lt)*.9); c=mix(c,vec3(1.),smoothstep(.88,.95,lt)*.8);
+  float fm=smoothstep(-.004,.020,in_)*(1.-smoothstep(.45,.88,f)); film=mix(film,vec3(.16,.70,.90),.55*exp(-max(in_,0.)/.016)); film=mix(film,vec3(.15,.74,.91),.62*smoothstep(.10,.0,Y+.012*sin(X*11.+t*1.6+seed)-.006)); c=mix(c,film,fm); // the picture is in the water: it fades into it all round and sinks into the sea at its foot
+  float fr_=texture(wt,vec2(X*.75+seed,t*.035),.5).g, cap=.010+.016*fr_+.006*sin(X*23.-t*2.); c=mix(c,vec3(1.),smoothstep(cap+.003,cap-.003,d)*smoothstep(H*.80,H*.93,Y)); // foam rides on its crest
+  float gloss=smoothstep(.0050,.0025,abs(d-edge*.55-.003*sin(Y*13.)))*smoothstep(.25,.5,texture(wt,vec2(Y*.5+seed,X*.2+t*.03),1.).g)*smoothstep(.02,.12,Y); c=mix(c,vec3(1.),gloss*.85*(1.-fm*.6));
+  c=mix(c,vec3(.75,.92,1.),haze); c=mix(vec3(.10,.56,.84),c,max(smoothstep(.0035-e,.0035+e,d),smoothstep(.10,.03,Y))); c*=1.-.14*S*(1.-f); c=mix(c,vec3(.20,.79,.92),smoothstep(.55,1.,f)*.7);
+  float fn=texture(wt,vec2(X*.9+seed,t*.03),1.).g, lo=-.020+.012*sin(X*9.+t*1.2+seed)+.006*sin(X*23.-t*2.), fo=lo+.002+.030*max(0.,fn-.34); c=mix(c,vec3(1.),smoothstep(fo+.003,fo-.003,Y*C)*.9*(1.-smoothstep(.55,.85,f)));
+  float k=smoothstep(-e,e,d)*(1.-smoothstep(.84,.97,f))*smoothstep(lo-.002,lo+.002,p.y)*smoothstep(hw+.085,hw+.045,abs(X)-.02*fn); o=vec4(c*k,k); }`;
 
 export type Clip = { id: string; title: string; by: string; short?: string; kind?: string; at?: number }; // at = the point of interest across the picture, 0 to 1
 export type Pool = { front: () => number; go: (i: number) => void; dragged: () => boolean; run: (on: boolean) => void; pause: (on: boolean) => void; destroy: () => void };
@@ -136,8 +139,8 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const PLAY = paint(256, 256, (g) => { const tri = () => { g.beginPath(); g.moveTo(88, 62); g.lineTo(200, 128); g.lineTo(88, 194); g.closePath(); }; tri(); g.lineWidth = 58; g.stroke(); g.strokeStyle = g.fillStyle = "#fff"; g.lineWidth = 32; g.stroke(); g.fill(); });
   // the names stand on top of the screens like the letters on a cinema: [title, who made it, what it is in a word]
   const signs = opt.clips.map(() => [blank(), blank(), blank()]), names = () => opt.clips.forEach((f, i) => (tall ? [f.short ?? f.title, " ", " "] : [f.title, f.by, f.kind ?? " "]).forEach((w, j) => {
-    const c = document.createElement("canvas"), g = c.getContext("2d")!, S = j ? 74 : 104, font = `700 ${S}px ${opt.font}`; g.font = font; const wide = Math.ceil(g.measureText(w).width) + 36; c.width = wide; c.height = 176;
-    g.font = font; g.lineJoin = "round"; g.textBaseline = "alphabetic"; g.strokeStyle = LINE; g.lineWidth = S * .25; g.fillStyle = "#fff"; g.strokeText(w, 18, 128); g.fillText(w, 18, 128); fill(signs[i][j], c, wide, 176);
+    const c = document.createElement("canvas"), g = c.getContext("2d")!, S = j ? 76 : 104, font = `${j ? 500 : 600} ${S}px ${opt.font}`; g.font = font; const wide = Math.ceil(g.measureText(w).width) + 36; c.width = wide; c.height = 176;
+    g.font = font; g.lineJoin = "round"; g.textBaseline = "alphabetic"; g.strokeStyle = LINE; g.lineWidth = S * .21; g.fillStyle = "#fff"; g.strokeText(w, 18, 128); g.fillText(w, 18, 128); fill(signs[i][j], c, wide, 176);
   }));
   wait.push(document.fonts.ready.then(() => { if (!dead.v) names(); }));
   // --- pictures we draw into: the mirror, and sky + water
@@ -153,31 +156,32 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     measure(); const r = el.getBoundingClientRect(), area = Math.max(1, r.width * r.height), d = Math.min((devicePixelRatio || 1) * sharp, tall ? 2.5 : 2, Math.sqrt((tall ? 2.6e6 : 7e6) / area));
     W = el.width = Math.max(2, Math.round(r.width * d)); H = el.height = Math.max(2, Math.round(r.height * d)); asp = r.width / r.height; fit = Math.min(1, .46 / asp);
     const k = Math.min(1, Math.sqrt((tall ? 1.1e6 : 2.1e6) / (W * H))) * q; fit2(back, W * k, H * k); fit2(mirror, W * k / 5, H * k / 5);
-    if (signs[0][0].ok && tall !== was) names(); was = tall; plan(); if (!grab) { turn = goal; speed = 0; } places(); draw(true);
+    if (signs[0][0].ok && tall !== was) names(); was = tall; plan(); if (!grab) { turn = side = goal; speed = 0; } places(); draw(true);
   };
   // --- the planet and what stands on it. turn = which clip is on top (goes on past the last one, the row has no end). n = a place: 0 the top, 1 the next to the right
-  let goal = 0, turn = 0, speed = 0, busy = false, rise = opt.calm ? 9 : 0, look = 0, lean = 0, over = -1, grab: { x: number; from: number; moved: boolean; last: number; v: number; ms: number } | null = null; const N = opt.clips.length, front = () => ((goal % N) + N) % N;
+  let goal = 0, turn = 0, side = 0, speed = 0, busy = false, rise = opt.calm ? 9 : 0, look = 0, lean = 0, over = -1, grab: { x: number; from: number; moved: boolean; last: number; v: number; ms: number } | null = null; const N = opt.clips.length, front = () => ((goal % N) + N) % N;
   const at0 = opt.clips.map((c) => c.at ?? .5), lit = opt.clips.map(() => 0);
   const G = { top: -.24, R: 2.9, w0: 1.3, w1: .86, dx: 1, sag: .07, rim: .045 };
   const plan = () => {
     const short = Math.min(1, Math.max(.9, el.clientHeight / 670)), gap = tall ? .048 : .12; // a low window gives the headline its room
     G.w0 = tall ? 1.31 * asp * fit : Math.min(1.34, asp * .81) * short; G.w1 = tall ? G.w0 * .68 : Math.max(G.w0 * .56, Math.min(G.w0 * .72, asp - G.w0 / 2 - gap - .09)); G.top = tall ? -.055 : -.255; G.rim = tall ? .025 : .042;
-    G.R = Math.max(tall ? G.w0 * 2.05 : 2.75, tall ? 0 : asp * asp / 1.0 + .25); // the horizon meets the sides of the screen above its foot, so the sea below has no gap
+    G.R = Math.max(tall ? G.w0 * 3 : 4.4, tall ? 0 : asp * asp / 1.0 + .25); // the horizon meets the sides of the screen above its foot, so the sea below has no gap
     G.sag = G.R - Math.sqrt(G.R * G.R - G.w0 * G.w0 / 4); G.dx = G.w0 / 2 + G.w1 / 2 + gap;
   };
   const land = () => { const p = Math.min(1, rise / 1.7), b = p - 1; return 1 + 1.9 * b * b * b + .9 * b * b; }; // it comes up a little and turns one clip on, a touch too far, and settles
   const orb = () => ({ y: G.top - G.R - (1 - land()) * .30 + (rise > 1.7 ? .006 * Math.sin((now - born) * .8) : 0), R: G.R });
   let born = 0;
   // Three places in the water: the middle and one on each side. While the row turns by one, every sheet folds down into the sea and, past the half, the next clip
-  // turns up in its place. f = how far it has folded; the middle one leads, the sides follow it.
+  // turns up in its place. f = how far it has folded; the middle one leads and the sides follow it (side), so the sea is never empty.
   const ease = (x: number) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
-  const row = () => { const c = Math.round(turn), fr = Math.abs(turn - c) * 2; return [-1, 1, 0].map((n) => { const w = Math.min(1, rise / .9 - (n ? .75 : .25)), b = Math.max(0, w) - 1, come = rise > 3 ? 1 : Math.max(0, 1 + 2.4 * b * b * b + 1.4 * b * b); return { i: (((c + n) % N) + N) % N, n, f: Math.max(ease(n ? (fr - .14) / .86 : fr / .86), 1 - come) }; }); };
+  const row = () => { return [-1, 1, 0].map((n) => { const at = n ? side : turn, c = Math.round(at), fr = Math.abs(at - c) * 2, w = Math.min(1, rise / .9 - (n ? .75 : .25)), b = Math.max(0, w) - 1, come = rise > 3 ? 1 : Math.max(0, 1 + 2.4 * b * b * b + 1.4 * b * b); return { i: (((c + n) % N) + N) % N, n, f: Math.max(ease(fr / .94), 1 - come) }; }); };
   // where a place is: x y = the middle of its water line, r = its lean, w h = its size
   const stand = (i: number, n: number) => {
     const w = (n ? G.w1 : G.w0) * (1 + .035 * lit[i] * Math.abs(n)), h = w * (9 / 16 + (n && !tall ? .12 : .03)), o = orb(), x = n * G.dx;
     return { w, h, x, y: o.y + Math.sqrt(G.R * G.R - x * x) - (n ? (tall ? .035 : .05) : G.sag) + .005 * Math.sin(now * .9 + n * 2), r: n * (Math.asin(G.dx / G.R) * .16 + .008) + .006 * Math.sin(now * .72 + n * 2.4) };
   };
-  const glide = (dt: number) => { if (grab?.moved) { busy = true; return; } speed += ((goal - turn) * 27 - speed * 8.9) * dt; turn += speed * dt; busy = Math.abs(goal - turn) + Math.abs(speed) > .0006; if (!busy) { turn = goal; speed = 0; } };
+  let tail = 0;
+  const glide = (dt: number) => { if (grab?.moved) { busy = true; return; } speed += ((goal - turn) * 27 - speed * 8.9) * dt; turn += speed * dt; tail += ((goal - side) * 22 - tail * 9.4) * dt * Math.min(1, Math.max(0, (Math.abs(turn - side) - .02) * 3)); side += tail * dt; if (Math.abs(goal - side) < .02 && Math.abs(goal - turn) < .02) { side += (goal - side) * Math.min(1, dt * 14); tail = 0; } busy = Math.abs(goal - turn) + Math.abs(speed) + Math.abs(goal - side) > .0009; if (!busy) { turn = side = goal; speed = tail = 0; } };
   const places = () => { [-1, 0, 1].forEach((n) => { const i = (((goal + n) % N) + N) % N, s = stand(i, n), mh = s.h / 2, x = s.x + Math.sin(s.r) * mh, y = s.y - orb().y + G.top - G.R + Math.cos(s.r) * mh; opt.place(i, { x: ((x - s.w / 2) / asp + 1) / 2, y: (1 - y - s.h / 2) / 2, w: s.w / asp / 2, h: s.h / 2, r: s.r, z: n ? 1 : 2 }); }); };
   // --- drawing
   const M = { tex: 0 }; let now = 0;
@@ -199,7 +203,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
       const dry = Math.max(0, 1 - f * 5), [t0, t1, t2] = signs[i], also = n ? t2 : t1; if (!dry) continue;
       // its name above it. In the middle: who made it; at the side: what it is, in a word
       const S = Math.min(tall ? .13 : n ? .122 : .135, s.w * (tall ? .84 : .92) * t0.h / (t0.w + also.w)); let x = -s.w / 2 + .02;
-      const say = (t: Tex) => { if (!t.ok || t.w < 60) return; const w = S * t.w / t.h, v = use(P.sprite); tex(v.tx, t.t); gl.uniform1f(v.alpha, dry); gl.uniform1f(v.wet, 0); gl.uniform2f(v.bend, 0, 0); put(v, w, S, x + w / 2, s.h + .012 - S * .13 - f * .3); x += w; }; if (!tall || !n) { say(t0); say(also); }
+      const say = (t: Tex) => { if (!t.ok || t.w < 60) return; const w = S * t.w / t.h, v = use(P.sprite); tex(v.tx, t.t); gl.uniform1f(v.alpha, dry); gl.uniform1f(v.wet, 0); gl.uniform2f(v.bend, 0, 0); put(v, w, S, x + w / 2, s.h + .034 - S * .13 - f * .3); x += w; }; if (!tall || !n) { say(t0); say(also); }
       if (!n) top.push(() => { const [px, py] = X(s.w / 2 - .02, s.h - .055 - f * .3), d = tall ? .10 : .13; sprite({ t: STAR, x: px, y: py, h: d, r: -.14 + .10 * Math.sin(now * .9), a: dry }); });
       else top.push(() => { const d = (tall ? .105 : .17) * (1 + .18 * lit[i]), out = asp - d * .52, mid0 = X(0, s.h / 2), slip = Math.max(-out, Math.min(out, mid0[0])) - mid0[0], [px, py] = X(slip / c, s.h / 2 - d / 2); sprite({ t: PLAY, x: px, y: py, h: d, r: -s.r, a: dry }); });
     }
@@ -209,9 +213,9 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const DROP = paint(96, 96, (g) => { g.beginPath(); g.arc(48, 48, 34, 0, 7); g.fillStyle = "#1c86cc"; g.fill(); g.beginPath(); g.arc(47, 46, 29, 0, 7); g.fillStyle = "#8ff0f5"; g.fill(); g.beginPath(); g.arc(38, 37, 11, 0, 7); g.fillStyle = "#fff"; g.fill(); });
   let bits: number[][] = []; const fell = [false, false, false];
   const splash = (dt: number) => {
-    for (const { i, n, f } of row()) { const low = f > .72; if (low !== fell[n + 1] && rise > .2) { fell[n + 1] = low; const s = stand(i, n), many = opt.calm ? 0 : tall ? 9 : n ? 11 : 20;
+    for (const { i, n, f } of row()) { const low = f > .72; if (low !== fell[n + 1] && rise > .2) { fell[n + 1] = low; const s = stand(i, n), many = opt.calm ? 0 : tall ? 8 : n ? 8 : 16;
       for (let j = 0; j < many; j++) { const a = (j + Math.random()) / many * 2 - 1; bits.push([s.x + a * s.w * .52, s.y - .01, a * .35 + (Math.random() - .5) * .3, .75 + Math.random() * .95, (.016 + Math.random() * .030) * (tall ? .8 : 1), 0]); } } }
-    bits = bits.filter((b) => { b[0] += b[2] * dt; b[1] += b[3] * dt; b[3] -= 3.4 * dt; b[5] += dt; return b[5] < .15 || b[3] > -1.3; });
+    bits = bits.filter((b) => { b[0] += b[2] * dt; b[1] += b[3] * dt; b[3] -= 3.4 * dt; b[5] += dt; return b[3] > -1.2; });
   };
   // --- the mascots and the things. hop = seconds since someone tapped it
   const hop = [9, 9, 9], rip: number[][] = [0, 1, 2, 3, 4].map(() => [0, 0, 9, 0]); let rn = 0;
@@ -242,12 +246,13 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
       into(mirror); stage(false);
       into(back); { const u = use(P.sky); tex(u.tx, T.sky.t); gl.uniform1f(u.span, Math.max(asp * 2.02, 2.6)); gl.uniform1f(u.mid, tall ? .22 : .5); gl.uniform1f(u.lift, tall ? .74 : .80); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
       const u = use(P.planet), o = orb(), foot: number[] = []; tex(u.tx, T.water.t); tex(u.mirr, mirror.t); gl.uniform3f(u.orb, o.y, o.R, turn * .16 - look); gl.uniform2f(u.page, el.clientHeight / 2, seaTime());
-      for (const { i, n } of row()) { const s = stand(i, n); foot.push(s.x, s.y, s.r, s.w / 2 + .02); } while (foot.length < 20) foot.push(0, 0, 0, 0);
+      for (const { i, n, f } of row()) { const s = stand(i, n); foot.push(s.x, s.y, s.r, (s.w / 2 + .02) * Math.min(1, Math.max(0, (.93 - f) * 2.4))); } // its foam goes under with it
+      while (foot.length < 20) foot.push(0, 0, 0, 0);
       gl.uniform4fv(u.foot, foot); gl.uniform4fv(u.ob, [c.sun.x, c.sun.y + .012, c.sun.w * .50, c.sun.w * .19, c.buoy.x - c.buoy.h * .138, c.buoy.y + .004, c.buoy.h * .27, c.buoy.h * .10]); gl.uniform4fv(u.rip, rip.flat()); gl.uniform4f(u.calm, 0, tall ? -.52 : -.60, tall ? .36 : .50, tall ? .20 : .16); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     into({ f: null, w: W, h: H }); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, back.f); gl.blitFramebuffer(0, 0, back.w, back.h, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.LINEAR); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     [[.36, .90, .11, .0030, 1], [.74, .72, .15, .0024, 0], [.06, .30, .15, .0027, 1]].forEach(([x, y, h, v, i]) => { if (tall && y > .8) return; const w = asp + .5; sprite({ t: PUFFS[i], x: ((x + now * v) % 1) * 2 * w - w, y: (tall ? y * .5 + .35 : y) - h / 2, h: tall ? h * .7 : h, a: .92 }); });
-    stage(true); bits.forEach((b) => sprite({ t: DROP, x: b[0], y: b[1] - b[4] / 2, h: b[4] })); flies(c, 0); flies(c, 1); sprite({ t: T.tcas, x: c.buoy.x, y: c.buoy.y, h: c.buoy.h, r: .07 * Math.sin(now * .85), wet: 1 }, c.buoy.h * .13); sun(c); tune(c);
+    bits.forEach((b) => sprite({ t: DROP, x: b[0], y: b[1] - b[4] / 2, h: b[4] })); stage(true); flies(c, 0); flies(c, 1); sprite({ t: T.tcas, x: c.buoy.x, y: c.buoy.y, h: c.buoy.h, r: .07 * Math.sin(now * .85), wet: 1 }, c.buoy.h * .13); sun(c); tune(c);
   };
   // --- films: a new picture is copied only when the video has one
   const fresh = opt.videos.map(() => false); const has = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
@@ -281,7 +286,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const let_go = (e: PointerEvent) => {
     const g = grab; grab = null; opt.hero.removeAttribute("data-grab"); if (!g?.moved) return; const v = e.timeStamp - g.ms > 90 ? 0 : -g.v / reach(), to = raf ? turn + Math.max(-1.2, Math.min(1.2, v * .22)) : g.from - (g.last - g.x) / reach() * 2.2;
     const old = front(), home = Math.round(g.from), by = to - g.from; goal = Math.max(home - 2, Math.min(home + 2, Math.round(to))); if (goal === home && Math.abs(by) > .14) goal += Math.sign(by); // a short swipe is enough
-    speed = v; busy = true; if (front() !== old) opt.onFront(front()); if (!raf) { turn = goal; places(); draw(true); }
+    speed = v; busy = true; if (front() !== old) opt.onFront(front()); if (!raf) { turn = side = goal; places(); draw(true); }
   };
   const left = () => { lean = 0; over = -1; };
   const hear: [EventTarget, string, (e: never) => void][] = [[opt.hero, "pointerdown", tapped], [opt.hero, "pointerleave", left], [window, "pointermove", moved], [window, "pointerup", let_go], [window, "pointercancel", let_go]];
@@ -289,7 +294,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const ro = new ResizeObserver(size); ro.observe(el);
   Promise.all(wait).then(() => { if (dead.v) return; draw(true); opt.onReady(); });
   return {
-    front, dragged: () => dragged, go: (i) => { let d = (((i - goal) % N) + N) % N; if (!d) return; if (d > N / 2) d -= N; goal += d; opt.onFront(front()); if (raf) busy = true; else { turn = goal; places(); draw(true); } },
+    front, dragged: () => dragged, go: (i) => { let d = (((i - goal) % N) + N) % N; if (!d) return; if (d > N / 2) d -= N; goal += d; opt.onFront(front()); if (raf) busy = true; else { turn = side = goal; places(); draw(true); } },
     run: (v) => { on = v; set(); }, pause: (v) => { held = v; set(); },
     destroy: () => { dead.v = true; cancelAnimationFrame(raf); ro.disconnect(); hear.forEach(([o, k, f]) => o.removeEventListener(k, f as EventListener)); },
   };
