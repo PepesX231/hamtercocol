@@ -1,4 +1,5 @@
 "use client";
+import { Ham } from "./Life";
 import { useEffect, useRef, useState } from "react";
 import { MapFrame } from "@/components/MapFrame";
 import { PINS, mid, type Pin } from "@/lib/pins";
@@ -338,7 +339,7 @@ export function MapStage() {
   return (
     <section className="mp-map h26-mapsec" id="map" ref={root} data-open={open || undefined}>
       {near ? <MapFrame photo /> : <span className="h26-wait" />}
-      <div className="mp-title"><h2><i>Hams</i> for Thailand</h2></div>
+      <div className="mp-title"><h2 className="hh-seat"><Ham who="map" /><i>Hams</i> for Thailand</h2></div>
     </section>
   );
 }

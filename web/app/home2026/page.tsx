@@ -4,6 +4,7 @@ import { Finale } from "@/components/home26/Finale";
 import { Camps } from "@/components/home26/Camps";
 import { Premiere, EventTicket } from "@/components/home26/Premiere";
 import { MapStage } from "@/components/home26/MapStage";
+import { Ham, Shoal } from "@/components/home26/Life";
 import { Menu } from "@/components/home26/Menu";
 import { NewYear } from "@/components/home26/NewYear";
 import { Sea } from "@/components/home26/Sea";
@@ -26,6 +27,7 @@ export default function Home2026() {
       <Premiere />
       <div className="hh-offers">
       <Sea />
+      <Shoal />
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
         <h2>แคมป์สร้างเกมและเว็บ <span className="nw">ต้อนรับปีใหม่</span></h2>
@@ -37,7 +39,7 @@ export default function Home2026() {
       <Story2026 />
       <div className="hh-map-scroll"><MapStage /></div>
       <section id="h26-uni" className="h26-sec">
-        <h2>Hamster in Top University</h2>
+        <h2 className="hh-seat"><Ham who="grad" />Hamster in Top University</h2>
         <p className="hh-uni-say">รุ่นพี่ DEK69 17 คน <span className="nw">กดดูชื่อกับคณะได้ทุกคน</span></p>
         <Shelf />
       </section>

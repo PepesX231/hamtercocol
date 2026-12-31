@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { afterLoader } from "@/lib/afterLoader";
 import { Arrow } from "./Arrow";
+import { Ham } from "./Life";
 import { goTo } from "./goTo";
 import { startPool, type Pool } from "./pool";
 
@@ -13,7 +14,7 @@ const phone = () => innerWidth / innerHeight < .92;
 
 export function Premiere() {
   const [open, setOpen] = useState(false), [paused, setPaused] = useState(false), [live, setLive] = useState(false), [flat, setFlat] = useState(false);
-  const root = useRef<HTMLElement>(null), dialog = useRef<HTMLDialogElement>(null), stage = useRef<HTMLCanvasElement>(null), reel = useRef<HTMLVideoElement>(null), pool = useRef<Pool | null>(null);
+  const root = useRef<HTMLElement>(null), dialog = useRef<HTMLDialogElement>(null), stage = useRef<HTMLCanvasElement>(null), board = useRef<HTMLDivElement>(null), reel = useRef<HTMLVideoElement>(null), pool = useRef<Pool | null>(null);
   useEffect(() => { if (calm()) { setPaused(true); setFlat(true); } }, []);
   useEffect(() => {
     if (new URLSearchParams(location.search).get("to") !== "h26-courses") return;
@@ -22,7 +23,7 @@ export function Premiere() {
   }, []);
   // The still picture behind the scene is the same place under water, before the camera comes up; without WebGL or with less motion (flat) it is the scene itself.
   useEffect(() => {
-    pool.current = startPool(stage.current!, { art, film: reel.current!, calm: calm(), hero: root.current!, onReady: () => setLive(true) });
+    pool.current = startPool(stage.current!, { art, film: reel.current!, calm: calm(), hero: root.current!, board: board.current!, onReady: () => setLive(true) });
     if (!pool.current) setFlat(true);
     return () => { pool.current?.destroy(); pool.current = null; };
   }, []);
@@ -49,15 +50,13 @@ export function Premiere() {
       <picture><source media="(max-aspect-ratio:92/100)" srcSet={pic + "-tall.webp"} /><img className="hs-still" src={pic + "-wide.webp"} alt="" fetchPriority="high" /></picture>
       <canvas ref={stage} className="hs-stage" aria-hidden="true" />
       <video ref={reel} className="hs-reel" muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} />
-      <div className="hs-foot">
-        <div className="hs-words">
-          <h1 id="hs-title"><span>ยังไม่มีพอร์ต</span> <span>ยื่นมหาลัยปีนี้<em>ทันไหม?</em></span></h1>
-          <p><b>ทัน!</b> <span className="nw">โมเริ่มจากไม่มีผลงาน</span> <span className="nw">ทำกับ Hamster Hub จนติดวิศวะ</span></p>
-        </div>
-        <div className="hs-do">
-          <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button>
-          <button type="button" className="hs-see" onClick={(e) => { mouse.current = e.detail > 0; setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg>ดูเรื่องของโม</button>
-        </div>
+      <div ref={board} className="hs-board">
+        <h1 id="hs-title"><span>ยังไม่มีพอร์ต</span> <span>ยื่นมหาลัยปีนี้<em>ทันไหม?</em></span></h1>
+        <p><b>ทัน!</b> <span className="nw">โมเริ่มจากไม่มีผลงาน</span> <span className="nw">ทำกับ Hamster Hub จนติดวิศวะ</span></p>
+      </div>
+      <div className="hs-do">
+        <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button>
+        <button type="button" className="hs-see" onClick={(e) => { mouse.current = e.detail > 0; setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg>ดูเรื่องของโม</button>
       </div>
       <button type="button" className="hs-pause" aria-label={paused ? "เล่นภาพเคลื่อนไหวต่อ" : "หยุดภาพเคลื่อนไหว"} onClick={() => setPaused(!paused)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={paused ? "M6 3 21 12 6 21Z" : "M5 4h5v16H5zm9 0h5v16h-5z"} /></svg>
@@ -109,6 +108,7 @@ export function EventTicket(){
  const scale=size.w>760?size.w/1700:size.w>680?1:0.94;
  return <section id="join" className="hh-live-events" aria-label={b.label}>
   <Countdown/>
+  <div className="hh-ledge"><Ham who="nap"/></div>
   <div className="hh-live-banner" data-float="" ref={ref}>
    <div className="hh-live-slide">
      {size.w>0 && near && <iframe title={b.label} src={media+"live/"+b.src} tabIndex={-1} scrolling="no" aria-hidden="true"
