@@ -31,11 +31,13 @@ export function Story2026() {
   };
   return (
     <section className="hh-story" aria-labelledby="hh-success-title">
-      <div className="hh-story-film">
+      <h2 id="hh-success-title"><b>2026</b> <span>Success <br />Story</span></h2>
+      <div className="hh-story-film" data-float="">
         <video ref={ref} src={near ? SRC + ".mp4" : undefined} poster={near ? SRC + ".webp" : undefined} muted loop playsInline preload={near ? "auto" : "none"} aria-label="คลิปขอบคุณสำหรับทุกอย่างในปี 2026 ของ Hamster Hub" />
-        <button type="button" onClick={toggle}>{sound ? "ปิดเสียง" : "เปิดเสียง"}</button>
+        <button type="button" onClick={toggle} aria-label={sound ? "ปิดเสียง" : "เปิดเสียง"}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor" /><path d={sound ? "M16.5 8a5.5 5.5 0 0 1 0 8M19 5a10 10 0 0 1 0 14" : "m16.5 9.5 5 5m0-5-5 5"} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+        </button>
       </div>
-      <h2 id="hh-success-title">2026 Success Story</h2>
     </section>
   );
 }

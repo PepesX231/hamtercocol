@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { afterLoader } from "@/lib/afterLoader";
 
-// The team's New Year clip as a pop-up when the page opens (review 30 ธ.ค.; it used to be the Success Story section). Once per visit, silent until
+// The team's New Year clip as a pop-up when the page opens (review 30 ธ.ค.; the same clip also stands in 2026 Success Story, Story2026.tsx). Once per visit, silent until
 // the visitor asks for sound, and it stops coming after the New Year.
 const SRC = "/hamtercocol/next/home26/story2026", UNTIL = Date.parse("2027-01-16T00:00:00+07:00"), KEY = "hh-newyear-2027";
 export function NewYear() {

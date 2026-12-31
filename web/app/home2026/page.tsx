@@ -9,15 +9,16 @@ import { NewYear } from "@/components/home26/NewYear";
 import { Sea } from "@/components/home26/Sea";
 import { Sheet } from "@/components/home26/Sheet";
 import { Shelf } from "@/components/home26/Shelf";
+import { Story2026 } from "@/components/home26/Story2026";
 import "../map.css";
 import "../home26.css";
 import "./premiere.css";
 
 export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hub", description: "Hamster Hub พาน้องมัธยมทำเกม เว็บ และแอปของตัวเอง ตั้งแต่ยังไม่เป็น จนมีผลงานไว้แข่งและยื่นพอร์ต" };
 
-// One sea from the first screen to the last thing for sale: the clips, the event, the camps (owner, 31 ธ.ค.; Sea.tsx). Then a burnt treasure map lies
+// One sea from the first screen to the year's thank-you: the clips, the event, the camps, 2026 Success Story (owner, 31 ธ.ค.; Sea.tsx). Then a burnt treasure map lies
 // on the water (.hh-land + Sheet.tsx) with the map of Thailand and the seniors.
-// Thailand Game Show left the page (owner: "เอาออก"). The "Success Story" section waits for the team's clip of the year's works.
+// Thailand Game Show left the page (owner: "เอาออก"). Success Story shows the thank-you clip until the team's clip of the year's works comes.
 export default function Home2026() {
   return (
     <main className="h26 h26-home hh-edition">
@@ -30,6 +31,7 @@ export default function Home2026() {
         <h2>แคมป์สร้างเกมและเว็บ <span className="nw">ต้อนรับปีใหม่</span></h2>
         <Camps />
       </section>
+      <Story2026 />
       </div>
       <div className="hh-land">
       <Sheet />
