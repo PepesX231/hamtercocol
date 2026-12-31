@@ -2,11 +2,11 @@
 import { useEffect, useRef } from "react";
 
 // 2026 Success Story (owner, 31 ธ.ค.: off the water, a display that is easy and still striking). The number of the year is cut through the treasure
-// map, and what lies under the map is the year itself: the kids at work and with their prizes, all from the team's own clip. The film runs by itself (owner, 31 ธ.ค.: "ให้เล่นวิดีโอเลย อัตโนมัติ",
-// "ตัดให้มันเท่ๆ"): every figure is a window of its own with one kid framed in it, and the four change one after another on the beat (dev/y26/reel.py). reel.mp4 = four in a
+// map, and what lies under the map is the year itself: Mo's story, one part of it in each figure: before, in the camps, the falls, where he got to. The film runs by itself (owner, 31 ธ.ค.: "ให้เล่นวิดีโอเลย อัตโนมัติ",
+// "ตัดให้มันเท่ๆ"): every figure is a window of its own, and the four change one after another on the beat (dev/y26/reel.py). reel.mp4 = four in a
 // row, reel-m.mp4 = two and two for a phone. It loads well before the section comes, and if a phone refuses to start it by itself the first touch does. Browsers only
 // let it start silent, so pressing plays the
-// whole clip with sound, in the same window the New Year pop-up uses (NewYear.tsx listens for "hh-newyear").
+// whole of Mo's story with sound (NewYear.tsx listens for "hh-newyear").
 // DIGITS = the middle line of each figure in a 300 x 480 box, drawn with a brush W wide. The same line cuts the pictures (css mask) and draws the rim.
 const W = 126, ART = "/hamtercocol/next/home26/y26/";
 const DIGITS: [string, string[]][] = [
@@ -38,7 +38,7 @@ export function Story2026() {
   }, []);
   return (
     <section ref={ref} className="hh-year" aria-labelledby="hh-success-title">
-      <button type="button" aria-label="เล่นคลิป 2026 Success Story" style={Object.fromEntries(DIGITS.map(([d], i) => [`--m${i}`, mask(d)])) as React.CSSProperties} onClick={() => dispatchEvent(new Event("hh-newyear"))}>
+      <button type="button" aria-label="เล่น 2026 Success Story เรื่องของโม" style={Object.fromEntries(DIGITS.map(([d], i) => [`--m${i}`, mask(d)])) as React.CSSProperties} onClick={() => dispatchEvent(new Event("hh-newyear"))}>
         {DIGITS.map(([d, pics], i) => (
           <span key={i} className="hh-fig" style={{ "--i": i } as React.CSSProperties}>
             <span className="hh-hole" style={{ maskImage: mask(d), WebkitMaskImage: mask(d) }}>{pics.map((p) => <img key={p} src={`${ART}${p}.webp`} alt="" loading="lazy" decoding="async" width={480} height={768} />)}</span>

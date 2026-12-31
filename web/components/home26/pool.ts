@@ -67,7 +67,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mips ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mips) gl.generateMipmap(gl.TEXTURE_2D); x.w = w; x.h = h; x.ok = true;
   };
   const pic = (name: string, repeat = false, mips = true) => { const x = blank(), im = new Image(); im.src = opt.art + name + ".webp"; wait.push(im.decode().then(() => { if (!dead.v) fill(x, im, im.naturalWidth, im.naturalHeight, repeat, mips); }).catch(() => {})); return x; };
-  const T = { water: pic("water", true), hum: pic("ham-hum"), smile: pic("ham-smile"), log: blank(), turtle: pic("fish-turtle") }, FILM = pic("mo-first", false, false); // no small copies of this one: they would keep the first picture under the running film
+  const T = { water: pic("water", true), hum: pic("ham-hum"), smile: pic("ham-smile"), log: blank(), turtle: pic("fish-turtle") }, FILM = pic(innerWidth / innerHeight < .92 ? "first-m" : "first-l", false, false); // the first picture of tripora-m, -l. // no small copies of this one: they would keep the first picture under the running film
   // what we draw ourselves, in the flat colours and dark line of the mascots: stars, balloons, notes. (Never a hamster.)
   const LINE = "#332b63", paint = (w: number, h: number, f: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d")!; g.lineJoin = g.lineCap = "round"; g.strokeStyle = LINE; f(g); const x = blank(); fill(x, c, w, h); return x; };
   const STAR = paint(256, 256, (g) => {

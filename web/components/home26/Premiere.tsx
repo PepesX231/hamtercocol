@@ -6,13 +6,12 @@ import { goTo } from "./goTo";
 import { startPool, type Pool } from "./pool";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
-// Mo's story is the star of the first screen and plays to its end (owner, 31 ธ.ค.: "ชูคลิปของโมเป็นพิเศษ ... ให้คลิปเล่นจนจบเลย"); RE//SLASH and TripOra follow. The sea stands over the lens (pool.ts); a wave covers each change.
-// Only his one sentence is on the wood ("ยังไม่มีพอร์ต ก็ยังยื่นมหาลัยปีนี้ทัน!?"). The small button carries the name of the film on screen and opens that one, with sound; the other two are in the same window.
-// world/mo-story-* = the whole of mo.mp4 set for the window over the water, by dev/hero3d/tall/story.py; the short ones by tall.py. -m is for phones.
+// The first screen says what one can do here, and shows it: two things students made, an app and a game, in turn (31 ธ.ค., เก้น: "คลิปโมเอาไปแทนคลิป Success Story ดีกว่า อยู่ในหน้าแรกแล้วงง",
+// "คำในหน้าแรกไม่สื่อความหมายให้เลื่อนลง"). Mo's story is in 2026 Success Story (Story2026.tsx). The sea stands over the lens (pool.ts); a wave covers each change.
+// The small button carries the name of the film on screen and opens it. world/*-m.mp4 are for phones, by dev/hero3d/tall/tall.py.
 const FILMS = [
-  { name: "เรื่องของโม", clip: "mo-story", full: "mo-960.mp4", poster: "mo.webp" },
-  { name: "RE//SLASH", clip: "reslash", full: "reslash.mp4" },
   { name: "TripOra", clip: "tripora", full: "tripora.mp4" },
+  { name: "RE//SLASH", clip: "reslash", full: "reslash.mp4" },
 ];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phone = () => innerWidth / innerHeight < .92;
@@ -33,12 +32,12 @@ export function Premiere() {
     const film = () => reels[s.b ? 1 : 0];
     // the next film waits on its first picture; a short silent start is what makes an iPhone fetch it
     const ready = () => { const v = reels[s.b ? 0 : 1]; load(v, s.at + 1); v.play().then(() => { if (v !== film()) { v.pause(); v.currentTime = 0; } }).catch(() => {}); };
-    const turn = () => { const old = film(), v = reels[s.b ? 0 : 1]; if (!s.run || v.readyState < 3) return; s.b = !s.b; s.at = (s.at + 1) % FILMS.length; v.play().catch(() => {}); old.pause(); setNow(s.at); delete v.dataset.next; delete old.dataset.next; if (s.at) setTimeout(ready, 900); else setTimeout(() => { old.removeAttribute("src"); old.load(); }, 900); };
-    load(reels[0], 0); s.at = 0; s.b = false; // Mo's film is long: what follows it is fetched only when his story is nearly told
-    const soon = (e: Event) => { const v = e.currentTarget as HTMLVideoElement; if (v === film() && s.at === 0 && v.duration - v.currentTime < 14 && !reels[s.b ? 0 : 1].dataset.next) { reels[s.b ? 0 : 1].dataset.next = "1"; ready(); } }; reels.forEach((v) => v.addEventListener("timeupdate", soon));
+    const turn = () => { const old = film(), v = reels[s.b ? 0 : 1]; if (!s.run || v.readyState < 3) return; s.b = !s.b; s.at = (s.at + 1) % FILMS.length; v.play().catch(() => {}); old.pause(); setNow(s.at); setTimeout(ready, 900); };
+    load(reels[0], 0); s.at = 0; s.b = false;
+    const soon = () => { if (reels[0].currentTime > 2) { reels[0].removeEventListener("timeupdate", soon); ready(); } }; reels[0].addEventListener("timeupdate", soon); // the second film waits until the page itself has come in
     pool.current = startPool(stage.current!, { art, film, reels, turn, calm: calm(), hero: root.current!, board: board.current!, onReady: () => setLive(true) });
     if (!pool.current) setFlat(true);
-    return () => { reels.forEach((v) => v.removeEventListener("timeupdate", soon)); pool.current?.destroy(); pool.current = null; };
+    return () => { reels[0].removeEventListener("timeupdate", soon); pool.current?.destroy(); pool.current = null; };
   }, []);
   // Everything here stops when the scene is off screen, the tab is hidden, the film is open.
   useEffect(() => {
@@ -54,7 +53,6 @@ export function Premiere() {
     const touch = () => { if (show.current.run && film().paused) film().play().catch(() => {}); }; addEventListener("touchend", touch, { passive: true }); // a phone that saves power starts films only on a touch
     return () => { removeEventListener("touchend", touch); off(); io.disconnect(); document.removeEventListener("visibilitychange", sync); };
   }, [open, paused]);
-  const from = useRef(0); // the big window goes on with Mo's story where the first screen is, now with sound: both files run to the same clock (near the end it begins again)
   const mouse = useRef(false); // pressed with a pointer: no keyboard frame is left on the button after the film closes
   useEffect(() => { if (open) dialog.current?.showModal(); }, [open]);
   const pic = art + (flat ? "flat" : "still");
@@ -64,16 +62,16 @@ export function Premiere() {
       <canvas ref={stage} className="hs-stage" aria-hidden="true" />
       {[reelA, reelB].map((r, i) => <video key={i} ref={r} className="hs-reel" muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} />)}
       <div ref={board} className="hs-board">
-        <h1 id="hs-title"><span>ยังไม่มีพอร์ต</span> <span>ก็ยังยื่นมหาลัยปีนี้<em>ทัน!?</em></span></h1>
+        <h1 id="hs-title"><span>ทำเกม ทำแอปเอง</span> <span>แล้วเอาไป<em>ยื่นมหาลัย</em></span></h1>
       </div>
       <div className="hs-do">
         <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button>
-        <button type="button" className="hs-see" aria-label={"ดูคลิป " + FILMS[now].name} onClick={(e) => { mouse.current = e.detail > 0; setPick(now); from.current = now ? 0 : (show.current.b ? reelB : reelA).current!.currentTime; setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg><span key={now}>{FILMS[now].name}</span></button>
+        <button type="button" className="hs-see" aria-label={"ดูคลิป " + FILMS[now].name} onClick={(e) => { mouse.current = e.detail > 0; setPick(now); setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg><span key={now}>{FILMS[now].name}</span></button>
       </div>
       <dialog ref={dialog} className="hh-screen" aria-label="คลิปของนักเรียน" onClose={() => { setOpen(false); if (mouse.current) (document.activeElement as HTMLElement | null)?.blur(); }} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
         {open && <div>
-          <div className="hh-bar">{FILMS.map((f, i) => <button key={f.name} type="button" className="hh-pick" aria-pressed={i === pick} onClick={() => { from.current = 0; setPick(i); }}>{f.name}</button>)}<button autoFocus type="button" className="hh-shut" aria-label="ปิดวิดีโอ" onClick={() => dialog.current?.close()}>×</button></div>
-          <video key={pick} src={media + FILMS[pick].full} poster={FILMS[pick].poster && art + FILMS[pick].poster} controls autoPlay playsInline loop={pick > 0} onLoadedMetadata={(e) => { const t = from.current; from.current = 0; if (t > 3 && t < 120) e.currentTarget.currentTime = t; }} aria-label={FILMS[pick].name} />
+          <div className="hh-bar">{FILMS.map((f, i) => <button key={f.name} type="button" className="hh-pick" aria-pressed={i === pick} onClick={() => setPick(i)}>{f.name}</button>)}<button autoFocus type="button" className="hh-shut" aria-label="ปิดวิดีโอ" onClick={() => dialog.current?.close()}>×</button></div>
+          <video key={pick} src={media + FILMS[pick].full} controls autoPlay playsInline loop aria-label={FILMS[pick].name} />
         </div>}
       </dialog>
     </section>

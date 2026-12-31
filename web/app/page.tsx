@@ -20,7 +20,7 @@ export const metadata: Metadata = { title: "Hamster Hub", description: "Hamster 
 // The home page (owner, 31 ธ.ค.: it takes the place of the old one with the map on top; that one is in git before this date, and its HomeMap.tsx is still here).
 // One sea from the first screen to the last thing for sale: the clips, the event, the camps (owner, 31 ธ.ค.; Sea.tsx). Its waves run up on a treasure map that lies
 // under it (.hh-land + Sheet.tsx) with 2026 Success Story, the map of Thailand and the seniors.
-// Thailand Game Show left the page (owner: "เอาออก"). Success Story shows the thank-you clip until the team's clip of the year's works comes.
+// Thailand Game Show left the page (owner: "เอาออก"). Success Story is Mo's story.
 export default function Home() {
   return (
     <main className="h26 h26-home hh-edition">

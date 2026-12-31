@@ -253,7 +253,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs-board > * {left:4%;right:4%;text-align:center}
  .hs h1 {display:block;top:17%;height:66%;font-size:calc(var(--u)*10.2);line-height:1.22}
  .hs h1 span {display:block}
- .hs h1 span + span {font-size:.83em;line-height:1.36}
+ .hs h1 span {font-size:.9em;line-height:1.36}
  .hs-do {left:24px;right:24px;top:calc(var(--h)*var(--line) + var(--u)*44.5);align-items:center;gap:calc(var(--u)*.8)}
  .hs-want {min-height:max(52px,calc(var(--u)*12.6));font-size:max(20px,calc(var(--u)*5.4))!important}
  .hs-see {padding:0 .6em;font-size:max(16px,calc(var(--u)*4))}
@@ -474,13 +474,12 @@ html[data-bar=paper] {--sheet:#f8ecd2}
 /* The words under the clip: white with the headline's dark edge, so they never sink into the water. */
 
 /* New Year pop-up */
-.hh-newyear {width:min(86vw,calc((100svh - 48px)*.5625),420px);margin:auto;padding:0;border:0;background:#1d1712;overflow:visible}
+.hh-newyear {width:min(100vw,calc((100svh - 130px)*1.7778),1280px);max-width:none;margin:auto;padding:0;border:0;background:#1d1712;overflow:visible}
 .hh-newyear::backdrop {background:#120c08c9}
 .hh-newyear > div {position:relative}
-.hh-newyear video {display:block;width:100%;aspect-ratio:9/16;object-fit:cover}
-.hh-newyear button {position:absolute;top:0;height:48px;background:#fff;color:var(--ink);font:700 16px/1 var(--font-display)}
+.hh-newyear video {display:block;width:100%;aspect-ratio:16/9}
+.hh-newyear button {position:absolute;top:-56px;height:48px;background:#fff;color:var(--ink);font:700 16px/1 var(--font-display)}
 .hh-newyear button:hover {background:var(--sun)}
-.hh-newyear-sound {left:0;padding:0 16px}
 .hh-newyear-x {right:0;width:48px;font-size:28px!important}
 
 /* the seniors close the page. Room to read: the ending takes over as soon as it touches the bottom of the screen */
