@@ -15,7 +15,7 @@ import "./map.css";
 import "./home26.css";
 import "./home2026/premiere.css";
 
-export const metadata: Metadata = { title: "Hamster Hub", description: "Hamster Hub พาน้องมัธยมทำเกม เว็บ และแอปของตัวเอง ตั้งแต่ยังไม่เป็น จนมีผลงานไว้แข่งและยื่นพอร์ต" };
+export const metadata: Metadata = { title: "Hamster Hub", description: "Hamster Hub ปลูกเด็กไทยให้เป็นอนาคตของชาติ เริ่มจากทำเกม เว็บ และแอปของตัวเองตั้งแต่ยังไม่เป็น จนมีผลงานลงพอร์ตไว้ยื่นมหาลัย" };
 
 // The home page (owner, 31 ธ.ค.: it takes the place of the old one with the map on top; that one is in git before this date, and its HomeMap.tsx is still here).
 // One sea from the first screen to the last thing for sale: the clips, the event, the camps (owner, 31 ธ.ค.; Sea.tsx). Its waves run up on a treasure map that lies
