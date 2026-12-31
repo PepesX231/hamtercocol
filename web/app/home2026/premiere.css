@@ -221,46 +221,37 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hh-offers .h26-bend {filter:drop-shadow(0 14px 16px #0002)}
 @media(max-width:600px){.hh-offers-label{font-size:10px}}
 
-/* 30 ธ.ค. 2569 (7): the pool. One live scene (pool.ts) on .hs-stage; the css only places the words. The clip buttons are put over the clips by
-   the scene. The words have a thick dark edge like the mascots' outline, so they read on sky and cloud alike. */
-.hs {--h:max(600px,100svh);--u:min(var(--h)/100,.62vw);--edge:#332b63;position:relative;isolation:isolate;overflow:clip;height:var(--h);margin-top:-60px;background:#8fd6ff;color:#07304a;text-align:center;touch-action:pan-y}
+/* 31 ธ.ค. 2569 (15): Mo's film fills the first screen, the sea stands over the lens (pool.ts). --line = where the water line is, as WL() in pool.ts. The words lie in the water, plain, in one block. */
+.hs {--h:max(600px,100svh);--u:min(var(--h)/100,.62vw);--line:.66;position:relative;isolation:isolate;overflow:clip;height:var(--h);margin-top:-60px;background:#1f9fd0;color:#fff;touch-action:pan-y}
 .hs-stage,.hs-still {position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
-.hs-stage {opacity:0;transition:opacity .5s}
+.hs-stage {opacity:0;transition:opacity .4s}
 .hs[data-live] .hs-stage {opacity:1}
 .hs-still {object-fit:cover;object-position:50% 50%}
-.hs h1 {position:absolute;z-index:3;left:0;right:0;top:max(76px,calc(var(--u)*12));margin:0;white-space:nowrap;font:600 calc(var(--u)*5)/1.35 var(--head);letter-spacing:-.01em;color:#fff;text-shadow:var(--outline);pointer-events:none}
-.hs h1 em {font-style:normal;color:#ffd43b}
 .hs-reel {position:absolute;top:50%;width:2px;height:2px;opacity:0;pointer-events:none}
-.hs-clip {position:absolute;z-index:1;padding:0;background:none;user-select:none;-webkit-user-drag:none}
-.hs[data-live] {cursor:grab}
-.hs[data-grab],.hs[data-grab] * {cursor:grabbing!important;user-select:none}
-.hs-mo {left:31.2%;top:25.6%;width:37.7%;height:39.7%}
-.hs-reslash {left:72.7%;top:43.5%;width:25.3%;height:30.6%;transform:rotate(3.3deg)}
-.hs-tripora {left:2%;top:43.5%;width:25.3%;height:30.6%;transform:rotate(-3.3deg)}
-.hs-clip:focus-visible {outline:4px solid #fff;outline-offset:4px}
-.hs-say {position:absolute;z-index:3;left:0;right:0;top:calc(var(--h)*.735);pointer-events:none}
-.hs-say p {margin:0;font:600 calc(var(--u)*2.5)/1.5 var(--font-display);text-shadow:0 0 14px #d9fbffd9,0 0 5px #d9fbffb3}
-.hs-say b {font:600 1.3em/1 var(--head)}
-.hs-want {pointer-events:auto;margin-top:calc(var(--u)*1.4);min-height:max(46px,calc(var(--u)*6));padding:0 calc(var(--u)*4.4);background:var(--sun);color:var(--ink);font:600 max(18px,calc(var(--u)*2.5))/1.2 var(--head);transition:background .2s,color .2s}
-.hs-want:hover {background:var(--ink);color:#fff}
-.hs-pause {position:absolute;z-index:4;right:10px;top:calc(var(--h)*.82);display:grid;place-items:center;width:44px;height:44px;color:#07304a}
-.hs-pause svg {width:18px;height:18px}
-/* The phone has its own picture: one big clip to swipe, the words under it, and the button where the thumb is. */
+.hs-foot {position:absolute;z-index:3;inset:calc(var(--h)*(var(--line) + .085)) max(6.4vw,24px) auto;display:flex;align-items:flex-start;justify-content:space-between;gap:4vw;text-align:left;pointer-events:none}
+.hs-foot button {pointer-events:auto}
+.hs h1 {margin:0;white-space:nowrap;font:600 calc(var(--u)*5)/1.3 var(--head);letter-spacing:-.01em;color:#fff}
+.hs h1 em {font-style:normal;color:#ffd84a}
+.hs-words p {margin:.35em 0 0;font:500 max(17px,calc(var(--u)*2.5))/1.5 var(--head);color:#fff}
+.hs-words b {font-weight:600;color:#ffd84a}
+.hs-do {display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.7);margin-top:calc(var(--u)*2.2)}
+.hs-want {min-height:max(56px,calc(var(--u)*7))}
+.hs-see {display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 .6em;background:none;color:#fff;font:500 max(17px,calc(var(--u)*2.2))/1.2 var(--head)}
+.hs-see svg {width:.9em;height:.9em}
+.hs-see:hover {color:#ffd84a}
+.hs-see:focus-visible {outline:3px solid #fff;outline-offset:2px}
+.hs-pause {position:absolute;z-index:4;right:10px;bottom:10px;display:grid;place-items:center;width:44px;height:44px;color:#fff}
+.hs-pause svg {width:16px;height:16px}
 @media(max-aspect-ratio:92/100) {
- .hs {--u:min(1vw,var(--h)/216)}
- .hs h1 {top:calc(58px + (var(--h) - 600px)*.05);font-size:calc(var(--u)*6.4);line-height:1.62}
+ .hs {--u:min(1vw,var(--h)/216);--line:.55}
+ .hs-foot {inset:calc(var(--h)*(var(--line) + .065)) 24px auto;display:block}
+ .hs h1 {font-size:calc(var(--u)*7.4);line-height:1.36}
  .hs h1 span {display:block}
- .hs-say {top:calc(var(--h)*.675)}
- .hs-say p {font-size:calc(var(--u)*4.3);line-height:1.5}
- .hs-say p .nw {display:block}
- .hs-say b {display:block;font-size:1.7em}
- .hs-pause {top:calc(var(--h)*.88);right:4px}
- .hs-want {margin-top:calc(var(--h)*.014);width:calc(var(--u)*78);min-height:max(56px,calc(var(--u)*11));font-size:max(20px,calc(var(--u)*4.4))}
- .hs-mo {left:17.3%;top:36.2%;width:65.3%;height:17.9%}
- .hs-reslash {display:none}
- .hs[data-live] .hs-reslash {display:block}
- .hs-tripora {display:none}
- .hs[data-live] .hs-tripora {display:block}
+ .hs-words p {margin-top:.45em;font-size:calc(var(--u)*4.3)}
+ .hs-words p .nw:last-child {display:block}
+ .hs-do {align-items:flex-start;gap:6px;margin-top:calc(var(--h)*.022)}
+ .hs-want {min-height:max(58px,calc(var(--u)*13.5));font-size:max(21px,calc(var(--u)*5.2))!important}
+ .hs-see {padding:0;font-size:max(17px,calc(var(--u)*4.3))}
 }
 
 /* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */
@@ -471,8 +462,6 @@ html[data-bar=paper] {--bar:#f8ecd2cc;--sheet:#f8ecd2}
 @media(max-width:860px) {.hh-edition .hh-clock .hh-kids {order:-1;width:100%;margin:0;font-size:clamp(34px,10vw,58px)}}
 
 /* The words under the clip: white with the headline's dark edge, so they never sink into the water. */
-.hs-say p {color:#fff;font:500 calc(var(--u)*2.45)/1.55 var(--head);text-shadow:var(--outline)}
-.hs-say b {color:#ffd43b}
 
 /* New Year pop-up */
 .hh-newyear {width:min(86vw,calc((100svh - 48px)*.5625),420px);margin:auto;padding:0;border:0;background:#1d1712;overflow:visible}
@@ -516,7 +505,6 @@ html[data-bar=paper] {--bar:#f8ecd2cc;--sheet:#f8ecd2}
 /* 31 ธ.ค. 2569 (9): one sea down to the last thing for sale, one letter for the whole page. Mitr: round like the mascots, still a grown-up letter (the
    handwriting before it made parents think of a small child's game). --outline = the mascots' dark line round words on the water. */
 .hh-edition {--head:var(--font-mitr),var(--font-display);--edge:#332b63;--outline:0.098em 0.000em 0 var(--edge),0.095em 0.025em 0 var(--edge),0.085em 0.049em 0 var(--edge),0.069em 0.069em 0 var(--edge),0.049em 0.085em 0 var(--edge),0.025em 0.095em 0 var(--edge),0.000em 0.098em 0 var(--edge),-0.025em 0.095em 0 var(--edge),-0.049em 0.085em 0 var(--edge),-0.069em 0.069em 0 var(--edge),-0.085em 0.049em 0 var(--edge),-0.095em 0.025em 0 var(--edge),-0.098em 0.000em 0 var(--edge),-0.095em -0.025em 0 var(--edge),-0.085em -0.049em 0 var(--edge),-0.069em -0.069em 0 var(--edge),-0.049em -0.085em 0 var(--edge),-0.025em -0.095em 0 var(--edge),-0.000em -0.098em 0 var(--edge),0.025em -0.095em 0 var(--edge),0.049em -0.085em 0 var(--edge),0.069em -0.069em 0 var(--edge),0.085em -0.049em 0 var(--edge),0.095em -0.025em 0 var(--edge)}
-@media(max-aspect-ratio:92/100) {.hs-say p {font-size:calc(var(--u)*4.2)}}
 .hh-edition :is(h1,h2,h3,.hh-clock strong,.hh-kids) {font-weight:600!important;letter-spacing:0!important}
 .hh-edition :is(h2,.hh-kids) {font-weight:500!important}
 .hh-offers {position:relative;isolation:isolate;padding:clamp(28px,3vw,52px) 0 clamp(150px,13vw,210px);background:linear-gradient(#33ccec,#1478bd);color:#fff}
@@ -589,8 +577,6 @@ html[data-bar] header.nav:not(:has(.menu[aria-expanded=true]))::before {content:
 .hh-edition :is(.hs-want,.h26-fin button.h26-btn):hover {background:linear-gradient(#ffeb9e 0 9%,#ffd75c 9%)!important;transform:translateY(-2px)!important;box-shadow:0 calc(var(--lift) + 2px) 0 #332b63,0 calc(var(--lift) + 16px) 26px -6px #0a4d8a66!important}
 .hh-edition :is(.hs-want,.h26-fin button.h26-btn):hover svg {transform:translateX(5px)}
 .hh-edition :is(.hs-want,.h26-fin button.h26-btn):active {transform:translateY(var(--lift))!important;box-shadow:0 0 0 #332b63!important}
-.hs-want {min-height:max(56px,calc(var(--u)*7))}
-@media(max-aspect-ratio:92/100) {.hs-want {width:auto;min-height:max(60px,calc(var(--u)*13.5));font-size:max(21px,calc(var(--u)*5.2))!important}}
 @media(max-width:860px) {
  .hh-edition .h26-fin .h26-go {gap:10px!important;padding:0 14px}
  .hh-edition .h26-fin button.h26-btn {font-size:clamp(16px,4.7vw,21px)!important;gap:.45em;padding:0 .5em 0 .7em!important;min-height:58px}
