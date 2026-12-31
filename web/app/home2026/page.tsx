@@ -16,8 +16,8 @@ import "./premiere.css";
 
 export const metadata: Metadata = { robots: { index: false }, title: "Hamster Hub", description: "Hamster Hub พาน้องมัธยมทำเกม เว็บ และแอปของตัวเอง ตั้งแต่ยังไม่เป็น จนมีผลงานไว้แข่งและยื่นพอร์ต" };
 
-// One sea from the first screen to the year's thank-you: the clips, the event, the camps, 2026 Success Story (owner, 31 ธ.ค.; Sea.tsx). Then a burnt treasure map lies
-// on the water (.hh-land + Sheet.tsx) with the map of Thailand and the seniors.
+// One sea from the first screen to the last thing for sale: the clips, the event, the camps (owner, 31 ธ.ค.; Sea.tsx). Its waves run up on a treasure map that lies
+// under it (.hh-land + Sheet.tsx) with 2026 Success Story, the map of Thailand and the seniors.
 // Thailand Game Show left the page (owner: "เอาออก"). Success Story shows the thank-you clip until the team's clip of the year's works comes.
 export default function Home2026() {
   return (
@@ -31,10 +31,10 @@ export default function Home2026() {
         <h2>แคมป์สร้างเกมและเว็บ <span className="nw">ต้อนรับปีใหม่</span></h2>
         <Camps />
       </section>
-      <Story2026 />
       </div>
       <div className="hh-land">
       <Sheet />
+      <Story2026 />
       <div className="hh-map-scroll"><MapStage /></div>
       <section id="h26-uni" className="h26-sec">
         <h2>Hamster in Top University</h2>

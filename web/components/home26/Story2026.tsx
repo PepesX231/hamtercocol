@@ -1,43 +1,53 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
-// The team's thank-you clip for 2026 (vertical, Thai captions burned in). It plays with sound as soon as it is on screen (owner). A browser
-// refuses sound until the visitor has touched the page once; until then it plays silent and the first tap, click or key turns the sound on.
-const SRC = "/hamtercocol/next/home26/story2026";
+// 2026 Success Story (owner, 31 ธ.ค.: off the water, a display that is easy and still striking). The number of the year is cut through the treasure
+// map, and what lies under the map is the year itself: the kids at work and with their prizes, all from the team's own clip. Pressing it plays the
+// whole clip with sound, in the same window the New Year pop-up uses (NewYear.tsx listens for "hh-newyear").
+// DIGITS = the middle line of each figure in a 300 x 480 box, drawn with a brush W wide. The same line cuts the pictures (css mask) and draws the rim.
+const W = 126, ART = "/hamtercocol/next/home26/y26/";
+const DIGITS: [string, string[]][] = [
+  ["M66 158C66 104 100 66 150 66S234 102 234 152C234 236 66 296 66 414H234", ["a1", "a2"]],
+  ["M150 66C100 66 66 112 66 240S100 414 150 414S234 368 234 240S200 66 150 66Z", ["b1", "b2"]],
+  ["M66 158C66 104 100 66 150 66S234 102 234 152C234 236 66 296 66 414H234", ["c1", "c2"]],
+  ["M214 72C116 92 66 176 66 306C66 372 102 414 150 414S234 374 234 322S200 232 150 232S66 268 66 322", ["d1", "d2"]],
+];
+const line = (d: string, w: number, more = "") => `<path d='${d}' fill='none' stroke='%23000' stroke-width='${w}' stroke-linecap='round' stroke-linejoin='round'${more}/>`;
+const mask = (d: string) => `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 480'>${line(d, W)}</svg>")`;
 export function Story2026() {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [sound, setSound] = useState(false), off = useRef(false), seen = useRef(false), [near, setNear] = useState(false);
+  const ref = useRef<HTMLElement>(null);
   useEffect(() => {
-    const v = ref.current!, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const load = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); load.disconnect(); } }, { rootMargin: "500px" });
-    const play = new IntersectionObserver(([e]) => {
-      seen.current = e.isIntersecting;
-      if (!e.isIntersecting) v.pause(); else if (!still) start();
-    }, { threshold: 0.4 });
-    const start = () => {
-      v.muted = off.current; setSound(!v.muted);
-      v.play().catch(err => { if (err.name !== "NotAllowedError") return; v.muted = true; setSound(false); v.play().catch(() => {}); });
-    };
-    const touched = (e: Event) => { if (seen.current && !still && v.muted && !off.current && !(e.target as Element).closest?.(".hh-story-film button")) start(); };
-    const kinds = ["pointerup", "keydown"];
-    load.observe(v); if (near) play.observe(v); kinds.forEach(k => document.addEventListener(k, touched));
-    return () => { load.disconnect(); play.disconnect(); kinds.forEach(k => document.removeEventListener(k, touched)); };
-  }, [near]);
-  const toggle = () => {
-    const v = ref.current!, on = v.muted;
-    v.muted = !on; off.current = !on;
-    if (on) v.play().catch(() => {});
-    setSound(on);
-  };
+    const el = ref.current!, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0, on = false;
+    // the pictures lie deeper than the paper: they slide a little against it as the page moves
+    const move = () => { raf = 0; const r = el.getBoundingClientRect(); el.style.setProperty("--deep", String(Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight)).toFixed(3))); };
+    const ask = () => { if (on && !raf && !calm) raf = requestAnimationFrame(move); };
+    const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; el.toggleAttribute("data-on", on); if (on) { el.dataset.seen = ""; ask(); } }, { rootMargin: "0px 0px -18% 0px" });
+    io.observe(el); addEventListener("scroll", ask, { passive: true });
+    return () => { io.disconnect(); removeEventListener("scroll", ask); cancelAnimationFrame(raf); };
+  }, []);
   return (
-    <section className="hh-story" aria-labelledby="hh-success-title">
-      <h2 id="hh-success-title"><b>2026</b> <span>Success <br />Story</span></h2>
-      <div className="hh-story-film" data-float="">
-        <video ref={ref} src={near ? SRC + ".mp4" : undefined} poster={near ? SRC + ".webp" : undefined} muted loop playsInline preload={near ? "auto" : "none"} aria-label="คลิปขอบคุณสำหรับทุกอย่างในปี 2026 ของ Hamster Hub" />
-        <button type="button" onClick={toggle} aria-label={sound ? "ปิดเสียง" : "เปิดเสียง"}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor" /><path d={sound ? "M16.5 8a5.5 5.5 0 0 1 0 8M19 5a10 10 0 0 1 0 14" : "m16.5 9.5 5 5m0-5-5 5"} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
-        </button>
-      </div>
+    <section ref={ref} className="hh-year" aria-labelledby="hh-success-title">
+      <button type="button" aria-label="เล่นคลิป 2026 Success Story" onClick={() => dispatchEvent(new Event("hh-newyear"))}>
+        {DIGITS.map(([d, pics], i) => (
+          <span key={i} className="hh-fig" style={{ "--i": i } as React.CSSProperties}>
+            <span className="hh-hole" style={{ maskImage: mask(d), WebkitMaskImage: mask(d) }}>{pics.map((p) => <img key={p} src={`${ART}${p}.webp`} alt="" loading="lazy" decoding="async" width={480} height={768} />)}</span>
+            <svg viewBox="0 0 300 480" aria-hidden="true">
+              <defs>
+                <mask id={`hh-rim${i}`} maskUnits="userSpaceOnUse" x="-10" y="-10" width="320" height="500"><rect x="-10" y="-10" width="320" height="500" fill="#fff" /><path d={d} fill="none" stroke="#000" strokeWidth={W - 1} strokeLinecap="round" strokeLinejoin="round" /></mask>
+                <filter id={`hh-in${i}`} filterUnits="userSpaceOnUse" x="-40" y="-40" width="380" height="560" colorInterpolationFilters="sRGB">
+                  <feComponentTransfer in="SourceAlpha" result="out"><feFuncA type="table" tableValues="1 0" /></feComponentTransfer>
+                  <feGaussianBlur in="out" stdDeviation="8" result="soft" /><feOffset in="soft" dx="7" dy="17" result="cast" />
+                  <feFlood floodColor="#2a1204" floodOpacity="1" /><feComposite in2="cast" operator="in" /><feComposite in2="SourceAlpha" operator="in" />
+                </filter>
+              </defs>
+              <g fill="none" strokeLinecap="round" strokeLinejoin="round"><g mask={`url(#hh-rim${i})`}><path d={d} stroke="#fffaf0" strokeWidth={W + 5} transform="translate(1.5 3)" /><path d={d} stroke="#7a4a20" strokeWidth={W + 3} transform="translate(-.5 -1)" /></g><path d={d} stroke="#000" strokeWidth={W} filter={`url(#hh-in${i})`} /></g>
+            </svg>
+          </span>
+        ))}
+        <svg className="hh-year-play" viewBox="0 0 100 100" aria-hidden="true"><path d="M32 22 78 50 32 78Z" fill="#fff" stroke="#332b63" strokeWidth="22" strokeLinejoin="round" /><path d="M32 22 78 50 32 78Z" fill="#fff" stroke="#fff" strokeWidth="10" strokeLinejoin="round" /></svg>
+      </button>
+      <h2 id="hh-success-title"><span className="hh-sr">2026 </span>Success Story</h2>
     </section>
   );
 }

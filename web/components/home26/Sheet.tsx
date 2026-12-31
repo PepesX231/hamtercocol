@@ -15,7 +15,7 @@ void main(){
   vec2 p=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+vec2(0.,top);
   // the burnt edge: long bites, small bites, crumbs
   float bite=34.*f5(vec2(p.x*.006,p.y*.004+2.))+13.*n(vec2(p.x*.035,p.y*.02))+4.*n(p*.16);
-  float d=min(p.y,H-p.y)-12.-bite, on=smoothstep(-.6,.6,d);
+  float d=H-p.y-12.-bite, on=smoothstep(-.6,.6,d);
   float old=f5(p*.0042), grain=n(p*vec2(.9,.35))*.6+n(p*1.7)*.4;
   vec3 c=mix(vec3(.976,.933,.827),vec3(.945,.871,.714),smoothstep(.35,.75,old));
   c+=(grain-.5)*.035;
@@ -28,7 +28,7 @@ void main(){
   // scorched towards the edge
   float e=max(d,0.), w=.6+.8*f5(p*.02);
   c=mix(c,vec3(.55,.32,.13),.78*exp(-e/(30.*w))); c=mix(c,vec3(.17,.08,.035),exp(-e/(10.*w))); c=mix(c,vec3(.05,.025,.015),exp(-e/(3.5*w)));
-  float sh=.42*exp(min(d,0.)/11.)*smoothstep(0.,14.,min(p.y,H-p.y)); // gone before the canvas ends
+  float sh=.42*exp(min(d,0.)/11.)*smoothstep(0.,14.,H-p.y); // gone before the canvas ends
   gl_FragColor=mix(vec4(vec3(.02,.09,.22)*sh,sh),vec4(c,1.),on);
 }`;
 export function Sheet() {
