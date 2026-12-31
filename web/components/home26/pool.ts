@@ -16,15 +16,15 @@ vec2 at_(vec2 p){ float H=max(2.*res.x/fa,(1.-wl0)/foot), wide=2.*res.x/(H*fa), 
 vec3 mov(vec2 p){ vec2 v=at_(p); v=1.-abs(1.-abs(v)); return texture(film,vec2(v.x,1.-(1.-v.y))).rgb; }
 void main(){ float L=line(s.x), e=.004, sl=(line(s.x+e)-line(s.x-e))/(2.*e), d=(s.y-L)/sqrt(1.+sl*sl), D=max(-d,0.), px=1./page.x; vec3 c;
   if(d>-px){ vec2 q=s; float lens=smoothstep(.030,0.,d); q.y+=lens*lens*.045; vec2 v=at_(q), X=dFdx(v), Y=dFdy(v); // sharpened a little; bent where the water climbs the glass
-    vec3 n=mov(q), g=texture(film,v+X).rgb+texture(film,v-X).rgb+texture(film,v+Y).rgb+texture(film,v-Y).rgb; c=clamp(n+(n*4.-g)*.10*(1.-lens),0.,1.); c=mix(c,vec3(.10,.16,.36)*c,.50*smoothstep(.72,1.,s.y)); c+=vec3(.8,.95,1.)*.22*lens*lens; }
+    vec3 n=mov(q), g=texture(film,v+X).rgb+texture(film,v-X).rgb+texture(film,v+Y).rgb+texture(film,v-Y).rgb; c=clamp(n+(n*4.-g)*.10*(1.-lens),0.,1.); c+=vec3(.8,.95,1.)*.22*lens*lens; }
   else c=vec3(0.);
-  if(d<px){ float n1=texture(tx,vec2(s.x*.30+t*.012,s.y*.30-t*.016),2.6).g-.45, n2=texture(tx,vec2(s.x*.55-t*.018,s.y*.40+t*.010),2.6).g-.45, deep=smoothstep(0.,1.05,D+n1*.10);
-    vec3 w=mix(vec3(.10,.66,.86),vec3(.015,.40,.68),deep);
+  if(d<px){ float n1=texture(tx,vec2(s.x*.30+t*.012,s.y*.30-t*.016),2.6).g-.45, n2=texture(tx,vec2(s.x*.55-t*.018,s.y*.40+t*.010),2.6).g-.45, deep=smoothstep(-.10,.52,D+n1*.08);
+    vec3 w=mix(vec3(.10,.66,.86),vec3(.012,.36,.64),deep);
     float a=s.x*.55+D*.20, ray=texture(tx,vec2(a*.42+t*.006,.13+t*.004),2.).g*texture(tx,vec2(a*.85-t*.008,.61),2.).g; w+=vec3(.55,.90,.92)*smoothstep(.16,.42,ray)*.34*exp(-D*1.5); // light falling through
     w+=vec3(.50,.85,.90)*pow(seaLit(tx,vec2(s.x*2.2,s.y*3.0),t),2.)*.10*exp(-D*1.1);
     vec2 b=s+vec2(n1*.20+n2*.12+.010*sin(s.y*30.+t*1.6),n2*.12)*(.3+min(D,.5)); b.y+=D*.45; vec3 m=(mov(b)+mov(b+vec2(.026,.016))+mov(b-vec2(.024,.018))+mov(b+vec2(-.020,.030)))*.25; w=mix(w,m*vec3(.62,.96,1.06)+vec3(0.,.05,.08),.72*exp(-D*4.6)*(1.-cover)*smoothstep(.985,.90,at_(b).y)); // the film goes on into the water
     float skin=.030+.022*(n1+.45)+.010*sin(s.x*5.+t*1.1); w=mix(w,vec3(.62,.95,1.),.62*exp(-D/.016)); w+=vec3(.55,.85,.9)*.42*smoothstep(.006,0.,abs(D-skin))*smoothstep(-.10,.12,n2+.04); // the underside of the surface
-    w=mix(w,sea(tx,vec2(s.x,-(s.y+1.))*page.x,page.y,0.),pow(smoothstep(-.58,-1.,s.y),1.6)); c=mix(w,c,smoothstep(-px,px,d)); }
+    w=mix(w,sea(tx,vec2(s.x,-(s.y+1.))*page.x,page.y,0.),pow(smoothstep(-.72,-1.,s.y),1.5)); c=mix(w,c,smoothstep(-px,px,d)); }
   c=mix(c,vec3(1.),smoothstep(.0052+px,.0052-px,abs(d))*.92); o=vec4(c,1.); }`;
 const VS = `#version 300 es
 in vec2 a; uniform vec2 res; uniform vec2 p,ux,uy; out vec2 q; out vec2 w; void main(){ q=a; w=p+ux*(a.x-.5)+uy*a.y; gl_Position=vec4(w.x/res.x,w.y,0.,1.); }`;

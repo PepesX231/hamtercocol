@@ -60,7 +60,6 @@ export function Finale({ autoScroll = true }: { autoScroll?: boolean }) {
       const dimPage = on && (autoScroll || top < 0.42);
       dim.current!.toggleAttribute("data-on", dimPage); html.classList.toggle("nv-dk", dimPage); if (on) wake();
       // the header takes the very colour of the scene, so there is no edge between them (the old styles are layered !important: only an inline one wins)
-      const nav = document.querySelector<HTMLElement>("header.nav"); if (dimPage) nav?.style.setProperty("background", "#0b0710", "important"); else nav?.style.removeProperty("background");
     };
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; el.toggleAttribute("data-live", seen); if (seen) wake(); }); io.observe(el);
     const move = (e: PointerEvent) => { if (e.pointerType === "mouse") tx = e.clientX / innerWidth - 0.5; };

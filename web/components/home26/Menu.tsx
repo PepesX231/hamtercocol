@@ -4,8 +4,8 @@ import { useEffect } from "react";
 // The trial pages' menu words (พี่ไอดิน, 23 ธ.ค.): short English ones. The shared header comes from LegacyRuntime a moment after the page
 // opens, so its words are changed here, on these pages only. LINE leaves the bar ; it stays in the footer and the closing.
 const WORDS: [string, string][] = [[".nv-a .roll > span:first-child, .drawer a:nth-child(1)", "Activity"], [".nv-w span, .drawer a:nth-child(2)", "Award"], [".nv-b span, .drawer a:nth-child(3)", "About"]];
-// The bar takes the colour of whatever is under it (owner, 30 ธ.ค.): clear over the sky, dark glass over the water and the night, warm
-// glass over the paper. html[data-bar] carries the name, premiere.css paints it. Only the section crossing the bar's middle counts.
+// The menu takes the colour of whatever is under it (owner, 30 ธ.ค.): html[data-bar] carries the name of the
+// place; since 31 ธ.ค. only the opened phone menu uses its colour, the bar itself has no ground. Only the section crossing the bar's middle counts.
 const BARS: [string, string][] = [[".hs", "sky"], [".hh-offers", "sea"], [".hh-land", "paper"], [".hh-dusk i", "dusk"], [".h26-fin", "night"], ["main.hh-edition footer, body > footer", "paper"]];
 export function Menu() {
   useEffect(() => {
@@ -32,6 +32,13 @@ export function Menu() {
     const mo = new MutationObserver(paint); if (fin) mo.observe(fin, { attributes: true, attributeFilter: ["data-night"] });
     mo.observe(html, { attributes: true, attributeFilter: ["class"] }); // the closing scene darkens the page through html.nv-dk
     return () => { io?.disconnect(); mo.disconnect(); clearTimeout(late); removeEventListener("resize", watch); delete html.dataset.bar; };
+  }, []);
+  // Out of the way while reading on, back at the first move up.
+  useEffect(() => {
+    const html = document.documentElement; let last = scrollY;
+    const f = () => { const y = scrollY; if (Math.abs(y - last) < 6) return; html.toggleAttribute("data-away", y > last && y > 90); last = y; };
+    addEventListener("scroll", f, { passive: true });
+    return () => { removeEventListener("scroll", f); html.removeAttribute("data-away"); };
   }, []);
   return null;
 }

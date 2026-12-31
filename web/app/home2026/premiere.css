@@ -256,22 +256,26 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 
 /* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */
 @layer theme {
- html[data-bar] header.nav {background:none!important;color:var(--on)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:color .45s!important} /* its glass is ::before, at the end of this file */
+ html[data-bar] header.nav {background:none!important;color:var(--on)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:color .45s!important}
  html[data-bar] :is(header.nav .brand,.nav-in > a.v,.nav-in > a.v > span,header.nav .menu) {color:var(--on)!important;transition:color .45s,background .3s!important}
  html[data-bar] .nav-in > a.v {background:none!important}
  html[data-bar] .nav-in > a.v:hover {background:var(--tint)!important}
  html[data-bar] .nav-in {transform:none!important}
  html[data-bar] header.nav:has(.menu[aria-expanded=true]) {background:var(--sheet)!important}
+ html[data-bar] .nav-in > .login {background:none!important;box-shadow:none!important;border:0!important;color:#ffd84a!important}
+ html[data-bar=paper] .nav-in > .login {color:#b4470f!important}
+ html[data-bar] .nav-in > .login:is(::before,::after) {display:none!important}
+ html[data-bar] .nav-in > .login i {display:none!important}
+ html[data-bar] .nav-in > .login .lg-t {background:none!important;box-shadow:none!important;color:inherit!important;padding:0!important;text-shadow:var(--outline)!important}
+ html[data-bar].nv-dk header.nav:not(:has(.menu[aria-expanded=true])) {background:none!important;box-shadow:none!important}
+ html[data-bar] .nav-in > a.v:hover {background:none!important}
  html[data-bar] .drawer {position:absolute!important;top:100%;left:0;right:0;border-top:0!important;background:var(--sheet)!important;color:var(--on)!important}
  html[data-bar] .drawer a {color:var(--on)!important;border-bottom-color:var(--tint)!important}
 }
 html[data-bar] {--on:#fff;--tint:#ffffff2e;--sheet:#1d5fae}
-html[data-bar=sky] {--bar:#1d5fae00;--glass:blur(0px)}
-/* nv-top = not scrolled yet (old page script): only then is the bar fully clear */
-html[data-bar=sky]:not(.nv-top) {--bar:#1f62b8b8;--glass:blur(12px) saturate(1.3)}
-html[data-bar=deep] {--bar:#0000008c;--sheet:#05080d}
-html[data-bar=paper] {--bar:#fffaf3b8;--on:#1d1712;--tint:#1d171214;--sheet:#fffaf3}
-html[data-bar=night] {--bar:#0b071080;--sheet:#0b0710}
+html[data-bar=deep] {--sheet:#05080d}
+html[data-bar=paper] {--sheet:#fffaf3}
+html[data-bar=night] {--sheet:#0b0710}
 
 /* Light through water behind the events and camps. */
 .hh-water {position:absolute;inset:0;z-index:-1}
@@ -449,7 +453,7 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-land .h26-mapsec iframe {transition:opacity .4s}
 @keyframes hh-show {to {opacity:1}}
 .hh-land :is(h2,.hh-kids) {color:#2f1a08}
-html[data-bar=paper] {--bar:#f8ecd2cc;--sheet:#f8ecd2}
+html[data-bar=paper] {--sheet:#f8ecd2}
 .hh-offers .hh-clock {color:#2f1a08}
 .hh-offers .hh-clock em {color:#2f1a08}
 .hh-offers .hh-clock strong {background:#3b2110;box-shadow:none}
@@ -518,7 +522,6 @@ html[data-bar=paper] {--bar:#f8ecd2cc;--sheet:#f8ecd2}
 .h26-home.hh-edition .hh-offers :is(.hh-live-banner,.hh-live-slide,.hh-camp) {clip-path:inset(0 round 34px);box-shadow:none}
 .hh-offers a:focus-visible {outline-color:#fff!important}
 .hh-land {--over:0px;padding-top:var(--shore)}
-html[data-bar=sea] {--bar:#1f62b8b8;--glass:blur(12px) saturate(1.3)}
 @media(max-width:700px) {.h26-home.hh-edition .hh-offers :is(.hh-live-banner,.hh-live-slide,.hh-camp) {clip-path:inset(0 round 24px)}}
 /* (clip-path, not border-radius: the shared old style sheet sets every radius on the site back to 0) */
 .hh-offers .hh-clock span {text-shadow:none;font-weight:500}
@@ -528,8 +531,6 @@ html[data-bar=sea] {--bar:#1f62b8b8;--glass:blur(12px) saturate(1.3)}
 .hh-offers .hh-clock span {font-size:15px}
 .hh-offers .hh-clock > span,.hh-offers .hh-clock span {color:var(--edge)}
 
-/* The bar has no lower edge: its glass fades out into the page. */
-html[data-bar] header.nav:not(:has(.menu[aria-expanded=true]))::before {content:"";position:absolute;z-index:-1;inset:0 0 -30px;background:var(--bar);-webkit-backdrop-filter:var(--glass,blur(12px) saturate(1.5));backdrop-filter:var(--glass,blur(12px) saturate(1.5));-webkit-mask:linear-gradient(#000 40%,#000b 62%,#0000);mask:linear-gradient(#000 40%,#000b 62%,#0000);pointer-events:none;transition:background .45s}
 @media(max-width:480px) {.hh-edition #h26-uni > h2 {font-size:min(7vw,30px)}}
 
 /* The sea ends as waves on the map (11): the strips reach --shore below the last camp and lie over the paper. */
@@ -582,3 +583,18 @@ html[data-bar] header.nav:not(:has(.menu[aria-expanded=true]))::before {content:
  .hh-edition .h26-fin button.h26-btn {font-size:clamp(16px,4.7vw,21px)!important;gap:.45em;padding:0 .5em 0 .7em!important;min-height:58px}
  .hh-edition .h26-fin a.h26-line {font-size:clamp(15px,4.2vw,19px);padding:0 12px;min-height:58px}
 }
+
+/* The bar (16, owner: "มองบ่เห็นเท่าไหร่ แต่ไม่อยากให้มีสี่เหลี่ยม"): no band, glass or box behind it anywhere. White words with the mascots' dark line round them read on every picture.
+   It slips away while the visitor scrolls down and comes back on the way up (data-away, Menu.tsx), so it never lies over what is being read. */
+html[data-bar] header.nav {--edge:#332b63;--outline:0.098em 0.000em 0 var(--edge),0.095em 0.025em 0 var(--edge),0.085em 0.049em 0 var(--edge),0.069em 0.069em 0 var(--edge),0.049em 0.085em 0 var(--edge),0.025em 0.095em 0 var(--edge),0.000em 0.098em 0 var(--edge),-0.025em 0.095em 0 var(--edge),-0.049em 0.085em 0 var(--edge),-0.069em 0.069em 0 var(--edge),-0.085em 0.049em 0 var(--edge),-0.095em 0.025em 0 var(--edge),-0.098em 0.000em 0 var(--edge),-0.095em -0.025em 0 var(--edge),-0.085em -0.049em 0 var(--edge),-0.069em -0.069em 0 var(--edge),-0.049em -0.085em 0 var(--edge),-0.025em -0.095em 0 var(--edge),-0.000em -0.098em 0 var(--edge),0.025em -0.095em 0 var(--edge),0.049em -0.085em 0 var(--edge),0.069em -0.069em 0 var(--edge),0.085em -0.049em 0 var(--edge),0.095em -0.025em 0 var(--edge);transition:translate .35s cubic-bezier(.3,0,.1,1)}
+html[data-bar][data-away] header.nav:not(:has(:focus-visible),:has(.menu[aria-expanded=true])) {translate:0 -110%}
+html[data-bar] .nav-in > :is(.brand,.v,.login) {font-family:var(--font-mitr),var(--font-display)!important;font-weight:600!important;text-shadow:var(--outline)}
+html[data-bar] .nav-in > :is(.v,.login) {font-size:18px!important}
+html[data-bar] .nav-in > a.v:hover {color:#ffd84a!important}
+html[data-bar] .nav-in > .login:hover {color:#fff!important}
+html[data-bar] header.nav .menu > * {width:27px;height:27px;stroke-width:3;overflow:visible;filter:drop-shadow(1.5px 0 0 var(--edge)) drop-shadow(-1.5px 0 0 var(--edge)) drop-shadow(0 1.5px 0 var(--edge)) drop-shadow(0 -1.5px 0 var(--edge))}
+/* on the paper the same thing turned round: dark words with a light line */
+html[data-bar=paper] {--on:#2a1609}
+html[data-bar=paper] header.nav {--edge:#fdf3dc}
+html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
+@media(prefers-reduced-motion:reduce) {html[data-bar] header.nav {transition:none}}
