@@ -29,6 +29,7 @@ export default function Home() {
       <div className="hh-offers">
       <Sea />
       <Shoal />
+      <span className="hh-swim" aria-hidden="true"><img src="/hamtercocol/next/home26/world/ham-hum.webp" alt="" width={560} height={578} draggable={false} /></span>
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
         <h2>แคมป์สร้างเกมและเว็บ <span className="nw">ต้อนรับปีใหม่</span></h2>

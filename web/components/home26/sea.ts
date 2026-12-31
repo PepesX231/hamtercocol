@@ -1,4 +1,4 @@
-// The one sea of the page. The first screen (pool.ts) and the water under the event and the camps (Sea.tsx) paint it with the same few lines and
+// The one sea of the page. The first screen and the water under the event and the camps (Sea.tsx) paint it with the same few lines and
 // the same clock, counted in css pixels from the foot of the first screen, so there is no seam between them.
 export const SEA = `
 float seaN(sampler2D tx,vec2 p){ return texture(tx,p,2.2).g; }
