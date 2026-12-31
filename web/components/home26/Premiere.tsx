@@ -7,7 +7,7 @@ import { goTo } from "./goTo";
 import { startPool, type Pool } from "./pool";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
-// The clips stand on Hamster Hub's own small planet, which turns by hand (pool.ts): Mo's story big in the middle, then a game and an app from our students. Pressing a side one brings it to the
+// The clips stand in the sea (pool.ts): Mo's story big in the middle, a game and an app from our students beside it. Pressing a side one brings it to the
 // middle with its own line under it; pressing the middle one opens the full clip.
 // art/<id>.mp4 = small silent cut for the side, <id>-l / -m = the same cut sharp, for the middle on a computer / phone. full = what opens.
 // TripOra: Ter in the team's data, and Mo in Mo's own clip ("ทำแอป Trip Ora อยู่").
@@ -67,7 +67,7 @@ export function Premiere() {
       {FILMS.map((f, i) => <video key={f.id} className="hs-reel" data-src={art + f.id + ".mp4"} muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} />)}
       {FILMS.map((f, i) => <button key={f.id} type="button" className={"hs-clip hs-" + f.id} aria-label={`${i === front ? "ดูคลิปเต็ม" : "เลือกคลิป"} ${f.title} ${f.by}`} onClick={(e) => { mouse.current = e.detail > 0; press(i); }} />)}
       <div className="hs-say">
-        <p><b>ทัน!</b> <span className="nw">เกรดไม่สวย ไม่เคยแข่ง ก็ติดมาแล้ว</span></p>
+        <p aria-live="polite">{front ? <><b>{FILMS[front].title}</b> <span className="nw">{FILMS[front].by}</span></> : <><b>ทัน!</b> <span className="nw">โมจากไม่มีผลงาน จนได้เข้าวิศวะ</span></>}</p>
         <p className="hs-why">รุ่นพี่เอาผลงานจาก Hamster Hub ไปยื่น</p>
         <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button>
       </div>
