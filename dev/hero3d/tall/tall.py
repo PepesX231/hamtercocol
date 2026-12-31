@@ -1,5 +1,5 @@
 # The first screen's films for phones, cut for a tall picture from the largest files there are (web/public/home26), so nothing is blown up or cut in half:
-# python3 tall.py ../../../web/public/home26   ->  world/{mo-now,reslash,tripora}-m.mp4, 750 x 900
+# python3 tall.py ../../../web/public/home26   ->  world/{reslash,tripora}-m.mp4, 750 x 900 (Mo's whole story: story.py)
 import cv2,numpy as np,subprocess,sys
 R=sys.argv[1];W,H,CW=750,900,600
 def out(n):return subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-an','-c:v','libx264','-preset','slow','-crf','25','-maxrate','2600k','-bufsize','4000k','-pix_fmt','yuv420p','-g','30','-movflags','+faststart',f'{R}/world/{n}-m.mp4'],stdin=subprocess.PIPE)
@@ -8,11 +8,6 @@ def frames(f,a,b):
     while len(d:=q.stdout.read(1280*720*3))==1280*720*3:yield np.frombuffer(d,'u1').reshape(720,1280,3)
 def cut(f,x,cw=CW):
     m=np.float32([[W/cw,0,-x*W/cw],[0,W/cw,0]]);r=cv2.warpAffine(f,m,(W,H),flags=cv2.INTER_LANCZOS4);b=cv2.GaussianBlur(r,(0,0),1.6);return cv2.addWeighted(r,1.45,b,-.45,0)
-# Mo: right of the game's level sign, in front of the faculty and then with the friends
-p=out('mo-now')
-for a,b in((103.95,106.6),(109.2,112.6)):
-    for f in frames('mo.mp4',a,b):p.stdin.write(cut(f,376).tobytes())
-p.stdin.close();p.wait()
 p=out('reslash')
 for f in frames('world/reslash-l.mp4',0,4.9):p.stdin.write(cut(f,340).tobytes())
 p.stdin.close();p.wait()
