@@ -225,18 +225,16 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 @media(max-width:600px){.hh-offers-label{font-size:10px}}
 
 /* 31 ธ.ค. 2569 (21): the first screen. One flat yellow of the brand, a real student, one sentence, one button; the sea of the next part runs up on it (Sea.tsx, z-index 1, over the foot of the photo).
-   The photo stands on the left edge of the screen, because the camera cut the cup there. --kid = its width. */
-.hs {--h:max(600px,100svh);--kid:min(calc((var(--h) - 40px)*.8),52vw);position:relative;z-index:0;overflow:clip;height:var(--h);margin-top:-60px;background:#ffc93c;color:#2b2358;touch-action:pan-y}
-.hs-kid {position:absolute;left:0;bottom:0;width:var(--kid);margin:0}
+   The photo stands on the right edge of the screen (upright: from edge to edge), because the camera cut the boy there. --kid = its width. */
+.hs {--h:max(600px,100svh);--kid:min((var(--h) - 90px)*1.08,57vw);position:relative;z-index:0;overflow:clip;height:var(--h);margin-top:-60px;background:#ffc93c;color:#2b2358;touch-action:pan-y}
+.hs-kid {position:absolute;right:0;bottom:18px;width:var(--kid);margin:0}
 .hs-kid img {display:block;width:100%;height:auto;max-width:none}
-.hs-kid figcaption {position:absolute;left:64%;bottom:45%;display:flex;flex-direction:column;font:500 calc(var(--kid)*.03)/1.45 var(--head);white-space:nowrap}
-.hs-kid b {font-size:1.7em;font-weight:600;line-height:1.3}
-.hs-say {position:absolute;left:calc(var(--kid) + 1vw);right:max(3vw,20px);top:44%;translate:0 -50%;--f:min((100vw - var(--kid) - 5vw)/8.2,var(--h)*.115)}
+.hs-kid figcaption {position:absolute;left:50%;top:15%;font:600 calc(var(--kid)*.036)/1.4 var(--head);white-space:nowrap}
+.hs-kid figcaption span {display:block}
+.hs-say {position:absolute;left:max(4.5vw,24px);right:calc(var(--kid) - 2vw);top:44%;translate:0 -50%;--f:min((100vw - var(--kid) - 4.5vw)/7.3,var(--h)*.115)}
 .hs h1 {margin:0;font:600 var(--f)/1.32 var(--head);color:inherit;white-space:nowrap}
-.hs-say p :is(b,span) {display:block}
-.hs-say p b {font-size:1.12em;font-weight:600}
 .hs h1 span {display:block}
-.hs-say p {margin:calc(var(--f)*.16) 0 0;font:500 calc(var(--f)*.41)/1.5 var(--head);color:inherit;white-space:nowrap}
+.hs-say p {margin:calc(var(--f)*.16) 0 0;font:500 calc(var(--f)*.36)/1.5 var(--head);color:inherit;white-space:nowrap}
 .hs-do {display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:calc(var(--f)*.5)}
 .hs-want {min-height:max(58px,calc(var(--f)*.86))}
 .hs-see {white-space:nowrap;display:inline-flex;align-items:center;gap:.5em;min-height:52px;font:500 max(18px,calc(var(--f)*.26))/1.2 var(--head)}
@@ -250,13 +248,14 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 }
 /* upright screens: the sentence and the button above, he fills the rest from edge to edge */
 @media(max-aspect-ratio:92/100) {
- .hs {--f:min(12vw,var(--h)*.055);--kid:min(100vw,(var(--h) - var(--f)*7.25 - 84px)*.835)}
+ .hs {--f:min(12vw,var(--h)*.055);--kid:clamp(100vw,(var(--h) - var(--f)*6.1 - 100px)*1.15,114vw)}
  .hs-say {--f:inherit;left:max(20px,5vw);right:max(20px,5vw);top:80px;translate:none}
  .hs h1 {line-height:1.27}
  .hs-say p {font-size:min(var(--f)*.46,4.4vw)}
  .hs-do {flex-wrap:nowrap;gap:12px;margin-top:calc(var(--f)*.4)}
  .hs-want {min-height:clamp(54px,calc(var(--f)*1.45),64px)}
- .hs-kid figcaption {left:63%;bottom:43.5%;font-size:max(13.5px,calc(var(--kid)*.037))}
+ .hs-kid {right:calc(50vw - var(--kid)/2)}
+ .hs-kid figcaption {font-size:max(15px,4.2vw)}
 }
 
 /* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */
@@ -673,10 +672,10 @@ html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
 /* The sea begins LEAD (Sea.tsx) higher than its own place, over the foot of the first screen. */
 .hh-sea {top:-190px}
 /* the hamster in the swim ring rides where the two meet */
-.hh-swim {position:absolute;right:9vw;top:calc(var(--s)*-1.02);width:var(--s);--s:clamp(78px,10vw,150px);pointer-events:none}
+.hh-swim {position:absolute;left:5vw;top:calc(var(--s)*-1.02);width:var(--s);--s:clamp(78px,10vw,150px);pointer-events:none}
 .hh-swim img {display:block;width:100%;height:auto;animation:hh-swim 4.6s ease-in-out infinite alternate}
 @keyframes hh-swim {from {transform:translateY(-4%) rotate(-4deg)} to {transform:translateY(5%) rotate(4deg)}}
-@media(max-width:700px) {.hh-swim {right:8px}}
+@media(max-width:700px) {.hh-swim {left:8px}}
 @media(prefers-reduced-motion:reduce) {.hh-swim img {animation:none}}
 /* a phone shows three covers and all three whole, inside the screen */
 @media(max-width:860px) {
