@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { START } from "@/lib/pathway";
 import { img } from "@/lib/site";
 import { Arrow } from "./Arrow";
+import { Ham } from "@/components/home26/Life";
 
 // Universities: seniors' covers standing like portfolios, a real senior in the middle first (31 ธ.ค.: students and parents both looked for a face), the visitor's own orange one right beside.
 // posters in an order that mixes the universities
@@ -24,6 +25,7 @@ export function Shelf() {
             ? <button key={n} type="button" className="h26-book" data-end={Math.abs(d) > 7 || undefined} style={s} aria-label={`รุ่นพี่ที่ติดมหาลัย คนที่ ${n}`} aria-current={!d || undefined} onClick={(e) => { if (d) go(i); else if (!e.detail || Math.abs(e.clientX - drag.current) < 10) { setOpen(n); big.current?.showModal(); } }}><img src={img(`dek69-${n}.webp`)} alt="" loading="lazy" draggable={false} /></button>
             : <a key="own" className="h26-book h26-own" data-end={Math.abs(d) > 7 || undefined} style={s} href={START("free")} aria-current={!d || undefined} draggable={false} onClick={(e) => { if (d) { e.preventDefault(); go(i); } }}><b>PORTFOLIO</b><img src={img("cs-uni.webp")} alt="" draggable={false} /><strong>เด็ก 69</strong></a>;
         })}
+        <Ham key={"ham" + at} who="grad" />
       </div>
       {/* the cover in the middle opens large, so the faculty and the name can be read */}
       <dialog ref={big} className="hh-cover" aria-label="รุ่นพี่ที่ติดมหาลัย" onClick={() => big.current?.close()} onClose={() => { setOpen(0); (document.activeElement as HTMLElement | null)?.blur(); }}>
