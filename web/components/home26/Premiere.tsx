@@ -34,8 +34,8 @@ export function Premiere() {
         <figcaption><b>ไอดิน</b><span>ทำแอปช่วยฝึกพูด</span><span>จนได้แชมป์ประเทศ</span></figcaption>
       </figure>
       <div className="hs-say">
-        <h1 id="hs-title"><span>อนาคตของประเทศ</span> <span>ยังใส่ชุดนักเรียนอยู่</span></h1>
-        <p>เกมแรก แอปแรก พอร์ตแรก <span>เริ่มต้นที่นี่</span></p>
+        <h1 id="hs-title"><span>ที่ที่เด็กไทย</span> <span>ไม่ได้ท่องจำอนาคต</span> <span>แต่สร้างมันเอง</span></h1>
+        <p>เกมแรก แอปแรก พอร์ตแรก <span>ที่ Hamster Hub</span></p>
         <div className="hs-do">
           <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button>
           <button type="button" className="hs-see" onClick={(e) => { mouse.current = e.detail > 0; setPick(0); setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg>ดูคลิป</button>
