@@ -41,6 +41,7 @@ export default function Home2026() {
         <p className="hh-uni-say">รุ่นพี่ DEK69 17 คน <span className="nw">กดดูชื่อกับคณะได้ทุกคน</span></p>
         <Shelf />
       </section>
+      <div className="hh-dusk" aria-hidden="true"><i /></div>
       </div>
       <Finale />
       <NewYear />

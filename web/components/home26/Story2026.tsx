@@ -45,9 +45,8 @@ export function Story2026() {
             </svg>
           </span>
         ))}
-        <svg className="hh-year-play" viewBox="0 0 100 100" aria-hidden="true"><path d="M32 22 78 50 32 78Z" fill="#fff" stroke="#332b63" strokeWidth="22" strokeLinejoin="round" /><path d="M32 22 78 50 32 78Z" fill="#fff" stroke="#fff" strokeWidth="10" strokeLinejoin="round" /></svg>
       </button>
-      <h2 id="hh-success-title"><span className="hh-sr">2026 </span>Success Story</h2>
+      <h2 id="hh-success-title" onClick={() => dispatchEvent(new Event("hh-newyear"))}><svg className="hh-year-play" viewBox="0 0 100 100" aria-hidden="true"><path d="M32 22 78 50 32 78Z" fill="#fff" stroke="#332b63" strokeWidth="22" strokeLinejoin="round" /><path d="M32 22 78 50 32 78Z" fill="#fff" stroke="#fff" strokeWidth="10" strokeLinejoin="round" /></svg><span className="hh-sr">2026 </span>Success Story</h2>
     </section>
   );
 }

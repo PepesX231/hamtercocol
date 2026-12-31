@@ -31,7 +31,7 @@ body:has(.map-home) .character-guides{opacity:0!important}body:has(.map-home) .c
 .pp-a{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}.pp-a path{fill:transparent;stroke:transparent;stroke-width:6px;stroke-linejoin:round;pointer-events:all;cursor:pointer}
 .pp-n{position:absolute;left:var(--lx,0px);bottom:calc(var(--h,0px) + var(--ly,0px));display:flex;flex-direction:column;align-items:center;translate:-50% 50%;opacity:0;white-space:nowrap;color:#1d1712;font:700 17px/1.15 "IBM Plex Sans Thai",sans-serif;paint-order:stroke;-webkit-text-stroke:4px #fff;transition:bottom .22s cubic-bezier(.3,1.6,.5,1),opacity .2s calc(var(--d,0s) + .45s)}
 .pp-n b{display:none;font-weight:700}.pp-n em{font-style:normal;font-size:var(--fs,19px)}.pp-n i{display:none;font-style:normal}
-.map-markers[data-pins]{z-index:9}[data-pins] .pp-n{opacity:1;pointer-events:auto;cursor:pointer}[data-zoomed] .pp-n b{display:block;font-size:var(--ns,22px)}[data-zoomed] .pp-n em{margin-top:4px;font-size:15px;color:#8f3d0c}[data-zoomed] .pp-n i{display:inline}.map-markers[data-shift] .pp-n{opacity:0;transition:none}
+.map-markers[data-pins]{z-index:9}[data-pins] .pp-n{opacity:1;pointer-events:auto;cursor:pointer}[data-zoomed] .pp-n b{display:block;font-size:var(--ns,22px)}[data-zoomed] .pp-n em{margin-top:4px;font-size:15px;color:#8f3d0c}[data-zoomed] .pp-n i,[data-many] .pp-n i{display:inline}[data-many]:not([data-zoomed] *) .pp-n i{font-size:.62em}.map-markers[data-shift] .pp-n{opacity:0;transition:none}
 .map-marker{overflow:visible!important;-webkit-tap-highlight-color:transparent}
 .pp{position:absolute;left:50%;bottom:50%;width:0;height:calc(12px + var(--lift,0px));perspective:420px;transform-origin:bottom center;pointer-events:none}
 .pp::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:var(--length,100%);transform-origin:bottom;rotate:var(--angle,0rad);background:#1d1712;transition:opacity .2s var(--d,0s)}
@@ -113,7 +113,7 @@ export function MapStage() {
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") el.querySelector("iframe")?.contentDocument?.querySelector<HTMLButtonElement>(".map-home")?.click(); };
 
     const setup = (doc: Document, box: HTMLElement, canvas: HTMLElement, hook: Hook) => {
-      const css = doc.createElement("style"); css.textContent = PIN_CSS; doc.head.append(css);
+      const css = doc.createElement("style"); css.textContent = PIN_CSS; doc.head.append(css); el.dataset.clear = "";
       const all = () => [...box.querySelectorAll<HTMLElement>(".map-marker")];
       const pp = (m: HTMLElement) => m.querySelector<HTMLElement>(":scope > .pp");
       // a single pin's id is a kid; a group's id is "cluster:[kids]"
@@ -130,7 +130,7 @@ export function MapStage() {
         e.innerHTML = '<svg class="pp-a"><path/></svg><span class="pp-c"><img alt=""></span><span class="pp-n"><b></b><em></em></span><span class="pp-v"><img alt=""><b></b></span>';
         e.querySelector<HTMLImageElement>(".pp-c img")!.src = w.pic;
         const label = m.getAttribute("aria-label") ?? "", n = Number(label.match(/\((\d+)/)?.[1] ?? 1);
-        e.querySelector(".pp-n b")!.textContent = label.split("(")[0].trim(); e.querySelector(".pp-n em")!.innerHTML = `${n}<i> คน</i>`; e.style.setProperty("--fs", `${Math.min(30, 17 + n * 0.5)}px`);
+        e.querySelector(".pp-n b")!.textContent = label.split("(")[0].trim(); e.querySelector(".pp-n em")!.innerHTML = `${n}<i> คน</i>`; e.toggleAttribute("data-many", n >= 10); e.style.setProperty("--fs", `${Math.min(30, 17 + n * 0.5)}px`);
         e.querySelector(".pp-v b")!.textContent = n > 1 ? `น้อง ${n} คน` : w.name; m.append(e);
         const look = () => { // the picture is fetched on the first look, and kept inside the map
           const v = e.querySelector<HTMLElement>(".pp-v")!, im = v.querySelector("img")!, x = parseFloat(m.style.left), W = canvas.clientWidth;

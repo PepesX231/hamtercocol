@@ -19,12 +19,12 @@ void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=sm
     sh=max(sh,smoothstep(46.,-10.,rb(v-vec2(10.,20.),box[i].zw,rad))*.5); }
   vec3 c=sea(tx,px,T,deep); c=mix(c,vec3(.04,.33,.60),sh); c=mix(c,vec3(1.),foam); float y=px.y-H; if(y<-260.){ o=vec4(c,1.); return; }
   // the shore: three waves run up over the map one after another, stretch into tongues, and slide back. Each leaves the paper wet for a while.
-  vec2 q=px/430.; q.x+=.05*sin(q.y*6.+T*.5); float front=-1e3, damp=0., back=0.;
+  vec2 q=px/430.; q.x+=.05*sin(q.y*6.+T*.5); float front=-1e3, damp=0., back=0., sum=0.;
   for(int i=0;i<3;i++){ float f=T/10.5+float(i)/3., id=floor(f)*3.+float(i), ph=fract(f), go=ph<.42?1.-pow(1.-ph/.42,2.4):1.-smoothstep(.42,1.,ph), top=ph<.42?go:1.;
     float s=id*.731, a=soft4(vec2(q.x*.17+s,s*1.7+T*.0012),4.6,.012), b=soft4(vec2(q.x*.42-s,s+.3+T*.004),4.2,.009), n=.10+1.05*sqrt(smoothstep(.24,.66,a))+.34*sqrt(smoothstep(.25,.7,b))+.035*sin(px.x*.017+T*1.1+s*9.); // round lobes, narrow gaps between them
    
-    float e=22.+tide*n*go, m=22.+tide*n*top; if(e>front){ front=e; back=ph<.42?0.:smoothstep(.42,.75,ph); } damp=max(damp,smoothstep(3.,-5.,y-m)*(1.-smoothstep(.55,1.,ph))); }
-  float d=front-y, lace=seaNet(tx,q*vec2(1.5,1.1),T), hug=exp(-max(d,0.)/(26.+60.*back)), g=fwidth(lace)+.01;
+    float e=22.+tide*n*go, m=22.+tide*n*top; front=max(front,e); float pull=exp(clamp(e,0.,400.)*.06-12.); sum+=pull; back+=pull*(ph<.42?0.:smoothstep(.42,.75,ph)); damp=max(damp,smoothstep(3.,-5.,y-m)*(1.-smoothstep(.55,1.,ph))); }
+  back/=sum; float d=front-y, lace=seaNet(tx,q*vec2(1.5,1.1),T), hug=exp(-max(d,0.)/(26.+60.*back)), g=fwidth(lace)+.01;
   float edge=smoothstep(-1.,1.,d), rim=5.+9.*seaN(tx,q*.9+T*.02), white=max(smoothstep(rim+1.5,rim-1.5,d),smoothstep(.62-g,.62+g,lace+hug*.42-.0022*max(d,0.))*smoothstep(170.,30.,d)*.85);
   float thin=smoothstep(150.,0.,d)*smoothstep(0.,90.,y); vec3 w=mix(c,vec3(.36,.88,.92),thin*.72); w=mix(w,vec3(.96,1.,1.),white); float aw=edge*mix(1.,mix(.80,.96,white),thin);
   float wet=max(damp*.34,edge*.3), shad=.34*exp(min(d,0.)/7.)*(1.-edge); vec4 under=vec4(vec3(.24,.13,.04)*(wet+shad*(1.-wet)),wet+shad*(1.-wet)); o=vec4(w,1.)*aw+under*(1.-aw); }`;

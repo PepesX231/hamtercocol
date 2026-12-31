@@ -4,11 +4,11 @@ import { START } from "@/lib/pathway";
 import { img } from "@/lib/site";
 import { Arrow } from "./Arrow";
 
-// Universities: seniors' covers standing like portfolios, and the one in the middle is still blank: the visitor's own.
+// Universities: seniors' covers standing like portfolios, a real senior in the middle first (31 ธ.ค.: students and parents both looked for a face), the visitor's own orange one right beside.
 // posters in an order that mixes the universities
 const WALL = [6, 13, 1, 11, 9, 14, 5, 7, 0, 16, 2, 12, 8, 15, 4, 10, 17, 3];
 export function Shelf() {
-  const [at, setAt] = useState(8), drag = useRef(0), box = useRef<HTMLDivElement>(null), big = useRef<HTMLDialogElement>(null), [open, setOpen] = useState(0);
+  const [at, setAt] = useState(9), drag = useRef(0), box = useRef<HTMLDivElement>(null), big = useRef<HTMLDialogElement>(null), [open, setOpen] = useState(0);
   const N = WALL.length, go = (n: number) => setAt(((n % N) + N) % N);
   useEffect(() => { // the covers open out from the middle when they come into view
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { box.current!.dataset.go = ""; io.disconnect(); } }, { threshold: 0.35 });

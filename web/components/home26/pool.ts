@@ -205,7 +205,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
       const S = Math.min(tall ? .13 : n ? .122 : .135, s.w * (tall ? .84 : .92) * t0.h / (t0.w + also.w)); let x = -s.w / 2 + .02;
       const say = (t: Tex) => { if (!t.ok || t.w < 60) return; const w = S * t.w / t.h, v = use(P.sprite); tex(v.tx, t.t); gl.uniform1f(v.alpha, dry); gl.uniform1f(v.wet, 0); gl.uniform2f(v.bend, 0, 0); put(v, w, S, x + w / 2, s.h + .034 - S * .13 - f * .3); x += w; }; if (!tall || !n) { say(t0); say(also); }
       if (!n) top.push(() => { const [px, py] = X(s.w / 2 - .02, s.h - .055 - f * .3), d = tall ? .10 : .13; sprite({ t: STAR, x: px, y: py, h: d, r: -.14 + .10 * Math.sin(now * .9), a: dry }); });
-      else top.push(() => { const d = (tall ? .105 : .17) * (1 + .18 * lit[i]), out = asp - d * .52, mid0 = X(0, s.h / 2), slip = Math.max(-out, Math.min(out, mid0[0])) - mid0[0], [px, py] = X(slip / c, s.h / 2 - d / 2); sprite({ t: PLAY, x: px, y: py, h: d, r: -s.r, a: dry }); });
+      else top.push(() => { const d = (tall ? .105 : .17) * (1 + .18 * lit[i]), out = asp - d * (tall ? .8 : .52), mid0 = X(0, s.h / 2), slip = Math.max(-out, Math.min(out, mid0[0])) - mid0[0], [px, py] = X(slip / c, s.h / 2 - d / 2); sprite({ t: PLAY, x: px, y: py, h: d, r: -s.r, a: dry }); });
     }
     top.forEach((f) => f());
   };
