@@ -222,14 +222,14 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 @media(max-width:600px){.hh-offers-label{font-size:10px}}
 
 /* 31 ธ.ค. 2569 (15): Mo's film fills the first screen, the sea stands over the lens (pool.ts). --line = where the water line is, as WL() in pool.ts. The words lie in the water, plain, in one block. */
-.hs {--h:max(600px,100svh);--u:min(var(--h)/100,.62vw);--line:.68;position:relative;isolation:isolate;overflow:clip;height:var(--h);margin-top:-60px;background:#1f9fd0;color:#fff;touch-action:pan-y}
+.hs {--h:max(600px,100svh);--u:min(var(--h)/100,.62vw);--line:.65;position:relative;isolation:isolate;overflow:clip;height:var(--h);margin-top:-60px;background:#1f9fd0;color:#fff;touch-action:pan-y}
 .hs-stage,.hs-still {position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .hs-stage {opacity:0;transition:opacity .4s}
 .hs[data-live] .hs-stage {opacity:1}
 .hs-still {object-fit:cover;object-position:50% 50%}
 .hs-reel {position:absolute;top:50%;width:2px;height:2px;opacity:0;pointer-events:none}
 /* the log's place; pool.ts cuts these words into the wood, so the html ones are clear once the scene runs */
-.hs-board {--bh:calc(var(--u)*17.4);position:absolute;z-index:3;left:max(2.6vw,16px);top:calc(var(--h)*var(--line) - var(--bh)*.11);width:calc(var(--bh)*5.6);height:var(--bh);color:#fff7e6;pointer-events:none}
+.hs-board {--bh:calc(var(--u)*17.4);position:absolute;z-index:3;left:max(2.6vw,16px);top:calc(var(--h)*var(--line) + var(--u)*8);width:calc(var(--bh)*5.6);height:var(--bh);color:#fff7e6;pointer-events:none}
 .hs-board > * {text-shadow:0 0 .12em #22100a,0 -.03em .04em #22100a}
 .hs[data-live] .hs-board {opacity:0}
 .hs-board > * {position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:center;margin:0}
@@ -237,7 +237,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs h1 em {font-style:normal;color:#ffd23f}
 .hs-board p {top:62%;height:25%;gap:.35em;white-space:nowrap;font:600 max(14px,calc(var(--u)*2.85))/1.3 var(--head)}
 .hs-board b {font-weight:600;color:#ffd23f;font-size:1.15em}
-.hs-do {position:absolute;z-index:3;right:max(5.6vw,24px);top:calc(var(--h)*var(--line) + var(--u)*11);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.6)}
+.hs-do {position:absolute;z-index:3;right:max(5.6vw,24px);top:calc(var(--h)*var(--line) + var(--u)*11.6);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.6)}
 .hs-want {min-height:max(56px,calc(var(--u)*7))}
 .hs-see {display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 .6em;background:none;color:#fff;font:500 max(17px,calc(var(--u)*2.2))/1.2 var(--head)}
 .hs-see svg {width:.9em;height:.9em}
@@ -246,15 +246,15 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-pause {position:absolute;z-index:4;right:10px;bottom:10px;display:grid;place-items:center;width:44px;height:44px;color:#fff}
 .hs-pause svg {width:16px;height:16px}
 @media(max-aspect-ratio:92/100) {
- .hs {--u:min(1vw,var(--h)/216);--line:.56}
- .hs-board {--bh:calc(var(--u)*37.6);left:calc(50vw - var(--bh)*1.275);width:calc(var(--bh)*2.55)}
+ .hs {--u:min(1vw,var(--h)/216);--line:.53}
+ .hs-board {--bh:calc(var(--u)*37.6);top:calc(var(--h)*var(--line) + var(--u)*8.5);left:calc(50vw - var(--bh)*1.275);width:calc(var(--bh)*2.55)}
  .hs-board > * {left:5%;right:5%;text-align:center}
  .hs h1 {display:block;top:14%;height:46%;font-size:calc(var(--u)*7);line-height:1.24}
  .hs h1 span {display:block}
  .hs-board p {display:block;top:63%;height:30%;font-size:max(14px,calc(var(--u)*4));line-height:1.4}
  .hs-board p .nw:last-child {display:block}
  .hs-board b {font-size:1em}
- .hs-do {left:24px;right:24px;top:calc(var(--h)*var(--line) + var(--u)*38.5);align-items:center;gap:4px}
+ .hs-do {left:24px;right:24px;top:calc(var(--h)*var(--line) + var(--u)*49);align-items:center;gap:4px}
  .hs-want {min-height:max(58px,calc(var(--u)*13.5));font-size:max(21px,calc(var(--u)*5.2))!important}
  .hs-see {padding:0;font-size:max(17px,calc(var(--u)*4.3))}
 }

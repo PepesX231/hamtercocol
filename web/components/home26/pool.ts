@@ -80,7 +80,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const DROP = paint(96, 96, (g) => { g.beginPath(); g.arc(48, 48, 34, 0, 7); g.fillStyle = "#2aa9da"; g.fill(); g.beginPath(); g.arc(47, 46, 30, 0, 7); g.fillStyle = "#b9f6fb"; g.fill(); g.beginPath(); g.arc(38, 37, 11, 0, 7); g.fillStyle = "#fff"; g.fill(); });
   const BUB = paint(96, 96, (g) => { g.beginPath(); g.arc(48, 48, 34, 0, 7); g.fillStyle = "#ffffff30"; g.fill(); g.strokeStyle = "#ffffffcc"; g.lineWidth = 6; g.stroke(); g.beginPath(); g.arc(36, 36, 8, 0, 7); g.fillStyle = "#fff"; g.fill(); });
   // --- size
-  let W = 0, H = 0, asp = 1, tall = false, q = 1; const WL = () => (tall ? -.12 : -.36); // the water line, as in premiere.css (--line)
+  let W = 0, H = 0, asp = 1, tall = false, q = 1; const WL = () => (tall ? -.06 : -.30); // the water line, as in premiere.css (--line)
   const size = () => {
     const r = opt.hero.getBoundingClientRect(), d = Math.min((devicePixelRatio || 1) * q, 2, Math.sqrt((r.width < 700 ? 1.6e6 : 4.2e6) / Math.max(1, r.width * r.height))); asp = r.width / r.height; tall = asp < .92;
     W = el.width = Math.max(2, Math.round(r.width * d)); H = el.height = Math.max(2, Math.round(r.height * d)); place(); draw();
@@ -92,10 +92,9 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const move = (dt: number) => { for (let n = 0; n < 2; n++) { const s = dt / 2; for (let i = 0; i < N; i++) { const l = h[Math.max(0, i - 1)], r = h[Math.min(N - 1, i + 1)]; v[i] += ((l + r - 2 * h[i]) * 420 - h[i] * 7) * s; v[i] *= 1 - 1.5 * s; } for (let i = 0; i < N; i++) h[i] += v[i] * s; } };
   const swell = (x: number) => (tall ? .7 : 1) * (.020 * Math.sin(x * 1.9 - now * .9) + .011 * Math.sin(x * 4.3 + now * 1.3 + 1) + .005 * Math.sin(x * 9.1 - now * 2.1));
   const B = { x: 0, y: 0, h: 1, w: 1, dy: 0, r: 0 };
-  // the log keeps the water flat along itself, so no wave crosses the words in it
   // over = how far a wave stands over the lens: on the way in the camera comes up out of the water, and later each time the film starts over
   const IN = 1.5, UP = .62, HOLD = .16, DOWN = 1.15, over = () => Math.max(1 - ease(.15, IN, rise), wash > 3 ? 0 : ease(0, UP, wash) * (1 - ease(UP + HOLD, UP + HOLD + DOWN, wash)));
-  const lineAt = () => { const o = over(), side = Math.sin(o * Math.PI); for (let i = 0; i < N; i++) { const x = X(i), k = x / asp; line[i] = h[i] + swell(x) * (1 + 1.5 * side) + side * (.16 * Math.sin(k * 2.6 + 1.2) + .05 * Math.sin(k * 8 - now * 4)); const calm = .86 * (1 - side) * (1 - ease(B.w * .42, B.w * .60, Math.abs(x - B.x))); line[i] += (B.dy + B.r * (x - B.x) - line[i]) * calm; } return WL() + o * (1.35 - WL()) + dive * 1.7; };
+  const lineAt = () => { const o = over(), side = Math.sin(o * Math.PI); for (let i = 0; i < N; i++) { const x = X(i), k = x / asp; line[i] = h[i] + swell(x) * (1 + 1.5 * side) + side * (.16 * Math.sin(k * 2.6 + 1.2) + .05 * Math.sin(k * 8 - now * 4)); } return WL() + o * (1.35 - WL()) + dive * 1.7; };
   const read = (x: number) => { const k = Math.max(0, Math.min(N - 1.001, (x / asp * .5 + .5) * (N - 1))), i = Math.floor(k), f = k - i; return line[i] * (1 - f) + line[i + 1] * f; };
   // --- drawing
   let unit = 0; const use = (g: Prog) => { gl.useProgram(g.p); gl.uniform2f(g.u.res, asp, 1); gl.uniform1f(g.u.t, now); unit = 0; return g.u; };
@@ -106,7 +105,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     tex(u.tx, s.t.t); gl.uniform1f(u.alpha, s.a ?? 1); gl.uniform1f(u.wet, s.top === undefined ? 0 : 1); gl.uniform1f(u.keep, s.keep ?? 0); gl.uniform1f(u.lit, s.lit ?? 0); tex(u.wt, T.water.t); gl.uniform1f(u.foam, s.foam ?? 0); gl.uniform1fv(u.hs, line); gl.uniform1f(u.wl, s.top ?? 0); gl.uniform1f(u.bend, s.bend ?? 0);
     gl.uniform2f(u.p, s.x + n * hh / 2, s.y - c * hh / 2); gl.uniform2f(u.ux, w * c, w * n); gl.uniform2f(u.uy, -hh * n, hh * c); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
-  // The log: old ship timber lying low in the water, only its bleached top is dry (owner, 31 ธ.ค.: wood, but no posts, no sign that pops up like an event banner, and words that do not hang in the air).
+  // The log: old ship timber hanging in the middle of the water, clear of the surface (owner, 31 ธ.ค.: "ให้มันอยู่ตรงกลางๆ ไม่ต้องให้ลอยขึ้นบน"; wood, but no posts, no sign that pops up like an event banner, and words that do not hang in the air).
   // The words of the page (.hs-board) are cut into the wood here, letter by letter where the page has them, so the water, the light and the movement go over wood and words together. The html stays for readers and search.
   const LOGS = ["log-wide", "log-tall"].map((n) => { const im = new Image(); im.src = opt.art + n + ".webp"; wait.push(im.decode().catch(() => {})); return im; }); wait.push(document.fonts.ready.then(() => {}));
   let cutAs = ""; const carve = () => {
@@ -131,9 +130,9 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
     B.dy += (Math.max(-.028, Math.min(.028, (l + m + n) / 3)) - B.dy) * k; B.r += (Math.max(-.012, Math.min(.012, (n - l) / (b - a) * .7)) - B.r) * k;
     opt.board.style.transform = `translate3d(0,${(-B.dy * opt.hero.clientHeight / 2).toFixed(2)}px,0) rotate(${(-B.r).toFixed(5)}rad)`;
   };
-  // the one in the ring floats beside the log, on a phone behind its far end
-  const ring = (top: number) => { const w = tall ? .27 : .38, x = asp * (tall ? .66 : .76) + .012 * Math.sin(now * .5), y = top + read(x) + (tall ? .045 : 0); return { w, h: w * T.hum.h / T.hum.w, x, y, sl: (read(x + w * .4) - read(x - w * .4)) / (w * .8) }; };
-  const FISH = [[0, -.80, .10, .10, 0], [1, -.62, .078, -.075, 2.1], [2, -.90, .12, .05, 1.2]]; // which, height, size, speed, start
+  // the one in the ring floats on the line, over the button; on a phone over the far end of the log
+  const ring = (top: number) => { const w = tall ? .27 : .38, x = asp * (tall ? .66 : .76) + .012 * Math.sin(now * .5), y = top + read(x) + (tall ? .02 : 0); return { w, h: w * T.hum.h / T.hum.w, x, y, sl: (read(x + w * .4) - read(x - w * .4)) / (w * .8) }; };
+  const FISH = [[0, -.80, .10, .10, 0], [1, -.88, .078, -.075, 2.1], [2, -.90, .12, .05, 1.2]]; // which, height, size, speed, start
   const swim = (top: number) => FISH.forEach(([n, yw, h0, v0, s0]) => { if (tall && n === 1) return; const y0 = tall ? -.90 : yw, span = asp * 2 + .6, x = (((now * v0 + s0 + 40 * span) % span) - span / 2), y = y0 + .02 * Math.sin(now * .9 + s0 * 3), wag = Math.sin(now * (n === 2 ? 2.4 : 6) + s0); sprite({ t: T.fish[n], x, y, h: h0 * (tall ? .8 : 1) * (1 + .02 * wag), r: .05 * wag * (n === 2 ? 1.6 : 1), flip: v0 < 0, top, keep: .93, foam: 0 }); });
   let bits: number[][] = []; // drops over the water, bubbles in it: [x, y, vx, vy, size, 0 drop / 1 bubble, age]
   const draw = () => {
