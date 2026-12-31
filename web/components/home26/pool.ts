@@ -10,23 +10,23 @@ const FULL = `#version 300 es
 in vec2 a; out vec2 s; uniform vec2 res; void main(){ s=(a*2.-1.)*vec2(res.x,1.); gl_Position=vec4(a*2.-1.,0.,1.); }`;
 const LINEF = `float line(float x){ float k=clamp((x/res.x*.5+.5)*${N - 1}.,0.,${N - 1}.001-.002); int i=int(k); float f=k-float(i); int j=min(i+1,${N - 1}), a=max(i-1,0), b=min(i+2,${N - 1});
   float p0=hs[a],p1=hs[i],p2=hs[j],p3=hs[b]; float h=.5*(2.*p1+(p2-p0)*f+(2.*p0-5.*p1+4.*p2-p3)*f*f+(3.*p1-p0-3.*p2+p3)*f*f*f); return wl+h; } // through the points without corners`;
-const SCENE = HEAD + `in vec2 s; uniform sampler2D tx,film; uniform float hs[${N}],wl,wl0,foot,fa,at,cover; uniform vec2 page;
+const SCENE = HEAD + `in vec2 s; uniform sampler2D tx,film; uniform float hs[${N}],wl,wl0,foot,fa,at,cover; uniform vec2 page; uniform float melt;
 ${SEA}
 ${LINEF}
 vec2 at_(vec2 p){ float H=max(2.*res.x/fa,(1.-wl0)/foot), wide=2.*res.x/(H*fa), c=clamp(at,wide*.5,1.-wide*.5); return vec2(c+p.x/(H*fa),foot+(wl0-p.y)/H); }
 vec3 mov(vec2 p){ vec2 v=at_(p); v=1.-abs(1.-abs(v)); return texture(film,vec2(v.x,1.-(1.-v.y))).rgb; }
-void main(){ float L=line(s.x), e=.004, sl=(line(s.x+e)-line(s.x-e))/(2.*e), d=(s.y-L)/sqrt(1.+sl*sl), D=max(-d,0.), px=1./page.x; vec3 c;
+void main(){ float L=line(s.x), sl=dFdx(L)/dFdx(s.x), d=(s.y-L)/sqrt(1.+sl*sl), D=max(-d,0.), px=1./page.x; vec3 c;
   if(d>-px){ vec2 q=s; float lens=smoothstep(.030,0.,d); q.y+=lens*lens*.045; vec2 v=at_(q), X=dFdx(v), Y=dFdy(v); // sharpened a little; bent where the water climbs the glass
     vec3 n=mov(q), g=texture(film,v+X).rgb+texture(film,v-X).rgb+texture(film,v+Y).rgb+texture(film,v-Y).rgb; c=clamp(n+(n*4.-g)*.10*(1.-lens),0.,1.); c+=vec3(.8,.95,1.)*.22*lens*lens; }
   else c=vec3(0.);
   if(d<px){ float n1=texture(tx,vec2(s.x*.30+t*.012,s.y*.30-t*.016),2.6).g-.45, n2=texture(tx,vec2(s.x*.55-t*.018,s.y*.40+t*.010),2.6).g-.45, deep=smoothstep(-.10,.52,D+n1*.08);
-    vec3 w=mix(vec3(.10,.66,.86),vec3(.012,.36,.64),deep);
+    vec3 w=mix(vec3(.16,.76,.92),vec3(.03,.58,.84),deep);
     float a=s.x*.55+D*.20, ray=texture(tx,vec2(a*.42+t*.006,.13+t*.004),2.).g*texture(tx,vec2(a*.85-t*.008,.61),2.).g; w+=vec3(.55,.90,.92)*smoothstep(.16,.42,ray)*.34*exp(-D*1.5); // light falling through
     w+=vec3(.50,.85,.90)*pow(seaLit(tx,vec2(s.x*2.2,s.y*3.0),t),2.)*.10*exp(-D*1.1);
     vec2 b=s+vec2(n1*.20+n2*.12+.010*sin(s.y*30.+t*1.6),n2*.12)*(.3+min(D,.5)); b.y+=D*.45; vec3 m=(mov(b)+mov(b+vec2(.026,.016))+mov(b-vec2(.024,.018))+mov(b+vec2(-.020,.030)))*.25; w=mix(w,m*vec3(.62,.96,1.06)+vec3(0.,.05,.08),.72*exp(-D*4.6)*(1.-cover)*smoothstep(.985,.90,at_(b).y)); // the film goes on into the water
     float skin=.030+.022*(n1+.45)+.010*sin(s.x*5.+t*1.1); w=mix(w,vec3(.62,.95,1.),.62*exp(-D/.016)); w+=vec3(.55,.85,.9)*.42*smoothstep(.006,0.,abs(D-skin))*smoothstep(-.10,.12,n2+.04); // the underside of the surface
     w=mix(w,sea(tx,vec2(s.x,-(s.y+1.))*page.x,page.y,0.),pow(smoothstep(-.72,-1.,s.y),1.5)); c=mix(w,c,smoothstep(-px,px,d)); }
-  c=mix(c,vec3(1.),smoothstep(.0052+px,.0052-px,abs(d))*.92); o=vec4(c,1.); }`;
+  c=mix(c,vec3(1.),smoothstep(.0052+px,.0052-px,abs(d))*.92); o=vec4(c,1.)*mix(1.,smoothstep(-1.,-1.+64./page.x,s.y),melt); }`; // melt = the foot of the picture dissolves into the sea of the page that lies under it (Sea.tsx, LEAD): two pictures side by side always show a line
 const VS = `#version 300 es
 in vec2 a; uniform vec2 res; uniform vec2 p,ux,uy; out vec2 q; out vec2 w; void main(){ q=a; w=p+ux*(a.x-.5)+uy*a.y; gl_Position=vec4(w.x/res.x,w.y,0.,1.); }`;
 const SPRITE = HEAD + `in vec2 q,w; uniform sampler2D tx,wt; uniform float alpha,wet,bend,keep,lit,foam,hs[${N}],wl; ${LINEF}
@@ -82,7 +82,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   // --- size
   let W = 0, H = 0, asp = 1, tall = false, q = 1; const WL = () => (tall ? -.20 : -.30); // the water line, as in premiere.css (--line)
   const size = () => {
-    const r = opt.hero.getBoundingClientRect(), d = Math.min((devicePixelRatio || 1) * q, 2, Math.sqrt((r.width < 700 ? 1.6e6 : 4.2e6) / Math.max(1, r.width * r.height))); asp = r.width / r.height; tall = asp < .92;
+    const r = opt.hero.getBoundingClientRect(), d = Math.min((devicePixelRatio || 1) * q, 2, Math.sqrt((r.width < 700 ? 1.05e6 : 3.2e6) / Math.max(1, r.width * r.height))); asp = r.width / r.height; tall = asp < .92;
     W = el.width = Math.max(2, Math.round(r.width * d)); H = el.height = Math.max(2, Math.round(r.height * d)); place(); draw();
   };
   // --- the water line: a row of points tied together like a string, on top of a slow swell. The shader and the swim ring read the same row.
@@ -138,7 +138,7 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   const draw = () => {
     if (!W || dead.v) return; const top = lineAt(), o = over(); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     const u = use(P.scene); tex(u.tx, T.water.t); tex(u.film, FILM.t); gl.uniform1fv(u.hs, line); gl.uniform1f(u.wl, top); gl.uniform1f(u.wl0, WL()); gl.uniform1f(u.foot, .87); gl.uniform1f(u.fa, FILM.w / FILM.h); gl.uniform1f(u.at, .5); gl.uniform1f(u.cover, Math.min(1, o * 1.6));
-    gl.uniform2f(u.page, el.clientHeight / 2, seaTime()); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.uniform2f(u.page, el.clientHeight / 2, seaTime()); gl.uniform1f(u.melt, opt.calm ? 0 : 1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     bits.forEach((b) => sprite({ t: b[5] ? BUB : DROP, x: b[0], y: b[1], h: b[4], a: Math.min(1, b[6] * 8) * (b[5] ? Math.max(0, 1 - b[6] / 2.6) * .8 : 1) }));
     const log = () => sprite({ t: T.log, x: B.x, y: B.y + B.dy, h: B.h, r: B.r, top, keep: .995, foam: 1, lit: 1 });
     swim(top); if (!tall) log();
@@ -152,11 +152,11 @@ export function startPool(el: HTMLCanvasElement, opt: Opt): Pool | null {
   if (has) opt.reels.forEach((v) => { const f = () => { if (dead.v) return; if (v === opt.film()) fresh = true; v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); });
   const film = () => { const m = opt.film(); if (m.readyState < 2 || m.paused || (has && !fresh)) return; fresh = false; fill(FILM, m, m.videoWidth, m.videoHeight, false, false); if (wash > 3 && rise > 3 && m.duration - m.currentTime < UP + .08) { wash = 0; splash(asp * -.6, 1.4, 14); } };
   const splash = (x: number, p: number, many: number) => { push(x, p, 3); const y = WL() + read(x); for (let j = 0; j < (tall ? many * .6 : many); j++) { const a = Math.random() * 2 - 1; bits.push([x + a * .10, y, a * .5, .5 + Math.random() * .9 * Math.min(1.3, p), .014 + Math.random() * .026, 0, 0]); if (j % 2) bits.push([x + a * .14, y - .03 - Math.random() * .10, a * .05, .05 + Math.random() * .08, .012 + Math.random() * .022, 1, 0]); } };
-  // --- clock. If the device cannot keep up, the picture gets coarser
-  let raf = 0, last = 0, on = false, slow = 0, count = -40, idle = 2;
+  // --- clock. A phone draws 30 pictures a second (the films have no more), so the thumb has the rest. If the device cannot keep up, the picture gets coarser
+  let raf = 0, last = 0, on = false, slow = 0, count = -30, idle = 2;
   const tick = (ms: number) => {
-    raf = requestAnimationFrame(tick); const dt = Math.max(0, Math.min(.05, (ms - last) / 1000 || .016)), real = ms - last; last = ms; now += dt;
-    if (real < 200 && ++count > 0) { slow += real; if (count === 50) { if (slow / 50 > 24 && q > .5) { q = Math.max(.5, q * .8); size(); } slow = count = 0; } }
+    raf = requestAnimationFrame(tick); if (tall && ms - last < 30) return; const dt = Math.max(0, Math.min(.05, (ms - last) / 1000 || .016)), real = ms - last; last = ms; now += dt;
+    if (real < 200 && ++count > 0) { slow += real; if (count === 30) { if (slow / 30 > (tall ? 41 : 24) && q > .5) { q = Math.max(.5, q * .8); size(); } slow = count = 0; } }
     if (rise < 9) { const a = rise; rise += dt; if (a < IN && rise >= IN) { splash(-asp * .3, .9, 10); splash(asp * .35, .7, 8); } } if (wash < 9) { const a = wash; wash += dt; if (a < UP + .1 && wash >= UP + .1) opt.turn(); const e = UP + HOLD + DOWN * .85; if (a < e && wash >= e) { splash(asp * .2, .8, 9); splash(-asp * .5, .6, 7); } } if (hop < 9) { const a = hop; hop += dt; if (a < .9 && hop >= .9) splash(ring(WL()).x, -1.1, 9); }
     if ((idle -= dt) < 0) { idle = 1.6 + Math.random() * 2.4; const x = (Math.random() * 1.8 - .9) * asp; push(x, .16 + Math.random() * .16, 3); bits.push([x, -.98, 0, .16 + Math.random() * .1, .012 + Math.random() * .02, 1, 0]); }
     const r = opt.hero.getBoundingClientRect(); dive += (Math.max(0, Math.min(1, -r.top / r.height)) - dive) * Math.min(1, dt * 14); move(dt); float(dt); film();

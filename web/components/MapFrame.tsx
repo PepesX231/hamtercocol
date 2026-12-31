@@ -25,7 +25,7 @@ export function MapFrame({ photo }: { photo?: boolean } = {}) {
     const here = () => Object.fromEntries(Object.entries(sections).filter(([, s]) => document.getElementById(s.target)));
     // a map told that it is off screen skips its fall. On the trial home it loads early and waits (home26/MapStage.tsx), so it is not told before it has fallen
     const shown = () => visible || (!!photo && el.contentDocument?.querySelector<HTMLElement>(".map-canvas")?.dataset.landing !== "settled");
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; send({ type: "hh-visible", visible: shown() }); }, { threshold: 0.02 });
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting && (!photo || e.intersectionRatio > .24); send({ type: "hh-visible", visible: shown() }); }, { threshold: photo ? [0, .25] : .02 });
     io.observe(el);
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== location.origin || event.source !== el.contentWindow) return;

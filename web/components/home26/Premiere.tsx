@@ -7,8 +7,8 @@ import { startPool, type Pool } from "./pool";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
 // The students' films fill the first screen in turn and the sea stands over the lens (pool.ts); a wave covers each change (owner, 31 ธ.ค.: not Mo alone, and less to read:
-// only his question is on the wood). The small button carries the name of the film on screen and opens that one; the other two are in the same window.
-// world/mo-now-* = Mo in front of the faculty and the friends cheering, cut from mo.mp4 without the game's level sign. -m is for phones, cut for a tall picture by dev/hero3d/tall/tall.py. The button answers the question on the wood (owner: "แล้วตกลงทันไหม").
+// only his one sentence is on the wood). The small button carries the name of the film on screen and opens that one; the other two are in the same window.
+// world/mo-now-* = Mo in front of the faculty and the friends cheering, cut from mo.mp4 without the game's level sign. -m is for phones, cut for a tall picture by dev/hero3d/tall/tall.py. The wood says it straight out, no question (owner, 31 ธ.ค.: "ยื่นมหาลัยปีนี้ทันไปเลยจบๆ").
 const FILMS = [
   { name: "เรื่องของโม", clip: "mo-now", full: "mo-960.mp4", poster: "mo.webp" },
   { name: "RE//SLASH", clip: "reslash", full: "reslash.mp4" },
@@ -20,7 +20,7 @@ const phone = () => innerWidth / innerHeight < .92;
 export function Premiere() {
   const [open, setOpen] = useState(false), [paused, setPaused] = useState(false), [live, setLive] = useState(false), [flat, setFlat] = useState(false), [now, setNow] = useState(0), [pick, setPick] = useState(0);
   const root = useRef<HTMLElement>(null), dialog = useRef<HTMLDialogElement>(null), stage = useRef<HTMLCanvasElement>(null), board = useRef<HTMLDivElement>(null), reelA = useRef<HTMLVideoElement>(null), reelB = useRef<HTMLVideoElement>(null), show = useRef({ at: 0, b: false, run: false }), pool = useRef<Pool | null>(null);
-  useEffect(() => { if (calm()) { setPaused(true); setFlat(true); } }, []);
+  useEffect(() => { if (calm()) { setPaused(true); setFlat(true); } }, []); // no pause button (owner, 31 ธ.ค.: "มีปุ่มหยุดไว้ทำไร"): whoever asks the phone for less motion gets the still picture
   useEffect(() => {
     if (new URLSearchParams(location.search).get("to") !== "h26-courses") return;
     const timer = window.setTimeout(() => goTo("h26-courses", false), 750);
@@ -34,12 +34,12 @@ export function Premiere() {
     // the next film waits on its first picture; a short silent start is what makes an iPhone fetch it
     const ready = () => { const v = reels[s.b ? 0 : 1]; load(v, s.at + 1); v.play().then(() => { if (v !== film()) { v.pause(); v.currentTime = 0; } }).catch(() => {}); };
     const turn = () => { const old = film(), v = reels[s.b ? 0 : 1]; if (!s.run || v.readyState < 3) return; s.b = !s.b; s.at = (s.at + 1) % FILMS.length; v.play().catch(() => {}); old.pause(); setNow(s.at); setTimeout(ready, 900); };
-    load(reels[0], 0); s.at = 0; s.b = false; reels[0].addEventListener("playing", ready, { once: true });
+    load(reels[0], 0); s.at = 0; s.b = false; const first = () => { if (reels[0].currentTime > 5) { reels[0].removeEventListener("timeupdate", first); ready(); } }; reels[0].addEventListener("timeupdate", first); // the second film waits until the page itself has come in
     pool.current = startPool(stage.current!, { art, film, reels, turn, calm: calm(), hero: root.current!, board: board.current!, onReady: () => setLive(true) });
     if (!pool.current) setFlat(true);
     return () => { pool.current?.destroy(); pool.current = null; };
   }, []);
-  // Everything here stops when the scene is off screen, the tab is hidden, the film is open, or the visitor pauses it.
+  // Everything here stops when the scene is off screen, the tab is hidden, the film is open.
   useEffect(() => {
     const el = root.current!, film = () => (show.current.b ? reelB : reelA).current!;
     let near = false;
@@ -48,7 +48,7 @@ export function Premiere() {
       show.current.run = run; pool.current?.run(run);
       if (run) film().play().catch(() => {}); else film().pause();
     };
-    const io = new IntersectionObserver(([e]) => { near = e.isIntersecting; sync(); });
+    const io = new IntersectionObserver(([e]) => { near = e.intersectionRatio > .14; sync(); }, { threshold: [0, .15] }); // nearly gone is gone: the page below needs the phone for itself
     const off = afterLoader(() => io.observe(el)); document.addEventListener("visibilitychange", sync);
     const touch = () => { if (show.current.run && film().paused) film().play().catch(() => {}); }; addEventListener("touchend", touch, { passive: true }); // a phone that saves power starts films only on a touch
     return () => { removeEventListener("touchend", touch); off(); io.disconnect(); document.removeEventListener("visibilitychange", sync); };
@@ -62,15 +62,12 @@ export function Premiere() {
       <canvas ref={stage} className="hs-stage" aria-hidden="true" />
       {[reelA, reelB].map((r, i) => <video key={i} ref={r} className="hs-reel" muted playsInline loop preload="none" aria-hidden="true" tabIndex={-1} />)}
       <div ref={board} className="hs-board">
-        <h1 id="hs-title"><span>ยังไม่มีพอร์ต</span> <span>ยื่นมหาลัยปีนี้<em>ทันไหม?</em></span></h1>
+        <h1 id="hs-title"><span>ยังไม่มีพอร์ต</span> <span>ยื่นมหาลัยปีนี้<em>ทัน</em></span></h1>
       </div>
       <div className="hs-do">
-        <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}><b>ทัน!</b> เริ่มเลย<Arrow /></button>
+        <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button>
         <button type="button" className="hs-see" aria-label={"ดูคลิป " + FILMS[now].name} onClick={(e) => { mouse.current = e.detail > 0; setPick(now); setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg><span key={now}>{FILMS[now].name}</span></button>
       </div>
-      <button type="button" className="hs-pause" aria-label={paused ? "เล่นภาพเคลื่อนไหวต่อ" : "หยุดภาพเคลื่อนไหว"} onClick={() => setPaused(!paused)}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={paused ? "M6 3 21 12 6 21Z" : "M5 4h5v16H5zm9 0h5v16h-5z"} /></svg>
-      </button>
       <dialog ref={dialog} className="hh-screen" aria-label="คลิปของนักเรียน" onClose={() => { setOpen(false); if (mouse.current) (document.activeElement as HTMLElement | null)?.blur(); }} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
         {open && <div>
           <div className="hh-bar">{FILMS.map((f, i) => <button key={f.name} type="button" className="hh-pick" aria-pressed={i === pick} onClick={() => setPick(i)}>{f.name}</button>)}<button autoFocus type="button" className="hh-shut" aria-label="ปิดวิดีโอ" onClick={() => dialog.current?.close()}>×</button></div>
@@ -82,8 +79,8 @@ export function Premiere() {
 }
 
 const BANNERS = [
- {src:"dekday-site/index.html",href:"https://www.hamsterhub.co/dekday",label:"วันเด็ก 2570 ไปล่าสมบัติกัน สมัครฟรี",
- trim:"#top .wb,#top .btn{border-radius:0!important}#bar,#bub,#diver,.hc,.cl.c1{display:none!important}.hx{padding-top:44px!important}@media(max-width:760px){#top{height:100vh!important;min-height:0!important}.do{display:none!important}.hx{padding-top:18px!important}.hx .ev{font-size:17px}.hook,.wb{margin-bottom:10px!important}.wb{padding-block:6px!important}.hx .btn{padding-block:8px!important;min-height:0!important}}"}
+ {src:"dekday-site/banner.html",href:"https://www.hamsterhub.co/dekday",label:"วันเด็ก 2570 ไปล่าสมบัติกัน สมัครฟรี",
+ trim:"#top .wb,#top .btn{border-radius:0!important}#top .btn{border:3px solid #332b63;box-shadow:0 6px 0 #332b63;color:#2b2358}#bar,#bub,#diver,.hc,.cl.c1{display:none!important}.hx{padding-top:44px!important}@media(max-width:760px){#top{height:100vh!important;min-height:0!important}.do{display:none!important}.hx{padding-top:18px!important}.hx .ev{font-size:17px}.hook,.wb{margin-bottom:10px!important}.wb{padding-block:6px!important}.hx .btn{padding-block:8px!important;min-height:0!important}}"}
 ];
 
 const start=Date.parse("2027-01-09T19:00:00+07:00");

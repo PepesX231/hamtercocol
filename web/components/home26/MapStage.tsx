@@ -294,7 +294,7 @@ export function MapStage() {
         shift = Math.min(0, Math.round(limit - bottom));
         guide.parentElement?.style.setProperty("--guide-shift", shift + "px");
       };
-      const adjust = () => { if (!guideFrame && inView) guideFrame = requestAnimationFrame(placeGuide); };
+      const adjust = () => { if (!guideFrame && inView) guideFrame = window.setTimeout(placeGuide, 240); }; // reading its place on every frame made the page stick
       const position = new MutationObserver(adjust);
       const attachGuide = () => {
         if (guide?.isConnected) return;
@@ -308,7 +308,7 @@ export function MapStage() {
       };
       window.addEventListener("resize", adjust);
       stop = () => {
-        position.disconnect(); cancelAnimationFrame(guideFrame);
+        position.disconnect(); clearTimeout(guideFrame);
         guide?.removeEventListener("transitionend", adjust);
         window.removeEventListener("resize", adjust);
         watch.disconnect(); landing?.cancel(); cancelAnimationFrame(spring);

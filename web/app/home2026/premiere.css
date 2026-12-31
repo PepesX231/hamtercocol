@@ -236,10 +236,9 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-board > * {text-shadow:0 0 .12em #22100a,0 -.03em .04em #22100a}
 .hs[data-live] .hs-board {opacity:0}
 .hs-board > * {position:absolute;left:6%;right:6%;display:flex;align-items:center;justify-content:center;margin:0}
-.hs h1 {top:0;height:98%;gap:.28em;white-space:nowrap;font:600 calc(var(--u)*5.8)/1.3 var(--head);letter-spacing:0;color:inherit}
+.hs h1 {top:0;height:98%;gap:.28em;white-space:nowrap;font:600 calc(var(--u)*6.5)/1.3 var(--head);letter-spacing:0;color:inherit}
 .hs h1 em {font-style:normal;color:#ffd23f}
 .hs-do {position:absolute;z-index:3;right:max(5.6vw,24px);top:calc(var(--h)*var(--line) + var(--u)*11.6);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.6)}
-.hs-want b {font-weight:600;color:#c22f12}
 .hs-want {min-height:max(56px,calc(var(--u)*7))}
 .hs-see {display:inline-flex;align-items:center;gap:.5em;min-height:44px;padding:0 .6em;background:none;color:#fff;font:500 max(17px,calc(var(--u)*2.2))/1.2 var(--head)}
 .hs-see svg {width:.9em;height:.9em}
@@ -248,13 +247,11 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 @media(prefers-reduced-motion:reduce) {.hs-see span {animation:none}}
 .hs-see:hover {color:#ffd84a}
 .hs-see:focus-visible {outline:3px solid #fff;outline-offset:2px}
-.hs-pause {position:absolute;z-index:4;right:10px;bottom:10px;display:grid;place-items:center;width:44px;height:44px;color:#fff}
-.hs-pause svg {width:16px;height:16px}
 @media(max-aspect-ratio:92/100) {
  .hs {--u:min(1vw,var(--h)/190);--line:.6}
  .hs-board {--bh:calc(var(--u)*36);top:calc(var(--h)*var(--line) + var(--u)*5);left:calc(50vw - var(--bh)*1.275);width:calc(var(--bh)*2.55)}
  .hs-board > * {left:4%;right:4%;text-align:center}
- .hs h1 {display:block;top:17%;height:66%;font-size:calc(var(--u)*9);line-height:1.3}
+ .hs h1 {display:block;top:17%;height:66%;font-size:calc(var(--u)*10.2);line-height:1.26}
  .hs h1 span {display:block}
  .hs-do {left:24px;right:24px;top:calc(var(--h)*var(--line) + var(--u)*44.5);align-items:center;gap:calc(var(--u)*.8)}
  .hs-want {min-height:max(52px,calc(var(--u)*12.6));font-size:max(20px,calc(var(--u)*5.4))!important}
@@ -342,7 +339,8 @@ html[data-bar=night] {--sheet:#0b0710}
 
 /* University covers: the ring's far ends stay out of sight while they change sides. */
 .hh-edition .h26-book {transition-property:transform,opacity}
-.hh-edition .h26-book[data-end] {opacity:0;pointer-events:none}
+.hh-edition .h26-book {outline:1px solid transparent}
+.hh-edition .h26-book[data-end] {opacity:0;visibility:hidden;pointer-events:none;transition:transform .6s cubic-bezier(.2,.9,.25,1),opacity .3s,visibility 0s .3s}
 
 /* the night water ends in the paper under a moving surface, no straight cut */
 .hh-shore {position:absolute;z-index:-1;left:0;bottom:-1px;width:100%;height:clamp(220px,24vw,340px);pointer-events:none}
@@ -651,16 +649,61 @@ html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
 }
 /* The game card: words on plain navy; beside or under them the game, and the robot in front of it. */
 .h26-home.hh-edition .hh-offers .hh-camp-game {background:#0d1230}
-.h26 .hh-offers .hh-camp-game video {mix-blend-mode:normal;transform:none;filter:brightness(.86) saturate(1.1)}
-.hh-robot {position:absolute;z-index:-1;pointer-events:none;height:auto;max-width:none;filter:drop-shadow(0 0 16px #0d1230b3) brightness(1.08);transform-origin:70% 100%;animation:hh-stand 3.6s ease-in-out infinite alternate}
+.h26 .hh-offers .hh-camp-game video {mix-blend-mode:normal;transform:none;opacity:.88}
+.hh-robot {position:absolute;z-index:-1;pointer-events:none;height:auto;max-width:none;transform-origin:70% 100%;animation:hh-stand 3.6s ease-in-out infinite alternate}
 .hh-camp-game > :not(video,.hh-robot) {z-index:1}
-.hh-camp-game .hh-robot {width:336px;right:-52px;bottom:-6px}
+.hh-camp-game .hh-robot {width:368px;right:-68px;bottom:-22px} /* its soft shade is in the picture (robot-2 = robot.webp + 52 px all round): a css filter over a film is worked out again for every frame */
 @keyframes hh-stand {to {transform:scale(1.018) translateY(-2px)}}
 @media(max-width:1199px) {
  .h26 .hh-offers .hh-camp-game video {top:auto;bottom:0;left:0;right:0;width:100%;height:262px;object-position:62% 50%;-webkit-mask:linear-gradient(#0000,#000 34px);mask:linear-gradient(#0000,#000 34px)}
 }
 @media(min-width:1200px) {
  .h26 .hh-offers .hh-camp-game video {left:auto;right:0;width:57%;object-position:51% 50%;-webkit-mask:linear-gradient(90deg,#0000,#000 90px);mask:linear-gradient(90deg,#0000,#000 90px)}
- .hh-camp-game .hh-robot {width:min(76%,620px);right:-9%;bottom:-10px}
+ .hh-camp-game .hh-robot {width:min(83.2%,679px);right:calc(-9% - 29px);bottom:-39px}
 }
 @media(prefers-reduced-motion:reduce) {.hh-robot {animation:none}}
+
+/* Joins and weight (19, owner: "ยังเห็นขอบตัด ... แล็คมาก"). The foot of the first screen dissolves into the page's sea, which begins 64px higher, under it. */
+.hs {z-index:2}
+.hs[data-live] {background:none}
+.hs[data-live] .hs-still {visibility:hidden;transition:visibility 0s .5s}
+.hh-offers::before {content:"";position:absolute;z-index:-2;left:0;right:0;top:-64px;height:66px;background:#33ccec}
+.hh-sea {top:-64px}
+/* a phone shows three covers and all three whole, inside the screen */
+@media(max-width:860px) {
+ .hh-edition #h26-uni .h26-shelf {--bw:min(42vw,240px)}
+ .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.50 + var(--d)*.22))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-34deg))}
+}
+
+/* Whatever can be pressed looks like it (20, owner: "อะไรที่เป็นปุ่ม กดได้ต้องดูกดได้น่ากด"): one family with the main button, a dark line, a thick edge under it, and it goes down under the finger.
+   Yellow = go on; white = look at something. Nothing else on the page wears this edge. */
+.hh-edition :is(.hs-see,.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.h26-fin a.h26-line) {--e:5px;border:3px solid #332b63!important;border-radius:0;box-shadow:0 var(--e) 0 #332b63!important;color:#2b2358!important;transition:translate .1s,box-shadow .1s,background .2s;-webkit-tap-highlight-color:transparent}
+.hh-edition :is(.hh-camp .hh-camp-out,#h26-uni .h26-arrows button) {background:#ffc93c!important}
+.hh-edition .hs-see {background:#fff}
+.hh-edition .h26-fin a.h26-line {--e:clamp(6px,.5vw,9px);border-color:#04502a!important;box-shadow:0 var(--e) 0 #04502a!important;color:#03301a!important}
+.hh-edition .hs-do {gap:calc(var(--u)*1.6 + 6px)}
+.hh-edition .hs-see {min-height:44px;padding:0 .8em}
+.hh-edition .hs-see svg {color:#c22f12}
+.hh-edition .hh-camp .hh-camp-out {padding:9px 14px;font:600 18px/1.3 var(--head)}
+.hh-edition .hh-camp .hh-camp-out svg {width:20px;stroke-width:3}
+.hh-edition .hh-year-play {box-sizing:border-box;width:1.5em;height:1.5em;padding:.16em;border:3px solid #332b63;background:#ffc93c;box-shadow:0 5px 0 #332b63;margin-right:.18em}
+.hh-edition .hh-rail-go {transition:translate .1s,box-shadow .1s}
+@media(hover:hover) {
+ .hh-edition .hs-see:hover {background:#fff3c4}
+ .hh-edition :is(.hh-camp:hover .hh-camp-out,#h26-uni .h26-arrows button:hover) {background:#ffd96a!important}
+}
+.hh-edition :is(.hs-see:active,.hh-camp:active .hh-camp-out,#h26-uni .h26-arrows button:active,.h26-fin a.h26-line:active) {translate:0 var(--e);box-shadow:0 0 0 #332b63!important}
+.hh-edition .hh-year h2:active .hh-year-play {translate:0 5px;box-shadow:0 0 0 #332b63}
+.hh-edition .hh-year button:active + h2 .hh-year-play {translate:0 5px;box-shadow:0 0 0 #332b63}
+.hh-edition .h26-book:active {filter:brightness(1.05)}
+@media(max-width:700px) {.hh-edition .hs-want {white-space:nowrap}}
+@media(max-width:700px) {.hh-edition .hh-camp-web .hh-camp-out {bottom:15px;padding:5px 12px}}
+/* The first screen on a phone, after what good ones have in common (pinterest, 31 ธ.ค.): one picture, one sentence, one wide button under the thumb on the same edges as the sentence; the rest clearly smaller. */
+@media(max-width:700px) {
+ .hh-edition .hs-board {top:calc(var(--h)*var(--line) + var(--u)*3.4)}
+ .hh-edition .hs-do {left:calc(50vw - var(--u)*42);right:calc(50vw - var(--u)*42);top:calc(var(--h)*var(--line) + var(--u)*41.6);align-items:stretch;gap:calc(var(--u)*1.4 + 7px)}
+ .hh-edition .hs-want {min-height:max(54px,calc(var(--u)*14.4));font-size:max(21px,calc(var(--u)*6))!important;justify-content:space-between!important;padding:0 .55em 0 .9em!important}
+ .hh-edition .hs-see {align-self:center;min-height:38px;padding:0 .7em;font-size:16px}
+ .hh-edition .hs-see::after {content:"";position:absolute;inset:-6px}
+ .hh-edition .hs-see {position:relative;--e:4px}
+}
