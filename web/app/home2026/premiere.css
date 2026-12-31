@@ -231,8 +231,10 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-kid img {display:block;width:100%;height:auto;max-width:none}
 .hs-kid figcaption {position:absolute;left:64%;bottom:45%;display:flex;flex-direction:column;font:500 calc(var(--kid)*.03)/1.45 var(--head);white-space:nowrap}
 .hs-kid b {font-size:1.7em;font-weight:600;line-height:1.3}
-.hs-say {position:absolute;left:calc(var(--kid) + 1vw);right:max(3vw,20px);top:44%;translate:0 -50%;--f:min((100vw - var(--kid) - 5vw)/8.4,var(--h)*.105)}
+.hs-say {position:absolute;left:calc(var(--kid) + 1vw);right:max(3vw,20px);top:44%;translate:0 -50%;--f:min((100vw - var(--kid) - 5vw)/8.2,var(--h)*.115)}
 .hs h1 {margin:0;font:600 var(--f)/1.32 var(--head);color:inherit;white-space:nowrap}
+.hs-say p :is(b,span) {display:block}
+.hs-say p b {font-size:1.12em;font-weight:600}
 .hs h1 span {display:block}
 .hs-say p {margin:calc(var(--f)*.16) 0 0;font:500 calc(var(--f)*.41)/1.5 var(--head);color:inherit;white-space:nowrap}
 .hs-do {display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:calc(var(--f)*.5)}
@@ -248,12 +250,12 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 }
 /* upright screens: the sentence and the button above, he fills the rest from edge to edge */
 @media(max-aspect-ratio:92/100) {
- .hs {--f:min(10.8vw,var(--h)*.049);--kid:min(100vw,(var(--h) - var(--f)*8.35 - 82px)*.835)}
+ .hs {--f:min(12vw,var(--h)*.055);--kid:min(100vw,(var(--h) - var(--f)*7.25 - 84px)*.835)}
  .hs-say {--f:inherit;left:max(20px,5vw);right:max(20px,5vw);top:80px;translate:none}
  .hs h1 {line-height:1.27}
- .hs-say p {font-size:min(var(--f)*.46,4.5vw)}
+ .hs-say p {font-size:min(var(--f)*.46,4.4vw)}
  .hs-do {flex-wrap:nowrap;gap:12px;margin-top:calc(var(--f)*.4)}
- .hs-want {min-height:max(54px,calc(var(--f)*1.45))}
+ .hs-want {min-height:clamp(54px,calc(var(--f)*1.45),64px)}
  .hs-kid figcaption {left:63%;bottom:43.5%;font-size:max(13.5px,calc(var(--kid)*.037))}
 }
 
