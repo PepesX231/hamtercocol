@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ASK_PRICE, PRICES_CONFIRMED } from "@/lib/routes";
 import { LINE_URL } from "@/lib/site";
 
 /** Shows once the hero's buy button has scrolled out of view, so the action stays in reach while reading. */
@@ -18,7 +19,7 @@ export function BuyBar({ name, price, watch }: { name: string; price: string; wa
       <div className="st-wrap">
         <b>{name}</b>
         <span>{price}</span>
-        <a className="st-btn st-btn-line" href={LINE_URL} target="_blank" rel="noopener" tabIndex={on ? 0 : -1}>ทัก LINE สมัคร</a>
+        <a className="st-btn st-btn-line" href={LINE_URL} target="_blank" rel="noopener" tabIndex={on ? 0 : -1}>{PRICES_CONFIRMED ? "ทัก LINE สมัคร" : ASK_PRICE}</a>
       </div>
     </div>
   );

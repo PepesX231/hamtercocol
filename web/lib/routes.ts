@@ -1,16 +1,18 @@
 import { understand } from "./understand";
 // Hams Route: skills you can learn one at a time (Route), and sets of Routes for one goal (Package).
 // Source: Hamster_Hub_Claude_Handoff/01-design/routes (Routes HTML + route-store-v2 data), 22 Nov 2026.
-// Every Route and Package price here is a SAMPLE price from the design files and must be shown as such
-// (PRICE_NOTE) until the team confirms it. Port Express and Project Build Skill are real programs.
+// Every Route and Package price here is a SAMPLE from the design files. While PRICES_CONFIRMED is false no page shows
+// them: priceText() says "ask in LINE" instead. When the team confirms the numbers, correct them here and set it to true.
+// Port Express and Project Build Skill are real programs with their own confirmed prices.
 
 export const BASE = "/hamtercocol/next";
 export const art = (f: string) => `${BASE}/route-art/${f}`;
-export const PRICE_NOTE = "ราคาตัวอย่าง";
-export const PENDING = "รอทีมยืนยัน";
+export const PRICES_CONFIRMED: boolean = false;
+export const ASK_PRICE = "ถามราคาใน LINE";
+export const ASK_ROUND = "ถามรอบที่เปิดใน LINE";
 
 export type Discipline = { id: string; name: string; line: string; tile: string; tone: string };
-export type Route = { id: string; name: string; d: string; line: string; price: number; tile: string };
+export type Route = { id: string; th: string; name: string; d: string; line: string; price: number; tile: string };
 export type Package = {
   id: string;
   name: string;
@@ -36,31 +38,32 @@ export const DISCIPLINES: Discipline[] = [
   { id: "venture", name: "Startup & Pitch", line: "พาไอเดียไปเจอคนใช้", tile: "w-pitch", tone: "#F3DCE0" },
 ];
 
+// th = the name on the card, name = the English one under it
 export const ROUTES: Route[] = [
-  { id: "unity", name: "Unity Basics", d: "game", line: "ทำเกม Unity ฉากแรก", price: 1390, tile: "w-unity" },
-  { id: "game-design", name: "Game Design", d: "game", line: "ออกแบบกติกาให้คนลองเล่น", price: 1190, tile: "w-game-design" },
-  { id: "level", name: "Level Design", d: "game", line: "จัดฉากและจังหวะของด่าน", price: 1490, tile: "w-level" },
-  { id: "playtest", name: "Game Playtest", d: "game", line: "เก็บฟีดแบ็กจากผู้เล่น", price: 990, tile: "w-playtest" },
-  { id: "blender", name: "Blender 3D", d: "motion", line: "ปั้นโมเดลพร้อมใช้ในเกม", price: 1590, tile: "w-blender" },
-  { id: "animation", name: "3D Animation", d: "motion", line: "ทำให้ตัวละครขยับได้", price: 1790, tile: "w-animation" },
-  { id: "rig", name: "Character Rigging", d: "motion", line: "ตั้งโครงขยับตัวละคร", price: 1490, tile: "w-rig" },
-  { id: "vfx", name: "Unity VFX", d: "motion", line: "ทำเอฟเฟกต์ในฉากเกม", price: 1690, tile: "w-vfx" },
-  { id: "web", name: "Web Foundations", d: "web", line: "ทำเว็บหน้าแรกให้เปิดได้", price: 1290, tile: "w-web" },
-  { id: "ux", name: "UX/UI Design", d: "web", line: "ออกแบบหน้าจอตามโจทย์ผู้ใช้", price: 1390, tile: "w-ux" },
-  { id: "app", name: "App Prototype", d: "web", line: "ทำต้นแบบแอปที่กดได้", price: 1790, tile: "w-app" },
-  { id: "backend", name: "Backend API", d: "web", line: "เชื่อมแอปกับข้อมูล", price: 1490, tile: "w-backend" },
-  { id: "programming", name: "Programming Basics", d: "coding", line: "เข้าใจเงื่อนไข ลูป และตัวแปร", price: 890, tile: "w-programming" },
-  { id: "python", name: "Python Starter", d: "coding", line: "เขียนโปรแกรม Python ชิ้นแรก", price: 990, tile: "w-python" },
-  { id: "iot", name: "Arduino IoT", d: "coding", line: "ต่อวงจรและสั่งงานอุปกรณ์", price: 1690, tile: "w-iot" },
-  { id: "sensor", name: "Sensor Systems", d: "coding", line: "อ่านและแสดงข้อมูลเซนเซอร์", price: 1190, tile: "w-sensor" },
-  { id: "story", name: "Portfolio Story", d: "portfolio", line: "เล่าบทบาทและผลลัพธ์ของงาน", price: 1090, tile: "w-story" },
-  { id: "build", name: "Project Build", d: "portfolio", line: "พาโปรเจกต์ไปถึงชิ้นงานแรก", price: 1490, tile: "w-build" },
-  { id: "case", name: "Case Study", d: "portfolio", line: "บันทึกโจทย์ วิธีคิด และผลลัพธ์", price: 1190, tile: "w-case" },
-  { id: "review", name: "Portfolio Review", d: "portfolio", line: "ทบทวนและจัดลำดับหลักฐาน", price: 990, tile: "w-review" },
-  { id: "problem", name: "Problem Discovery", d: "venture", line: "หาโจทย์จากคนที่เจอปัญหาจริง", price: 1290, tile: "w-problem" },
-  { id: "validate", name: "Idea Validation", d: "venture", line: "ทดสอบไอเดียกับคนใช้", price: 1290, tile: "w-validate" },
-  { id: "demo", name: "Product Demo", d: "venture", line: "ทำเดโมให้คนลองใช้งาน", price: 1690, tile: "w-demo" },
-  { id: "pitch", name: "Demo & Pitch", d: "venture", line: "นำเสนอเดโมและเหตุผลเบื้องหลัง", price: 1690, tile: "w-pitch" },
+  { id: "unity", th: "พื้นฐาน Unity", name: "Unity Basics", d: "game", line: "ทำเกม Unity ฉากแรก", price: 1390, tile: "w-unity" },
+  { id: "game-design", th: "ออกแบบเกม", name: "Game Design", d: "game", line: "ออกแบบกติกาให้คนลองเล่น", price: 1190, tile: "w-game-design" },
+  { id: "level", th: "ออกแบบด่านเกม", name: "Level Design", d: "game", line: "จัดฉากและจังหวะของด่าน", price: 1490, tile: "w-level" },
+  { id: "playtest", th: "ทดสอบเกมกับผู้เล่น", name: "Game Playtest", d: "game", line: "เก็บฟีดแบ็กจากผู้เล่น", price: 990, tile: "w-playtest" },
+  { id: "blender", th: "ปั้น 3D ด้วย Blender", name: "Blender 3D", d: "motion", line: "ปั้นโมเดลพร้อมใช้ในเกม", price: 1590, tile: "w-blender" },
+  { id: "animation", th: "แอนิเมชัน 3D", name: "3D Animation", d: "motion", line: "ทำให้ตัวละครขยับได้", price: 1790, tile: "w-animation" },
+  { id: "rig", th: "ตั้งโครงตัวละคร", name: "Character Rigging", d: "motion", line: "ตั้งโครงขยับตัวละคร", price: 1490, tile: "w-rig" },
+  { id: "vfx", th: "เอฟเฟกต์ใน Unity", name: "Unity VFX", d: "motion", line: "ทำเอฟเฟกต์ในฉากเกม", price: 1690, tile: "w-vfx" },
+  { id: "web", th: "พื้นฐานทำเว็บ", name: "Web Foundations", d: "web", line: "ทำเว็บหน้าแรกให้เปิดได้", price: 1290, tile: "w-web" },
+  { id: "ux", th: "ออกแบบหน้าจอ", name: "UX/UI Design", d: "web", line: "ออกแบบหน้าจอตามโจทย์ผู้ใช้", price: 1390, tile: "w-ux" },
+  { id: "app", th: "ต้นแบบแอป", name: "App Prototype", d: "web", line: "ทำต้นแบบแอปที่กดได้", price: 1790, tile: "w-app" },
+  { id: "backend", th: "ระบบหลังบ้าน", name: "Backend API", d: "web", line: "เชื่อมแอปกับข้อมูล", price: 1490, tile: "w-backend" },
+  { id: "programming", th: "พื้นฐานเขียนโปรแกรม", name: "Programming Basics", d: "coding", line: "เข้าใจเงื่อนไข ลูป และตัวแปร", price: 890, tile: "w-programming" },
+  { id: "python", th: "เริ่มเขียน Python", name: "Python Starter", d: "coding", line: "เขียนโปรแกรม Python ชิ้นแรก", price: 990, tile: "w-python" },
+  { id: "iot", th: "IoT ด้วย Arduino", name: "Arduino IoT", d: "coding", line: "ต่อวงจรและสั่งงานอุปกรณ์", price: 1690, tile: "w-iot" },
+  { id: "sensor", th: "ระบบเซนเซอร์", name: "Sensor Systems", d: "coding", line: "อ่านและแสดงข้อมูลเซนเซอร์", price: 1190, tile: "w-sensor" },
+  { id: "story", th: "เล่าเรื่องในพอร์ต", name: "Portfolio Story", d: "portfolio", line: "เล่าบทบาทและผลลัพธ์ของงาน", price: 1090, tile: "w-story" },
+  { id: "build", th: "ลงมือทำโปรเจกต์", name: "Project Build", d: "portfolio", line: "พาโปรเจกต์ไปถึงชิ้นงานแรก", price: 1490, tile: "w-build" },
+  { id: "case", th: "กรณีศึกษา", name: "Case Study", d: "portfolio", line: "บันทึกโจทย์ วิธีคิด และผลลัพธ์", price: 1190, tile: "w-case" },
+  { id: "review", th: "รีวิวพอร์ต", name: "Portfolio Review", d: "portfolio", line: "ทบทวนและจัดลำดับหลักฐาน", price: 990, tile: "w-review" },
+  { id: "problem", th: "ค้นหาปัญหา", name: "Problem Discovery", d: "venture", line: "หาโจทย์จากคนที่เจอปัญหาจริง", price: 1290, tile: "w-problem" },
+  { id: "validate", th: "ทดสอบไอเดีย", name: "Idea Validation", d: "venture", line: "ทดสอบไอเดียกับคนใช้", price: 1290, tile: "w-validate" },
+  { id: "demo", th: "เดโมผลิตภัณฑ์", name: "Product Demo", d: "venture", line: "ทำเดโมให้คนลองใช้งาน", price: 1690, tile: "w-demo" },
+  { id: "pitch", th: "เดโมและนำเสนอ", name: "Demo & Pitch", d: "venture", line: "นำเสนอเดโมและเหตุผลเบื้องหลัง", price: 1690, tile: "w-pitch" },
 ];
 
 export const GOALS = [
@@ -111,6 +114,7 @@ export const disc = (id: string) => DISCIPLINES.find((d) => d.id === id)!;
 export const route = (id: string) => ROUTES.find((r) => r.id === id)!;
 export const pkg = (id: string) => PACKAGES.find((p) => p.id === id)!;
 export const baht = (n: number) => "฿" + n.toLocaleString("en-US");
+export const priceText = (n: number) => (PRICES_CONFIRMED ? baht(n) : ASK_PRICE);
 export const routesIn = (d: string) => ROUTES.filter((r) => r.d === d);
 export const packagesWith = (rid: string) => PACKAGES.filter((p) => p.routes.includes(rid));
 export const tile = (t: string) => art(t + ".webp");
@@ -122,6 +126,13 @@ export const LINK = {
   route: (r: string) => `${BASE}/routes/r/${r}/`,
   pkg: (p: string) => `${BASE}/routes/p/${p}/`,
 };
+
+// The first screen of /routes/: three ways in, each to something that is already there.
+export const WAYS_IN = [
+  { say: "ม.6 ต้องยื่นพอร์ตปีนี้", to: "Port Express", href: PROGRAMS[0].href, img: "/hamtercocol/img/portex-poster.webp", at: "9% 50%", out: true },
+  { say: "ไม่เคยเขียนโค้ด", to: route("programming").th, href: LINK.route("programming"), img: "/hamtercocol/img/h26-piece.webp", at: "40% 45%", out: false },
+  { say: "ชอบวาดรูป", to: disc("motion").name, href: LINK.disc("motion"), img: tile("w-rig"), at: "50% 60%", out: false },
+];
 
 // ---------- search: type a goal, get Routes and Packages ----------
 // Each topic: words that point to it, and what it shows.
@@ -155,7 +166,7 @@ function matchGoal(q: string): Found {
   const t = q.toLowerCase().replace(/\s+/g, " ").trim();
   const r = new Set<string>(), p = new Set<string>(), d = new Set<string>();
   if (t) {
-    for (const x of ROUTES) if (t.includes(x.name.toLowerCase()) || x.name.toLowerCase().includes(t)) r.add(x.id);
+    for (const x of ROUTES) if (t.includes(x.name.toLowerCase()) || x.th.toLowerCase().includes(t) || x.name.toLowerCase().includes(t)) r.add(x.id);
     for (const x of PACKAGES) if (t.includes(x.name.toLowerCase()) || x.name.toLowerCase().includes(t)) p.add(x.id);
     for (const tp of TOPICS) {
       if (!tp.words.some((w) => t.includes(w))) continue;
@@ -179,7 +190,7 @@ export const GOAL_EXAMPLES = ["อยากทำเกมไว้ยื่น�
 
 // What every page can say about applying. The steps are how it works today (LINE); the team should confirm.
 export const APPLY_STEPS = [
-  ["เลือก Route หรือแพ็กเกจ", "ดูชิ้นงานที่จะได้ทำ เวลา และราคา"],
-  ["ทัก LINE บอกชื่อที่เลือก", "ทีมตอบรอบที่เปิด ราคาจริง และเวลาเรียน"],
+  ["เลือก Route หรือแพ็กเกจ", "ดูชิ้นงานที่จะได้ทำ"],
+  ["ทัก LINE บอกชื่อที่เลือก", "ทีมตอบราคา รอบที่เปิด และเวลาเรียน"],
   ["ยืนยันรอบที่จะเรียน", "ทีมแจ้งวันเริ่มและวิธีชำระเงิน"],
 ] as const;

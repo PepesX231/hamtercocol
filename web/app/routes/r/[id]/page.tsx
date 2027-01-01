@@ -4,7 +4,7 @@ import { LegacyRuntime } from "@/components/LegacyRuntime";
 import { PackageCard, RouteCard } from "@/components/store/Cards";
 import { FaqAndSteps } from "@/components/store/Info";
 import { BuyBar } from "@/components/store/BuyBar";
-import { LINK, PENDING, PRICE_NOTE, ROUTES, baht, disc, packagesWith, routesIn, tile } from "@/lib/routes";
+import { ASK_PRICE, LINK, PRICES_CONFIRMED, ROUTES, baht, disc, packagesWith, routesIn, tile } from "@/lib/routes";
 import { LINE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -12,7 +12,7 @@ export function generateStaticParams() { return ROUTES.map((r) => ({ id: r.id })
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const key = (await params).id;
   const r = ROUTES.find((x) => x.id === key);
-  return { title: r ? `${r.name} | Hams Route` : "Hams Route", description: r?.line };
+  return { title: r ? `${r.th} ${r.name} | Hams Route` : "Hams Route", description: r?.line };
 }
 
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
@@ -31,13 +31,12 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <header className="st-hero">
           <div className="st-hero-art" style={{ background: d.tone }}><img src={tile(r.tile)} alt="" /></div>
           <div>
-            <p className="st-note" style={{ fontWeight: 600 }}>Route · {d.name}</p>
-            <h1 className="st-title">{r.name}</h1>
+            <h1 className="st-title">{r.th}</h1>
+            <p className="st-note" style={{ fontWeight: 600 }}>{r.name}</p>
             <p className="st-lead">{r.line}</p>
             <div className="st-buy" id="buy">
-              <span className="st-amount">{baht(r.price)}</span><span className="st-tag">{PRICE_NOTE}</span>
-              <span style={{ flexBasis: "100%" }} />
-              <a className="st-btn st-btn-line" href={LINE_URL} target="_blank" rel="noopener">ทัก LINE สมัคร Route นี้</a>
+              {PRICES_CONFIRMED && <><span className="st-amount">{baht(r.price)}</span><span style={{ flexBasis: "100%" }} /></>}
+              <a className="st-btn st-btn-line" href={LINE_URL} target="_blank" rel="noopener">{PRICES_CONFIRMED ? "ทัก LINE สมัคร Route นี้" : ASK_PRICE}</a>
               <a className="st-btn st-btn-ghost" href={LINK.disc(d.id)}>ดู Route อื่นในหมวด</a>
             </div>
           </div>
@@ -46,8 +45,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <section className="st-facts" aria-label="สรุป Route">
           <div><small>จะได้ทำ</small><b>{r.line}</b></div>
           <div><small>เหมาะกับ</small><b>{inPk.length ? inPk.map((p) => p.forWho).join(" · ") : `คนที่อยาก${d.line}`}</b></div>
-          <div><small>พื้นฐานที่ต้องมี</small><b>ทักถามทีมได้<span className="st-pending">{PENDING}</span></b></div>
-          <div><small>ระยะเวลา</small><b>เช็กรอบใน LINE<span className="st-pending">{PENDING}</span></b></div>
+          <div><small>พื้นฐานที่ต้องมี</small><b>ทักถามทีมได้</b></div>
+          <div><small>ระยะเวลา</small><b>เช็กรอบใน LINE</b></div>
         </section>
 
         {inPk.length > 0 && (
@@ -62,7 +61,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </section>
         <FaqAndSteps />
       </div>
-      <BuyBar name={r.name} price={`${baht(r.price)} · ${PRICE_NOTE}`} watch="buy" />
+      <BuyBar name={r.th} price={PRICES_CONFIRMED ? baht(r.price) : ""} watch="buy" />
       <LegacyRuntime view="shell" />
     </main>
   );

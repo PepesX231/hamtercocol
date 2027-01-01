@@ -4,15 +4,14 @@ import { img } from "./site";
 // "free" is the trial Path (part of a work). Home shows them as a row of cards; app/start/[id] is the one template for all of them:
 // a new Path is one more entry here, no new page.
 // Prices: the team's "Course 2027" post (Pathway 990, with a mentor = Starways 1,990). Path names are proposals, not a list from the team.
-// S(...) marks a value the team has not confirmed; it is underlined with dashes on the page.
-export type Fact = { v: string; sample?: boolean };
-const S = (v: string): Fact => ({ v, sample: true });
+// On the pages a Path is called "Route", the same word as the Hams Route store. No start date yet: the page says to ask in LINE (when: null).
+export type Fact = { v: string };
 const F = (v: string): Fact => ({ v });
 
 export type Course = {
   id: string; kind?: string; name: string; hook: string; line: string; bg: string; cut: string; tint: string; floor: string; // home card: the work cut out of its picture, the card's two colours
-  pic: string; clip?: string; picNote: string; contain?: boolean;
-  price: Fact; when?: Fact; mentor?: Fact; get: Fact[]; steps: { t: string; d: string }[];
+  pic: string; clip?: string; picNote: string; at?: string; // at: which part of the picture stays in the frame
+  price: Fact; when?: Fact | null; mentor?: Fact; get: Fact[]; steps: { t: string; d: string }[];
   works: { img: string; name: string; by: string }[]; cta: string;
 };
 const P = (d: string) => `/hamtercocol/map-app/projects/${d}/poster.jpg`;
@@ -31,14 +30,14 @@ const W = {
   voice: { img: P("voice-g"), name: "VOICE-G", by: "น้องออโต้" },
   exit: { img: P("smartexit"), name: "SmartExit", by: "น้องโบนัส" },
 };
-const QUESTS = [{ t: "รับเควส", d: "แต่ละด่านบอกชัดว่าต้องทำอะไร" }, { t: "ทำเอง", d: "ติดตรงไหน ถามเทรนเนอร์ในคอมมูนิตี้ได้" }, { t: "ส่งตรวจ", d: "คนที่สร้าง Path เป็นคนตรวจ ยังไม่ผ่านก็แก้แล้วส่งใหม่" }];
-const PATH = { price: F("990 บาท"), when: S("รอประกาศวันเรียน"), mentor: F("1,990 บาท"), steps: QUESTS, cta: "ทัก LINE สมัคร Path นี้" };
+const QUESTS = [{ t: "รับเควส", d: "แต่ละด่านบอกชัดว่าต้องทำอะไร" }, { t: "ทำเอง", d: "ติดตรงไหน ถามเทรนเนอร์ในคอมมูนิตี้ได้" }, { t: "ส่งตรวจ", d: "คนที่สร้าง Route เป็นคนตรวจ ยังไม่ผ่านก็แก้แล้วส่งใหม่" }];
+const PATH = { price: F("990 บาท"), when: null, mentor: F("1,990 บาท"), steps: QUESTS, cta: "ทัก LINE สมัคร Route นี้" };
 
 export const FREE: Course =
-  { id: "free", name: "ลองชิ้นแรกก่อน", hook: "ลองทำบางส่วนของงานจริง", line: "เรียน Path ทดลองใน HamsQuest ก่อน แล้วค่อยตัดสินใจ", bg: "#ffe6cc", cut: img("p-free.webp"), tint: "#f6e4cd", floor: "#8a5a2b",
-    pic: img("h26-piece.webp"), contain: true, picNote: "ชิ้นส่วนจากเกม Overblend ของน้องออกัส", price: F("ฟรี"),
+  { id: "free", name: "ลองชิ้นแรกก่อน", hook: "ลองทำบางส่วนของงานจริง", line: "เรียน Route ทดลองใน HamsQuest ก่อน แล้วค่อยตัดสินใจ", bg: "#ffe6cc", cut: img("p-free.webp"), tint: "#f6e4cd", floor: "#8a5a2b",
+    pic: "/hamtercocol/map-app/projects/overblend/slide-1.jpg", at: "100% 50%", picNote: "ตัวอย่าง: Overblend ของน้องออกัส", price: F("ฟรี"),
     get: [F("ชิ้นส่วนของงานที่ทำเอง"), F("รู้ว่าตัวเองชอบทำเกม เว็บ แอป หรือ IoT")],
-    steps: [{ t: "เข้า HamsQuest", d: "เรียนออนไลน์ ไม่ต้องเขียนโปรแกรมเป็นมาก่อน" }, { t: "ทำ Path ทดลอง", d: "ทำตามเควสทีละขั้น" }, { t: "เลือก Pathway ต่อ", d: "ถ้าชอบ ก็ไปทำงานทั้งชิ้น" }],
+    steps: [{ t: "เข้า HamsQuest", d: "เรียนออนไลน์ ไม่ต้องเขียนโปรแกรมเป็นมาก่อน" }, { t: "ทำ Route ทดลอง", d: "ทำตามเควสทีละขั้น" }, { t: "เลือก Route ต่อ", d: "ถ้าชอบ ก็ไปทำงานทั้งชิ้น" }],
     works: [W.potato, W.tax, W.giggles], cta: "ทัก LINE ขอลองฟรี" };
 export const PATHS: Course[] = [
   { ...PATH, id: "game", kind: "เกม", name: "เกมที่เพื่อนขอเล่นซ้ำ", hook: "ออกแบบเอง เขียนเอง แล้วส่งให้เพื่อนเล่นได้จริง", line: "", bg: "#ffc93c", cut: img("p-game.webp"), tint: "#ffe28f", floor: "#f5a800",
@@ -48,7 +47,7 @@ export const PATHS: Course[] = [
   { ...PATH, id: "app", kind: "แอป", name: "แอปล่าแสตมป์ทั่วไทย", hook: "ไปถึงที่ไหน กดเช็กอิน แล้วเก็บแสตมป์", line: "", bg: "#a9dc8f", cut: img("p-app.webp"), tint: "#cfecc2", floor: "#3f8f35",
     pic: img("h26-giggles.webp"), picNote: "ตัวอย่าง: Giggles Map ของน้องคริส", get: [F("แอปของตัวเอง 1 แอป"), F("พื้นฐานทำแอปที่เอาไปทำงานอื่นต่อได้")], works: [W.giggles, W.tripora, W.growa] },
   { ...PATH, id: "iot", kind: "IoT", name: "ตู้จอดรถคิดเงินเอง", hook: "จับเวลา คิดค่าจอด แล้วให้สแกนจ่าย", line: "", bg: "#ffae85", cut: img("p-iot.webp"), tint: "#ffd3bd", floor: "#c9471a",
-    pic: img("path-iot.webp"), contain: true, picNote: "ตัวอย่าง: SmartParkin' ของน้องปันปัน", get: [F("อุปกรณ์ที่ทำงานเองได้ 1 ชิ้น"), F("พื้นฐานต่อวงจรและสั่งงานด้วยโค้ด")], works: [W.parkin, W.voice, W.exit] },
+    pic: "/hamtercocol/next/route-art/parkin.webp", picNote: "ตัวอย่าง: SmartParkin' ของน้องปันปัน", get: [F("อุปกรณ์ที่ทำงานเองได้ 1 ชิ้น"), F("พื้นฐานต่อวงจรและสั่งงานด้วยโค้ด")], works: [W.parkin, W.voice, W.exit] },
 ];
 export const COURSES: Course[] = [FREE, ...PATHS];
 

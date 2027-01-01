@@ -8,7 +8,7 @@ import { gather } from "@/lib/cardMotion";
 import { TypedWish } from "./TypedWish";
 import { HandNote } from "./HandDrawn";
 import { WorkCards } from "./WorkCards";
-import { LINK, baht, findForGoal, tile, art } from "@/lib/routes";
+import { LINK, findForGoal, priceText, tile, art } from "@/lib/routes";
 import { understand } from "@/lib/understand";
 
 // Answers come from the original search engine, which runs in the legacy part of the page (LegacyRuntime) and
@@ -225,8 +225,8 @@ function RouteMatches({ q, match }: { q: string; match: string }) {
   if (!f.understood) return null;
   const items = [
     ...f.programs.map((p) => ({ k: "g" + p.id, href: p.href, img: p.img, name: p.name, sub: `โปรแกรมเต็ม · ${p.price}` })),
-    ...f.packages.map((p) => ({ k: "p" + p.id, href: LINK.pkg(p.id), img: art(p.img), name: p.name, sub: `แพ็กเกจ · ${baht(p.price)}` })),
-    ...f.routes.slice(0, 6).map((r) => ({ k: "r" + r.id, href: LINK.route(r.id), img: tile(r.tile), name: r.name, sub: `Route · ${baht(r.price)}` })),
+    ...f.packages.map((p) => ({ k: "p" + p.id, href: LINK.pkg(p.id), img: art(p.img), name: p.name, sub: `แพ็กเกจ · ${priceText(p.price)}` })),
+    ...f.routes.slice(0, 6).map((r) => ({ k: "r" + r.id, href: LINK.route(r.id), img: tile(r.tile), name: r.name, sub: `Route · ${priceText(r.price)}` })),
   ].slice(0, 6);
   return (
     <div className="hm-found nx-found">

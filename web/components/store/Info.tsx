@@ -1,4 +1,4 @@
-import { APPLY_STEPS, LINK, PACKAGES, PRICE_NOTE, baht, route } from "@/lib/routes";
+import { APPLY_STEPS, LINK, PACKAGES, priceText, route } from "@/lib/routes";
 import { LINE_URL } from "@/lib/site";
 
 export function Compare() {
@@ -12,7 +12,7 @@ export function Compare() {
           <tr><th scope="row">ชิ้นงานที่ได้</th>{PACKAGES.map((p) => <td key={p.id}>{p.makes}</td>)}</tr>
           <tr><th scope="row">เหมาะกับ</th>{PACKAGES.map((p) => <td key={p.id}>{p.forWho}</td>)}</tr>
           <tr><th scope="row">Route ที่รวม</th>{PACKAGES.map((p) => <td key={p.id}>{p.routes.map((r) => route(r).name).join(", ")}</td>)}</tr>
-          <tr><th scope="row">ราคา</th>{PACKAGES.map((p) => <td key={p.id}><b>{baht(p.price)}</b> <span className="st-tag">{PRICE_NOTE}</span></td>)}</tr>
+          <tr><th scope="row">ราคา</th>{PACKAGES.map((p) => <td key={p.id}>{priceText(p.price)}</td>)}</tr>
           <tr><th scope="row"><span className="sr-only">ไปต่อ</span></th>{PACKAGES.map((p) => <td key={p.id}><a className="st-link" href={LINK.pkg(p.id)}>ดูแพ็กเกจ</a></td>)}</tr>
         </tbody>
       </table>
@@ -23,7 +23,6 @@ export function Compare() {
 // Answers say only what is known today; anything the team has not confirmed points to LINE.
 export const FAQ: [string, string][] = [
   ["Route กับแพ็กเกจต่างกันยังไง", "Route คือทักษะหนึ่งเรื่อง เลือกเรียนแยกได้ทีละเส้น ส่วนแพ็กเกจรวม 3 Route ที่ต่อกันจนได้ชิ้นงานหนึ่งชิ้นตามเป้าหมาย เช่น เว็บไว้ใส่พอร์ต หรือโปรเจกต์ส่งแข่ง"],
-  ["ราคาที่เห็นเป็นราคาจริงไหม", "ตอนนี้ราคาของ Route และแพ็กเกจเป็นราคาตัวอย่าง ราคาจริงและรอบที่เปิดเช็กได้ใน LINE ก่อนสมัคร"],
   ["ต้องมีพื้นฐานก่อนไหม", "แพ็กเกจ First Build ตั้งใจไว้สำหรับคนที่ยังไม่เคยทำโปรเจกต์ ส่วนพื้นฐานของแต่ละ Route ทีมกำลังสรุป ถ้าไม่แน่ใจ ทัก LINE ให้ทีมช่วยเลือกได้"],
   ["เรียนที่ไหน กี่ครั้ง", "รายละเอียดเวลาและสถานที่ของแต่ละ Route ทีมกำลังสรุป ทัก LINE เพื่อถามรอบที่เปิดอยู่"],
   ["Port Express และ Project Build Skill เป็นแพ็กเกจไหม", "ไม่ใช่ ทั้งสองเป็นโปรแกรมเต็มที่มีเงื่อนไขของตัวเอง Port Express เรียน 2 เดือน ราคา 5,990 บาท ส่วน Project Build Skill เป็นโปรแกรม 12 เดือน ราคา 19,990 บาท"],

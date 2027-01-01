@@ -4,7 +4,7 @@ import { LegacyRuntime } from "@/components/LegacyRuntime";
 import { PackageCard, RouteCard } from "@/components/store/Cards";
 import { FaqAndSteps } from "@/components/store/Info";
 import { BuyBar } from "@/components/store/BuyBar";
-import { LINK, PACKAGES, PENDING, PRICE_NOTE, art, baht, route, sumOf } from "@/lib/routes";
+import { LINK, PACKAGES, ASK_PRICE, PRICES_CONFIRMED, art, baht, route, sumOf } from "@/lib/routes";
 import { LINE_URL } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -32,9 +32,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <p style={{ marginTop: 10, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: "clamp(22px,2.4vw,30px)", lineHeight: 1.25 }}>{p.hook}</p>
           <p className="st-lead" style={{ maxWidth: "32em", fontSize: "clamp(18px,1.6vw,22px)", lineHeight: 1.5, color: "rgba(255,255,255,.88)", marginTop: 14 }}>{p.line}</p>
           <div className="st-buy" id="buy">
-            <span className="st-amount">{baht(p.price)}</span><span className="st-tag st-tag-dark">{PRICE_NOTE}</span>
-            <span style={{ flexBasis: "100%" }} />
-            <a className="st-btn st-btn-line" href={LINE_URL} target="_blank" rel="noopener">ทัก LINE สมัครแพ็กเกจนี้</a>
+            {PRICES_CONFIRMED && <><span className="st-amount">{baht(p.price)}</span><span style={{ flexBasis: "100%" }} /></>}
+            <a className="st-btn st-btn-line" href={LINE_URL} target="_blank" rel="noopener">{PRICES_CONFIRMED ? "ทัก LINE สมัครแพ็กเกจนี้" : ASK_PRICE}</a>
             <a className="st-btn st-btn-light" href="#routes">ดู Route ที่รวม</a>
           </div>
         </div>
@@ -43,8 +42,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <section className="st-facts" aria-label="สรุปแพ็กเกจ" style={{ marginTop: 40 }}>
           <div><small>ชิ้นงานที่ได้</small><b>{p.makes}</b></div>
           <div><small>เหมาะกับ</small><b>{p.forWho}</b></div>
-          <div><small>รวม</small><b>{p.routes.length} Route</b><span className="st-note">ถ้าแยกเรียน {baht(apart)}</span></div>
-          <div><small>ระยะเวลา</small><b>เช็กรอบใน LINE<span className="st-pending">{PENDING}</span></b></div>
+          <div><small>รวม</small><b>{p.routes.length} Route</b>{PRICES_CONFIRMED && <span className="st-note">ถ้าแยกเรียน {baht(apart)}</span>}</div>
+          <div><small>ระยะเวลา</small><b>เช็กรอบใน LINE</b></div>
         </section>
 
         <section className="st-block" id="routes" aria-label="Route ในแพ็กเกจ">
@@ -58,7 +57,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         </section>
         <FaqAndSteps />
       </div>
-      <BuyBar name={p.name} price={`${baht(p.price)} · ${PRICE_NOTE}`} watch="buy" />
+      <BuyBar name={p.name} price={PRICES_CONFIRMED ? baht(p.price) : ""} watch="buy" />
       <LegacyRuntime view="shell" />
     </main>
   );

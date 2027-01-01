@@ -1,6 +1,6 @@
-import { DISCIPLINES, LINK, PRICE_NOTE, art, baht, disc, route, tile, type Package, type Program, type Route } from "@/lib/routes";
+import { DISCIPLINES, LINK, art, disc, priceText, route, tile, type Package, type Program, type Route } from "@/lib/routes";
 
-const Plus = () => (
+export const Arrow = () => (
   <span className="st-plus" aria-hidden>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="square"><path d="M9 5l7 7-7 7" /></svg>
   </span>
@@ -9,29 +9,30 @@ const Plus = () => (
 /** A package, Apple-shelf style: one block of colour; the picture grows out of the same colour below the words. */
 export function PackageCard({ p }: { p: Package }) {
   return (
-    <a className="st-pk" href={LINK.pkg(p.id)} style={{ background: p.bg }} aria-label={`${p.name} ${baht(p.price)}`}>
+    <a className="st-pk" href={LINK.pkg(p.id)} style={{ background: p.bg }} aria-label={`${p.name} ${p.hook} ${priceText(p.price)}`}>
       <span className="st-pk-t">
         <b>{p.name}</b>
         <em>{p.hook}</em>
-        <i>{baht(p.price)} <span className="st-tag st-tag-dark">{PRICE_NOTE}</span></i>
+        <i>{priceText(p.price)}</i>
       </span>
       <img src={art(p.img)} alt="" decoding="async" />
-      <Plus />
+      <Arrow />
     </a>
   );
 }
 
-/** A single Route: its own white box, the piece on top, name and price under it. */
+/** A single Route: the piece on top, the Thai name, the English one small under it, and the price (or where to ask for it). */
 export function RouteCard({ r, showDisc = false }: { r: Route; showDisc?: boolean }) {
   return (
-    <a className="st-card" href={LINK.route(r.id)} aria-label={`${r.name} ${baht(r.price)}`}>
+    <a className="st-card" href={LINK.route(r.id)} aria-label={`${r.th} ${r.name} ${priceText(r.price)}`}>
       <span className="st-card-t">
         {showDisc && <small>{disc(r.d).name}</small>}
-        <b>{r.name}</b>
-        <span className="st-price">{baht(r.price)} <span className="st-tag">{PRICE_NOTE}</span></span>
+        <b>{r.th}</b>
+        <em>{r.name}</em>
+        <span className="st-price">{priceText(r.price)}</span>
       </span>
       <img src={tile(r.tile)} alt="" decoding="async" />
-      <Plus />
+      <Arrow />
     </a>
   );
 }
