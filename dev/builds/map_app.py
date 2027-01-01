@@ -90,7 +90,7 @@ def main():
         # data-wait on the iframe: the map is built and its pictures are on the graphics chip, but it falls only when the page calls __hhMap.land()
         [
                 "qe=e=>{Fe||Ie||Ue||(He??=e,",
-                "qe=e=>{if(!Ue&&!Fe&&!Ie&&window.frameElement&&`wait`in window.frameElement.dataset){globalThis.__hhMap.land=()=>{He=null,Ve=requestAnimationFrame(qe)},Be.forEach(e=>{e.position.y=0}),c.render(u,b),Be.forEach((e,t)=>{e.position.y=mm(0,t,Be.length,Ge)}),c.render(u,b),window.parent.dispatchEvent(new Event(`hh:map`));return}Fe||Ie||Ue||(He??=e,"
+                "qe=e=>{if(!Ue&&!Fe&&!Ie&&window.frameElement&&`wait`in window.frameElement.dataset){globalThis.__hhMap.land=q=>{if(q){Ke();return}He=null,Ve=requestAnimationFrame(qe)},Be.forEach(e=>{e.position.y=0}),c.render(u,b),Be.forEach((e,t)=>{e.position.y=mm(0,t,Be.length,Ge)}),c.render(u,b),window.parent.dispatchEvent(new Event(`hh:map`));return}Fe||Ie||Ue||(He??=e,"
         ],
         [
                 "i=r.clone().sub(w.target);Qe(",

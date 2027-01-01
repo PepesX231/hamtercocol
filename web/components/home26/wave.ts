@@ -40,10 +40,10 @@ export function wave(title: HTMLElement) {
   const draw = (t: number) => { gl.uniform1f(U.t, t / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   const end = () => { if (raf < 0) clearTimeout(-raf); else cancelAnimationFrame(raf); raf = 0; delete title.dataset.wet; };
   const go = () => {
-    const hs = title.closest<HTMLElement>(".hs")!; if (raf || !ready || gl.isContextLost() || document.hidden || hs.hasAttribute("data-away") || document.documentElement.hasAttribute("data-doze")) return;
+    const hs = title.closest<HTMLElement>(".hs")!; if (raf || !ready || gl.isContextLost() || document.hidden || hs.hasAttribute("data-away") || document.documentElement.hasAttribute("data-doze") || document.documentElement.hasAttribute("data-lite")) return;
     write(); gl.uniform1f(U.seed, Math.random()); const t0 = performance.now(); let last = t0, drawn = 0; draw(0); title.dataset.wet = "";
     const step = (n: number) => { const t = n - t0; if (t > LONG && drawn < 15 * LONG / 1000) { if (++poor > 1) clearInterval(timer); } else if (t > LONG) poor = 0; // a machine that cannot keep up twice running is left in peace
-      if (t > LONG || hs.hasAttribute("data-away") || gl.isContextLost()) { end(); return; } if (!small || n - last > 36) { last = n; drawn++; draw(Math.max(0, t)); } raf = small ? -window.setTimeout(() => { raf = requestAnimationFrame(step); }, 40) : requestAnimationFrame(step); }; raf = requestAnimationFrame(step);
+      if (t > LONG || hs.hasAttribute("data-away") || document.documentElement.hasAttribute("data-lite") || gl.isContextLost()) { end(); return; } if (!small || n - last > 36) { last = n; drawn++; draw(Math.max(0, t)); } raf = small ? -window.setTimeout(() => { raf = requestAnimationFrame(step); }, 40) : requestAnimationFrame(step); }; raf = requestAnimationFrame(step);
   };
   const first = setTimeout(() => { go(); timer = window.setInterval(go, EVERY); }, 1300);
   title.addEventListener("pointerenter", go); // whoever touches the words sets them going

@@ -1,4 +1,6 @@
 "use client";
+import { lite } from "./lite";
+import { wantsStill } from "./MapStill";
 import { wave } from "./wave";
 import { doze } from "./doze";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -51,7 +53,7 @@ export function Premiere() {
     if (!calm()) v.src = art + (tall() ? "works-m.mp4" : "works-l.mp4") + "#t=0.1"; // the very first frame is still half faded; the still picture is the one at .1 s
     if (!document.getElementById("hhL") || w.__hhSkip) { setLive(true); return () => v.removeAttribute("src"); }
     w.__hhHold = 1; const free = () => { w.__hhHold = 0; }, go = () => setLive(true), on = (t: EventTarget, e: string) => new Promise((r) => t.addEventListener(e, r, { once: true }));
-    const map = on(window, "hh:map"); // the map is built behind the loader too (MapStage.tsx), so its heavy moment is not felt later
+    const map = wantsStill() ? 0 : on(window, "hh:map"); // the map is built behind the loader too (MapStage.tsx), so its heavy moment is not felt later
     const pics = [...document.querySelectorAll<HTMLImageElement>(".hs img")].filter((i) => i.clientWidth).map((i) => { i.loading = "eager"; return i.decode().catch(() => {}); });
     Promise.all([...pics, document.fonts.ready, on(window, "hh:sea"), calm() || v.readyState > 1 ? 0 : on(v, "loadeddata")]).then(() => Promise.race([calm() ? 0 : map, new Promise((r) => setTimeout(r, 2500))])).then(free); const late = setTimeout(free, 6000); // a poor connection is not kept outside
     addEventListener("hh:opening", go, { once: true }); addEventListener("hh:loaded", go, { once: true });
@@ -64,6 +66,7 @@ export function Premiere() {
     return () => clearTimeout(timer);
   }, []);
   useEffect(() => torn ? wave(document.getElementById("hs-title")!) : undefined, [torn]);
+  useEffect(() => torn ? lite() : undefined, [torn]);
   // the film in the tear plays only while it is seen
   useEffect(() => {
     const v = film.current;

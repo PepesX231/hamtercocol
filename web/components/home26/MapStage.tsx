@@ -1,4 +1,5 @@
 "use client";
+import { MapStill, wantsStill } from "./MapStill";
 import { useEffect, useRef, useState } from "react";
 import { MapFrame } from "@/components/MapFrame";
 import { KINDS, PINS, mid, type Pin } from "@/lib/pins";
@@ -15,7 +16,7 @@ type V3 = { x: number; y: number; z: number };
 type Hook = {
   groups: Map<string, { scale: V3; children: { geometry: { getAttribute(n: string): { count: number; getX(i: number): number; getY(i: number): number; getZ(i: number): number } } }[] }>;
   camera: { zoom: number; top: number; bottom: number; left: number; right: number; matrixWorld: { elements: number[] }; matrixWorldInverse: { elements: number[] }; projectionMatrix: { elements: number[] } };
-  controls: { maxZoom: number }; draw(): void; land?(): void; near?: number; rest?(t: number): boolean | number;
+  controls: { maxZoom: number }; draw(): void; land?(now?: boolean): void; near?: number; rest?(t: number): boolean | number;
   paint?(all: { code: string; material: { color: { setHex(n: number): void }; emissive: { setHex(n: number): void } } }[]): void; ground?(x: number, z: number, id: string): number; fit?(ids: string[]): number; aim?(at: V3, ids: string[]): void;
 };
 const THICK = 0.24; // how thick the map's pieces are, in its own units
@@ -78,10 +79,12 @@ export function MapStage() {
   const root = useRef<HTMLElement>(null);
   const [near, setNear] = useState(false);
   const [open, setOpen] = useState(false);
+  const [still, setStill] = useState(false), ask = useRef<number[] | null>(null); // a phone: pictures first (MapStill.tsx); ask = the place that was pressed
 
   useEffect(() => {
     // The map is built behind the loading screen, long before anybody gets to it, and waits above its place (data-wait on the iframe);
     // it falls the moment the visitor comes down to it (owner, 2 ม.ค.: "โหลดไว้ก่อน พอเลื่อนลงมาก็ตกลงมาเลย"). Built on arrival it froze a phone for most of a second and the works stood up after four.
+    if (wantsStill()) { setStill(true); return; }
     if (document.getElementById("hhL") && !(window as unknown as { __hhSkip?: number }).__hhSkip) { setNear(true); return; }
     const t = setTimeout(() => setNear(true), 1800); // came from another page, no loading screen: once the first screen has settled
     return () => clearTimeout(t);
@@ -241,6 +244,15 @@ export function MapStage() {
         up = true; box.dataset.up = ""; el.dataset.up = "";
         const W = canvas.clientWidth, H = canvas.clientHeight;
         const ms = all().filter(pp).map((m) => ({ e: pp(m)!, x: parseFloat(m.style.left), far: Math.hypot(parseFloat(m.style.left) - W / 2, parseFloat(m.style.top) - H / 2) })).sort((a, b) => a.far - b.far);
+        if (ask.current) { // the phone's picture stood here already: everything is in its place at once, the picture goes, and the pressed place opens
+          const [x, y] = ask.current; box.dataset.pins = ""; tidy(); land.forEach((l) => { l.h = l.goal; l.v = 0; }); hook.draw();
+          fold = window.setTimeout(() => {
+            el.dataset.still = "gone"; const f = el.querySelector("iframe")!.getBoundingClientRect(); let best = 1e9, hit: HTMLElement | undefined;
+            all().filter((m) => pp(m) && !m.hasAttribute("data-edge")).forEach((m) => { const r = m.querySelector(".pp-n")!.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 + f.left - x, r.top + r.height / 2 + f.top - y); if (d < best) { best = d; hit = m; } });
+            hit?.click();
+          }, 260);
+          return;
+        }
         if (calm) { box.dataset.pins = ""; tidy(); return; }
         ms.forEach(({ e }, i) => {
           e.animate([
@@ -267,7 +279,7 @@ export function MapStage() {
         if (dead || !loaded || document.hidden || !inView) return;
         if (up) { tidy(); return; }
         if (away()) return;
-        const held = el.querySelector("iframe")!; if ("wait" in held.dataset) { if (!hook.land) return; delete held.dataset.wait; hook.land(); }
+        const held = el.querySelector("iframe")!; if ("wait" in held.dataset) { if (!hook.land) return; delete held.dataset.wait; if (ask.current) entered = true; hook.land(!!ask.current); }
         layout();
         if (canvas.dataset.landing === "falling") entered = true;
         if (canvas.dataset.landing !== "settled" || !all().some(pp)) return;
@@ -341,8 +353,9 @@ export function MapStage() {
 
   // laid out as on the current home (owner, 24 ธ.ค.): the title above, the map in the middle under it
   return (
-    <section className="mp-map h26-mapsec" id="map" ref={root} data-open={open || undefined}>
+    <section className="mp-map h26-mapsec" id="map" ref={root} data-still={still ? "" : undefined} data-open={open || undefined}>
       {near ? <MapFrame photo /> : <span className="h26-wait" />}
+      {still && <MapStill onAsk={(x, y) => { ask.current = [x, y]; setNear(true); }} />}
       <div className="mp-title"><h2><i>Hams</i> for Thailand</h2><p>ผลงานน้องๆ จากทั่วไทย</p></div>
     </section>
   );

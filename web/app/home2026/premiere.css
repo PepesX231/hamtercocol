@@ -842,3 +842,17 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 
 /* a phone: the slow lights and the swing of the button go in small steps nobody sees, so the screen is not painted anew 60 times a second for them (2 ม.ค.) */
 @media(pointer:coarse) {.hh-sea [data-b] {animation-timing-function:steps(45)} .hh-edition .hs-do button.hs-want {animation-timing-function:steps(36)}}
+
+/* the phone's map: pictures that fall and then are nothing but pictures (MapStill.tsx) */
+.mp-still {position:absolute;z-index:1;left:6.4%;top:calc(50% + 41px);width:87.2%;padding:0;border:0;background:none;translate:0 -50%;color:#1d1712;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mp-still img {position:absolute;max-width:none;opacity:0;pointer-events:none}
+.mp-still b {position:absolute;translate:-50% -50%;font:700 17px/1 "IBM Plex Sans Thai",var(--font-display),sans-serif;white-space:nowrap;paint-order:stroke;-webkit-text-stroke:4px #fff;opacity:0;pointer-events:none} .mp-still small {margin-left:.15em;font-size:.62em}
+.mp-still[data-step=fall] img {animation:mp-fall .72s calc(var(--i)*85ms) both} .mp-still[data-step=fall] b {animation:mp-name .34s calc(1.15s + var(--i)*35ms) cubic-bezier(.3,1.6,.5,1) both}
+.mp-still[data-step=done] :is(img,b) {opacity:1}
+@keyframes mp-fall {0% {opacity:0;transform:translateY(-62svh);animation-timing-function:cubic-bezier(.5,0,.9,.6)} 18% {opacity:1} 66% {opacity:1;transform:none;animation-timing-function:ease-out} 80% {transform:translateY(-9px);animation-timing-function:ease-in} to {opacity:1;transform:none}}
+@keyframes mp-name {from {opacity:0;transform:translateY(8px) scale(.5)} to {opacity:1;transform:none}}
+.mp-still b[data-hot] {color:#b8430a;animation:mp-wait .5s ease-in-out infinite alternate!important} @keyframes mp-wait {from {opacity:1;transform:none} to {opacity:1;transform:translateY(-7px) scale(1.15)}}
+.mp-map[data-still] iframe {opacity:0} .mp-map[data-still=gone] iframe {opacity:1} .mp-map[data-still=gone] .mp-still {display:none}
+
+/* a phone that cannot keep up (lite.ts) */
+html[data-lite] .hh-shoal {display:none} html[data-lite] :is(.hh-sea [data-b],.hs-want,.hh-robot,.hh-camps *) {animation:none!important}
