@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { START } from "@/lib/pathway";
 import { img } from "@/lib/site";
 import { Arrow } from "./Arrow";
-import { Ham } from "@/components/home26/Life";
 
 // Universities: seniors' covers standing like portfolios, the visitor's own orange one in the middle and it stays there until somebody moves it (owner, 31 ธ.ค.: "มันต้องขึ้นอันนี้ค้างไว้ เด็ก69"), a real senior on both sides.
 // Only as many covers stand there as fit whole: none is cut by the edge of the screen (fit).
@@ -16,7 +15,7 @@ export function Shelf() {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { box.current!.dataset.go = ""; io.disconnect(); } }, { threshold: 0.35 });
     io.observe(box.current!);
     // how far each further cover reaches, measured from the places in premiere.css
-    const ro = new ResizeObserver(([e]) => { const w = e.contentRect.width, b = (box.current!.firstElementChild as HTMLElement).offsetWidth; setFit(Math.max(1, Math.min(7, Math.floor(innerWidth <= 860 ? (innerWidth / 2 / b - .95) / .2 : (Math.min(innerWidth, w * 1.2) / 2 / b - .95) / .41)))); });
+    const ro = new ResizeObserver(([e]) => { const w = e.contentRect.width, b = (box.current!.firstElementChild as HTMLElement).offsetWidth; setFit(Math.max(1, Math.min(7, Math.floor(innerWidth <= 860 ? (innerWidth / 2 / b - .95) / .2 : (Math.min(innerWidth, w * 1.2) / 2 / b - .95) / .6)))); });
     ro.observe(box.current!); return () => { io.disconnect(); ro.disconnect(); };
   }, []);
   return (
@@ -29,7 +28,6 @@ export function Shelf() {
             ? <button key={n} type="button" className="h26-book" data-end={Math.abs(d) > fit || undefined} style={s} aria-label={`รุ่นพี่ที่ติดมหาลัย คนที่ ${n}`} aria-current={!d || undefined} onClick={(e) => { if (d) go(i); else if (!e.detail || Math.abs(e.clientX - drag.current) < 10) { setOpen(n); big.current?.showModal(); } }}><img src={img(`dek69-${n}.webp`)} alt="" loading="lazy" draggable={false} /></button>
             : <a key="own" className="h26-book h26-own" data-end={Math.abs(d) > fit || undefined} style={s} href={START("free")} aria-current={!d || undefined} draggable={false} onClick={(e) => { if (d) { e.preventDefault(); go(i); } }}><b>PORTFOLIO</b><img src={img("cs-uni.webp")} alt="" draggable={false} /><strong>เด็ก 69</strong></a>;
         })}
-        <Ham key={"ham" + at} who="grad" />
       </div>
       {/* the cover in the middle opens large, so the faculty and the name can be read */}
       <dialog ref={big} className="hh-cover" aria-label="รุ่นพี่ที่ติดมหาลัย" onClick={() => big.current?.close()} onClose={() => { setOpen(0); (document.activeElement as HTMLElement | null)?.blur(); }}>

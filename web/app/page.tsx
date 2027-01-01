@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
+import { Firsts } from "@/components/home26/Firsts";
 import { Finale } from "@/components/home26/Finale";
 import { Camps } from "@/components/home26/Camps";
 import { Premiere, EventTicket } from "@/components/home26/Premiere";
@@ -29,7 +30,6 @@ export default function Home() {
       <div className="hh-offers">
       <Sea />
       <Shoal />
-      <span className="hh-swim" aria-hidden="true"><img src="/hamtercocol/next/home26/world/ham-hum.webp" alt="" width={560} height={578} draggable={false} /></span>
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
         <h2><span className="nw">แคมป์สร้างเกมและเว็บ</span> <span className="nw">ต้อนรับปีใหม่</span></h2>
@@ -38,13 +38,14 @@ export default function Home() {
       </div>
       <div className="hh-land">
       <Sheet />
-      <Story2026 />
-      <div className="hh-map-scroll"><MapStage /></div>
       <section id="h26-uni" className="h26-sec">
-        <h2>Hamster in Top University</h2>
-        <p className="hh-uni-say">รุ่นพี่ DEK69 17 จาก 48 คน <span className="nw">กดดูชื่อกับคณะได้ทุกคน</span></p>
+        <h2>ทุกพอร์ต <span className="nw">เริ่มจากหน้าว่าง</span></h2>
+        <p className="hh-uni-say">รุ่นพี่ DEK69 ที่ติดมหาลัยแล้ว <span className="nw">กดดูชื่อกับคณะได้</span></p>
         <Shelf />
       </section>
+      <Firsts />
+      <Story2026 />
+      <div className="hh-map-scroll"><MapStage /></div>
       <div className="hh-dusk" aria-hidden="true"><i /></div>
       </div>
       <Finale />

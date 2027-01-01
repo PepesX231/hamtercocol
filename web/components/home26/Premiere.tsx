@@ -18,9 +18,8 @@ const FILMS = [
 ];
 // the many first times one has here, one after another (owner, 1 ม.ค.); moved by css alone. Seven words: @keyframes hs-roll counts on it.
 const FIRSTS = ["เกมแรก", "เว็บแรก", "แอปแรก", "ทีมแรก", "เวทีแรก", "ถ้วยแรก", "พอร์ตแรก"];
-// what this place is, without a word (owner, 1 ม.ค.: the place and the people): three real pictures tell one story, one learns (the room), makes (the booth in the tear), stands on a stage. Two prints, torn out like the sheet: the room lies on top of the tear,
-// the stage at the foot of the words, where it holds the left side in balance (owner: "เหมือนเทไปทางใดทางนึง"). More pictures than these read as scraps (designer and customers, 1 ม.ค.). [picture, left, top, width, turn, where it came from x, y] in % of the picture of the students
-const BITS: [string, number, number, number, number, number, number][] = [["stage", -33.5, 59.5, 40, -3, 280, -90], ["class", 20, -15, 46, -2, 60, 200]];
+// The claim of the headline, proved (owner, 1 ม.ค.: "เล่นเรื่อง port เอาเล่มพอร์ตพี่ๆ มาติด จุฬา ลาดกระบัง เกษตร ... ได้รางวัลระดับประเทศ ที่ 1"): on the sheet lie the seniors' books (real covers, baked as books: dev/hero-kid/paper/books.js),
+// at the tear the cup. The words on the strip are those of the certificate in Idin's hand (NSC 2025, ชนะเลิศ, ระดับนักเรียน); it is a royal one: nothing may cover or cut it.
 const HOLE = "polygon(6.4% 56.5%,7.5% 53.4%,9.0% 50.7%,10.4% 47.9%,11.8% 45.0%,13.0% 42.1%,14.5% 39.3%,16.1% 36.7%,17.6% 34.1%,19.1% 31.4%,20.8% 28.8%,22.0% 26.7%,23.2% 24.7%,24.2% 22.3%,25.4% 20.2%,26.7% 18.3%,28.4% 16.8%,29.8% 14.9%,30.7% 12.5%,32.3% 10.9%,33.8% 9.2%,36.0% 8.1%,38.2% 7.1%,40.3% 5.7%,42.6% 5.2%,44.9% 4.6%,47.2% 4.2%,49.5% 3.7%,51.7% 2.8%,54.0% 2.6%,56.3% 2.1%,58.4% 3.0%,60.5% 4.0%,62.7% 4.7%,64.6% 6.4%,66.5% 7.7%,68.6% 8.9%,70.6% 10.1%,72.6% 11.2%,74.5% 12.9%,76.4% 14.4%,78.3% 15.1%,80.3% 15.8%,82.0% 17.1%,83.7% 18.4%,85.5% 19.7%,87.2% 20.8%,89.0% 22.0%,90.7% 23.4%,92.4% 24.8%,94.0% 26.2%,95.1% 28.5%,96.4% 30.6%,97.6% 32.9%,98.6% 35.2%,99.4% 37.7%,100.2% 40.2%,101.1% 42.6%,102.0% 45.0%,102.7% 47.6%,103.5% 50.1%,104.0% 52.5%,104.7% 54.9%,105.4% 57.3%,106.2% 59.6%,106.8% 62.0%,107.3% 64.5%,107.2% 67.2%,107.6% 69.6%,108.2% 72.1%,108.2% 74.7%,108.3% 76.9%,108.6% 79.1%,109.1% 81.4%,109.1% 83.6%,109.3% 85.9%,109.2% 88.1%,109.0% 90.4%,109.4% 92.6%,109.2% 94.9%,108.8% 97.2%,108.2% 100.1%,107.4% 103.0%,107.1% 106.2%,106.8% 109.3%,105.8% 112.1%,105.5% 115.2%,104.6% 118.1%,103.8% 121.0%,102.9% 123.8%,101.9% 126.6%,100.5% 129.0%,99.0% 131.2%,97.7% 133.6%,96.6% 136.3%,95.0% 138.4%,93.5% 140.6%,92.0% 142.8%,89.8% 144.3%,88.6% 146.8%,86.8% 148.7%,84.7% 150.3%,82.7% 152.1%,80.5% 153.8%,78.3% 155.2%,76.3% 157.2%,74.2% 158.7%,71.9% 160.0%,69.6% 161.1%,67.3% 162.3%,65.0% 163.5%,63.1% 163.4%,61.3% 163.2%,59.4% 163.5%,57.5% 163.7%,55.6% 163.4%,53.7% 163.1%,51.9% 162.9%,50.0% 162.2%,48.2% 161.4%,46.4% 160.6%,44.8% 160.1%,43.1% 159.8%,41.5% 159.3%,40.0% 158.6%,38.4% 157.9%,36.9% 157.1%,35.4% 156.2%,33.9% 155.4%,32.4% 154.5%,30.9% 153.5%,28.9% 151.6%,26.9% 149.8%,25.1% 147.7%,23.5% 145.2%,21.5% 143.4%,19.8% 141.0%,18.3% 138.5%,16.3% 136.6%,14.7% 134.2%,13.2% 131.7%,12.3% 129.0%,11.3% 126.4%,10.6% 123.7%,9.6% 121.1%,8.9% 118.4%,8.4% 115.6%,7.5% 112.9%,7.1% 110.1%,6.8% 107.2%,6.1% 104.4%,5.8% 102.3%,5.5% 100.2%,5.2% 98.1%,4.6% 96.1%,4.2% 94.0%,4.0% 91.9%,4.2% 89.7%,4.3% 87.5%,4.1% 85.4%,3.9% 83.3%,4.0% 80.5%,3.8% 77.8%,3.8% 75.1%,4.1% 72.4%,4.8% 69.8%,5.0% 67.1%,5.3% 64.4%,5.8% 61.8%,6.1% 59.1%)";
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -53,11 +52,11 @@ export function Premiere() {
     <section className="hs" aria-labelledby="hs-title" data-live={live || undefined}>
       <Exam />
       <figure className="hs-kid">
-        {BITS.map(([n, x, y, w, t, fx, fy]) => <img key={n} className={"hs-bit hs-" + n} src={art + `scrap-${n}.webp`} alt="" draggable={false} style={{ left: x + "%", top: y + "%", width: w + "%", rotate: t + "deg", "--fx": fx + "%", "--fy": fy + "%" } as React.CSSProperties} />)}
         <div className="hs-tear">
           <div className="hs-film" style={{ clipPath: HOLE }}><picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "works-m.webp"} /><img src={art + "works-l.webp"} alt="" draggable={false} /></picture><video ref={film} muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} /></div>
           <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "burst-m.webp"} /><img className="hs-burst" src={art + "burst-l.webp"} width={1788} height={1740} alt="น้องๆ เปิดบูธให้คนลองเล่น RE//SLASH เกมที่ทำเอง" fetchPriority="high" draggable={false} /></picture>
         </div>
+        <div className="hs-bit hs-idin"><img src={art + "scrap-idin.webp"} width={671} height={845} alt="น้องไอดินถือถ้วยรางวัลและเกียรติบัตร NSC 2025" draggable={false} /><p><img src={art + "scrap-note.webp"} alt="" draggable={false} /><span>ชนะเลิศระดับประเทศ NSC 2025</span></p></div>
         {/* the label of the pictures: whose place this is */}
         <figcaption><img src={art + "scrap-note.webp"} alt="" draggable={false} /><span>Hamster Hub คือที่ของ</span><span className="hs-first"><span className="hh-sr">{FIRSTS.join(" ")}</span><span className="hs-roll" aria-hidden="true">{[...FIRSTS, FIRSTS[0]].map((w, i) => <b key={i}>{w}</b>)}</span></span></figcaption>
       </figure>
@@ -69,6 +68,7 @@ export function Premiere() {
           <button type="button" className="hs-see" onClick={(e) => { mouse.current = e.detail > 0; setPick(0); setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg>ดูคลิป</button>
         </div>
       </div>
+      <button type="button" className="hs-bit hs-books" aria-label="ดูรุ่นพี่ที่ติดจุฬาฯ ลาดกระบัง เกษตรศาสตร์" onClick={() => goTo("h26-uni", !calm())}><img src={art + "books.webp"} width={1400} height={647} alt="" draggable={false} /></button>
       <dialog ref={dialog} className="hh-screen" aria-label="คลิปของนักเรียน" onClose={() => { setOpen(false); if (mouse.current) (document.activeElement as HTMLElement | null)?.blur(); }} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
         {open && <div>
           <div className="hh-bar">{FILMS.map((f, i) => <button key={f.name} type="button" className="hh-pick" aria-pressed={i === pick} onClick={() => setPick(i)}>{f.name}</button>)}<button autoFocus type="button" className="hh-shut" aria-label="ปิดวิดีโอ" onClick={() => dialog.current?.close()}>×</button></div>
@@ -95,10 +95,11 @@ function Countdown(){
  },[]);
  const left=now===undefined?null:Math.ceil((start-now)/1000);
  if(left!==null && left<=0) return <div className="hh-clock"><b>{left>-7200?"งานวันเด็กเริ่มแล้ว!":"กิจกรรมวันเด็กจบแล้ว"}</b></div>;
- const values=left===null?[]:[Math.floor(left/3600),Math.floor(left/60)%60,left%60];
+ const far=left===null||left>=172800, units=far?["วัน","ชั่วโมง","นาที"]:["ชั่วโมง","นาที","วินาที"]; // nobody counts eight days in hours
+ const values=left===null?[]:far?[Math.floor(left/86400),Math.floor(left/3600)%24,Math.floor(left/60)%60]:[Math.floor(left/3600),Math.floor(left/60)%60,left%60];
  return <div className="hh-clock">
   <b><em>เริ่มในอีก</em></b>
-  <div role="timer">{["ชั่วโมง","นาที","วินาที"].map((unit,i)=><span key={unit}><strong>{String(values[i]??"--").padStart(2,"0")}</strong>{unit}</span>)}</div>
+  <div role="timer">{units.map((unit,i)=><span key={unit}><strong>{values[i]===undefined?"--":far&&!i?values[i]:String(values[i]).padStart(2,"0")}<small>{unit}</small></strong></span>)}</div>
   <h2 className="hh-kids">กิจกรรมวันเด็ก</h2>
  </div>
 }

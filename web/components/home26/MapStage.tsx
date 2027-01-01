@@ -338,7 +338,7 @@ export function MapStage() {
   return (
     <section className="mp-map h26-mapsec" id="map" ref={root} data-open={open || undefined}>
       {near ? <MapFrame photo /> : <span className="h26-wait" />}
-      <div className="mp-title"><h2><i>Hams</i> for Thailand</h2></div>
+      <div className="mp-title"><h2><i>Hams</i> for Thailand</h2><p>ผลงานน้องๆ จากทั่วไทย</p></div>
     </section>
   );
 }

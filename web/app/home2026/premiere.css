@@ -180,10 +180,10 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
   .hh-edition .h26-bend {--th:min(84vw,54svh,400px)}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .hh-map-scroll {margin-top:clamp(56px,7vw,110px);height:calc(clamp(720px,115svh - 60px,1250px) + 55svh)}
+  .hh-map-scroll {margin-top:clamp(40px,4vw,64px);height:calc(clamp(700px,104svh - 60px,1150px) + 26svh)}
   .hh-edition .hh-map-scroll .h26-mapsec {position:sticky;top:76px;margin-top:0}
   @media(max-width:860px) {
-    .hh-map-scroll {height:calc(clamp(640px,110svh - 60px,1250px) + 40svh)}
+    .hh-map-scroll {height:calc(clamp(600px,96svh - 60px,1150px) + 22svh)}
   }
 }
 
@@ -243,11 +243,22 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs h1 svg {position:absolute;left:-2%;bottom:-.02em;width:104%;height:.13em;overflow:visible;fill:none;stroke:#1b4fc2;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .hs h1 path {vector-effect:non-scaling-stroke;stroke-dasharray:1}
 /* the label of the pictures: small, the headline is the only loud thing here (owner, 1 ม.ค.: two points equally strong) */
-.hs-class {z-index:1} /* the people are seen: it lies on the torn paper, the stage is tucked under it */
+/* the cup at the tear, its strip of paper under it; the seniors' books under the words, as wide as the headline, their feet in the water */
+.hs-bit {position:absolute}
+.hs-idin {z-index:1;left:20.5%;top:-16.5%;width:30%;rotate:-2deg}
+.hs-kid .hs-idin > img {position:static;width:100%}
+.hs-idin p {position:absolute;left:50%;top:91%;translate:-46% 0;margin:0;rotate:3deg;font:700 calc(var(--kid)*.0192)/1 var(--font-mali),var(--head);color:#1b4fc2;white-space:nowrap;text-align:center;padding:.66em 1.9em .62em 1em}
+.hs-kid .hs-idin p img {inset:0;width:100%;height:100%}
+.hs-idin p span {position:relative}
+.hs-books {left:max(4.2vw,20px);bottom:58px;width:min(var(--f)*6.5,(var(--h)*.42 - 120px)*2.165);padding:0;border:0;background:none;cursor:pointer}
+.hs-books img {display:block;width:100%;height:auto;transition:translate .25s cubic-bezier(.2,1.4,.4,1)}
+.hs-books:focus-visible {outline:3px solid #2b2358;outline-offset:4px}
+@media(hover:hover) {.hs-books:hover img {translate:0 -7px}}
 .hs-kid figcaption {position:absolute;z-index:2;left:54%;top:7%;width:37%;height:17.8%;rotate:-2.5deg;display:grid;place-content:center;justify-items:center;text-align:center;white-space:nowrap;font:600 calc(var(--kid)*.025)/1.3 var(--head)}
 .hs-kid figcaption img {left:0;top:0;width:100%;height:auto}
 .hs-kid figcaption > span {position:relative}
-.hs-say {position:absolute;left:max(4.5vw,24px);right:calc(var(--kid) - 2vw);top:42%;translate:0 -50%;--f:min((100vw - var(--kid) - 4.5vw)/6.95,var(--h)*.098)}
+.hs {--f:min((100vw - var(--kid) - 4.5vw)/6.95,var(--h)*.098)}
+.hs-say {position:absolute;left:max(4.5vw,24px);right:calc(var(--kid) - 2vw);top:39%;translate:0 -50%}
 .hs h1 {margin:0;font:600 var(--f)/1.32 var(--head);color:inherit;white-space:nowrap}
 .hs h1 span {display:block}
 .hs-say p {margin:calc(var(--f)*.16) 0 0;font:500 calc(var(--f)*.36)/1.7 var(--head);color:inherit;white-space:nowrap}
@@ -277,18 +288,18 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 }
 /* upright screens: the sentence and the button above, he fills the rest from edge to edge */
 @media(max-aspect-ratio:92/100) {
- .hs {--f:min(12vw,var(--h)*.055);--kid:clamp(100vw,(var(--h) - var(--f)*6.1 - 130px)*1.02,112vw)}
- .hs-say {--f:inherit;left:max(20px,5vw);right:max(20px,5vw);top:80px;translate:none}
+ .hs {--h:max(100svh,98vw + 440px);--f:min(12vw,var(--h)*.055);--kid:clamp(100vw,(var(--h) - var(--f)*6.1 - 250px)*1.02,112vw)}
+ .hs-say {left:max(20px,5vw);right:max(20px,5vw);top:80px;translate:none}
  .hs h1 {line-height:1.27}
  .hs-say p {font-size:min(var(--f)*.46,4.9vw)}
  .hs-do {flex-wrap:nowrap;gap:12px;margin-top:calc(var(--f)*.4)}
  .hs-want {min-height:clamp(54px,calc(var(--f)*1.45),64px)}
  .hs-kid {right:calc(50vw - var(--kid)/2);bottom:0}
- .hs-kid figcaption {left:20%;top:11.5%;width:47%;height:22.6%;font-size:calc(var(--kid)*.035)} /* clear of the legs on the stage and of his hair */
- .hs-class {left:3%!important;top:-16%!important;width:52%!important;rotate:-3deg!important}
- .hs-stage {left:51%!important;top:-22%!important;width:44%!important;rotate:3deg!important;z-index:1}
- @media(max-height:700px) {.hs-class {top:-12%!important;width:53%!important} .hs-stage {left:55%!important;top:-14%!important;width:38%!important}}
- @media(min-width:600px) {.hs {--kid:min(100vw,(var(--h) - var(--f)*6.1 - 80px)*1.02)} .hs-kid {right:0}}
+ .hs-kid figcaption {left:1.5%;top:8%;width:45%;height:21.6%;font-size:calc(var(--kid)*.034)} /* clear of the legs on the stage and of his hair */
+ .hs-books {left:3vw;top:calc(80px + var(--f)*3.9 + 78px);bottom:auto;width:94vw}
+ .hs-idin {left:auto;right:5%;top:-15%;width:27%;rotate:3deg}
+ .hs-idin p {left:auto;right:-10%;translate:none;top:91%;rotate:-3deg;font-size:calc(var(--kid)*.0285)}
+ @media(min-width:600px) {.hs {--kid:min(100vw,(var(--h) - var(--f)*6.1 - 160px)*1.02)} .hs-kid {right:0} .hs-books {left:4vw;width:58vw} .hs-kid figcaption {left:16%;top:6%;width:42%;height:20.2%;font-size:calc(var(--kid)*.03)} .hs-idin p {font-size:calc(var(--kid)*.022)}}
 }
 
 /* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */
@@ -517,7 +528,7 @@ html[data-bar=paper] {--sheet:#f8ecd2}
 
 /* the seniors close the page. Room to read: the ending takes over as soon as it touches the bottom of the screen */
 .hh-edition #h26-uni {max-width:none;display:flex;flex-direction:column;padding-block:24px 40px}
-.hh-dusk {position:relative;height:clamp(420px,70svh,760px)}
+.hh-dusk {position:relative;height:clamp(340px,52svh,560px)}
 .hh-dusk i {position:absolute;inset:48% 0 0}
 .hh-land:has(.hh-sheet:not([data-on])) .hh-dusk {background:linear-gradient(#f8ecd2,#e07a24 45%,#5a1c0c 70%,#0b0710)}
 .hh-uni-say {margin:10px 0 clamp(8px,1.6vw,24px);font:600 clamp(17px,1.5vw,22px)/1.5 var(--font-display)}
@@ -525,7 +536,7 @@ html[data-bar=paper] {--sheet:#f8ecd2}
 @media(min-width:861px) {.hh-edition #h26-uni .h26-shelf {--bw:clamp(170px,min(21vw,34svh),290px)}}
 /* fewer covers, further apart: every face can be seen, and the pictures are the proof */
 @media(min-width:861px) {
- .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.52 + var(--d)*.43))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-34deg))}
+ .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.44 + var(--d)*.64))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-34deg))}
 }
 
 /* The camps: together as wide as the event above. The one with class dates is the big one, the other waits beside it. */
@@ -645,28 +656,18 @@ html[data-bar=paper] header.nav {--edge:#fdf3dc}
 html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
 @media(prefers-reduced-motion:reduce) {html[data-bar] header.nav {transition:none}}
 
-/* The small life of the page (17, Life.tsx): hamsters that sit on what is there and breathe, fish that cross the sea behind the cards. */
-.hh-ham {position:absolute;z-index:3;display:block;width:var(--hw);transform-origin:50% 100%;animation:hhBreathe 3.4s ease-in-out infinite}
-.hh-ham img {display:block;width:100%;height:auto}
-.hh-ham:is(:hover,:active) img {animation:hhHop .7s cubic-bezier(.3,0,.4,1)}
-/* sits on the top edge of the cover in the middle, and hops once when that cover changes; the dark patch is where it touches */
-.hh-ham-grad {--hw:calc(var(--bw)*.40);z-index:40;left:calc(50% - var(--bw)*.44);bottom:calc(100% - 24px - var(--bw)*.022);pointer-events:none}
-.hh-ham-grad::before {content:"";position:absolute;left:12%;right:10%;bottom:-1.5%;height:6%;border-radius:50%;background:#0a1030;opacity:.5}
-.hh-ham-grad img {position:relative;animation:hhHop .7s cubic-bezier(.3,0,.4,1)}
-.hh-edition #h26-uni .h26-shelf {margin-top:calc(var(--bw)*.46)}
+.hh-edition #h26-uni .h26-shelf {margin-top:calc(var(--bw)*.14)}
 /* while its pieces fall the map fades out under its title, so nothing crosses the words or is cut at the top */
 .hh-land .h26-mapsec:not([data-up]):not([data-sheet]) iframe {mask-image:linear-gradient(transparent clamp(56px,8vw,130px),#000 clamp(110px,14vw,230px))}
-.hh-edition #h26-uni {padding-top:clamp(96px,9vw,140px)}
+.hh-edition #h26-uni {padding-top:clamp(20px,2vw,32px)}
 .hh-shoal {position:absolute;z-index:-1;inset:0 0 clamp(150px,13vw,210px);overflow:clip;pointer-events:none}
 .hh-shoal span {position:absolute;left:0;width:clamp(38px,3.6vw,58px);animation:hhSwim 30s linear infinite}
 .hh-shoal span[data-back] {animation-direction:reverse}
 .hh-shoal img {display:block;width:100%;height:auto;filter:drop-shadow(0 12px 5px #0a4f8a59);animation:hhFin 1.1s ease-in-out infinite alternate}
 .hh-shoal span[data-back] img {scale:-1 1}
-@keyframes hhBreathe {50% {transform:scale(1.025,.97)}}
-@keyframes hhHop {25% {transform:scale(1.08,.88)} 55% {transform:translateY(-22%) scale(.96,1.05)} 85% {transform:scale(1.06,.92)}}
 @keyframes hhSwim {from {transform:translateX(-90px)} to {transform:translateX(calc(100vw + 30px))}}
 @keyframes hhFin {from {transform:translateY(-5px) rotate(-3deg)} to {transform:translateY(5px) rotate(3deg)}}
-@media(prefers-reduced-motion:reduce) {:is(.hh-ham,.hh-ham img,.hh-shoal img) {animation:none!important} .hh-shoal {display:none}}
+@media(prefers-reduced-motion:reduce) {.hh-shoal img {animation:none!important} .hh-shoal {display:none}}
 
 /* Phone (owner, 31 ธ.ค.: "มันยาวเกินไปไหม"): the things for sale are short cards, words on the left and the picture on the right, as wide as the event.
    Headings stand in the middle and past the first screen the bar keeps only the round mark, so its name never lies on top of a heading. */
@@ -708,12 +709,6 @@ html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
 
 /* The sea begins LEAD (Sea.tsx) higher than its own place, over the foot of the first screen. */
 .hh-sea {top:-190px}
-/* the hamster in the swim ring rides where the two meet */
-.hh-swim {position:absolute;left:5vw;top:calc(var(--s)*-1.02);width:var(--s);--s:clamp(78px,10vw,150px);pointer-events:none}
-.hh-swim img {display:block;width:100%;height:auto;animation:hh-swim 4.6s ease-in-out infinite alternate}
-@keyframes hh-swim {from {transform:translateY(-4%) rotate(-4deg)} to {transform:translateY(5%) rotate(4deg)}}
-@media(max-width:700px) {.hh-swim {left:8px}}
-@media(prefers-reduced-motion:reduce) {.hh-swim img {animation:none}}
 /* a phone shows three covers and all three whole, inside the screen */
 @media(max-width:860px) {
  .hh-edition #h26-uni .h26-shelf {--bw:min(42vw,240px)}
@@ -752,3 +747,33 @@ html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
 }
 /* the bar stands on the same two edges as the words and the picture under it */
 @media(min-width:1000px) {html[data-bar] .nav-in {max-width:none!important;padding-inline:max(4.5vw,24px)!important}}
+
+/* Three first places (Firsts.tsx): prints of different sizes that lie together, the largest in the middle, each with its prize under it. */
+.hh-firsts {padding:clamp(70px,7vw,112px) 0 clamp(70px,7vw,112px);text-align:center}
+.hh-edition .hh-firsts h2 {display:flex;flex-wrap:wrap;justify-content:center;font:600 var(--section-size)/1.25 var(--head)}
+.hh-firsts > div {display:grid;grid-template-columns:1fr 1.22fr 1fr;align-items:center;width:min(var(--wrap),1180px);margin:clamp(22px,2.6vw,40px) auto 0}
+.hh-firsts figure {position:relative;margin:0}
+.hh-firsts figure img {display:block;width:100%;height:auto}
+.hh-first-mit {left:2%} .hh-first-depa {z-index:1} .hh-first-obec {left:-2%} .hh-first-mit img {rotate:-1.6deg} .hh-first-obec img {rotate:1.6deg}
+.hh-first-depa {margin-top:clamp(20px,3vw,46px)!important}
+.hh-firsts figcaption {display:grid;justify-items:center;margin-top:6px;font:500 clamp(15px,1.2vw,18px)/1.5 var(--font-display)}
+.hh-firsts figcaption b {font:600 clamp(24px,2.3vw,34px)/1.3 var(--head);color:#2b2358}
+.hh-first-depa figcaption b {font-size:clamp(30px,3.3vw,48px)}
+.hh-edition .hh-firsts-all {display:inline-flex;align-items:center;gap:.6em;margin-top:clamp(26px,2.6vw,40px);padding:9px 14px 9px 18px;border:3px solid #332b63;background:#fff;box-shadow:0 5px 0 #332b63;color:#2b2358;font:600 18px/1.3 var(--head);transition:translate .1s,box-shadow .1s,background .2s}
+.hh-firsts-all svg {width:20px;height:20px}
+.hh-firsts-all:active {translate:0 5px;box-shadow:0 0 0 #332b63}
+@media(hover:hover) {.hh-firsts-all:hover {background:#fff3c4}}
+@media(max-width:700px) {
+ .hh-firsts > div {display:block;width:100%;padding:0 18px}
+ .hh-firsts figure {left:0;width:78%;margin:0 0 22px!important}
+ .hh-first-depa {width:92%!important;margin-left:8%!important} .hh-first-obec {margin-left:6%!important}
+}
+.mp-title p {margin:2px 0 0;font:500 clamp(15px,1.3vw,19px)/1.5 var(--font-display);color:#2f1a08}
+/* what the numbers of the clock count stands inside the tile, not on the water */
+.hh-edition .hh-offers .hh-clock strong {display:grid;justify-items:center;padding:.12em .3em .2em;min-width:2.2em}
+.hh-clock small {font:500 max(12px,.42em)/1.2 var(--font-display);color:#fff;opacity:.92}
+/* the shop's word begins where the words under it begin */
+.h26 .hh-camp-web h3 b {margin-left:0}
+/* the old menu turns "Award" into pale gold under the mouse: on paper it vanished. Here it only takes the colour of the others. */
+html[data-bar] body header.nav .nav-in > a.nv-w:is(:hover,:focus-visible) > span > .na-w0 {background:none!important;color:inherit!important;-webkit-text-fill-color:currentColor;text-shadow:none!important;filter:none!important;animation:none!important;font-weight:inherit!important}
+html[data-bar] .nav-in > a.nv-w :is(.na-w,.na-x) {display:none!important}
