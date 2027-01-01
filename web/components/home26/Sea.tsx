@@ -31,7 +31,7 @@ void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=sm
   for(int i=0;i<${MAX};i++){ if(box[i].z<=0.)continue; vec2 v=px-box[i].xy; float a=atan(v.y/box[i].w,v.x/box[i].z), d=rb(v,box[i].zw,rad), n=seaN(tx,px*.0011+T*.012)-.42, w1=4.+12.*n+2.*sin(a*14.+T*1.6), f=d-w1;
     foam=max(foam,smoothstep(1.4,-1.4,f)); float b=20.+9.*sin(T*.7+a*3.)+16.*n; foam=max(foam,.55*smoothstep(2.6+4.*n,.6,abs(d-b))*smoothstep(-.02,.06,n+.05*sin(a*9.-T)));
     sh=max(sh,smoothstep(46.,-10.,rb(v-vec2(10.,20.),box[i].zw,rad))*.5); }
-  vec3 c=sea(tx,px,L,deep); c=mix(c,vec3(.04,.33,.60),sh); c=mix(c,vec3(1.),foam); float y=px.y-H; if(y<-260.&&px.y>260.){ o=vec4(c,1.); return; }
+  vec3 c=sea(tx,px,L,deep); c=mix(c,vec3(.04,.33,.60),sh); c=mix(c,vec3(1.),foam); float y=px.y-H; if(y<-260.&&(px.y>260.||rise<.5)){ o=px.y<-9.?vec4(0.):vec4(c,1.); return; } // rise 0: the edge lies under the torn foot of the sheet, no foam there
   o=y<-260.?shore(px,-px.y,c,rise,31.,.7):shore(px,y,c,tide,0.,1.); }`;
 export function Sea() {
   const ref = useRef<HTMLDivElement>(null);
