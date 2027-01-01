@@ -303,7 +303,7 @@ html { overflow-x: clip; }
 @media (max-width: 860px) { .st-head { grid-template-columns: auto 1fr; } .st-head .st-mascot { width: 64px; height: 64px; justify-self: end; } .st-head p { text-align: left; justify-self: start; } }
 
 /* package pictures sit a little lower in the block */
-.st-pk img { top: 9%; bottom: auto; }
+.st-pk img { top: 0; bottom: auto; }
 .st-grid .st-card, .st-grid .st-card img { height: auto !important; } .st-grid .st-card { padding-bottom: 64px; }
 
 /* Hams Route pages run edge to edge like the Apple Store: content starts close to the left of the screen */
