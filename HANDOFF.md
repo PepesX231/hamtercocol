@@ -8,7 +8,7 @@ For the next person or Claude taking over. Read all of it before changing anythi
 - **Client:** Hamster Hub (hamsterhub.co). It teaches high-school students (ม.ปลาย) to build games, web apps, IoT and startups. The students' work gets them into university (TCAS portfolio round), wins national competitions and is sold or used for real.
 - **Audience:** students choose, parents pay. Parents need to trust the site at a glance.
 - **Owner:** Pesd (ชมน์ปภพ), GitHub `PepesX231`. He relays comments from พี่ฮิว and พี่เก่ง. **Always reply to him in Thai, in plain words.** He writes in blunt, casual Thai with typos, sometimes typed on the wrong keyboard layout (English letters that are really Thai). He often sends screenshots numbered "รูป 1, รูป 2…" and the order of the images is the numbering.
-- **Who continues the code:** his friends, in **Next.js**. All new work happens in `web/` (Next.js). `slime.html`, `new.html` and `index.html` are frozen older versions.
+- **Who continues the code:** his friends, in **Next.js**. All new work happens in `web/` (Next.js). `slime.html`, `new.html` and `old.html` are frozen older versions; the root `index.html` only sends people to `next/` (owner, 1 ม.ค.).
 
 ## 2. Links
 
@@ -20,7 +20,7 @@ For the next person or Claude taking over. Read all of it before changing anythi
 | 3D map alone (shown at the top of home) | https://pepesx231.github.io/hamtercocol/map-app/ |
 | 3D map, original (น้องไอดิน, Vercel, with Gemini chat) | https://hamsterhub-map-review.vercel.app |
 | Portfolio Camp page (source of the camp facts) | https://github.com/PepesX231/PortfolioCamp |
-| Older single-file versions (frozen) | `/hamtercocol/slime.html`, `/hamtercocol/new.html`, `/hamtercocol/` (index.html) |
+| Older single-file versions (frozen) | `/hamtercocol/slime.html`, `/hamtercocol/new.html`, `/hamtercocol/old.html` |
 | Team sheet of projects and awards | https://docs.google.com/spreadsheets/d/1eB-6lrVTdXQ8LRwiYjp0x6J8E1jpndy6d-hYZWgSvL0/edit?gid=0 |
 | Real production site (the client's) | https://www.hamsterhub.co/ |
 | LINE | https://page.line.me/jkm4247u?openQrModal=true |
@@ -643,7 +643,7 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - ยังไม่ตรงกับพี่อุ๋ย รอเจ้าของตัดสิน: ฉากจบมืด, คลิปรวมผลงานทั้งปี (ยังไม่ได้ไฟล์), หมู่เกาะไกลๆ (เจ้าของสั่งเอาออก), คำบนปุ่ม (เจ้าของเลือก "เริ่มเส้นทางของน้อง" แทน "สมัครทำผลงาน")
 
 ## Home 2026 รอบ 31 ธ.ค. (18) - เป็นหน้าหลักแล้ว และแก้จากมือถือจริงของเจ้าของ
-- `app/page.tsx` = หน้านี้แทนหน้าหลักเก่า (แผนที่อยู่บนสุด) ตามคำสั่งเจ้าของ หน้าเก่าอยู่ใน git `a7f74be` `/hamtercocol/` (index.html ที่ root) ยังเป็นไฟล์เก่าแช่แข็ง ยังไม่ได้แตะ
+- `app/page.tsx` = หน้านี้แทนหน้าหลักเก่า (แผนที่อยู่บนสุด) ตามคำสั่งเจ้าของ หน้าเก่าอยู่ใน git `a7f74be` `/hamtercocol/` (index.html ที่ root) ตอนนี้พาไป `next/` ไฟล์เก่าย้ายไปเป็น `old.html`
 - หน้าแรก: ผลงานนักเรียน 2 คลิป TripOra (แอป) กับ RE//SLASH (เกม) สลับกัน คลื่นซัดบังตอนเปลี่ยน (`turn` ใน pool.ts) หัวข้อบนไม้ "ทำเกม ทำแอปเอง แล้วเอาไปยื่นมหาลัย"
   (พี่เก้น 31 ธ.ค.: คลิปโมอยู่หน้าแรกแล้วงง ให้ไปแทนคลิป Success Story และคำต้องสื่อความหมายให้เลื่อนลง) แบบเดิมที่โมเล่นเต็มเรื่องบนหน้าแรกอยู่ใน commit `0f6bd04`
 - 2026 Success Story = เรื่องของโม: ในตัวเลขตัดจาก `mo.mp4` ด้วย `dev/y26/reel.py` (4 ช่อง = ก่อนมา / ในค่าย / ตอนล้ม / ตอนไปถึง) กดแล้วเปิด `mo-960.mp4` เต็มเรื่องพร้อมเสียง (NewYear.tsx)
