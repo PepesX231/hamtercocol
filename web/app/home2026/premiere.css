@@ -272,7 +272,8 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 @media(prefers-reduced-motion:no-preference) {
  .hs :is(h1 span,p,.hs-do) {transition:translate .8s cubic-bezier(.2,1.15,.4,1),opacity .35s}
  /* the sheet bursts open (rip.ts), the students and the pictures shoot out of it, and the painted rim lies down over the drawn lips */
- .hs-rim {transition:opacity .22s} .hs-kids {transform-origin:56% 100%;transition:transform .6s cubic-bezier(.2,1.9,.4,1)} .hs:not([data-burst]) .hs-kids {transform:scale(.84)}
+ .hs-rim {transition:opacity .22s} .hs-kids {transform-origin:56% 100%} .hs[data-burst] .hs-kids {animation:hs-jump .55s cubic-bezier(.3,.6,.4,1)} /* they come forward, never smaller: the picture holds the shade of the hole's edge, which would show */
+ @keyframes hs-jump {45% {transform:scale(1.075)}}
  .hs:not([data-live]) .hs-open,.hs:not([data-torn]) .hs-rim {opacity:0}
  .hs-bit {transition:transform .8s calc(.08s + var(--x)*.003s) cubic-bezier(.2,1.25,.4,1),opacity .15s calc(.08s + var(--x)*.003s)}
  .hs:not([data-burst]) .hs-bit {transform:translate(var(--fx),var(--fy)) scale(.3) rotate(80deg);opacity:0}
