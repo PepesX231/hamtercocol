@@ -14,6 +14,8 @@ const FILMS = [
   { name: "TripOra", src: media + "tripora.mp4" },
   { name: "ไอดิน", src: img("story-nsc.mp4") },
 ];
+// the many first times one has here, one after another (owner, 1 ม.ค.); moved by css alone. Seven words: @keyframes hs-roll counts on it.
+const FIRSTS = ["เกมแรก", "บั๊กแรก", "แอปแรก", "ทีมแรก", "เวทีแรก", "ถ้วยแรก", "พอร์ตแรก"];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Premiere() {
@@ -35,7 +37,7 @@ export function Premiere() {
       </figure>
       <div className="hs-say">
         <h1 id="hs-title"><span>เด็กไทยเก่งกว่า</span> <span>ที่ข้อสอบวัดได้</span></h1>
-        <p>เกมแรก แอปแรก พอร์ตแรก ที่ Hamster Hub</p>
+        <p>Hamster Hub คือที่ของ<span className="hs-first"><span className="hh-sr">{FIRSTS.join(" ")}</span><span className="hs-roll" aria-hidden="true">{[...FIRSTS, FIRSTS[0]].map((w, i) => <b key={i}>{w}</b>)}</span></span></p>
         <div className="hs-do">
           <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button>
           <button type="button" className="hs-see" onClick={(e) => { mouse.current = e.detail > 0; setPick(0); setOpen(true); }}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg>ดูคลิป</button>
