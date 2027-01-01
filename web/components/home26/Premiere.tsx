@@ -22,15 +22,14 @@ const FIRSTS = ["เกมแรก", "เว็บแรก", "แอปแร�
 // Real works and photos only (dev/hero-kid/paper/cut.py, dev/hero-kid/die/die.py). The certificate in Idin's hand is a royal one: nothing may cover or cut it.
 const ROUND: [string, number, number, string][] = [
   ["cut-road", 504, 282, "เกมตามรอยไป KMITL ที่น้องทำ"],
-  ["cut-rage", 484, 294, "StressStrike เกมที่น้องทำ"],
+  ["cut-slash", 484, 289, "RE//SLASH เกมที่น้องดินสอทำ"],
   ["die-web", 606, 384, "DealerHub เว็บร้านที่น้องแฟนต้าทำ"],
   ["die-app", 449, 400, "Giggles Map แอปที่น้องคริสทำ"],
   ["die-kmitl", 348, 444, "รุ่นพี่ที่ติดลาดกระบัง"],
   ["die-mit", 613, 580, "ทีมชนะเลิศ AI and Robotics Hackathon 2026"],
-  ["die-idin", 555, 652, "น้องไอดินถือถ้วยรางวัลและเกียรติบัตร NSC 2025"],
-  ["cut-slash", 484, 289, "RE//SLASH เกมที่น้องดินสอทำ"],
-  ["cut-slap", 384, 332, "Slap Shots เกมที่น้องทำ"],
   ["die-chula", 352, 523, "รุ่นพี่ที่ติดจุฬาฯ"],
+  ["die-idin", 555, 652, "น้องไอดินถือถ้วยรางวัลและเกียรติบัตร NSC 2025"],
+  ["cut-slap", 384, 332, "Slap Shots เกมที่น้องทำ"],
   ["die-ku", 351, 462, "รุ่นพี่ที่ติดเกษตรฯ"],
 ];
 const bits = (a: number, b: number) => ROUND.slice(a, b).map(([n, w, h, alt]) => <img key={n} className={`hs-bit hs-r-${n.slice(4)}`} src={art + n + ".webp"} width={w} height={h} alt={alt} draggable={false} />);
@@ -66,11 +65,11 @@ export function Premiere() {
     <section className="hs" aria-labelledby="hs-title" data-live={live || undefined}>
       <Exam />
       <figure className="hs-kid">
-        {bits(0, 7)}{/* people stand behind the torn sheet, so the film must cover them too */}
+        {bits(0, 8)}{/* people stand behind the torn sheet, so the film must cover them too */}
         <div className="hs-tear">
           <div className="hs-film" style={{ clipPath: HOLE }}><picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "works-m.webp"} /><img src={art + "works-l.webp"} alt="" draggable={false} /></picture><video ref={film} muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} /></div>
         </div>
-        {bits(7, 11)}
+        {bits(8, 10)}
         <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "kids-m.webp"} /><img className="hs-burst hs-kids" src={art + "kids-l.webp"} width={1788} height={1740} alt="น้องๆ เปิดบูธให้คนลองเล่น RE//SLASH เกมที่ทำเอง" fetchPriority="high" draggable={false} /></picture>
         {/* the torn paper lies over everything: pictures and students are behind it (owner, 1 ม.ค.) */}
         <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "rim-m.webp"} /><img className="hs-burst hs-rim" src={art + "rim-l.webp"} width={1788} height={1740} alt="" draggable={false} /></picture>
