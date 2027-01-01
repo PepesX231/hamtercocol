@@ -35,6 +35,9 @@ html:has(.hh-screen[open],.hh-cover[open],.hh-newyear[open]) { overflow:hidden; 
 @media(max-width:860px){
   .hh-bar { font-size:14px; padding-left:10px; }
   .hh-bar span { display:none; }
+  .hh-bar { gap:0; padding:4px 2px; justify-content:space-between; font-size:clamp(12px,3.7vw,15px); }
+  .hh-bar .hh-pick { padding:0 .45em; }
+  .hh-bar .hh-shut { margin:0; }
   .hh-games h2,.hh-year h2 { font-size:clamp(26px,7vw,46px); }
   .hh-edition .h26-fin .h26-go { gap:6px; }
   .hh-edition .h26-fin .h26-btn { padding:0 10px; font-size:clamp(14px,4.05vw,18px); }
@@ -229,15 +232,14 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs {--h:max(600px,100svh);--kid:min((var(--h) - 90px)*1.08,57vw);position:relative;z-index:0;overflow:clip;height:var(--h);margin-top:-60px;background:#fffaf0;color:#2b2358;touch-action:pan-y}
 /* the exam sheet, torn open (22): .hs-kid is the students' picture, 1000 x 869; the tear round them reaches further */
 .hs-sheet {position:absolute;inset:0;width:100%;height:100%}
-.hs-kid {position:absolute;right:0;bottom:18px;width:var(--kid);aspect-ratio:1000/869;margin:0}
+.hs-kid {position:absolute;right:0;bottom:0;width:var(--kid);aspect-ratio:1000/869;margin:0}
 .hs-kid img {position:absolute;display:block;height:auto;max-width:none}
-@media(min-aspect-ratio:49/100) and (max-aspect-ratio:92/100) {.hs-bit:not(.hs-rolling) {display:none!important}} /* no room between the button and the tear */
-.hs-burst {left:-19%;top:-29.9%;width:119.2%;transform-origin:63% 70%}
+.hs-burst {left:-19%;top:-29.9%;width:119%;transform-origin:63% 62%}
 .hs-kid figcaption {position:absolute;left:42.5%;top:.5%;width:55%;height:26.5%;rotate:-3deg;display:grid;place-content:center;text-align:center;white-space:nowrap;font:600 calc(var(--kid)*.041)/1.3 var(--head)}
 .hs-kid figcaption img {left:0;top:0;width:100%;height:auto}
 .hs-kid figcaption :is(span,b) {position:relative}
 .hs-kid figcaption b {font:700 calc(var(--kid)*.061)/1.35 var(--font-mali),var(--head);color:#1b4fc2}
-.hs-say {position:absolute;left:max(4.5vw,24px);right:calc(var(--kid) - 2vw);top:44%;translate:0 -50%;--f:min((100vw - var(--kid) - 4.5vw)/7.3,var(--h)*.115)}
+.hs-say {position:absolute;left:max(4.5vw,24px);right:calc(var(--kid) - 2vw);top:47%;translate:0 -50%;--f:min((100vw - var(--kid) - 4.5vw)/7.3,var(--h)*.098)}
 .hs h1 {margin:0;font:600 var(--f)/1.32 var(--head);color:inherit;white-space:nowrap}
 .hs h1 span {display:block}
 .hs-say p {margin:calc(var(--f)*.16) 0 0;font:500 calc(var(--f)*.43)/1.5 var(--head);color:inherit;white-space:nowrap}
@@ -249,36 +251,37 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 @media(prefers-reduced-motion:reduce) {.hs-roll {animation:none}}
 .hs-do {display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:calc(var(--f)*.5)}
 .hs-want {min-height:max(58px,calc(var(--f)*.86))}
-.hs-see {white-space:nowrap;display:inline-flex;align-items:center;gap:.5em;min-height:52px;font:500 max(18px,calc(var(--f)*.26))/1.2 var(--head)}
-.hs-see svg {width:.9em;height:.9em}
-.hs :is(.hs-want,.hs-see):focus-visible {outline:3px solid #2b2358;outline-offset:5px}
+.hs-row {display:flex;gap:calc(var(--f)*.16);margin:calc(var(--f)*.42) 0 0 -6px}
+.hh-edition .hs .hs-clip {all:unset;position:relative;cursor:pointer;width:calc(var(--f)*1.62);transition:translate .18s}
+.hs-clip img {display:block;width:100%;height:auto}
+.hs-clip i {position:absolute;right:3%;bottom:9%;display:grid;place-items:center;width:24%;aspect-ratio:1;background:#ffc93c;color:#2b2358;box-shadow:0 3px 0 #2b2358}
+.hs-clip svg {width:54%;height:54%;margin-left:8%}
+@media(hover:hover) {.hh-edition .hs .hs-clip:hover {translate:0 -5px}}
+.hh-edition .hs .hs-clip:active {translate:0 2px}
+.hh-edition .hs .hs-clip:focus-visible {outline:3px solid #2b2358;outline-offset:3px}
+.hs :is(.hs-want,.hs-clip):focus-visible {outline:3px solid #2b2358;outline-offset:5px}
 @media(prefers-reduced-motion:no-preference) {
- .hs :is(h1 span,p,.hs-do) {transition:translate .8s cubic-bezier(.2,1.15,.4,1),opacity .35s}
+ .hs :is(h1 span,p,.hs-do,.hs-row) {transition:translate .8s cubic-bezier(.2,1.15,.4,1),opacity .35s}
  .hs-burst {transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .18s}
  .hs:not([data-live]) .hs-burst {transform:scale(.45);opacity:0}
  .hs-kid figcaption {transition:transform .7s .35s cubic-bezier(.2,1.5,.4,1),opacity .2s .35s}
  .hs:not([data-live]) .hs-kid figcaption {opacity:0;transform:translateY(60%) scale(.5)}
- .hs-bit {transition:transform .9s .08s cubic-bezier(.15,1.1,.35,1),opacity .2s .08s}
- .hs:not([data-live]) .hs-bit {transform:translate(var(--fx),var(--fy)) scale(.3);opacity:0}
- .hs:not([data-live]) :is(h1 span,p,.hs-do) {opacity:0;translate:0 24px}
- .hs h1 span:nth-child(2) {transition-delay:.09s} .hs h1 span:nth-child(3),.hs-say p {transition-delay:.18s} .hs-do {transition-delay:.3s}
+ .hs:not([data-live]) :is(h1 span,p,.hs-do,.hs-row) {opacity:0;translate:0 24px}
+ .hs h1 span:nth-child(2) {transition-delay:.09s} .hs h1 span:nth-child(3),.hs-say p {transition-delay:.18s} .hs-do {transition-delay:.3s} .hs-row {transition-delay:.4s}
 }
 /* upright screens: the sentence and the button above, he fills the rest from edge to edge */
 @media(max-aspect-ratio:92/100) {
- .hs {--f:min(12vw,var(--h)*.055);--kid:clamp(100vw,(var(--h) - var(--f)*6.1 - 100px)*1.15,114vw)}
+ .hs {--f:min(12vw,var(--h)*.055);--kid:clamp(100vw,(var(--h) - var(--f)*6.1 - 194px)*1.15,114vw)}
  .hs-say {--f:inherit;left:max(20px,5vw);right:max(20px,5vw);top:80px;translate:none}
  .hs h1 {line-height:1.27}
  .hs-say p {font-size:min(var(--f)*.52,5.2vw)}
  .hs-do {flex-wrap:nowrap;gap:12px;margin-top:calc(var(--f)*.4)}
+ .hs-row {justify-content:space-between;gap:3px;margin:16px -6px 0}
+ .hh-edition .hs .hs-clip {width:24.5%}
+ @media(min-width:600px) {.hs-row {position:absolute;right:0;bottom:0;margin:0;width:min(58%,500px)} .hs .hs-do {margin-right:60%}}
  .hs-want {min-height:clamp(54px,calc(var(--f)*1.45),64px)}
- .hs-kid {right:calc(50vw - var(--kid)/2)}
- :is(.hs-craft,.hs-roadside) {display:none!important}
- .hs-math {left:20%!important;top:-19%!important;width:17%!important}
- .hs-boxing {left:45%!important;top:-20%!important;width:17%!important;rotate:5deg!important}
+ .hs-kid {right:calc(50vw - var(--kid)/2);bottom:min(0px,var(--h) - var(--f)*6.1 - 139px - var(--kid)*.869)}
  .hs-kid figcaption {left:40%;width:53%}
- .hs-rolling {left:83%!important;top:26%!important}
- .hs-game {left:70%!important;top:-19%!important;width:23%!important;rotate:7deg!important}
- .hs-app {left:7%!important;top:-20%!important;width:13%!important;rotate:-9deg!important}
 }
 
 /* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */
@@ -695,7 +698,7 @@ html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
 /* The sea begins LEAD (Sea.tsx) higher than its own place, over the foot of the first screen. */
 .hh-sea {top:-190px}
 /* the hamster in the swim ring rides where the two meet */
-.hh-swim {position:absolute;left:5vw;top:calc(var(--s)*-1.02);width:var(--s);--s:clamp(78px,10vw,150px);pointer-events:none}
+.hh-swim {position:absolute;left:41vw;top:calc(var(--s)*-1.02);width:var(--s);--s:clamp(78px,10vw,150px);pointer-events:none}
 .hh-swim img {display:block;width:100%;height:auto;animation:hh-swim 4.6s ease-in-out infinite alternate}
 @keyframes hh-swim {from {transform:translateY(-4%) rotate(-4deg)} to {transform:translateY(5%) rotate(4deg)}}
 @media(max-width:700px) {.hh-swim {left:8px}}
@@ -708,24 +711,20 @@ html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
 
 /* Whatever can be pressed looks like it (20, owner: "อะไรที่เป็นปุ่ม กดได้ต้องดูกดได้น่ากด"): one family with the main button, a dark line, a thick edge under it, and it goes down under the finger.
    Yellow = go on; white = look at something. Nothing else on the page wears this edge. */
-.hh-edition :is(.hs-see,.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.h26-fin a.h26-line) {--e:5px;border:3px solid #332b63!important;border-radius:0;box-shadow:0 var(--e) 0 #332b63!important;color:#2b2358!important;transition:translate .1s,box-shadow .1s,background .2s;-webkit-tap-highlight-color:transparent}
+.hh-edition :is(.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.h26-fin a.h26-line) {--e:5px;border:3px solid #332b63!important;border-radius:0;box-shadow:0 var(--e) 0 #332b63!important;color:#2b2358!important;transition:translate .1s,box-shadow .1s,background .2s;-webkit-tap-highlight-color:transparent}
 .hh-edition :is(.hh-camp .hh-camp-out,#h26-uni .h26-arrows button) {background:#ffc93c!important}
-.hh-edition .hs-see {background:#fff}
 .hh-edition .h26-fin a.h26-line {--e:clamp(6px,.5vw,9px);border-color:#04502a!important;box-shadow:0 var(--e) 0 #04502a!important;color:#03301a!important}
-.hh-edition .hs-see {padding:0 .9em}
-.hh-edition .hs-see svg {color:#c22f12}
 .hh-edition .hh-camp .hh-camp-out {padding:9px 14px;font:600 18px/1.3 var(--head)}
 .hh-edition .hh-camp .hh-camp-out svg {width:20px;stroke-width:3}
 .hh-edition .hh-year-play {box-sizing:border-box;width:1.5em;height:1.5em;padding:.16em;border:3px solid #332b63;background:#ffc93c;box-shadow:0 5px 0 #332b63;margin-right:.18em}
 .hh-edition .hh-rail-go {transition:translate .1s,box-shadow .1s}
 @media(hover:hover) {
- .hh-edition .hs-see:hover {background:#fff3c4}
  .hh-edition :is(.hh-camp:hover .hh-camp-out,#h26-uni .h26-arrows button:hover) {background:#ffd96a!important}
 }
-.hh-edition :is(.hs-see:active,.hh-camp:active .hh-camp-out,#h26-uni .h26-arrows button:active,.h26-fin a.h26-line:active) {translate:0 var(--e);box-shadow:0 0 0 #332b63!important}
+.hh-edition :is(.hh-camp:active .hh-camp-out,#h26-uni .h26-arrows button:active,.h26-fin a.h26-line:active) {translate:0 var(--e);box-shadow:0 0 0 #332b63!important}
 .hh-edition .hh-year h2:active .hh-year-play {translate:0 5px;box-shadow:0 0 0 #332b63}
 .hh-edition .hh-year button:active + h2 .hh-year-play {translate:0 5px;box-shadow:0 0 0 #332b63}
 .hh-edition .h26-book:active {filter:brightness(1.05)}
 @media(max-width:700px) {.hh-edition .hs-want {white-space:nowrap}}
 @media(max-width:700px) {.hh-edition .hh-camp-web .hh-camp-out {bottom:15px;padding:5px 12px}}
-@media(max-width:700px) {.hh-edition .hs-want {flex:1;justify-content:space-between;font-size:max(15px,5.1vw)!important;gap:.4em;padding:0 .5em 0 .8em!important} .hh-edition .hs-see {font-size:max(14px,4.3vw);padding:0 .7em}}
+@media(max-width:700px) {.hh-edition .hs-want {flex:1;justify-content:space-between;font-size:max(15px,5.1vw)!important;gap:.4em;padding:0 .5em 0 .8em!important}}
