@@ -35,7 +35,7 @@ void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=sm
     c+=vec3(.50,.58,.52)*min(pow(net,2.6)*.42,.30)*fade; c=mix(c,min(c,vec3(.80,.97,1.)),fade); vec2 g=px/15.+vec2(0.,T*.05), id=floor(g), h=fract(sin(vec2(dot(id,vec2(127.1,311.7)),dot(id,vec2(269.5,183.3))))*43758.5453), v=(fract(g)-.25-.5*h)*15.; // one small glint in some of the squares, each in its own time
     float on=step(.86,h.x)*pow(max(0.,sin(T*(.7+h.y)+h.y*40.)),6.)*smoothstep(.25,.75,net), star=exp(-dot(v,v)/1.6)+.55*exp(-abs(v.x)*1.5-abs(v.y)*.38)+.55*exp(-abs(v.y)*1.5-abs(v.x)*.38); c=mix(c,vec3(1.),min(1.,on*star*1.3*fade)); }
   c=mix(c,vec3(.04,.33,.60),sh); c=mix(c,vec3(1.),foam); float y=px.y-H; if(y<-260.){ float a=1.; if(px.y<80.) { // the water comes no higher than the button (box 0; owner, 1 ม.ค.); one long clear wave stands before the students; through it their table is seen to sink, and nothing ends on a line (owner, 1 ม.ค.)
-    float W=r.x/k, u=px.x/W*max(1.,W/620.), g=(T-40.)*.22, e=(box[0].w-box[0].y-18.)+(26.+7.*sin(u*5.1+2.3+g)+3.5*sin(u*11.3+.6-g*1.4)+1.5*sin(u*19.7+1.1+g*2.)+2.5*sin(g*2.6))*clamp(W/412.,.86,1.25), d=e+px.y, n=seaN(tx,px*.006+3.), w=2.2+2.6*n;
+    float W=r.x/k, u=px.x/W*max(1.,W/620.), g=(T-40.)*.22, e=box[0].w-box[0].y-6.+4.5*sin(u*5.1+2.3+g)+2.2*sin(u*11.3+.6-g*1.4)+.9*sin(u*19.7+1.1+g*2.)+1.2*sin(g*2.6), d=e+px.y, n=seaN(tx,px*.006+3.), w=2.2+2.6*n;
     if(d<-.8) { o=L<T+.1?vec4(.03,.10,.20,1.)*.22*exp(d/9.):vec4(0.); return; } // the wave's shade on the table behind it
     float crest=smoothstep(w+3.2,w-1.6,d)*.96; // a soft rim of foam
     c=mix(c,vec3(.50,.88,1.),.55*smoothstep(46.,0.,d)); c=mix(c,vec3(1.),crest); a=smoothstep(-.8,.8,d)*max(mix(.30,1.,smoothstep(0.,min(50.,e-3.),d)),max(crest,foam)); }
