@@ -29,8 +29,8 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <p className="h26-tphook">{c.hook}</p>
           {c.line && <p>{c.line}</p>}
           <p className="h26-price"><strong><V f={c.price} /></strong> เรียนออนไลน์{c.when && <> <V f={c.when} /></>}</p>
-          {c.mentor && <p>อยากมีเมนเทอร์ช่วยดูงานด้วย เลือก Starways <V f={c.mentor} /></p>}
           <a className="h26-btn" href={LINE_URL} target="_blank" rel="noopener">{c.cta}</a>
+          {c.mentor && <p>อยากมีเมนเทอร์ช่วยดูงานด้วย เลือก Starways <V f={c.mentor} /></p>}
         </div>
         <div className="h26-c-m" data-contain={c.contain || undefined}>
           {c.clip ? <AutoVideo src={c.clip} poster={c.pic} aria-hidden="true" /> : <img src={c.pic} alt="" />}

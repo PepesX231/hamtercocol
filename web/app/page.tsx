@@ -32,7 +32,7 @@ export default function Home() {
       <span className="hh-swim" aria-hidden="true"><img src="/hamtercocol/next/home26/world/ham-hum.webp" alt="" width={560} height={578} draggable={false} /></span>
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
-        <h2>แคมป์สร้างเกมและเว็บ <span className="nw">ต้อนรับปีใหม่</span></h2>
+        <h2><span className="nw">แคมป์สร้างเกมและเว็บ</span> <span className="nw">ต้อนรับปีใหม่</span></h2>
         <Camps />
       </section>
       </div>
@@ -42,7 +42,7 @@ export default function Home() {
       <div className="hh-map-scroll"><MapStage /></div>
       <section id="h26-uni" className="h26-sec">
         <h2>Hamster in Top University</h2>
-        <p className="hh-uni-say">รุ่นพี่ DEK69 17 คน <span className="nw">กดดูชื่อกับคณะได้ทุกคน</span></p>
+        <p className="hh-uni-say">รุ่นพี่ DEK69 17 จาก 48 คน <span className="nw">กดดูชื่อกับคณะได้ทุกคน</span></p>
         <Shelf />
       </section>
       <div className="hh-dusk" aria-hidden="true"><i /></div>

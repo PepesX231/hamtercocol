@@ -29,7 +29,7 @@
 /* course template */
 .h26-tph { display: grid; grid-template-columns: 1fr 1fr; min-height: min(640px, calc(100svh - 60px)); }
 .h26-tph > div:first-child { padding: 40px var(--pad); display: grid; align-content: center; justify-items: start; gap: 12px; font-size: 20px; line-height: 1.55; }
-.h26-tph h1 { font-size: clamp(52px, 8vw, 116px); line-height: 1.1; letter-spacing: -.03em; }
+.h26-tph h1 { font-size: clamp(46px, 8vw, 116px); line-height: 1.28; letter-spacing: -.03em; }
 .h26-tphook { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.3; }
 .h26-price { margin: 12px 0 !important; }
 .h26-price strong { font-size: 32px; margin-right: 10px; }
@@ -49,7 +49,9 @@
 
 @media (max-width: 860px) {
   .h26-c[data-id="free"] .h26-c-m { min-height: 210px; }
-  .h26-tph .h26-c-m { min-height: 280px; }
+  .h26-tph { grid-template-columns: 1fr; min-height: 0; }
+  .h26-tph .h26-c-m { order: -1; min-height: 0; aspect-ratio: 16/10; }
+  .h26-tph > div:first-child { padding: 24px 20px 32px; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .h26 * { animation: none !important; transition: none !important; } }
 

@@ -87,7 +87,7 @@ def apply(src):
     # phones (owner 30 พ.ย.: map too small, big gap under the title): still tilted, but looking from the south so
     # Thailand's tall shape fills a tall screen instead of lying sideways across it
     edit(src, tm, "      ? new THREE.Vector3(-10, 19, 12)\n",
-         "      ? (window.innerWidth < window.innerHeight * 0.8 ? new THREE.Vector3(-2.5, 19, 13) : new THREE.Vector3(-10, 19, 12))\n")
+         "      ? (window.innerWidth < window.innerHeight * 0.8 ? new THREE.Vector3(-2.5, 19, 13) : new THREE.Vector3(-3, 19, 13))\n")
     # owner 1 ธ.ค. ("อ่านยากมาก"): Thai words in the province list, and phones zoom in less so the map strip above a sheet
     # still shows where you are instead of a few giant pins
     pr = "src/ui/ProvinceRecipients.tsx"

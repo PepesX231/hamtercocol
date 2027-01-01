@@ -10,7 +10,7 @@ export function Exam() {
     const c = ref.current!, host = c.parentElement!;
     const print = () => {
       const w = c.clientWidth, h = c.clientHeight, kid = host.querySelector<HTMLElement>(".hs-kid")!, say = host.querySelector<HTMLElement>(".hs-say")!; if (!w) return;
-      const k = Math.min(2, devicePixelRatio || 1), g = c.getContext("2d")!, row = Math.max(25, kid.clientWidth * .044), up = kid.offsetLeft < 20, font = getComputedStyle(host).getPropertyValue("--font-mitr") || "sans-serif";
+      const k = Math.min(2, devicePixelRatio || 1), g = c.getContext("2d")!, row = Math.max(25, kid.clientWidth * .044), up = w < h * .92, font = getComputedStyle(host).getPropertyValue("--font-mitr") || "sans-serif";
       c.width = w * k; c.height = h * k; g.scale(k, k); g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = row * .045;
       const edge = up ? 20 : 44, x0 = say.offsetLeft - row * .3, x1 = up ? w : kid.offsetLeft, mid = up ? say.offsetTop + say.offsetHeight / 2 : say.offsetTop, half = say.offsetHeight / 2;
       g.fillStyle = "#2b2358"; for (let y = row * 2.4; y < h; y += row) g.fillRect(0, y - row * .14, up ? 7 : 16, row * .28);

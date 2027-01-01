@@ -15,7 +15,7 @@
     /* intro */
     var it=el('section','tv-in');
     it.innerHTML='<div class="tv-fly" aria-hidden="true"></div><div class="tv-in-b"><h1 class="tv-glow"><span>เราพาน้องมัธยม</span><span>สร้างผลงาน</span><span>ที่มีคนใช้จริง</span></h1>'+
-      '<p>ขายได้จริง ชนะเวทีระดับประเทศ และพาน้องเข้ามหาลัยที่ตั้งใจไว้ เราสอน พาสร้าง และพาลงเวทีจริง ตั้งแต่เกม เว็บ จนถึงแอป</p></div><div class="tv-fx"></div>';
+      '<p>ขายได้จริง ชนะเวทีระดับประเทศ และพาน้องเข้ามหาลัยที่ตั้งใจไว้ <span style="white-space:nowrap">เราสอน</span> พาสร้าง และพาลงเวทีจริง ตั้งแต่เกม เว็บ จนถึงแอป</p></div><div class="tv-fx"></div>';
     tv.appendChild(it);
     /* works */
     var ws=el('section','tv-w');ws.id='about-real';ws.style.height=(W.length*85+100)+'svh';
@@ -130,7 +130,7 @@
         fv=false,fr=0,mx=0,my=0,last=0;
     function flyF(t){fr=0;if(!fv||!view.offsetParent)return;var dt=Math.min(50,t-(last||t));last=t;var W=fly.clientWidth,H=fly.clientHeight;
       cards.forEach(function(c){if(!rm)c.z+=dt*.09;if(c.z>500)c.z-=2600;var o=c.z<-2200?(c.z+2600)/400:c.z>250?Math.max(0,(500-c.z)/250):1;
-        c.e.style.opacity=o.toFixed(3);c.e.style.transform='translate3d('+(c.x*W*.62-mx*40).toFixed(1)+'px,'+(c.y*H*.7-my*30).toFixed(1)+'px,'+c.z.toFixed(1)+'px) rotateY('+(-c.x*16).toFixed(1)+'deg)'});
+        /* behind the words a picture is only a shadow, it lights up once it is clear of them */var q=900/(900-c.z),hx=fly.nextElementSibling.offsetWidth/2,w=Math.max((Math.abs(c.x*W*.62*q)-100*q)/Math.min(W*.27,hx),(Math.abs(c.y*H*.7*q)-62*q)/(H*.27));o*=Math.max(.1,Math.min(1,(w-.75)*4));c.e.style.opacity=o.toFixed(3);c.e.style.transform='translate3d('+(c.x*W*.62-mx*40).toFixed(1)+'px,'+(c.y*H*.7-my*30).toFixed(1)+'px,'+c.z.toFixed(1)+'px) rotateY('+(-c.x*16).toFixed(1)+'deg)'});
       fr=requestAnimationFrame(flyF)}
     new IntersectionObserver(function(es){fv=es[0].isIntersecting;last=0;if(fv&&!fr)fr=requestAnimationFrame(flyF)}).observe(fly);
     tv.querySelector('.tv-in').addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});

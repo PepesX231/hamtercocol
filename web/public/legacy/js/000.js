@@ -11,6 +11,8 @@
      link   หน้ารายละเอียดงาน                           color สีพื้นการ์ดใหญ่ (ไม่ใส่ = สีของประเภท)
    ข้อเท็จจริงทุกช่องมาจากเจ้าของหรือหน้าเว็บของงานนั้น ห้ามเดา */
 window.HH_EVENTS = [
+  { title: 'วันเด็ก 2570 ไป\u2060ล่า\u2060สมบัติกัน', start: '2027-01-09', time: '19:00', timeText: '19:00–21:00 น.', where: 'ออนไลน์บน Discord', type: 'เวิร์กชอป',
+    desc: 'ล่า skill สุดยอดของเด็ก “การออกแบบ” สมัครฟรี', img: 'ev-dekday', link: 'https://www.hamsterhub.co/dekday', color: '#1C74D9' },
   { title: 'AI Kickoff', start: '2026-12-18', time: '19:00', timeText: '19:00–21:00 น.', where: 'ออนไลน์ผ่าน Discord', type: 'เวิร์กชอป',
     desc: 'ใช้ AI เป็นใน 2 ชั่วโมง เข้าร่วมฟรี', img: 'ev-kickoff', link: 'https://www.hamsterhub.co/kickoff', color: '#2F4FA8' },
   { title: 'AI Kickstarter 3', start: '2026-12-11', end: '2026-12-13', where: 'ออนไลน์ผ่าน Discord', type: 'ค่าย',
@@ -24,7 +26,7 @@ window.HH_EVENTS = [
   { title: 'All for One University รอบออนไลน์', start: '2026-10', type: 'แข่งขัน', desc: 'แข่งสร้างผลงานเทค 4 วันด้วย AI', img: 'k-afo' },
   { title: 'SciGame Lab Camp', start: '2026-08-14', end: '2026-08-16', type: 'ค่าย', desc: 'ค่ายสร้างเกมวิทยาศาสตร์' },
   { title: 'NSC Software Project 2026', start: '2026-03-31', end: '2026-07-31', type: 'โครงการ', desc: 'ทำโปรเจกต์ส่งการแข่งขันซอฟต์แวร์ระดับประเทศ', img: 's-showcase2' },
-  { title: 'AI for Business', start: '2026-06-20', type: 'เวิร์กชอป', desc: 'เวิร์กชอปใช้ AI ในธุรกิจ', img: 'k-aicamp' },
+  { title: 'AI for Business', start: '2026-06-20', type: 'เวิร์กชอป', desc: 'เวิร์กชอปใช้ AI ในธุรกิจ' },
   { title: 'AI Camp Season 2', start: '2026-06-19', end: '2026-06-21', type: 'ค่าย', desc: 'สร้างเกมหรือเว็บด้วย AI ใน 3 วัน สาย Unity / Roblox / Web App', img: 'k-aicamp' },
   { title: 'Game Pee Camp', start: '2026-06-10', end: '2026-06-12', type: 'ค่าย', desc: 'ค่ายสร้างเกมสยองขวัญ', img: 'k-ghost' },
   { title: 'StarLight', start: '2026-06-01', end: '2026-06-29', type: 'โครงการ', desc: 'โครงการพัฒนาผลงานตลอดเดือน' },
@@ -33,7 +35,7 @@ window.HH_EVENTS = [
   { title: 'Dek-70 Camp', start: '2026-03-20', end: '2026-03-22', type: 'ค่าย', desc: 'ค่ายเตรียมพอร์ตสำหรับ DEK70', img: 'k-dek70' },
   { title: 'Intelligence Camp', start: '2026-03-13', end: '2026-03-15', type: 'ค่าย', desc: 'ค่ายพัฒนาทักษะ' },
   { title: 'Python x Hunter Camp', start: '2026-02-27', end: '2026-03-06', type: 'ค่าย', desc: 'ค่ายเขียน Python' },
-  { title: 'Dek70 Camp', start: '2026-01-30', end: '2026-02-01', type: 'ค่าย', desc: 'ค่ายเตรียมพอร์ตสำหรับ DEK70', img: 'k-dek70' },
+  { title: 'Dek70 Camp', start: '2026-01-30', end: '2026-02-01', type: 'ค่าย', desc: 'ค่ายเตรียมพอร์ตสำหรับ DEK70' },
   { title: 'Tech Booster for Teens', start: '2026-01-23', end: '2026-01-25', type: 'เวิร์กชอป', desc: 'เวิร์กชอปเทคโนโลยีสำหรับวัยรุ่น' },
   { title: 'Python Adventure Camp', start: '2026-01-12', end: '2026-01-16', type: 'ค่าย', desc: 'ค่ายเขียน Python แบบผจญภัย' },
   { title: 'Kid Day', start: '2026-01-10', end: '2026-01-11', type: 'เวิร์กชอป', desc: 'กิจกรรมวันเด็ก' },

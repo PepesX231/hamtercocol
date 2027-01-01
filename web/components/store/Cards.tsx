@@ -1,4 +1,4 @@
-import { DISCIPLINES, LINK, art, baht, disc, route, tile, type Package, type Program, type Route } from "@/lib/routes";
+import { DISCIPLINES, LINK, PRICE_NOTE, art, baht, disc, route, tile, type Package, type Program, type Route } from "@/lib/routes";
 
 const Plus = () => (
   <span className="st-plus" aria-hidden>
@@ -13,7 +13,7 @@ export function PackageCard({ p }: { p: Package }) {
       <span className="st-pk-t">
         <b>{p.name}</b>
         <em>{p.hook}</em>
-        <i>{baht(p.price)}</i>
+        <i>{baht(p.price)} <span className="st-tag st-tag-dark">{PRICE_NOTE}</span></i>
       </span>
       <img src={art(p.img)} alt="" decoding="async" />
       <Plus />
@@ -28,7 +28,7 @@ export function RouteCard({ r, showDisc = false }: { r: Route; showDisc?: boolea
       <span className="st-card-t">
         {showDisc && <small>{disc(r.d).name}</small>}
         <b>{r.name}</b>
-        <span className="st-price">{baht(r.price)}</span>
+        <span className="st-price">{baht(r.price)} <span className="st-tag">{PRICE_NOTE}</span></span>
       </span>
       <img src={tile(r.tile)} alt="" decoding="async" />
       <Plus />
