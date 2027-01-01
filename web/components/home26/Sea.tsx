@@ -32,7 +32,7 @@ void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=sm
     foam=max(foam,smoothstep(1.4,-1.4,f)); float b=20.+9.*sin(T*.7+a*3.)+16.*n; foam=max(foam,.55*smoothstep(2.6+4.*n,.6,abs(d-b))*smoothstep(-.02,.06,n+.05*sin(a*9.-T)));
     sh=max(sh,smoothstep(46.,-10.,rb(v-vec2(10.,20.),box[i].zw,rad))*.5); }
   vec3 c=sea(tx,px,L,deep); c=mix(c,vec3(.04,.33,.60),sh); c=mix(c,vec3(1.),foam); float y=px.y-H; if(y<-260.&&(px.y>260.||rise<.5)){ float a=1.; if(px.y<80.&&rise<.5) { // upright screens: one long clear wave stands before the students; through it their table is seen to sink, and nothing ends on a line (owner, 1 ม.ค.)
-    float u=px.x*k/r.x, e=(55.+13.*sin(u*5.1+2.3)+6.*sin(u*11.3+.6)+5.*(seaN(tx,vec2(u*.9,.3))-.45))*clamp(r.x/k/412.,.86,1.5), d=e+px.y, n=seaN(tx,px*.006+3.), w=1.3+3.4*n*n+1.4*sin(u*17.)*sin(u*7.+1.);
+    float u=px.x*k/r.x, e=(30.+8.*sin(u*5.1+2.3)+4.*sin(u*11.3+.6)+4.*(seaN(tx,vec2(u*.9,.3))-.45))*clamp(r.x/k/412.,.86,1.5), d=e+px.y, n=seaN(tx,px*.006+3.), w=1.3+3.4*n*n+1.4*sin(u*17.)*sin(u*7.+1.);
     float crest=smoothstep(w+1.2,w-.6,d), low2=smoothstep(1.5,.2,abs(d-9.-9.*n-4.*sin(u*9.)))*smoothstep(.42,.62,seaN(tx,px*.0045+9.));
     c=mix(c,vec3(.50,.88,1.),.55*smoothstep(46.,0.,d)); c=mix(c,vec3(1.),max(crest,.55*low2)); a=smoothstep(-.8,.8,d)*max(mix(.30,1.,smoothstep(0.,min(50.,e-3.),d)),max(crest,.55*low2)); }
     if(L>T+.1) a*=smoothstep(10.,80.,px.y); // the second light begins lower, so the clear part stays as clear

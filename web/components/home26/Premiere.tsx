@@ -5,6 +5,7 @@ import { img } from "@/lib/site";
 import { Arrow } from "./Arrow";
 import { Exam } from "./Exam";
 import { goTo } from "./goTo";
+import { rip } from "./rip";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
 // The first screen answers three things at a glance (31 ธ.ค., owner: "หน้าแรกคืออะไร มีไว้ทำไม"; เก้น: "สวยแต่ไม่สื่อ"): what Hamster Hub is for (the owner, 1 ม.ค.: to change Thai education, to grow children into the nation's future; said so that it moves, never as an offer) and where that starts (the line under it), that it is true (students
@@ -37,9 +38,11 @@ const HOLE = "polygon(8.3% 148.6%,8.9% 147.5%,9.3% 146.7%,9.1% 146.0%,8.9% 145.5
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Premiere() {
-  const [open, setOpen] = useState(false), [live, setLive] = useState(false), [pick, setPick] = useState(0);
+  const [open, setOpen] = useState(false), [live, setLive] = useState(false), [pick, setPick] = useState(0), [torn, setTorn] = useState(false);
+  const hole = useRef<HTMLDivElement>(null), lips = useRef<HTMLCanvasElement>(null);
   const dialog = useRef<HTMLDialogElement>(null), film = useRef<HTMLVideoElement>(null);
   useEffect(() => afterLoader(() => setLive(true)), []);
+  useEffect(() => { if (!live) return; if (calm()) { setTorn(true); return; } return rip(hole.current!, lips.current!, HOLE, () => setTorn(true)); }, [live]);
   useEffect(() => {
     if (new URLSearchParams(location.search).get("to") !== "h26-courses") return;
     const timer = window.setTimeout(() => goTo("h26-courses", false), 750);
@@ -50,29 +53,32 @@ export function Premiere() {
   useEffect(() => {
     const v = film.current;
     if (!live || !v || calm()) return;
-    v.src = art + (matchMedia("(max-aspect-ratio:92/100)").matches ? "works-m.mp4" : "works-l.mp4");
+    v.src = art + (matchMedia("(max-aspect-ratio:92/100)").matches ? "works-m.mp4" : "works-l.mp4") + "#t=0.1"; // the very first frame is still half faded; the still picture is the one at .1 s
     return () => v.removeAttribute("src");
   }, [live]);
   useEffect(() => {
     const v = film.current;
-    if (!live || open || !v || calm()) return;
+    if (!torn || open || !v || calm()) return; // the film starts when the paper is open
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
     io.observe(v);
     return () => { io.disconnect(); v.pause(); };
-  }, [live, open]);
+  }, [torn, open]);
   useEffect(() => { if (open) dialog.current?.showModal(); }, [open]);
   return (
-    <section className="hs" aria-labelledby="hs-title" data-live={live || undefined}>
+    <section className="hs" aria-labelledby="hs-title" data-live={live || undefined} data-torn={torn || undefined}>
       <Exam />
       <figure className="hs-kid">
         {bits(0, 8)}{/* people stand behind the torn sheet, so the film must cover them too */}
+        <div className="hs-open" ref={hole}>
         <div className="hs-tear">
           <div className="hs-film" style={{ clipPath: HOLE }}><picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "works-m.webp"} /><img src={art + "works-l.webp"} alt="" draggable={false} /></picture><video ref={film} muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} /></div>
         </div>
         {bits(8, 10)}
         <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "kids-m.webp"} /><img className="hs-burst hs-kids" src={art + "kids-l.webp"} width={1788} height={1740} alt="น้องๆ เปิดบูธให้คนลองเล่น RE//SLASH เกมที่ทำเอง" fetchPriority="high" draggable={false} /></picture>
+        </div>
         {/* the torn paper lies over everything: pictures and students are behind it (owner, 1 ม.ค.) */}
         <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "rim-m.webp"} /><img className="hs-burst hs-rim" src={art + "rim-l.webp"} width={1788} height={1740} alt="" draggable={false} /></picture>
+        <canvas ref={lips} className="hs-lips" aria-hidden="true" />
         {/* the label of the pictures: whose place this is */}
         <figcaption><img src={art + "scrap-note.webp"} alt="" draggable={false} /><span>Hamster Hub คือที่ของ</span><span className="hs-first"><span className="hh-sr">{FIRSTS.join(" ")}</span><span className="hs-roll" aria-hidden="true">{[...FIRSTS, FIRSTS[0]].map((w, i) => <b key={i}>{w}</b>)}</span></span></figcaption>
       </figure>
