@@ -7,7 +7,7 @@ import { SEA, seaTime } from "./sea";
 // run up on the treasure map below (tail = how far the strips reach over it).
 // It is painted in strips that lie in the page, so the water never slides against what floats on it. Only strips on screen are drawn. Whatever has
 // data-float (the event, the two camps) lies in the water: foam round it, a ring that comes and goes, its shadow under it. Without WebGL: plain blue.
-// It starts LEAD above its own place: its waves run up on the yellow of the first screen and round the student who sits there, so the two have no line between them.
+// It starts LEAD above its own place: its waves run up on the exam sheet of the first screen, wet it, and run round the students who come out of it, so the two have no line between them.
 const STRIP = 360, MAX = 4, LEAD = 190;
 const FRAG = `#version 300 es
 precision highp float; out vec4 o; uniform sampler2D tx; uniform vec2 r,at; uniform float k,T,H,tide,rise; uniform vec4 box[${MAX}]; uniform float rad;
@@ -32,7 +32,7 @@ void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=sm
     foam=max(foam,smoothstep(1.4,-1.4,f)); float b=20.+9.*sin(T*.7+a*3.)+16.*n; foam=max(foam,.55*smoothstep(2.6+4.*n,.6,abs(d-b))*smoothstep(-.02,.06,n+.05*sin(a*9.-T)));
     sh=max(sh,smoothstep(46.,-10.,rb(v-vec2(10.,20.),box[i].zw,rad))*.5); }
   vec3 c=sea(tx,px,T,deep); c=mix(c,vec3(.04,.33,.60),sh); c=mix(c,vec3(1.),foam); float y=px.y-H; if(y<-260.&&px.y>260.){ o=vec4(c,1.); return; }
-  o=y<-260.?shore(px,-px.y,c,rise,31.,.0):shore(px,y,c,tide,0.,1.); }`;
+  o=y<-260.?shore(px,-px.y,c,rise,31.,.7):shore(px,y,c,tide,0.,1.); }`;
 export function Sea() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {

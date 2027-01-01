@@ -226,9 +226,13 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 
 /* 31 ธ.ค. 2569 (21): the first screen. One flat yellow of the brand, a real student, one sentence, one button; the sea of the next part runs up on it (Sea.tsx, z-index 1, over the foot of the photo).
    The photo stands on the right edge of the screen (upright: from edge to edge), because the camera cut the boy there. --kid = its width. */
-.hs {--h:max(600px,100svh);--kid:min((var(--h) - 90px)*1.08,57vw);position:relative;z-index:0;overflow:clip;height:var(--h);margin-top:-60px;background:#ffc93c;color:#2b2358;touch-action:pan-y}
-.hs-kid {position:absolute;right:0;bottom:18px;width:var(--kid);margin:0}
-.hs-kid img {display:block;width:100%;height:auto;max-width:none}
+.hs {--h:max(600px,100svh);--kid:min((var(--h) - 90px)*1.08,57vw);position:relative;z-index:0;overflow:clip;height:var(--h);margin-top:-60px;background:#fffaf0;color:#2b2358;touch-action:pan-y}
+/* the exam sheet, torn open (22): .hs-kid is the students' picture, 1000 x 869; the tear round them reaches further */
+.hs-sheet {position:absolute;inset:0;width:100%;height:100%}
+.hs-kid {position:absolute;right:0;bottom:18px;width:var(--kid);aspect-ratio:1000/869;margin:0}
+.hs-kid img {position:absolute;display:block;height:auto;max-width:none}
+@media(min-aspect-ratio:49/100) and (max-aspect-ratio:92/100) {.hs-bit {display:none!important}} /* no room between the button and the tear */
+.hs-burst {left:-19%;top:-29.9%;width:119.2%;transform-origin:63% 70%}
 .hs-kid figcaption {position:absolute;left:49%;bottom:72.5%;font:600 calc(var(--kid)*.046)/1.38 var(--head);white-space:nowrap}
 .hs-kid figcaption span {display:block}
 .hs-say {position:absolute;left:max(4.5vw,24px);right:calc(var(--kid) - 2vw);top:44%;translate:0 -50%;--f:min((100vw - var(--kid) - 4.5vw)/7.3,var(--h)*.115)}
@@ -236,9 +240,9 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs h1 span {display:block}
 .hs-say p {margin:calc(var(--f)*.16) 0 0;font:500 calc(var(--f)*.43)/1.5 var(--head);color:inherit;white-space:nowrap}
 .hs-say p {display:flex;align-items:baseline;gap:.34em;line-height:1.7}
-.hs-first {height:1.7em;font-size:1.22em;line-height:1.7;overflow:hidden;overflow:clip;color:#b3260c}
+.hs-first {height:1.7em;font-size:1.22em;line-height:1.7;overflow:hidden;overflow:clip;font-family:var(--font-mali),var(--head);color:#1b4fc2}
 .hs-roll {display:block;animation:hs-roll 15.4s .8s cubic-bezier(.6,0,.2,1) infinite}
-.hs-roll b {display:block;height:1.7em;font-weight:600}
+.hs-roll b {display:block;height:1.7em;font-weight:700}
 @keyframes hs-roll {0.00%,11.71% {transform:translateY(0.000%)} 14.29%,26.00% {transform:translateY(-12.500%)} 28.57%,40.29% {transform:translateY(-25.000%)} 42.86%,54.57% {transform:translateY(-37.500%)} 57.14%,68.86% {transform:translateY(-50.000%)} 71.43%,83.14% {transform:translateY(-62.500%)} 85.71%,97.43% {transform:translateY(-75.000%)} 100% {transform:translateY(-87.500%)}}
 @media(prefers-reduced-motion:reduce) {.hs-roll {animation:none}}
 .hs-do {display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:calc(var(--f)*.5)}
@@ -247,8 +251,13 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-see svg {width:.9em;height:.9em}
 .hs :is(.hs-want,.hs-see):focus-visible {outline:3px solid #2b2358;outline-offset:5px}
 @media(prefers-reduced-motion:no-preference) {
- .hs :is(.hs-kid,h1 span,p,.hs-do) {transition:translate .8s cubic-bezier(.2,1.15,.4,1),opacity .35s}
- .hs:not([data-live]) .hs-kid {translate:0 14%}
+ .hs :is(h1 span,p,.hs-do) {transition:translate .8s cubic-bezier(.2,1.15,.4,1),opacity .35s}
+ .hs-burst {transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .18s}
+ .hs:not([data-live]) .hs-burst {transform:scale(.45);opacity:0}
+ .hs-kid figcaption {transition:opacity .3s .3s}
+ .hs:not([data-live]) .hs-kid figcaption {opacity:0}
+ .hs-bit {transition:transform .9s .08s cubic-bezier(.15,1.1,.35,1),opacity .2s .08s}
+ .hs:not([data-live]) .hs-bit {transform:translate(var(--fx),var(--fy)) scale(.3);opacity:0}
  .hs:not([data-live]) :is(h1 span,p,.hs-do) {opacity:0;translate:0 24px}
  .hs h1 span:nth-child(2) {transition-delay:.09s} .hs h1 span:nth-child(3),.hs-say p {transition-delay:.18s} .hs-do {transition-delay:.3s}
 }
@@ -262,6 +271,9 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs-want {min-height:clamp(54px,calc(var(--f)*1.45),64px)}
  .hs-kid {right:calc(50vw - var(--kid)/2)}
  .hs-kid figcaption {left:50%;font-size:calc(var(--kid)*.052)}
+ .hs-craft {display:none!important}
+ .hs-game {left:70%!important;top:-19%!important;width:23%!important;rotate:7deg!important}
+ .hs-app {left:7%!important;top:-20%!important;width:13%!important;rotate:-9deg!important}
 }
 
 /* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */

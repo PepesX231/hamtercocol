@@ -3,11 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import { afterLoader } from "@/lib/afterLoader";
 import { img } from "@/lib/site";
 import { Arrow } from "./Arrow";
+import { Exam } from "./Exam";
 import { goTo } from "./goTo";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
 // The first screen answers three things at a glance (31 ธ.ค., owner: "หน้าแรกคืออะไร มีไว้ทำไม"; เก้น: "สวยแต่ไม่สื่อ"): what Hamster Hub is for (the owner, 1 ม.ค.: to change Thai education, to grow children into the nation's future; said so that it moves, never as an offer) and where that starts (the line under it), that it is true (students
-// whose own game is being played at their booth, a real photo with only the hall behind them taken away), where to go (one button). The sea of the page below runs up round him (Sea.tsx), which is why one scrolls.
+// whose own game is being played at their booth, a real photo with only the hall behind them taken away; they burst out of an exam sheet, which is the headline again without words), where to go (one button). The sea of the page below runs up round him (Sea.tsx), which is why one scrolls.
 // No film plays here, so a phone has almost nothing to do; the films open from the white button.
 const FILMS = [
   { name: "RE//SLASH", src: media + "reslash.mp4" },
@@ -16,6 +17,8 @@ const FILMS = [
 ];
 // the many first times one has here, one after another (owner, 1 ม.ค.); moved by css alone. Seven words: @keyframes hs-roll counts on it.
 const FIRSTS = ["เกมแรก", "บั๊กแรก", "แอปแรก", "ทีมแรก", "เวทีแรก", "ถ้วยแรก", "พอร์ตแรก"];
+// scraps of the sheet, flown off: real works of our students. [picture, left, top, width, turn, where it came from x, y] in % of the picture of the students
+const BITS: [string, number, number, number, number, number, number][] = [["game", -30, 73, 23, -8, 500, -60], ["app", -15, 55, 14, 9, 420, -40], ["craft", 78, -6, 20, 7, -130, 300]];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Premiere() {
@@ -31,8 +34,10 @@ export function Premiere() {
   useEffect(() => { if (open) dialog.current?.showModal(); }, [open]);
   return (
     <section className="hs" aria-labelledby="hs-title" data-live={live || undefined}>
+      <Exam />
       <figure className="hs-kid">
-        <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "booth-m.webp"} /><img src={art + "booth-l.webp"} width={1200} height={1043} alt="น้องๆ เปิดบูธให้คนลองเล่น RE//SLASH เกมที่ทำเอง" fetchPriority="high" draggable={false} /></picture>
+        <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "burst-m.webp"} /><img className="hs-burst" src={art + "burst-l.webp"} width={1788} height={1740} alt="น้องๆ เปิดบูธให้คนลองเล่น RE//SLASH เกมที่ทำเอง" fetchPriority="high" draggable={false} /></picture>
+        {BITS.map(([n, x, y, w, r, fx, fy]) => <img key={n} className={"hs-bit hs-" + n} src={art + `scrap-${n}.webp`} alt="" draggable={false} style={{ left: x + "%", top: y + "%", width: w + "%", rotate: r + "deg", "--fx": fx + "%", "--fy": fy + "%" } as React.CSSProperties} />)}
         <figcaption><span>ที่นี่ไม่ได้</span><span>ท่องจำอนาคต</span><span>แต่สร้างมันเอง</span></figcaption>
       </figure>
       <div className="hs-say">
