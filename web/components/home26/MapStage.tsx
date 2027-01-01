@@ -187,7 +187,7 @@ export function MapStage() {
       // Any screen: nothing is drawn while the page itself moves. The number is how long the map may sleep before it asks again.
       const coarse = matchMedia("(pointer: coarse)").matches; let moved = 0, used = -9999;
       { const use = () => { used = performance.now(); }; ["pointerdown", "pointermove", "wheel"].forEach((e) => doc.addEventListener(e, use, { passive: true, capture: true })); const roll = () => { moved = performance.now(); }; window.addEventListener("scroll", roll, { passive: true }); unroll = () => window.removeEventListener("scroll", roll);
-        let drawn = 0; hook.rest = (t) => { const now = performance.now(); if (now - moved < 180) return 120; if (!coarse) return false; if (now - used > 3000) return 250; if (t - drawn < 60) return true; drawn = t; return false; }; }
+        let drawn = 0; hook.rest = (t) => { const now = performance.now(); if (now - moved < 180) return 120; if (!coarse) return false; if (now - used > 3000) return 3000; if (t - drawn < 60) return true; drawn = t; return false; }; }
       hook.controls.maxZoom = 14; hook.near = canvas.clientWidth < 700 ? 38 : 28;
       hook.paint = (all) => {
         const k = px(), lit = provs(hot && hot.isConnected ? hot : null), chosen = canvas.dataset.selectedProvince;

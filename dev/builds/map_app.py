@@ -81,6 +81,12 @@ def main():
                 "K=e=>{pe=0;let t=le?.active()??!1,",
                 "K=e=>{pe=0;if(window.frameElement&&`wait`in window.frameElement.dataset){he=null;return}let rz=!Ye&&globalThis.__hhMap?.rest?.(e);if(rz){if(rz===!0)pe=requestAnimationFrame(K);else{let q=-setTimeout(()=>{pe===q&&(pe=requestAnimationFrame(K))},rz);pe=q}return}let t=le?.active()??!1,"
         ],
+        # the signs of the map were given their class anew on every picture while it falls; their little lights are not seen on this page
+        [
+                "h.className=u?`map-marker cluster-marker`:`map-marker`,h.classList.toggle(`is-ambient`,y.size<=30)",
+                "(u?`map-marker cluster-marker`:`map-marker`)!==h.className&&(h.className=u?`map-marker cluster-marker`:`map-marker`)"
+        ],
+        ["the-last-host/poster.jpg`", "the-last-host/poster-m.webp`"],
         # data-wait on the iframe: the map is built and its pictures are on the graphics chip, but it falls only when the page calls __hhMap.land()
         [
                 "qe=e=>{Fe||Ie||Ue||(He??=e,",

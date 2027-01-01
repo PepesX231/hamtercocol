@@ -41,7 +41,7 @@ def window(p,n): # the slot that holds window p at frame n
     y=PH-o if d>0 else o;v=strip[y:y+PH];b=int(46*(1-e)**1.2)|1;return cv2.blur(v,(1,b)) if b>1 else v
 def pipe(name,W,H,crf):return subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-an','-c:v','libx264','-preset','slow','-crf',str(crf),'-pix_fmt','yuv420p','-g','60','-movflags','+faststart',f'{out}/{name}'],stdin=subprocess.PIPE)
 for i,s in enumerate(ORDER[:8]):cv2.imwrite(f'{out}/{"abcd"[i%4]}{i//4+1}.webp',cv2.resize(shot(s,20),(480,768),interpolation=cv2.INTER_CUBIC),[cv2.IMWRITE_WEBP_QUALITY,80])
-a,b=pipe('reel.mp4',PW*4,PH,27),pipe('reel-m.mp4',PW*2,PH*2,30) # reel-m then: ffmpeg scale=500:800 crf 25 maxrate 1100k (lighter for phones, 1 ม.ค.)
+a,b=pipe('reel.mp4',PW*4,PH,27),pipe('reel-m.mp4',PW*2,PH*2,30) # reel-m: written at crf 12, then ffmpeg scale=600:960 preset slow crf 32 refs 3 (sharper and smaller, 2 ม.ค.)
 def four(n):return [window(p,n) for p in range(4)]
 STOP=20*BEAT-1 # all four show the one picture: it stays a little
 for n in [*range(STOP),*[STOP]*PAUSE,*range(STOP,N)]:

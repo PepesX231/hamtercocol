@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 // It opens only when the visitor presses 2026 Success Story (31 ธ.ค., เก้น: Mo's clip takes the place of the thank-you clip there).
 const ART = "/hamtercocol/next/home26/";
 const FILMS = [
-  { src: "mo-960.mp4", pic: "world/mo.webp", name: "เรื่องของโม", time: "2:33" },
+  { src: "mo-720.mp4", phone: "mo-540.mp4", pic: "world/mo.webp", name: "เรื่องของโม", time: "2:33" },
   { src: "story2026.mp4", pic: "world/ny.webp", name: "สวัสดีปีใหม่จากพวกเรา", time: "0:55", tall: true },
 ];
 export function NewYear() {
@@ -16,7 +16,7 @@ export function NewYear() {
   return (
     <dialog ref={box} className="hh-newyear" data-tall={FILMS[at].tall || undefined} aria-label="2026 Success Story" onClose={() => setOpen(false)} onClick={(e) => { if (e.target === e.currentTarget) shut(); }}>
       {open && <div>
-        <video key={at} ref={film} src={ART + FILMS[at].src} poster={ART + FILMS[at].pic} controls playsInline aria-label={FILMS[at].name} onPlay={() => setOver(false)} onEnded={() => { if (at + 1 < FILMS.length) setAt(at + 1); else setOver(true); }} />
+        <video key={at} ref={film} src={ART + (innerWidth < 700 && FILMS[at].phone || FILMS[at].src)} poster={ART + FILMS[at].pic} controls playsInline aria-label={FILMS[at].name} onPlay={() => setOver(false)} onEnded={() => { if (at + 1 < FILMS.length) setAt(at + 1); else setOver(true); }} />
         <aside>
           <h2>2026 Success Story</h2>
           <ol>{FILMS.map((f, i) => <li key={f.src}><button type="button" aria-current={i === at || undefined} onClick={() => play(i)}>

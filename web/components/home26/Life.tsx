@@ -42,8 +42,10 @@ export function Shoal() {
       g.globalAlpha = .5; g.strokeStyle = "#fff"; g.lineWidth = R * .16; g.beginPath(); for (let i = 1; i < 7; i++) { const q = side(i, WIDE[i] * R * -.34 * (Math.cos(dir[i]) >= 0 ? 1 : -1)); if (i > 1) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); } g.stroke(); g.restore();
       g.globalAlpha = 1; g.fillStyle = "#2b2358"; for (const q of [1, -1]) { const [x, y] = side(0, q * R * .5); g.beginPath(); g.arc(x + Math.cos(dir[0]) * R * .42, y + Math.sin(dir[0]) * R * .42, Math.max(1, R * .15), 0, TAU); g.fill(); }
     };
+    // a phone: asked for every second picture only. Asking for each and then doing nothing still made the browser lay the whole page out 60 times a second (2 ม.ค.)
+    const next = () => { raf = small ? -window.setTimeout(() => { raf = requestAnimationFrame(tick); }, 34) : requestAnimationFrame(tick); }, halt = () => { if (raf < 0) clearTimeout(-raf); else cancelAnimationFrame(raf); raf = 0; };
     const tick = (ms: number) => {
-      raf = requestAnimationFrame(tick); const d = Math.min(.05, (ms - last) / 1000); if (small && (ms - last < 30 || ms - moved < 140)) return; // on a phone they hold still while the page moves, nobody sees it
+      next(); const d = Math.min(.05, (ms - last) / 1000); if (small && (ms - last < 30 || ms - moved < 140)) return; // on a phone they hold still while the page moves, nobody sees it
        last = ms; heat = Math.max(0, heat - d); const lo = scrollY - top - 160, hi = lo + innerHeight + 320, T = ms / 1000;
       for (const f of fish) {
         const see = f.y > lo && f.y < hi; if (f.on !== see) { f.on = see; f.c.style.visibility = see ? "" : "hidden"; } if (!see) continue;
@@ -61,12 +63,12 @@ export function Shoal() {
         draw(f);
       }
     };
-    const sync = () => { const go = on && !document.hidden && !document.documentElement.hasAttribute("data-doze"); if (go && !raf) { lay(); last = performance.now(); raf = requestAnimationFrame(tick); } else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } };
+    const sync = () => { const go = on && !document.hidden && !document.documentElement.hasAttribute("data-doze"); if (go && !raf) { lay(); last = performance.now(); raf = requestAnimationFrame(tick); } else if (!go && raf) halt(); };
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; sync(); }), ro = new ResizeObserver(() => { if (fish.length) lay(); }), move = (e: PointerEvent) => { mx = e.clientX; my = e.clientY; heat = .5; };
     const slid = () => { moved = performance.now(); }; if (small) addEventListener("scroll", slid, { passive: true });
     const nap = new MutationObserver(sync); nap.observe(document.documentElement, { attributes: true, attributeFilter: ["data-doze"] });
     io.observe(el); ro.observe(el); addEventListener("pointermove", move, { passive: true }); addEventListener("pointerdown", move, { passive: true }); document.addEventListener("visibilitychange", sync);
-    return () => { nap.disconnect(); removeEventListener("scroll", slid); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener("pointermove", move); removeEventListener("pointerdown", move); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); };
+    return () => { nap.disconnect(); removeEventListener("scroll", slid); halt(); io.disconnect(); ro.disconnect(); removeEventListener("pointermove", move); removeEventListener("pointerdown", move); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); };
   }, []);
   return <div ref={ref} className="hh-shoal" aria-hidden="true" />;
 }

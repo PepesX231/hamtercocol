@@ -130,6 +130,8 @@ function rest(w:Window|null){
  // only once the boat and its screen are really painted (banner.js says so): a slow picture used to be missing for good
  let tries=0;const bake=()=>{const c=w.document.querySelector<HTMLCanvasElement>("canvas#sea");if(c&&c.dataset.drawn===undefined&&tries++<60){w.setTimeout(bake,250);return}if(c)still(c,false).then(i=>{if(i&&c.isConnected){i.id=c.id;i.className=c.className;swap(c,i)}})};w.setTimeout(bake,900);
 }
+// What moves in the ticket rests when the ticket is out of sight; on a phone its 21 letters swing as three words, not each by itself (they swung for the whole page, 2 ม.ค.).
+const EASY="html[data-away] *{animation-play-state:paused!important}@media(pointer:coarse){.cl{animation:none}.lg>*{animation:none}.lg{animation:lgs 4s ease-in-out infinite alternate}.lg.b{animation-delay:-1.3s}.lg.g{animation-delay:-2.6s}@keyframes lgs{from{translate:0 -.03em;rotate:-.5deg}to{translate:0 .03em;rotate:.5deg}}}";
 export function EventTicket(){
  const b=BANNERS[0];
  const [size,setSize]=useState({w:0,h:0}),[near,setNear]=useState(false);
@@ -151,7 +153,7 @@ export function EventTicket(){
    <div className="hh-live-slide">
      {size.w>0 && near && <iframe ref={frame} title={b.label} src={media+"live/"+b.src} tabIndex={-1} scrolling="no" aria-hidden="true"
       style={{width:size.w/scale,height:size.h/scale,scale:String(scale)}}
-      onLoad={e=>{rest(e.currentTarget.contentWindow);const doc=e.currentTarget.contentDocument;if(doc){const style=doc.createElement("style");style.textContent=b.trim;doc.head.appendChild(style);doc.fonts.ready.then(find);[60,500,1800].forEach(t=>setTimeout(find,t));e.currentTarget.contentWindow!.addEventListener("resize",find)}}}/>}
+      onLoad={e=>{rest(e.currentTarget.contentWindow);const doc=e.currentTarget.contentDocument;if(doc){const style=doc.createElement("style");style.textContent=b.trim+EASY;new IntersectionObserver(([x])=>doc.documentElement.toggleAttribute("data-away",!x.isIntersecting)).observe(ref.current!);doc.head.appendChild(style);doc.fonts.ready.then(find);[60,500,1800].forEach(t=>setTimeout(find,t));e.currentTarget.contentWindow!.addEventListener("resize",find)}}}/>}
      <a href={b.href} aria-label={b.label} tabIndex={-1}/>
      {spots.map(([x,y,w,h],i)=><a key={i} className="hh-spot" href={b.href+(i?"":"#register")} aria-label={i?"ดูรายละเอียดกิจกรรมวันเด็ก":"อายุต่ำกว่า 20 ปี สมัครฟรี"} style={{left:x,top:y,width:w,height:h}} onPointerEnter={()=>point(i,true)} onPointerLeave={()=>point(i,false)} onFocus={()=>point(i,true)} onBlur={()=>point(i,false)}/>)}
    </div>

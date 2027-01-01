@@ -839,3 +839,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 
 /* a phone has the headline alone (owner, 2 ม.ค.: "ในมือถือลบข้อความข้างบนไปเลย"); the picture comes up into its room */
 @media(max-aspect-ratio:92/100) and (max-width:599px) {.hs-say p {display:none}}
+
+/* a phone: the slow lights and the swing of the button go in small steps nobody sees, so the screen is not painted anew 60 times a second for them (2 ม.ค.) */
+@media(pointer:coarse) {.hh-sea [data-b] {animation-timing-function:steps(45)} .hh-edition .hs-do button.hs-want {animation-timing-function:steps(36)}}

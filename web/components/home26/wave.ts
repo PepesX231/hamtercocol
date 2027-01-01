@@ -9,10 +9,11 @@ float soft(vec2 e){ return .5+.25*sin(e.x*1.1+t*.9+1.7*sin(e.y*1.3-t*.5))+.25*si
 void main(){ vec2 p=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k, e=p/f, q=p*k/r; float W=w/f, sharp=texture(tx,q).r;
   float n=soft(e*1.7)-.5, x=(e.x+.5*e.y)/(W+1.5)+n*.34; // the water seeps in with an uneven rim, fills the words, and drains after itself
   float on=smoothstep(0.,.30,t/1.7*1.5-.15-x)*(1.-smoothstep(0.,.34,(t-2.9)/1.9*1.5-.15-x)); if(on<=.001){ o=vec4(ink,1.)*sharp; return; }
+  float lod=log2(f*k*.10), glow=textureLod(tx,q,lod+.6).r*.34+textureLod(tx,q,lod+1.8).r*.30; glow*=on*(.62+.30*sin(t*2.1-e.x*.55)+.5*(soft(e)-.4)); // it breathes, never an even neon rim
+  if(sharp<.004){ o=vec4(vec3(.16,.70,1.),1.)*clamp(glow,0.,.6); return; } // between the letters there is only the glow: the water itself is worked out inside them alone (most of the work on a phone, 2 ม.ค.)
   float slow=soft(e), c=net(e*.36+vec2(-t*.02,seed),t*.75+seed*9.);
   vec3 wat=mix(vec3(.02,.24,.74),vec3(.04,.53,.98),smoothstep(.1,.9,slow)); wat+=vec3(.06,.34,.28)*smoothstep(.02,.35,c); wat=mix(wat,vec3(.86,.99,1.),smoothstep(.16,.75,c)*.9);
   float glint=smoothstep(.55,1.,sin(e.x*.8+e.y*.5-t*2.3+n*3.)); wat+=vec3(.10,.16,.14)*glint; // a slow gleam that wanders through
-  float lod=log2(f*k*.10), glow=textureLod(tx,q,lod+.6).r*.34+textureLod(tx,q,lod+1.8).r*.30; glow*=on*(.62+.30*sin(t*2.1-e.x*.55)+.5*(slow-.4)); // it breathes, never an even neon rim
   vec3 col=mix(ink,wat,on); o=vec4(col,1.)*sharp+vec4(vec3(.16,.70,1.),1.)*clamp(glow,0.,.6)*(1.-sharp); }`;
 
 export function wave(title: HTMLElement) {
@@ -37,12 +38,12 @@ export function wave(title: HTMLElement) {
     gl.uniform2f(U.r, c.width, c.height); gl.uniform1f(U.k, k); gl.uniform1f(U.f, f); gl.uniform1f(U.w, W); gl.uniform3fv(U.ink, st.color.match(/[\d.]+/g)!.slice(0, 3).map((n) => +n / 255));
   };
   const draw = (t: number) => { gl.uniform1f(U.t, t / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-  const end = () => { cancelAnimationFrame(raf); raf = 0; delete title.dataset.wet; };
+  const end = () => { if (raf < 0) clearTimeout(-raf); else cancelAnimationFrame(raf); raf = 0; delete title.dataset.wet; };
   const go = () => {
     const hs = title.closest<HTMLElement>(".hs")!; if (raf || !ready || gl.isContextLost() || document.hidden || hs.hasAttribute("data-away") || document.documentElement.hasAttribute("data-doze")) return;
     write(); gl.uniform1f(U.seed, Math.random()); const t0 = performance.now(); let last = t0, drawn = 0; draw(0); title.dataset.wet = "";
     const step = (n: number) => { const t = n - t0; if (t > LONG && drawn < 15 * LONG / 1000) { if (++poor > 1) clearInterval(timer); } else if (t > LONG) poor = 0; // a machine that cannot keep up twice running is left in peace
-      if (t > LONG || hs.hasAttribute("data-away") || gl.isContextLost()) { end(); return; } if (!small || n - last > 30) { last = n; drawn++; draw(Math.max(0, t)); } raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step);
+      if (t > LONG || hs.hasAttribute("data-away") || gl.isContextLost()) { end(); return; } if (!small || n - last > 36) { last = n; drawn++; draw(Math.max(0, t)); } raf = small ? -window.setTimeout(() => { raf = requestAnimationFrame(step); }, 40) : requestAnimationFrame(step); }; raf = requestAnimationFrame(step);
   };
   const first = setTimeout(() => { go(); timer = window.setInterval(go, EVERY); }, 1300);
   title.addEventListener("pointerenter", go); // whoever touches the words sets them going

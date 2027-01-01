@@ -2,7 +2,7 @@
 # Five silent seconds of each work for the card that opens over its province (MapStage.tsx, lib/pins.ts). Real recordings of the students, the liveliest part. usage: sh dev/map-clips/cut.sh (from the root)
 O=web/public/home26/map; P=map-app/projects
 c() { # name file start [crop]
-  ffmpeg -v error -ss $3 -t 5 -i "$2" -an -vf "${4:+$4,}scale=400:226:force_original_aspect_ratio=increase,crop=400:226,fps=24" -c:v libx264 -profile:v main -preset slow -crf 29 -pix_fmt yuv420p -movflags +faststart -y $O/$1.mp4 </dev/null; }
+  ffmpeg -v error -ss $3 -t 5 -i "$2" -an -vf "${4:+$4,}scale=600:338:force_original_aspect_ratio=increase:flags=lanczos,crop=600:338,fps=24" -c:v libx264 -profile:v main -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart -y $O/$1.mp4 </dev/null; }
 p() { c $1 $P/$1/video.mp4 $2 "$3" & N=$((N+1)); [ $((N%4)) = 0 ] && wait; }
 c apocalypse-building web/public/home26/apocalypis.mp4 ${APO:-0.5}
 c re-slash $P/re-slash/video.mp4 ${SLA:-20}
