@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { SEA, seaTime } from "./sea";
+import { afterLoader, phone } from "@/lib/afterLoader";
 import { still as picture, swap, touch } from "./still";
 
 // The first screen's sea goes on under the event and the camps, slowly deeper, until the last thing for sale; there its waves
@@ -44,8 +45,11 @@ void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=sm
   o=shore(px,y,c,tide,0.,1.); }`;
 export function Sea() {
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current!, host = el.parentElement!, pen = document.createElement("canvas"), gl = pen.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
+  useEffect(() => { let stop: (() => void) | undefined, t = 0; const run = () => { stop = flow(ref.current!); }; if (!phone()) { run(); return () => stop?.(); } const off = afterLoader(() => { t = window.setTimeout(run, 350); }); return () => { off(); clearTimeout(t); stop?.(); }; }, []); // a phone: painted once the paper has torn; until then its top is one picture (premiere.css)
+  return <div ref={ref} className="hh-sea" aria-hidden="true" />;
+}
+function flow(el: HTMLDivElement): (() => void) | undefined {
+    const host = el.parentElement!, pen = document.createElement("canvas"), gl = pen.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true });
     if (!gl) return;
     const pr = gl.createProgram()!;
     for (const [type, src] of [[gl.VERTEX_SHADER, "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}"], [gl.FRAGMENT_SHADER, FRAG]] as const) { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); }
@@ -54,12 +58,13 @@ export function Sea() {
     const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     const at = (n: string) => gl.getUniformLocation(pr, n), U = { r: at("r"), k: at("k"), at: at("at"), T: at("T"), L: at("L"), H: at("H"), tide: at("tide"), box: at("box"), rad: at("rad") };
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, tex = gl.createTexture(), im = new Image();
-    let W = 0, H = 0, tail = 0, now = 0, raf = 0, last = 0, ready = false, dead = false, soft = 1, slow = 0, n = 0, still = 0; const seen = new Set<HTMLCanvasElement>(); let said = false; const told = () => { if (!said) { said = true; dispatchEvent(new Event("hh:sea")); } }; // the loader waits for it (Premiere.tsx)
+    let W = 0, H = 0, tail = 0, now = 0, raf = 0, last = 0, ready = false, dead = false, soft = 1, slow = 0, n = 0, still = 0; const seen = new Set<HTMLCanvasElement>(); let said = false; const told = () => { if (!said) { said = true; el.dataset.up = ""; dispatchEvent(new Event("hh:sea")); } }; // the loader waits for it (Premiere.tsx)
     // A touch screen never runs the sea live: every strip is painted once and becomes a picture (still.ts). The first two, the water in sight of the first screen, are painted twice, with the light in two places, and the second comes and goes over the first (premiere.css).
     const baked = touch(); let todo: HTMLCanvasElement[] = [], old: Element[] = [], bake = 0, turn = 0;
+    let slid = -1e9; const slide = () => { slid = performance.now(); }; if (phone()) addEventListener("scroll", slide, { passive: true });
     const next = async () => { bake = 0; const c = todo.shift(), my = turn; if (todo.length < 2) told(); if (!c || dead || gl.isContextLost()) { old.forEach((o) => o.remove()); old = []; return; } paint(c);
       if (c.dataset.b === "2") { const g = c.getContext("2d")!, f = g.createLinearGradient(0, c.height * .35, 0, c.height); f.addColorStop(0, "#0000"); f.addColorStop(1, "#000"); g.globalCompositeOperation = "destination-out"; g.fillStyle = f; g.fillRect(0, 0, c.width, c.height); } // its light goes out downwards, where the strip below has only one
-      const i = await picture(c, !c.dataset.b && Number(c.dataset.top) > 0 && Number(c.dataset.top) + Number(c.dataset.h) < H - tail - 280); if (dead || my !== turn) return; if (i) swap(c, i); bake = requestAnimationFrame(next); };
+      const i = await picture(c, !c.dataset.b && Number(c.dataset.top) > 0 && Number(c.dataset.top) + Number(c.dataset.h) < H - tail - 280); if (dead || my !== turn) return; if (i) swap(c, i); const on = () => { if (dead || my !== turn) return; if (performance.now() - slid < 180) { setTimeout(on, 90); return; } bake = requestAnimationFrame(next); }; if (phone()) setTimeout(on, 90); else on(); }; // a phone gets air between two strips, and none is painted under a moving thumb
     const paint = (c: HTMLCanvasElement) => {
       const top = Number(c.dataset.top), h = Number(c.dataset.h), k = Math.min(devicePixelRatio || 1, baked ? 1.7 : 1.25, 2400 / W) * soft, w1 = Math.round(W * k), h1 = Math.round(h * k);
       if (c.width !== w1 || c.height !== h1) { c.width = w1; c.height = h1; } const full = Math.round((STRIP + 1) * k); if (pen.width !== w1 || pen.height !== full) { pen.width = w1; pen.height = full; gl.viewport(0, 0, w1, full); } gl.scissor(0, full - h1, w1, h1); // one size for every strip: a new size each time is dear
@@ -81,7 +86,7 @@ export function Sea() {
         if (baked) { old.push(...[...el.children].filter((c) => c.tagName === "IMG")); old.forEach((o) => o.remove()); el.querySelectorAll("canvas[data-b]").forEach((b) => b.remove()); } while (el.children.length > m) el.lastChild!.remove(); while (el.children.length < m) el.append(document.createElement("canvas"));
         [...el.children].forEach((c, i) => { const s = c as HTMLCanvasElement; const y = i ? LEAD + (i - 1) * STRIP : 0, tall = i ? Math.min(STRIP, H - y) : LEAD, more = y + tall < H - tail - 280 ? 1 : 0; s.dataset.top = String(y); s.dataset.h = String(tall + more); s.style.top = y + "px"; s.style.height = tall + more + "px"; // one line over the next strip: a phone's pixels do not fall on whole lines
           if (!baked) io.observe(s); });
-        if (baked) { [...el.children].slice(0, 2).forEach((c, i) => { const b = c.cloneNode() as HTMLCanvasElement; b.dataset.b = String(i + 1); el.append(b); }); el.prepend(...old); }
+        if (baked) { if (!phone()) [...el.children].slice(0, 2).forEach((c, i) => { const b = c.cloneNode() as HTMLCanvasElement; b.dataset.b = String(i + 1); el.append(b); }); el.prepend(...old); }
         all(true); } // every strip once, so none is blank when it scrolls in
       all();
     };
@@ -90,7 +95,5 @@ export function Sea() {
     im.decode().then(() => { if (dead) return; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); ready = true; ro.observe(host); host.querySelectorAll("[data-float]").forEach((b) => ro.observe(b)); lay(); sync(); if (!baked) told(); }).catch(told);
     if (!baked) host.addEventListener("scroll", ask, { capture: true, passive: true }); // the row of camps slides sideways on a phone: its foam goes with it
     document.addEventListener("visibilitychange", sync);
-    return () => { dead = true; cancelAnimationFrame(bake); removeEventListener("scroll", roll); removeEventListener("hh:opening", open); cancelAnimationFrame(raf); cancelAnimationFrame(still); ro.disconnect(); io.disconnect(); host.removeEventListener("scroll", ask, true); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
-  }, []);
-  return <div ref={ref} className="hh-sea" aria-hidden="true" />;
+    return () => { dead = true; cancelAnimationFrame(bake); removeEventListener("scroll", roll); removeEventListener("scroll", slide); removeEventListener("hh:opening", open); cancelAnimationFrame(raf); cancelAnimationFrame(still); ro.disconnect(); io.disconnect(); host.removeEventListener("scroll", ask, true); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
 }

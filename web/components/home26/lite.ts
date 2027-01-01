@@ -22,6 +22,6 @@ export function lite() {
     if (!isLite() && (sum.rest[0] > 2500 && (fps(sum.rest) < 40 || sum.rest[2] > sum.rest[0] * .25) || sum.move[0] > 1200 && (fps(sum.move) < 42 || sum.move[2] > sum.move[0] * .22))) set();
     if (!show && (isLite() || n - t0 > 25000)) { raf = 0; return; } raf = requestAnimationFrame(step);
   };
-  const go = setTimeout(() => { last = performance.now(); raf = requestAnimationFrame(step); }, 900); // the tear itself is not counted
+  const go = setTimeout(() => { last = performance.now(); raf = requestAnimationFrame(step); }, document.documentElement.classList.contains("hh-phone") && !show ? 6000 : 900); // the tear itself, and what is painted right after it, is not counted
   return () => { clearTimeout(go); cancelAnimationFrame(raf); removeEventListener("scroll", roll); box?.remove(); };
 }

@@ -10,7 +10,7 @@ const COAT = [["#fff6e6", "#f47b20"], ["#f8862b", "#fff3de"], ["#fff6e6", "#f2a3
 const WIDE = [.55, .92, 1, .96, .84, .66, .46, .28, .17]; // half the body's width along the spine
 export function Shoal() {
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
+  useEffect(() => { if (document.documentElement.classList.contains("hh-phone")) return; // none on a phone: one thing moves in a screen there (owner, 2 ม.ค.)
     const el = ref.current!; if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let moved = -1e9, W = 0, H = 0, raf = 0, last = 0, on = false, keep: number[][] = [], home: number[][] = [[0, 100], [0, 100]], top = 0, left = 0, mx = -1e4, my = -1e4, heat = 0;
     const small = innerWidth < 700, k = Math.min(innerWidth < 700 ? 1.5 : 2, devicePixelRatio || 1), many = small ? 4 : 12, fish: Fish[] = [];

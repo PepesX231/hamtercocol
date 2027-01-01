@@ -856,3 +856,17 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 
 /* a phone that cannot keep up (lite.ts) */
 html[data-lite] .hh-shoal {display:none} html[data-lite] :is(.hh-sea [data-b],.hs-want,.hh-robot,.hh-camps *) {animation:none!important}
+
+/* A phone after apple.com (owner, 2 ม.ค.: "ทำมือถือแบบ Apple เลย"): no loading screen. Words, button and students stand there from the first paint, the paper tears behind them, and the film in the tear is the one thing that moves. Further down each thing moves once, when one comes to it */
+html.hh-phone .hs:not([data-live]) :is(h1 span,.hs-open) {opacity:1;translate:none}
+html.hh-phone .hs-open {z-index:auto} html.hh-phone .hs-tear {z-index:2} html.hh-phone .hs:not([data-live]) .hs-tear {opacity:0} html.hh-phone .hs-kid .hs-kids {z-index:3} html.hh-phone .hs-kid .hs-rim {z-index:4} html.hh-phone .hs-kid figcaption {z-index:5}
+html.hh-phone .hs-do:not([data-live]) .hs-want {opacity:1;translate:none}
+html.hh-phone :is(.hs-do button.hs-want,.hh-sea [data-b]) {animation:none!important} html.hh-phone .hh-shoal {display:none}
+html.hh-phone :is(.hh-robot,.hh-camps *,.h26-fin *) {animation-iteration-count:2!important}
+html.hh-phone .hs-roll {animation-duration:44s}
+html.hh-phone .hh-sea:not([data-up]) {background:url(/hamtercocol/next/home26/world/sea-m.webp) 50% 0/100% 550px no-repeat}
+html.hh-phone body > header.nav {animation:hh-in .4s both} @keyframes hh-in {from {opacity:0}}
+html.hh-phone body:not(:has(> header.nav)) {padding-top:60px} /* the menu's own height, kept for it: nothing moves when it comes */
+html.hh-phone .hs:not([data-burst]) .hs-tear {clip-path:inset(49.9%)} /* shut until rip.ts opens it */
+html.hh-phone .hs-kids {clip-path:inset(0);transition:clip-path .22s} html.hh-phone .hs:not([data-torn]) .hs-kids {clip-path:inset(43.5% 0 0)} /* the picture holds the shade of the hole's edge: unseen while the sheet is whole */
+html.hh-phone .hs:not([data-torn]) .hs-roll {animation-play-state:paused}

@@ -4,7 +4,7 @@ import { wantsStill } from "./MapStill";
 import { wave } from "./wave";
 import { doze } from "./doze";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { afterLoader } from "@/lib/afterLoader";
+import { afterLoader, phone } from "@/lib/afterLoader";
 import { img } from "@/lib/site";
 import { Arrow } from "./Arrow";
 import { Exam } from "./Exam";
@@ -39,7 +39,7 @@ const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Premiere() {
   const [live, setLive] = useState(false), [torn, setTorn] = useState(false), [burst, setBurst] = useState(false);
-  const hole = useRef<HTMLDivElement>(null), lips = useRef<HTMLCanvasElement>(null);
+  const hole = useRef<HTMLDivElement>(null), tear = useRef<HTMLDivElement>(null), lips = useRef<HTMLCanvasElement>(null);
   const film = useRef<HTMLVideoElement>(null);
   // what moves for ever rests while it is out of sight: a phone otherwise works for it on every frame of the whole page
   useEffect(() => {
@@ -49,7 +49,14 @@ export function Premiere() {
   }, []);
   // The loader says "ready" only when it is (owner, 1 ม.ค.: "โหลดเสร็จแล้วมันยังโหลดไม่เสร็จ"): it waits for the pictures, the film's first frame and the sea of this screen (lib/loader.ts looks at __hhHold), and the paper tears while it opens.
   useEffect(() => {
-    const w = window as unknown as { __hhHold?: number; __hhSkip?: number }, v = film.current!;
+    const w = window as unknown as { __hhHold?: number; __hhSkip?: number; __hhUp?: number }, v = film.current!; w.__hhUp = 1;
+    if (phone()) { // no loading screen: words and students are there at once; the paper tears when the picture behind it, the menu and the film's first frame are there, or after a while without them
+      let dead = false; const wait = (ms: number) => new Promise((r) => setTimeout(r, ms)), menu = (async () => { while (!dead && !document.querySelector("body > header.nav")) await wait(60); })();
+      const pics = [...document.querySelectorAll<HTMLImageElement>(".hs img")].filter((i) => i.clientWidth).map((i) => { i.loading = "eager"; return i.decode().catch(() => {}); });
+      const reel = Promise.all(pics).then(() => { if (dead || calm()) return; v.src = art + "works-m.mp4#t=0.1"; return new Promise((r) => v.addEventListener("loadeddata", r, { once: true })); });
+      Promise.race([Promise.all([reel, menu, document.fonts.ready]), wait(3500)]).then(() => wait(250)).then(() => { if (!dead) setLive(true); });
+      return () => { dead = true; v.removeAttribute("src"); };
+    }
     if (!calm()) v.src = art + (tall() ? "works-m.mp4" : "works-l.mp4") + "#t=0.1"; // the very first frame is still half faded; the still picture is the one at .1 s
     if (!document.getElementById("hhL") || w.__hhSkip) { setLive(true); return () => v.removeAttribute("src"); }
     w.__hhHold = 1; const free = () => { w.__hhHold = 0; }, go = () => setLive(true), on = (t: EventTarget, e: string) => new Promise((r) => t.addEventListener(e, r, { once: true }));
@@ -59,12 +66,13 @@ export function Premiere() {
     addEventListener("hh:opening", go, { once: true }); addEventListener("hh:loaded", go, { once: true });
     return () => { free(); clearTimeout(late); removeEventListener("hh:opening", go); removeEventListener("hh:loaded", go); v.removeAttribute("src"); };
   }, []);
-  useEffect(() => { if (!live) return; if (calm()) { setBurst(true); setTorn(true); return; } return rip(hole.current!, lips.current!, tall() ? HOLE : HOLE_C, tall(), () => setBurst(true), () => setTorn(true)); }, [live]);
+  useEffect(() => { if (!live) return; if (calm()) { setBurst(true); setTorn(true); return; } return rip(phone() ? tear.current! : hole.current!, lips.current!, tall() ? HOLE : HOLE_C, tall(), () => setBurst(true), () => setTorn(true)); }, [live]);
   useEffect(() => {
     if (new URLSearchParams(location.search).get("to") !== "h26-courses") return;
     const timer = window.setTimeout(() => goTo("h26-courses", false), 750);
     return () => clearTimeout(timer);
   }, []);
+  useEffect(() => { if (torn) dispatchEvent(new Event("hh:torn")); }, [torn]); // what waited for a quiet moment may start (afterLoader.ts)
   useEffect(() => torn ? wave(document.getElementById("hs-title")!) : undefined, [torn]);
   useEffect(() => torn ? lite() : undefined, [torn]);
   // the film in the tear plays only while it is seen
@@ -81,7 +89,7 @@ export function Premiere() {
       <figure className="hs-kid">
         {bits(0, 6)}{/* people stand behind the torn sheet, so the film must cover them too */}
         <div className="hs-open" ref={hole}>
-        <div className="hs-tear">
+        <div className="hs-tear" ref={tear}>
           <div className="hs-film" style={{ "--tall": HOLE, "--wide": HOLE_C } as CSSProperties}><picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "works-m.webp"} /><img src={art + "works-l.webp"} alt="" draggable={false} /></picture><video ref={film} muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1} /></div>
         </div>
         {bits(6, 7)}
@@ -134,7 +142,7 @@ function rest(w:Window|null){
  let tries=0;const bake=()=>{const c=w.document.querySelector<HTMLCanvasElement>("canvas#sea");if(c&&c.dataset.drawn===undefined&&tries++<60){w.setTimeout(bake,250);return}if(c)still(c,false).then(i=>{if(i&&c.isConnected){i.id=c.id;i.className=c.className;swap(c,i)}})};w.setTimeout(bake,900);
 }
 // What moves in the ticket rests when the ticket is out of sight; on a phone its 21 letters swing as three words, not each by itself (they swung for the whole page, 2 ม.ค.).
-const EASY="html[data-away] *{animation-play-state:paused!important}@media(pointer:coarse){.cl{animation:none}.lg>*{animation:none}.lg{animation:lgs 4s ease-in-out infinite alternate}.lg.b{animation-delay:-1.3s}.lg.g{animation-delay:-2.6s}@keyframes lgs{from{translate:0 -.03em;rotate:-.5deg}to{translate:0 .03em;rotate:.5deg}}}";
+const EASY="html[data-away] *{animation-play-state:paused!important}@media(pointer:coarse){.cl{animation:none}.lg>*{animation:none}.lg{animation:lgs 4s ease-in-out infinite alternate}.lg.b{animation-delay:-1.3s}.lg.g{animation-delay:-2.6s}.lg.g{position:relative;z-index:1}@media(max-width:760px){.lg,.lg.b,.lg.g{animation:lg1 1.5s .2s ease-in-out}.lg.b{animation-delay:.35s}.lg.g{animation-delay:.5s}}@keyframes lg1{30%{translate:0 -.09em;rotate:-1.2deg}65%{translate:0 .03em;rotate:.5deg}}@keyframes lgs{from{translate:0 -.03em;rotate:-.5deg}to{translate:0 .03em;rotate:.5deg}}}";
 export function EventTicket(){
  const b=BANNERS[0];
  const [size,setSize]=useState({w:0,h:0}),[near,setNear]=useState(false);

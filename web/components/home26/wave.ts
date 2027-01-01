@@ -25,6 +25,7 @@ export function wave(title: HTMLElement) {
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.bindAttribLocation(pr, 0, "a"); const loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u = (n: string) => gl.getUniformLocation(pr, n), U = { r: u("r"), k: u("k"), f: u("f"), t: u("t"), w: u("w"), seed: u("seed"), ink: u("ink") }; gl.uniform1i(u("tx"), 0);
   const small = matchMedia("(pointer: coarse)").matches; // a phone: a little coarser, and 30 pictures a second
+  const once = document.documentElement.classList.contains("hh-phone"); // a phone: the water comes once, as the page opens, and is gone for good (owner, 2 ม.ค.: as Apple does it)
   const words = gl.createTexture(); let ready = false, raf = 0, timer = 0, poor = 0, key = "", dead = false;
   document.fonts.ready.then(() => { ready = !dead; });
   title.append(c);
@@ -38,14 +39,14 @@ export function wave(title: HTMLElement) {
     gl.uniform2f(U.r, c.width, c.height); gl.uniform1f(U.k, k); gl.uniform1f(U.f, f); gl.uniform1f(U.w, W); gl.uniform3fv(U.ink, st.color.match(/[\d.]+/g)!.slice(0, 3).map((n) => +n / 255));
   };
   const draw = (t: number) => { gl.uniform1f(U.t, t / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-  const end = () => { if (raf < 0) clearTimeout(-raf); else cancelAnimationFrame(raf); raf = 0; delete title.dataset.wet; };
+  const end = () => { if (raf < 0) clearTimeout(-raf); else cancelAnimationFrame(raf); raf = 0; delete title.dataset.wet; if (once && !dead) { dead = true; c.remove(); gl.getExtension("WEBGL_lose_context")?.loseContext(); } };
   const go = () => {
-    const hs = title.closest<HTMLElement>(".hs")!; if (raf || !ready || gl.isContextLost() || document.hidden || hs.hasAttribute("data-away") || document.documentElement.hasAttribute("data-doze") || document.documentElement.hasAttribute("data-lite")) return;
+    const hs = title.closest<HTMLElement>(".hs")!; if (raf || dead || !ready || gl.isContextLost() || document.hidden || hs.hasAttribute("data-away") || document.documentElement.hasAttribute("data-doze") || document.documentElement.hasAttribute("data-lite")) return;
     write(); gl.uniform1f(U.seed, Math.random()); const t0 = performance.now(); let last = t0, drawn = 0; draw(0); title.dataset.wet = "";
     const step = (n: number) => { const t = n - t0; if (t > LONG && drawn < 15 * LONG / 1000) { if (++poor > 1) clearInterval(timer); } else if (t > LONG) poor = 0; // a machine that cannot keep up twice running is left in peace
       if (t > LONG || hs.hasAttribute("data-away") || document.documentElement.hasAttribute("data-lite") || gl.isContextLost()) { end(); return; } if (!small || n - last > 36) { last = n; drawn++; draw(Math.max(0, t)); } raf = small ? -window.setTimeout(() => { raf = requestAnimationFrame(step); }, 40) : requestAnimationFrame(step); }; raf = requestAnimationFrame(step);
   };
-  const first = setTimeout(() => { go(); timer = window.setInterval(go, EVERY); }, 1300);
+  const first = setTimeout(() => { go(); if (!once) timer = window.setInterval(go, EVERY); }, once ? 900 : 1300);
   title.addEventListener("pointerenter", go); // whoever touches the words sets them going
   (title as HTMLElement & { __wave?: unknown }).__wave = (t: number) => { clearTimeout(first); clearInterval(timer); end(); write(); draw(t); title.dataset.wet = ""; }; // for the pictures of dev checks
   return () => { dead = true; clearTimeout(first); clearInterval(timer); end(); title.removeEventListener("pointerenter", go); c.remove(); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
