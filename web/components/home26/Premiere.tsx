@@ -44,20 +44,24 @@ export function Premiere() {
     document.querySelectorAll(".hs,.hs-do,.hh-camps,.hh-year,.hh-live-banner").forEach((e) => io.observe(e));
     const up = doze(); return () => { io.disconnect(); up(); };
   }, []);
-  useEffect(() => afterLoader(() => setLive(true)), []);
+  // The loader says "ready" only when it is (owner, 1 ม.ค.: "โหลดเสร็จแล้วมันยังโหลดไม่เสร็จ"): it waits for the pictures, the film's first frame and the sea of this screen (lib/loader.ts looks at __hhHold), and the paper tears while it opens.
+  useEffect(() => {
+    const w = window as unknown as { __hhHold?: number; __hhSkip?: number }, v = film.current!;
+    if (!calm()) v.src = art + (tall() ? "works-m.mp4" : "works-l.mp4") + "#t=0.1"; // the very first frame is still half faded; the still picture is the one at .1 s
+    if (!document.getElementById("hhL") || w.__hhSkip) { setLive(true); return () => v.removeAttribute("src"); }
+    w.__hhHold = 1; const free = () => { w.__hhHold = 0; }, go = () => setLive(true), on = (t: EventTarget, e: string) => new Promise((r) => t.addEventListener(e, r, { once: true }));
+    const pics = [...document.querySelectorAll<HTMLImageElement>(".hs img")].filter((i) => i.clientWidth).map((i) => { i.loading = "eager"; return i.decode().catch(() => {}); });
+    Promise.all([...pics, document.fonts.ready, on(window, "hh:sea"), calm() || v.readyState > 1 ? 0 : on(v, "loadeddata")]).then(free); const late = setTimeout(free, 5000); // a poor connection is not kept outside
+    addEventListener("hh:opening", go, { once: true }); addEventListener("hh:loaded", go, { once: true });
+    return () => { free(); clearTimeout(late); removeEventListener("hh:opening", go); removeEventListener("hh:loaded", go); v.removeAttribute("src"); };
+  }, []);
   useEffect(() => { if (!live) return; if (calm()) { setBurst(true); setTorn(true); return; } return rip(hole.current!, lips.current!, tall() ? HOLE : HOLE_C, tall(), () => setBurst(true), () => setTorn(true)); }, [live]);
   useEffect(() => {
     if (new URLSearchParams(location.search).get("to") !== "h26-courses") return;
     const timer = window.setTimeout(() => goTo("h26-courses", false), 750);
     return () => clearTimeout(timer);
   }, []);
-  // the film in the tear: fetched after the page stands, plays only while it is seen
-  useEffect(() => {
-    const v = film.current;
-    if (!live || !v || calm()) return;
-    v.src = art + (tall() ? "works-m.mp4" : "works-l.mp4") + "#t=0.1"; // the very first frame is still half faded; the still picture is the one at .1 s
-    return () => v.removeAttribute("src");
-  }, [live]);
+  // the film in the tear plays only while it is seen
   useEffect(() => {
     const v = film.current;
     if (!torn || !v || calm()) return; // the film starts when the paper is open
@@ -84,8 +88,8 @@ export function Premiere() {
         <figcaption><img src={art + "scrap-note.webp"} alt="" draggable={false} /><span>Hamster Hub คือที่ของ</span><span className="hs-first"><span className="hh-sr">{FIRSTS.join(" ")}</span><span className="hs-roll" aria-hidden="true">{[...FIRSTS, FIRSTS[0]].map((w, i) => <b key={i}>{w}</b>)}</span></span></figcaption>
       </figure>
       <div className="hs-say">{/* the smaller line first, then the large one over the picture, as apple.com has it (owner, 1 ม.ค.) */}
-        <p>ที่นี่ไม่ได้ท่องจำอนาคต <b>แต่สร้างมันเอง</b></p>
-        <h1 id="hs-title"><span><em>อนาคต<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15C60 6 150 4 294 9C210 11 120 15 62 22" /></svg></em>ไม่ได้อยู่</span><span>แค่ในห้องสอบ</span></h1>
+        <p><span>ที่นี่ไม่ได้สอนให้ท่องจำเพื่ออนาคต</span> <b>แต่ให้สร้างมันขึ้นมาเอง</b></p>
+        <h1 id="hs-title"><span><em>อนาคต<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15C60 6 150 4 294 9C210 11 120 15 62 22" /></svg></em>ไม่ได้อยู่</span><span>แค่ในข้อสอบ</span></h1>
       </div>
     </section>
     {/* the one button floats on the water at the foot of the first screen, in the middle, as on apple.com (owner, 1 ม.ค.); it stands outside .hs because the sea is painted over that */}
@@ -95,7 +99,7 @@ export function Premiere() {
 
 const BANNERS = [
  {src:"dekday-site/banner.html",href:"https://www.hamsterhub.co/dekday",label:"วันเด็ก 2570 ไปล่าสมบัติกัน อายุต่ำกว่า 20 ปี สมัครฟรี",
- trim:"#top .wb,#top .btn{border-radius:0!important}#top .btn{border:0!important;box-shadow:0 6px 0 #dd8f12;color:#2b2358}#bar,#bub,#diver,.hc,.cl.c1{display:none!important}.wb{margin-top:14px!important}.hx{padding-top:44px!important}@media(max-width:760px){#top{height:100vh!important;min-height:0!important}.do{display:none!important}.hx{padding-top:18px!important}.hx .ev{font-size:17px}.hook,.wb{margin-bottom:10px!important}.wb{padding-block:6px!important}.hx .btn{padding-block:8px!important;min-height:0!important}}"}
+ trim:"#top .wb,#top .btn{border-radius:0!important}#top .btn{border:0!important;box-shadow:0 6px 0 #dd8f12;color:#2b2358}.go{display:flex;flex-wrap:wrap;gap:16px}#top .go .dt{background:#fff;color:#2b2358;box-shadow:0 6px 0 #b9cfe6}#top .go .btn[data-on]{transform:translateY(-3px);filter:brightness(1.05)}#bar,#bub,#diver,.hc,.cl.c1{display:none!important}.wb{margin-top:14px!important}.hx{padding-top:44px!important}@media(max-width:760px){#top{height:100vh!important;min-height:0!important}.do{display:none!important}.hx{padding-top:18px!important}.hx .ev{font-size:17px}.hook,.wb{margin-bottom:10px!important}.wb{padding-block:6px!important}.hx .btn{padding:8px 11px!important;min-height:0!important;font-size:17px!important}.go{gap:9px!important;flex-wrap:nowrap!important;justify-self:center}}"}
 ];
 
 const start=Date.parse("2027-01-09T19:00:00+07:00");
@@ -120,12 +124,16 @@ function Countdown(){
 // The sea in the ticket paints itself all the time. On a phone that took half the frames of the place (19 a second, 1 ม.ค.), so there it is painted once (banner.js) and then stands as a picture, before the thumb gets to it.
 function rest(w:Window|null){
  if(!w || !touch())return;
- w.setTimeout(()=>{const c=w.document.querySelector<HTMLCanvasElement>("canvas#sea");if(c)still(c,false).then(i=>{if(i&&c.isConnected){i.id=c.id;i.className=c.className;swap(c,i)}})},900);
+ // only once the boat and its screen are really painted (banner.js says so): a slow picture used to be missing for good
+ let tries=0;const bake=()=>{const c=w.document.querySelector<HTMLCanvasElement>("canvas#sea");if(c&&c.dataset.drawn===undefined&&tries++<60){w.setTimeout(bake,250);return}if(c)still(c,false).then(i=>{if(i&&c.isConnected){i.id=c.id;i.className=c.className;swap(c,i)}})};w.setTimeout(bake,900);
 }
 export function EventTicket(){
  const b=BANNERS[0];
  const [size,setSize]=useState({w:0,h:0}),[near,setNear]=useState(false);
- const ref=useRef<HTMLDivElement>(null);
+ const ref=useRef<HTMLDivElement>(null),frame=useRef<HTMLIFrameElement>(null),[spots,setSpots]=useState<number[][]>([]);
+ // The two buttons are drawn in the ticket itself (banner.html); the real links lie exactly on them. The rest of the ticket leads to the details too.
+ const find=()=>{const f=frame.current,d=f?.contentDocument;if(!f||!d)return;const k=f.getBoundingClientRect().width/f.offsetWidth;setSpots([...d.querySelectorAll(".go .btn")].map(e=>{const r=e.getBoundingClientRect();return [r.left*k,r.top*k,r.width*k,r.height*k]}))};
+ const point=(i:number,on:boolean)=>frame.current?.contentDocument?.querySelectorAll(".go .btn")[i]?.toggleAttribute("data-on",on);
  useEffect(()=>{
    const el=ref.current!;
    const ro=new ResizeObserver(([e])=>setSize({w:e.contentRect.width,h:e.contentRect.height}));
@@ -138,10 +146,11 @@ export function EventTicket(){
   <Countdown/>
   <div className="hh-live-banner" data-float="" ref={ref}>
    <div className="hh-live-slide">
-     {size.w>0 && near && <iframe title={b.label} src={media+"live/"+b.src} tabIndex={-1} scrolling="no" aria-hidden="true"
+     {size.w>0 && near && <iframe ref={frame} title={b.label} src={media+"live/"+b.src} tabIndex={-1} scrolling="no" aria-hidden="true"
       style={{width:size.w/scale,height:size.h/scale,scale:String(scale)}}
-      onLoad={e=>{rest(e.currentTarget.contentWindow);const doc=e.currentTarget.contentDocument;if(doc){const style=doc.createElement("style");style.textContent=b.trim;doc.head.appendChild(style)}}}/>}
-     <a href={b.href} aria-label={b.label}/>
+      onLoad={e=>{rest(e.currentTarget.contentWindow);const doc=e.currentTarget.contentDocument;if(doc){const style=doc.createElement("style");style.textContent=b.trim;doc.head.appendChild(style);doc.fonts.ready.then(find);[60,500,1800].forEach(t=>setTimeout(find,t));e.currentTarget.contentWindow!.addEventListener("resize",find)}}}/>}
+     <a href={b.href} aria-label={b.label} tabIndex={-1}/>
+     {spots.map(([x,y,w,h],i)=><a key={i} className="hh-spot" href={b.href+(i?"":"#register")} aria-label={i?"ดูรายละเอียดกิจกรรมวันเด็ก":"อายุต่ำกว่า 20 ปี สมัครฟรี"} style={{left:x,top:y,width:w,height:h}} onPointerEnter={()=>point(i,true)} onPointerLeave={()=>point(i,false)} onFocus={()=>point(i,true)} onBlur={()=>point(i,false)}/>)}
    </div>
   </div>
  </section>

@@ -15,9 +15,9 @@ export function Shoal() {
     let moved = -1e9, W = 0, H = 0, raf = 0, last = 0, on = false, keep: number[][] = [], home: number[][] = [[0, 100], [0, 100]], top = 0, left = 0, mx = -1e4, my = -1e4, heat = 0;
     const small = innerWidth < 700, k = Math.min(2, devicePixelRatio || 1), many = small ? 4 : 12, fish: Fish[] = [];
     const lay = () => {
-      W = el.clientWidth; H = el.clientHeight; const o = el.getBoundingClientRect(); top = o.top + scrollY; left = o.left;
+      W = el.clientWidth; H = el.parentElement!.clientHeight; const o = el.getBoundingClientRect(); top = o.top + scrollY; left = o.left;
       keep = [...el.parentElement!.querySelectorAll<HTMLElement>(".hh-clock > *, #h26-courses > h2")].map((e) => { const r = e.getBoundingClientRect(); return [r.left - left + r.width / 2, r.top + scrollY - top + r.height / 2, r.width / 2 + 46, r.height / 2 + 34]; });
-      const at = (q: string, low: boolean) => { const r = el.parentElement!.querySelector(q)!.getBoundingClientRect(); return (low ? r.bottom : r.top) + scrollY - top; }; home = [[small ? 26 : 34, Math.max(100, at(".hh-clock", false) + 30)], [at(".hh-camps", true) + 34, H - 26]];
+      const at = (q: string, low: boolean) => { const r = el.parentElement!.querySelector(q)!.getBoundingClientRect(); return (low ? r.bottom : r.top) + scrollY - top; }; home = [[small ? 26 : 34, Math.max(100, at(".hh-clock", false) + 30)], [at(".hh-camps", true) + 34, H - 30]];
       if (!fish.length && W) for (let i = 0; i < many; i++) {
         const c = document.createElement("canvas"), L = (small ? 50 : 74) * (.72 + .5 * ((i * 7) % 5) / 4), s = Math.ceil(L * 2.1); c.width = c.height = s * k; c.style.width = c.style.height = s + "px"; el.append(c);
         const band = i % 2, a = band ? Math.PI : 0, x = W * (.1 + .8 * ((i * .37 + band * .2) % 1)), y = home[band][0] + (home[band][1] - home[band][0]) * ((i * .29 + .2) % 1);
@@ -54,7 +54,7 @@ export function Shoal() {
         const px = f.x - (mx - left), py = f.y - (my + scrollY - top), pr = Math.hypot(px, py); if (heat > 0 && pr < 150) { ax += px / (pr || 1) * 4; ay += py / (pr || 1) * 4; f.rush = 1; }
         if (Math.sin(T * .47 + f.seed * 7) > .992) f.rush = Math.max(f.rush, .8); f.rush = Math.max(0, f.rush - d * .7);
         const go = Math.atan2(ay, ax), sharp = 1.5 + f.rush * 4.5; f.a = turn(f.a + Math.max(-sharp * d, Math.min(sharp * d, turn(go - f.a)))); const v = f.L * (.72 + .25 * Math.sin(T * .6 + f.seed * 2) + 2.3 * f.rush); f.v += (v - f.v) * Math.min(1, d * 4);
-        f.t += d * (4.2 + f.v / f.L * 5.4); const wag = Math.sin(f.t) * (.10 + .10 * f.rush); f.x += Math.cos(f.a) * f.v * d; f.y = Math.max(y0 - 8, f.y + Math.sin(f.a) * f.v * d); // never cut by the line where the sea begins
+        f.t += d * (4.2 + f.v / f.L * 5.4); const wag = Math.sin(f.t) * (.10 + .10 * f.rush); f.x += Math.cos(f.a) * f.v * d; f.y = Math.max(y0 - 8, Math.min(Math.max(y0, y1) + 8, f.y + Math.sin(f.a) * f.v * d)); // never cut by the line where the sea begins
        
         const s = f.spine, step = f.L * .78 / (N - 1); s[0] = [f.x + Math.cos(f.a + 1.57) * wag * f.L * .18, f.y + Math.sin(f.a + 1.57) * wag * f.L * .18];
         for (let i = 1; i < N; i++) { const a = s[i - 1], x = s[i][0] - a[0], y = s[i][1] - a[1], r = Math.hypot(x, y) || 1, w = Math.sin(f.t - i * .7) * .03 * i * (.6 + f.rush) * d * 22, b = Math.atan2(y, x) + w; s[i] = [a[0] + Math.cos(b) * step, a[1] + Math.sin(b) * step]; void r; }

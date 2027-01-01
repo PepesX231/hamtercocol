@@ -20,7 +20,7 @@ export function Exam() {
       for (let x = edge, n = 1; x < w + row; x += row * 5.6) for (let y = row * 2.4; y < h; y += row, n++) {
         if (y > h - 36) continue; // no half rows at the water
         // where there is something to read the print is as good as gone
-        for (let i = -1; i < 4; i++) { const cx = x + row * (1.3 + i * .95), dx = Math.max(x0 - cx, cx - x1, 0), dy = Math.max(Math.abs(y - mid) - half, 0); let a = Math.min(up ? 1 : .72, .13 + Math.hypot(dx, dy) / (row * 5), ...bits.map(([X, Y, W, H]) => .16 + Math.hypot(Math.max(Math.abs(cx - X) - W, 0), Math.max(Math.abs(y - Y) - H, 0)) / (row * 4))); a *= .6; g.globalAlpha = a; g.fillStyle = g.strokeStyle = "#f4cba6";
+        for (let i = -1; i < 4; i++) { const cx = x + row * (1.3 + i * .95), dx = Math.max(x0 - cx, cx - x1, 0), dy = Math.max(Math.abs(y - mid) - half, 0); let a = Math.min(up ? 1 : .72, .13 + Math.hypot(dx, dy) / (row * 5), ...bits.map(([X, Y, W, H]) => .16 + Math.hypot(Math.max(Math.abs(cx - X) - W, 0), Math.max(Math.abs(y - Y) - H, 0)) / (row * 4))); a *= .36; g.globalAlpha = a; g.fillStyle = g.strokeStyle = "#f4cba6";
           if (i < 0) { g.font = `600 ${row * .36}px ${font}`; g.fillText(String(n), cx, y); continue; }
           g.beginPath(); g.arc(cx, y, row * .33, 0, 7); g.stroke(); g.font = `500 ${row * .34}px ${font}`; g.fillText("กขคง"[i], cx, y + row * .02);
           if (Math.floor(rnd(n) * 11) === i) { // filled in by hand: close strokes one way, a few slips over the ring

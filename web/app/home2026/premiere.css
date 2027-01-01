@@ -491,13 +491,27 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* The words under the clip: white with the headline's dark edge, so they never sink into the water. */
 
 /* New Year pop-up */
-.hh-newyear {width:min(100vw,calc((100svh - 130px)*1.7778),1280px);max-width:none;margin:auto;padding:0;border:0;background:#1d1712;overflow:visible}
-.hh-newyear::backdrop {background:#120c08c9}
-.hh-newyear > div {position:relative}
-.hh-newyear video {display:block;width:100%;aspect-ratio:16/9}
-.hh-newyear button {position:absolute;top:-56px;height:48px;background:#fff;color:var(--ink);font:700 16px/1 var(--font-display)}
-.hh-newyear button:hover {background:var(--sun)}
-.hh-newyear-x {right:0;width:48px;font-size:28px!important}
+.hh-newyear {width:min(1360px,94vw,calc((100svh - 130px)*1.7778 + 330px));max-width:none;max-height:none;margin:auto;padding:0;border:0;background:#fffaf0;color:#2b2358;overflow:visible;box-shadow:0 40px 90px -30px #000a}
+.hh-newyear::backdrop {background:#120c08d9}
+.hh-newyear > div {position:relative;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 22px;padding:16px}
+.hh-newyear video {display:block;width:100%;aspect-ratio:16/9;background:#1d1712;object-fit:contain;outline:0}
+.hh-newyear aside {display:flex;flex-direction:column;min-width:0}
+.hh-newyear h2 {margin:8px 52px 16px 0;font:600 23px/1.3 var(--head)}
+.hh-newyear ol {display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.hh-newyear li button {display:grid;width:100%;padding:0 0 12px;border:0;background:#f3e6cf;color:inherit;text-align:left;cursor:pointer;transition:background .2s,translate .2s}
+.hh-newyear li button > span {position:relative;display:block;overflow:hidden}
+.hh-newyear li img {display:block;width:100%;aspect-ratio:16/8;object-fit:cover;transition:scale .4s}
+.hh-newyear li svg {position:absolute;left:50%;top:50%;width:46px;height:46px;translate:-46% -50%;color:#fff;filter:drop-shadow(0 2px 5px #0009)}
+.hh-newyear li b {margin:10px 14px 0;font:600 18px/1.4 var(--head)} .hh-newyear li small {margin:0 14px;font:500 15px/1.5 var(--font-display);color:#6e5a48}
+.hh-newyear li [aria-current] {background:var(--sun)} .hh-newyear li [aria-current] small {color:#4a3208} .hh-newyear li [aria-current] svg {opacity:0}
+@media(hover:hover) {.hh-newyear li button:not([aria-current]):hover {background:#ffdf8a;translate:0 -2px} .hh-newyear li button:hover img {scale:1.05}}
+.hh-newyear-x {position:absolute;right:12px;top:14px;display:grid;place-items:center;width:46px;height:46px;border:0;background:none;color:#2b2358;cursor:pointer} .hh-newyear-x:hover {background:var(--sun)}
+@media(max-width:900px) {
+ .hh-newyear {width:min(100vw,620px)} .hh-newyear > div {grid-template-columns:minmax(0,1fr);padding:0 0 16px;padding-top:56px}
+ .hh-newyear h2 {position:absolute;left:16px;top:0;margin:0;font-size:19px;line-height:56px} .hh-newyear-x {right:5px;top:5px}
+ .hh-newyear[data-tall] video {aspect-ratio:auto;height:min(58svh,560px)}
+ .hh-newyear ol {grid-template-columns:1fr 1fr;padding:14px 14px 0} .hh-newyear li {display:grid} .hh-newyear li button {align-content:start} .hh-newyear li b {margin:8px 10px 0;font-size:16px} .hh-newyear li small {margin:0 10px;font-size:14px}
+}
 
 /* the seniors close the page. Room to read: the ending takes over as soon as it touches the bottom of the screen */
 .hh-edition #h26-uni {max-width:none;display:flex;flex-direction:column;padding-block:24px 40px}
@@ -616,7 +630,7 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* while its pieces fall the map fades out under its title, so nothing crosses the words or is cut at the top */
 .hh-land .h26-mapsec:not([data-up]):not([data-sheet]) iframe {mask-image:linear-gradient(transparent clamp(56px,8vw,130px),#000 clamp(110px,14vw,230px))}
 .hh-edition #h26-uni {padding-top:clamp(20px,2vw,32px)}
-.hh-shoal {position:absolute;z-index:-1;inset:0;overflow:clip;pointer-events:none}
+.hh-shoal {position:absolute;z-index:-1;inset:0 0 -130px; /* longer than the block: the water goes on below it, and a koi was cut in two by the end of its frame (1 ม.ค.) */ overflow:clip;pointer-events:none}
 .hh-shoal canvas {position:absolute;left:0;top:0;will-change:transform}
 @media(prefers-reduced-motion:reduce) {.hh-shoal {display:none}}
 
@@ -753,7 +767,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 @media(prefers-reduced-motion:reduce) {.hh-edition .hs-do button.hs-want {animation:none}}
 @media(prefers-reduced-motion:no-preference) {.hs-do button.hs-want {transition:translate .8s .3s cubic-bezier(.2,1.15,.4,1),opacity .35s .3s,transform .12s,box-shadow .12s,background .2s!important} .hs-do:not([data-live]) .hs-want {opacity:0;translate:0 24px}}
 /* the New Year film after Mo's is an upright one */
-.hh-newyear[data-tall] {width:min(100vw,calc((100svh - 130px)*.5625))} .hh-newyear[data-tall] video {aspect-ratio:9/16}
 @media(max-aspect-ratio:92/100) and (max-height:700px) {.hh-edition .hs-do button.hs-want {top:-90px}}
 
 /* the seniors' covers (Shelf.tsx). Everything is measured by the width of the cover. The seal of the university is largest and on top, the senior under it goes over into the colour of the cover, the words stand on that colour: no box (owner, 1 ม.ค.). The one in the middle can be read from a chair; of the others only the strip that shows is used */
@@ -805,8 +818,16 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* a phone (owner, 1 ม.ค.: nothing stuck round the picture, and the picture higher up): the words, and the torn picture right under them. --top = above the words; a tall phone gives its room to the picture first, then to the water below */
 @media(max-aspect-ratio:92/100) and (max-width:599px) {
  .hs-kid .hs-bit {display:none}
- .hs {--top:clamp(64px,10svh,92px);--f:min(10.3vw,6.1svh);--kid:clamp(100vw,(100svh - 22px - var(--top) - var(--f)*3.55)/1.02,112vw);--h:calc(var(--top) + var(--f)*3.55 + var(--kid)*.99)}
+ .hs {--top:clamp(64px,10svh,92px);--f:min(10.3vw,6.1svh);--kid:clamp(100vw,(100svh - 22px - var(--top) - var(--f)*4.2)/1.02,112vw);--h:calc(var(--top) + var(--f)*4.2 + var(--kid)*.99)}
  .hs-say {top:var(--top)}
 }
 .hs[data-away] *,:is(.hs-do,.hh-camps,.hh-year,.hh-live-banner)[data-away] *,html[data-doze] .h26 :is(.hh-sea,.hs-do,.hh-camps,.h26-fin) *,body:has(.hs[data-away]):has(.hs-do[data-away]):has(.hh-live-banner[data-away]) .hh-sea [data-b],.h26-fin:not([data-live]) * {animation-play-state:paused!important}
 .hh-year:has(.hh-reel[data-live]) .hh-hole img + img {display:none} /* the film lies over them */
+
+/* the links that lie on the two buttons drawn in the ticket */
+.hh-live-slide a.hh-spot {position:absolute;inset:auto;z-index:3}
+/* the long line of the first screen takes two rows on a phone; the label hangs on the torn edge, off the film (owner, 1 ม.ค.: it sat in the middle of the clip) */
+@media(max-aspect-ratio:92/100) {.hs-say p span,.hs-say p b {display:block;line-height:1.45}}
+@media(min-aspect-ratio:92/100) {.hs-kid figcaption {left:-4%;top:12%;rotate:-7deg}}
+@media(max-aspect-ratio:92/100) {.hs-kid figcaption {left:4%;top:2%;rotate:-6deg}}
+@media(max-aspect-ratio:92/100) and (min-width:600px) {.hs-say p span,.hs-say p b {display:inline} .hs-kid figcaption {left:-6%;top:9.5%;width:39%;height:18.7%}}

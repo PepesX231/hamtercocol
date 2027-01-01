@@ -10,11 +10,11 @@ const fit = (cv, cap = 1.75) => { const r = cv.getBoundingClientRect(), k = Math
 {
   const cv = $('#sea'), c = cv.getContext('2d'), B = img('make'), VD = $('#clip'), PO = new Image(), OF = document.createElement('canvas'), o = OF.getContext('2d'), N = 150, h = new Float32Array(N), v = new Float32Array(N); let W, H, k, on = true, t = 0, drops = [], by = 0, bv = 0, br = 0, jump = 0, last = 0, lx = null;
   const size = () => { [W, H, k] = fit(cv); }; size(); new ResizeObserver(size).observe(cv);
-  const tall = () => W < 760 || W < H, lv = () => H * (tall() ? .9 : .86), amb = (x, z) => Math.sin(x * .0062 + t * 1.15 + z) * 9 + Math.sin(x * .0135 - t * 1.6 + z * 2) * 5;
+  const tall = () => W < 760 || W < H, lv = () => H * (tall() ? .925 : .86), amb = (x, z) => Math.sin(x * .0062 + t * 1.15 + z) * 9 + Math.sin(x * .0135 - t * 1.6 + z * 2) * 5;
   const at = x => { const f = clamp(x / W) * (N - 1), i = Math.min(N - 2, f | 0); return h[i] + (h[i + 1] - h[i]) * (f - i); };
   const poke = (x, f) => { if (W < 760) f *= .6; const i = clamp(x / W) * (N - 1); for (let j = 0; j < N; j++) { const d = (j - i) * W / N / 46; v[j] += f * Math.exp(-d * d); } };
   const splash = (x, y, n, p) => { for (let i = 0; i < n; i++) drops.push({ x, y, vx: rnd(-p, p) * .7, vy: rnd(-p * 1.5, -p * .3), r: rnd(3, 10) }); };
-  const bw = () => tall() ? Math.min(W * .98, H * .3) : Math.min(W * .49, H * .95);
+  const bw = () => tall() ? Math.min(W * .98, H * .345) : Math.min(W * .49, H * .95);
   const bx = () => tall() ? W * .5 : W - Math.max(W * .015, 24) - bw() / 2;
   const step = d => {
     t += d; for (let s = 0; s < 2; s++) { for (let i = 0; i < N; i++) { const l = h[Math.max(0, i - 1)], r = h[Math.min(N - 1, i + 1)]; v[i] += ((l + r - 2 * h[i]) * 210 - h[i] * 7) * d * .5; v[i] *= .994; } for (let i = 0; i < N; i++) h[i] += v[i] * d * .5; }
@@ -44,7 +44,7 @@ const fit = (cv, cap = 1.75) => { const r = cv.getBoundingClientRect(), k = Math
   cv.addEventListener('pointermove', e => { const [x, y] = P(e); if (lx !== null && Math.abs(y - lv()) < 70) poke(x, clamp((x - lx) * 3.2, -120, 120) * -.8); lx = x; });
   cv.addEventListener('pointerleave', () => lx = null);
   cv.addEventListener('click', e => { const [x, y] = P(e), b = cv._b; if (b && x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]) { jump = 340; const q = cv.getBoundingClientRect(); toys(q.left + b[0] + b[2] * .66, q.top + b[1] + b[3] * .12, ['coin'], 14, 62); poke(x, 330); splash(x - b[2] * .3, lv(), 12, 300); splash(x + b[2] * .3, lv(), 12, 300); setTimeout(() => poke(bx(), 420), 620); } else { poke(x, 430); splash(x, lv() + at(x), 18, 330); } });
-  if (RM) { const f = () => { step(.016); draw(); }; B.onload = PO.onload = f; f(); addEventListener('resize', f); } else { seenBy(cv, s => { if (s && !on) { on = true; last = 0; requestAnimationFrame(loop); } else if (!s) on = false; }); requestAnimationFrame(loop); setTimeout(() => poke(W * .2, 300), 500); }
+  if (RM) { const f = () => { step(.016); draw(); }; let n = 0; const got = () => { f(); if (++n > 1) cv.dataset.drawn = ''; }; for (const i of [B, PO]) { i.onload = i.onerror = got; if (i.complete && i.naturalWidth) { i.onload = null; got(); } } f(); new ResizeObserver(() => { size(); f(); }).observe(cv); /* a new size empties the canvas: paint again, or the boat is gone (1 ม.ค.) */ } else { seenBy(cv, s => { if (s && !on) { on = true; last = 0; requestAnimationFrame(loop); } else if (!s) on = false; }); requestAnimationFrame(loop); setTimeout(() => poke(W * .2, 300), 500); }
 }
 
 /* ---------- logo letters ---------- */

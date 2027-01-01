@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef } from "react";
-import { afterLoader } from "@/lib/afterLoader";
 import { SEA, seaTime } from "./sea";
 import { still as picture, swap, touch } from "./still";
 
@@ -55,10 +54,10 @@ export function Sea() {
     const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     const at = (n: string) => gl.getUniformLocation(pr, n), U = { r: at("r"), k: at("k"), at: at("at"), T: at("T"), L: at("L"), H: at("H"), tide: at("tide"), box: at("box"), rad: at("rad") };
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, tex = gl.createTexture(), im = new Image();
-    let W = 0, H = 0, tail = 0, now = 0, raf = 0, last = 0, ready = false, dead = false, soft = 1, slow = 0, n = 0, still = 0; const seen = new Set<HTMLCanvasElement>();
+    let W = 0, H = 0, tail = 0, now = 0, raf = 0, last = 0, ready = false, dead = false, soft = 1, slow = 0, n = 0, still = 0; const seen = new Set<HTMLCanvasElement>(); let said = false; const told = () => { if (!said) { said = true; dispatchEvent(new Event("hh:sea")); } }; // the loader waits for it (Premiere.tsx)
     // A touch screen never runs the sea live: every strip is painted once and becomes a picture (still.ts). The first two, the water in sight of the first screen, are painted twice, with the light in two places, and the second comes and goes over the first (premiere.css).
     const baked = touch(); let todo: HTMLCanvasElement[] = [], old: Element[] = [], bake = 0, turn = 0;
-    const next = async () => { bake = 0; const c = todo.shift(), my = turn; if (!c || dead || gl.isContextLost()) { old.forEach((o) => o.remove()); old = []; return; } paint(c);
+    const next = async () => { bake = 0; const c = todo.shift(), my = turn; if (todo.length < 2) told(); if (!c || dead || gl.isContextLost()) { old.forEach((o) => o.remove()); old = []; return; } paint(c);
       if (c.dataset.b === "2") { const g = c.getContext("2d")!, f = g.createLinearGradient(0, c.height * .35, 0, c.height); f.addColorStop(0, "#0000"); f.addColorStop(1, "#000"); g.globalCompositeOperation = "destination-out"; g.fillStyle = f; g.fillRect(0, 0, c.width, c.height); } // its light goes out downwards, where the strip below has only one
       const i = await picture(c, !c.dataset.b && Number(c.dataset.top) > 0 && Number(c.dataset.top) + Number(c.dataset.h) < H - tail - 280); if (dead || my !== turn) return; if (i) swap(c, i); bake = requestAnimationFrame(next); };
     const paint = (c: HTMLCanvasElement) => {
@@ -67,10 +66,10 @@ export function Sea() {
       gl.uniform2f(U.r, w1, full); gl.uniform1f(U.k, k); gl.uniform2f(U.at, -W / 2, top - LEAD); gl.uniform1f(U.T, baked ? 40 : now); gl.uniform1f(U.L, baked ? (c.dataset.b ? 42.6 : 40) : now); gl.uniform1f(U.H, H - tail - LEAD); gl.uniform1f(U.tide, tail * .36); gl.drawArrays(gl.TRIANGLES, 0, 3); const g = c.getContext("2d")!; g.clearRect(0, 0, w1, h1); g.drawImage(pen, 0, 0);
     };
     const all = (every = false) => { if (!ready || gl.isContextLost()) return; if (baked) { if (every) { todo = [...el.querySelectorAll("canvas")]; cancelAnimationFrame(bake); turn++; next(); } return; } now = seaTime(); (every ? ([...el.children] as HTMLCanvasElement[]) : seen).forEach(paint); }; // one moment for all strips, or their waves would not meet
-    let moved = 0; const roll = () => { moved = performance.now(); }; // while the thumb moves the page a phone paints half as often: the water travels with the page anyway
+    let opened = false; const open = () => { opened = true; sync(); }; addEventListener("hh:opening", open, { once: true }); let moved = 0; const roll = () => { moved = performance.now(); }; // while the thumb moves the page a phone paints half as often: the water travels with the page anyway
     if (!baked) addEventListener("scroll", roll, { passive: true });
     const tick = (ms: number) => { raf = requestAnimationFrame(tick); const d = ms - last; if (d < (ms - moved < 140 && W < 700 ? 64 : 30)) return; last = ms; all(); if (d < 200 && ms - moved > 400 && ++n > 0) { slow += d; if (n === 40) { if (slow / 40 > 52 && soft > .5) soft *= .75; n = slow = 0; } } };
-    const sync = () => { const go = !baked && ready && seen.size > 0 && !document.hidden && !calm; if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } if (!go) all(); };
+    const sync = () => { const go = !baked && ready && !(document.getElementById("hhL") && !opened) && seen.size > 0 && !document.hidden && !calm; if (go && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } if (!go) all(); };
     const io = new IntersectionObserver((es) => { es.forEach((e) => { const c = e.target as HTMLCanvasElement; if (e.isIntersecting) seen.add(c); else seen.delete(c); }); sync(); }, { rootMargin: "8px 0px" });
     const lay = () => {
       still = 0; const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; const o = el.getBoundingClientRect(), f = new Float32Array(MAX * 4);
@@ -88,10 +87,10 @@ export function Sea() {
     };
     const ask = () => { if (!still) still = requestAnimationFrame(lay); }, ro = new ResizeObserver(ask);
     im.src = "/hamtercocol/next/home26/world/water.webp";
-    const off = afterLoader(() => im.decode().then(() => { if (dead) return; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); ready = true; ro.observe(host); host.querySelectorAll("[data-float]").forEach((b) => ro.observe(b)); lay(); sync(); }).catch(() => {}));
+    im.decode().then(() => { if (dead) return; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); ready = true; ro.observe(host); host.querySelectorAll("[data-float]").forEach((b) => ro.observe(b)); lay(); sync(); if (!baked) told(); }).catch(told);
     if (!baked) host.addEventListener("scroll", ask, { capture: true, passive: true }); // the row of camps slides sideways on a phone: its foam goes with it
     document.addEventListener("visibilitychange", sync);
-    return () => { dead = true; cancelAnimationFrame(bake); removeEventListener("scroll", roll); off(); cancelAnimationFrame(raf); cancelAnimationFrame(still); ro.disconnect(); io.disconnect(); host.removeEventListener("scroll", ask, true); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
+    return () => { dead = true; cancelAnimationFrame(bake); removeEventListener("scroll", roll); removeEventListener("hh:opening", open); cancelAnimationFrame(raf); cancelAnimationFrame(still); ro.disconnect(); io.disconnect(); host.removeEventListener("scroll", ask, true); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
   }, []);
   return <div ref={ref} className="hh-sea" aria-hidden="true" />;
 }

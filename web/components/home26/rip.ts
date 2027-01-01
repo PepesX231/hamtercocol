@@ -56,7 +56,7 @@ export function rip(open: HTMLElement, canvas: HTMLCanvasElement, hole: string, 
     g.save(); g.shadowColor = "rgba(40,26,10,.42)"; g.shadowBlur = 2.2 * u; g.shadowOffsetY = .7 * u; band(inner, outer); g.fillStyle = "#fffdf7"; g.fill("evenodd"); g.restore();
     band(ridge, outer); g.fillStyle = "#efe4d2"; g.fill("evenodd"); band(ridge, off(.74)); g.fillStyle = "#f8f0e2"; g.fill("evenodd"); g.restore();
   };
-  open.style.clipPath = "inset(49.9%)"; // as good as nothing, yet painted: the pictures are ready before the paper gives way
-  Promise.all([...open.querySelectorAll("img")].map(i => i.decode().catch(() => {}))).then(() => { if (!over) raf = requestAnimationFrame(frame); });
+  open.style.clipPath = "inset(49.9%)"; // as good as nothing, yet painted: the pictures are ready before the paper gives way (only those that are shown: a hidden lazy one never comes, and every phone stood before empty paper for 3.6 seconds, 1 ม.ค.)
+  Promise.all([...open.querySelectorAll("img")].filter(i => i.clientWidth).map(i => i.decode().catch(() => {}))).then(() => { if (!over) raf = requestAnimationFrame(frame); });
   return () => { over = true; cancelAnimationFrame(raf); clearTimeout(late); open.style.clipPath = ""; };
 }

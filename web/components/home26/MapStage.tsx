@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { MapFrame } from "@/components/MapFrame";
-import { PINS, mid, type Pin } from "@/lib/pins";
+import { KINDS, PINS, mid, type Pin } from "@/lib/pins";
 
 /*
  * The map of works, opening the results of 2026. It plays once: the map lands, the works stand up, then each work sinks into its province and the province
@@ -37,9 +37,9 @@ body:has(.map-home) .character-guides{opacity:0!important}body:has(.map-home) .c
 .pp::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:var(--length,100%);transform-origin:bottom;rotate:var(--angle,0rad);background:#1d1712;transition:opacity .2s var(--d,0s)}
 .pp-c{position:absolute;left:calc(-42px + var(--dx,0px));bottom:100%;width:84px;height:57px;padding:3px;box-sizing:border-box;background:#fff;box-shadow:0 8px 16px -8px rgba(60,35,10,.7);transform-origin:50% 100%;transition:scale .35s cubic-bezier(.5,0,.8,.4) var(--d,0s),translate .35s cubic-bezier(.5,0,.8,.4) var(--d,0s)}
 .pp-c img,.pp-v img{display:block;width:100%;height:100%;object-fit:cover}
-.pp-v{position:absolute;left:calc(-100px + var(--vx,0px));bottom:calc(var(--h,0px) + var(--ly,0px) + 26px);width:200px;box-sizing:border-box;padding:4px;background:#fff;box-shadow:0 18px 30px -14px rgba(60,35,10,.7);opacity:0;visibility:hidden;translate:0 6px;transition:opacity .12s,translate .16s ease-out,visibility 0s .16s}
+.pp-v{position:absolute;left:calc(-146px + var(--vx,0px));bottom:calc(var(--h,0px) + var(--ly,0px) + 26px);width:292px;box-sizing:border-box;padding:6px;background:#fff;box-shadow:0 18px 30px -14px rgba(60,35,10,.7);opacity:0;visibility:hidden;translate:0 6px;transition:opacity .12s,translate .16s ease-out,visibility 0s .16s}
 .pp-v[data-under]{bottom:auto;top:18px}
-.pp-v img{height:128px;background:#f3e6d3 center/cover}.pp-v b{display:block;padding:5px 6px 3px;color:#1d1712;font:700 16px/1.35 "IBM Plex Sans Thai",sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-f{display:block;position:relative;height:158px;overflow:hidden;background:#f3e6d3}.pp-f img{background:#f3e6d3 center/cover}.pp-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}.pp-f video[data-on]{opacity:1}.pp-v em{display:block;padding:0 6px 5px;color:#6e6259;font:500 14px/1.4 "IBM Plex Sans Thai",sans-serif;text-align:center;white-space:nowrap}.pp-v em[data-win]{color:#b8430a;font-weight:700;font-size:16px}.pp-v b{display:block;padding:7px 6px 1px;color:#1d1712;font:700 16px/1.35 "IBM Plex Sans Thai",sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [data-pins] .pp{height:0}[data-pins] .pp::before{opacity:0}
 [data-pins] .pp-c{scale:0;translate:0 12px}
 .map-marker:focus-visible,.map-canvas:focus-visible{outline:0!important}
@@ -66,6 +66,7 @@ body:has(.student-preview,.province-recipients:not([hidden]),.guide-panel) .map-
 .character-guides .guide-intro-bubble{pointer-events:none;max-width:min(260px,calc(100vw - 36px))}
 .character-guides:has(.guide-panel){z-index:15}
 body:has(.guide-panel) .map-events *{pointer-events:none!important}
+body:has(.pp[data-look]) :is(.map-events,.map-events *){pointer-events:none!important}
 .map-events .map-event-marker{isolation:isolate}
 .pp-v{pointer-events:none}
 .map-markers:not([data-pins]) .pp-c{pointer-events:auto;cursor:pointer}
@@ -129,19 +130,26 @@ export function MapStage() {
         if (m.dataset.key === key && pp(m)) return;
         m.dataset.key = key; delete m.dataset.sign; pp(m)?.remove(); if (!w) return;
         const e = doc.createElement("span"); e.className = "pp"; e.setAttribute("aria-hidden", "true");
-        e.innerHTML = '<svg class="pp-a"><path/></svg><span class="pp-c"><img alt=""></span><span class="pp-n"><b></b><em></em></span><span class="pp-v"><img alt=""><b></b></span>';
+        e.innerHTML = '<svg class="pp-a"><path/></svg><span class="pp-c"><img alt=""></span><span class="pp-n"><b></b><em></em></span><span class="pp-v"><span class="pp-f"><img alt=""><video muted playsinline preload="none"></video></span><b></b><em></em></span>';
         e.querySelector<HTMLImageElement>(".pp-c img")!.src = w.pic;
         const label = m.getAttribute("aria-label") ?? "", n = Number(label.match(/\((\d+)/)?.[1] ?? 1);
         e.querySelector(".pp-n b")!.textContent = label.split("(")[0].trim(); e.querySelector(".pp-n em")!.innerHTML = `${n}<i> คน</i>`; e.toggleAttribute("data-many", n >= 10); e.style.setProperty("--fs", `${Math.min(30, 17 + n * 0.5)}px`);
-        e.querySelector(".pp-v b")!.textContent = n > 1 ? `น้อง ${n} คน` : w.name; m.append(e);
+        m.append(e);
+        // the card: the best work of the place, playing (owner, 1 ม.ค.: "ผลงานเท่ๆ มีคลิปดีๆ"). Where many live, one work after another
+        const id = m.dataset.id ?? "", here = new Set((id.startsWith("cluster:") ? JSON.parse(id.slice(8)) as string[] : [id]).map((i) => provOf.get(i))), works = PINS.filter((p) => here.has(p.prov)), films = works.filter((p) => p.clip), vid = e.querySelector("video")!; let at = 0;
+        vid.muted = true; const show = (p: Pin) => {
+          const im = e.querySelector<HTMLImageElement>(".pp-f img")!, em = e.querySelector<HTMLElement>(".pp-v em")!; im.style.backgroundImage = `url("${p.pic}")`; im.src = mid(p); e.querySelector(".pp-v b")!.textContent = p.name; em.textContent = p.win ?? `${KINDS.find((k) => k.id === p.kind)!.word}ของน้อง${p.by}`; em.toggleAttribute("data-win", !!p.win);
+          delete vid.dataset.on; if (!p.clip || calm) { vid.removeAttribute("src"); return; } vid.loop = films.length < 2; vid.src = p.clip; vid.play().catch(() => {});
+        };
+        vid.onplaying = () => { vid.dataset.on = ""; }; vid.onended = () => { if ("look" in e.dataset) show(films[at = (at + 1) % films.length]); };
         const look = () => { // the picture is fetched on the first look, and kept inside the map
-          const v = e.querySelector<HTMLElement>(".pp-v")!, im = v.querySelector("img")!, x = parseFloat(m.style.left), W = canvas.clientWidth;
-          im.style.backgroundImage = `url("${w.pic}")`; if (!im.src) im.src = mid(w);
-          v.style.setProperty("--vx", `${Math.max(0, 108 - x) - Math.max(0, x + 108 - W)}px`);
-          v.toggleAttribute("data-under", parseFloat(m.style.top) - (parseFloat(m.style.getPropertyValue("--h")) || 0) < 230);
+          const v = e.querySelector<HTMLElement>(".pp-v")!, x = parseFloat(m.style.left), W = canvas.clientWidth;
+          if (!("look" in e.dataset)) { at = 0; show(films[0] ?? w); }
+          v.style.setProperty("--vx", `${Math.max(0, 154 - x) - Math.max(0, x + 154 - W)}px`);
+          v.toggleAttribute("data-under", parseFloat(m.style.top) - (parseFloat(m.style.getPropertyValue("--h")) || 0) < title.offsetHeight + 250);
           hot = m; e.dataset.look = ""; aim();
         };
-        const leave = () => { delete e.dataset.look; if (hot === m) { hot = null; aim(); } };
+        const leave = () => { delete e.dataset.look; vid.pause(); if (hot === m) { hot = null; aim(); } };
         // not on the button itself: the map writes its own onpointerenter there on every frame
         e.onpointerenter = look; e.onpointerleave = leave; m.onfocus = look; m.onblur = leave;
       };
