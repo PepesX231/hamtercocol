@@ -61,11 +61,12 @@ export function Shoal() {
         draw(f);
       }
     };
-    const sync = () => { const go = on && !document.hidden; if (go && !raf) { lay(); last = performance.now(); raf = requestAnimationFrame(tick); } else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } };
+    const sync = () => { const go = on && !document.hidden && !document.documentElement.hasAttribute("data-doze"); if (go && !raf) { lay(); last = performance.now(); raf = requestAnimationFrame(tick); } else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } };
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; sync(); }), ro = new ResizeObserver(() => { if (fish.length) lay(); }), move = (e: PointerEvent) => { mx = e.clientX; my = e.clientY; heat = .5; };
     const slid = () => { moved = performance.now(); }; if (small) addEventListener("scroll", slid, { passive: true });
+    const nap = new MutationObserver(sync); nap.observe(document.documentElement, { attributes: true, attributeFilter: ["data-doze"] });
     io.observe(el); ro.observe(el); addEventListener("pointermove", move, { passive: true }); addEventListener("pointerdown", move, { passive: true }); document.addEventListener("visibilitychange", sync);
-    return () => { removeEventListener("scroll", slid); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener("pointermove", move); removeEventListener("pointerdown", move); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); };
+    return () => { nap.disconnect(); removeEventListener("scroll", slid); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener("pointermove", move); removeEventListener("pointerdown", move); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); };
   }, []);
   return <div ref={ref} className="hh-shoal" aria-hidden="true" />;
 }

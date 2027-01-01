@@ -189,9 +189,9 @@ export function MapStage() {
         hook.draw(); if (busy) spring = requestAnimationFrame(move);
       };
       const aim = () => { if (!box.hasAttribute("data-pins")) return; if (hot && !hot.isConnected) hot = null; const up = provs(hot); land.forEach((l, c) => { l.goal = tall(l.kids) + (up.has(c) ? 9 : 0); }); if (!spring) { last = performance.now(); spring = requestAnimationFrame(move); } };
-      if (matchMedia("(pointer: coarse)").matches) { // its pins bob for ever: 12 pictures a second are enough for that, none while the thumb moves the page (owner, 1 ม.ค.: "แล็ค")
-        let moved = 0, drawn = 0; const roll = () => { moved = performance.now(); }; window.addEventListener("scroll", roll, { passive: true }); unroll = () => window.removeEventListener("scroll", roll);
-        hook.rest = (t) => { if (performance.now() - moved < 180 || t - drawn < 80) return true; drawn = t; return false; };
+      if (matchMedia("(pointer: coarse)").matches) { // its pins bob for ever: 12 pictures a second are enough for that, none while the thumb moves the page, none at all once nobody has touched it for eight seconds (it was the hottest thing on the page: three quarters of a processor, for ever) (owner, 1 ม.ค.: "แล็ค")
+        let moved = performance.now(), drawn = 0, used = moved; const use = () => { used = performance.now(); }; ["pointerdown", "pointermove", "wheel"].forEach((e) => doc.addEventListener(e, use, { passive: true, capture: true })); const roll = () => { moved = performance.now(); }; window.addEventListener("scroll", roll, { passive: true }); unroll = () => window.removeEventListener("scroll", roll);
+        hook.rest = (t) => { const now = performance.now(); if (now - moved < 180 || now - Math.max(moved, used) > 8000 || t - drawn < 80) return true; drawn = t; return false; };
       }
       hook.controls.maxZoom = 14; hook.near = canvas.clientWidth < 700 ? 38 : 28;
       hook.paint = (all) => {

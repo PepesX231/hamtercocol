@@ -809,5 +809,5 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
  .hs {--top:clamp(64px,10svh,92px);--f:min(10.3vw,6.1svh);--kid:clamp(100vw,(100svh - 22px - var(--top) - var(--f)*3.55)/1.02,112vw);--h:calc(var(--top) + var(--f)*3.55 + var(--kid)*.99)}
  .hs-say {top:var(--top)}
 }
-.hs[data-away] *,:is(.hs-do,.hh-camps,.hh-year)[data-away] * {animation-play-state:paused!important}
+.hs[data-away] *,:is(.hs-do,.hh-camps,.hh-year,.hh-live-banner)[data-away] *,html[data-doze] .h26 :is(.hh-sea,.hs-do,.hh-camps,.h26-fin) *,body:has(.hs[data-away]):has(.hs-do[data-away]):has(.hh-live-banner[data-away]) .hh-sea [data-b],.h26-fin:not([data-live]) * {animation-play-state:paused!important}
 .hh-year:has(.hh-reel[data-live]) .hh-hole img + img {display:none} /* the film lies over them */

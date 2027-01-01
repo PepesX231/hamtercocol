@@ -1,4 +1,5 @@
 "use client";
+import { doze } from "./doze";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { afterLoader } from "@/lib/afterLoader";
 import { img } from "@/lib/site";
@@ -43,8 +44,8 @@ export function Premiere() {
   // what moves for ever rests while it is out of sight: a phone otherwise works for it on every frame of the whole page
   useEffect(() => {
     const io = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute("data-away", !e.isIntersecting)), { rootMargin: "80px" });
-    document.querySelectorAll(".hs,.hs-do,.hh-camps,.hh-year").forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    document.querySelectorAll(".hs,.hs-do,.hh-camps,.hh-year,.hh-live-banner").forEach((e) => io.observe(e));
+    const up = doze(); return () => { io.disconnect(); up(); };
   }, []);
   useEffect(() => afterLoader(() => setLive(true)), []);
   useEffect(() => { if (!live) return; if (calm()) { setBurst(true); setTorn(true); return; } return rip(hole.current!, lips.current!, tall() ? HOLE : HOLE_C, tall(), () => setBurst(true), () => setTorn(true)); }, [live]);
