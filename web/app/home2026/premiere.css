@@ -245,11 +245,10 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 /* the label of the pictures: small, the headline is the only loud thing here (owner, 1 ม.ค.: two points equally strong) */
 /* the cup at the tear, its strip of paper under it; the seniors' books under the words, as wide as the headline, their feet in the water */
 /* the arc round the tear: x y is the middle of each piece, in parts of the students' picture */
-.hs-kid .hs-bit {z-index:1;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);translate:-50% -50%;rotate:var(--r);--fx:calc((52 - var(--x))*var(--kid)/100);--fy:calc((38 - var(--y))*var(--kid)/115)}
-.hs-r-port {--x:-16.5;--y:78;--w:27;--r:-5deg} .hs-r-stage {--x:10.5;--y:.5;--w:23;--r:-7deg} .hs-r-crowd {--x:-4.6;--y:58.5;--w:18;--r:-4deg} .hs-r-alien {--x:27;--y:13;--w:13;--r:-12deg}
-.hs-r-idin {--x:28.5;--y:-16.5;--w:16;--r:-3deg} .hs-r-class {--x:52;--y:-18;--w:22;--r:2deg} .hs-r-mit {--x:82;--y:-15;--w:28;--r:4deg} .hs-r-frog {--x:59;--y:-1;--w:11;--r:-8deg} .hs-r-slap {--x:93.5;--y:2;--w:11;--r:10deg} .hs-r-road {--x:87;--y:26;--w:14;--r:9deg}
+.hs-kid .hs-bit {left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);translate:-50% -50%;rotate:var(--r);--fx:calc((52 - var(--x))*var(--kid)/100);--fy:calc((38 - var(--y))*var(--kid)/115)}
+.hs-r-road {--x:18;--y:-13.5;--w:29;--r:-7deg} .hs-r-web {--x:7.5;--y:6;--w:24;--r:-5deg} .hs-r-kmitl {--x:-21;--y:79;--w:15;--r:-4deg} .hs-r-app {--x:-6.5;--y:80;--w:15;--r:-6deg} .hs-r-rage {--x:-12;--y:70;--w:17;--r:4deg} .hs-r-mit {--x:49;--y:-13.2;--w:28;--r:1deg} .hs-r-idin {--x:83;--y:-14;--w:21;--r:4deg} .hs-r-chula {--x:29.5;--y:20.5;--w:14;--r:-3deg} .hs-r-slash {--x:39;--y:44;--w:27;--r:-6deg} .hs-r-slap {--x:57;--y:46;--w:18;--r:7deg} .hs-r-ku {--x:86;--y:25.5;--w:15.5;--r:5deg}
 .hs-kid :is(.hs-kids,.hs-rim) {z-index:2}
-.hs-kid figcaption {position:absolute;z-index:3;left:36%;top:13%;width:36%;height:17.8%;rotate:-2deg;display:grid;place-content:center;justify-items:center;text-align:center;white-space:nowrap;font:600 calc(var(--kid)*.025)/1.3 var(--head)}
+.hs-kid figcaption {position:absolute;z-index:3;left:37%;top:8%;width:36%;height:17.8%;rotate:-2deg;display:grid;place-content:center;justify-items:center;text-align:center;white-space:nowrap;font:600 calc(var(--kid)*.025)/1.3 var(--head)}
 .hs-kid figcaption img {left:0;top:0;width:100%;height:auto}
 .hs-kid figcaption > span {position:relative;left:-2.2%}
 .hs {--f:min((100vw - var(--kid) - 4.5vw)/6.95,var(--h)*.105)}
@@ -290,8 +289,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs-do {flex-wrap:nowrap;gap:12px;margin-top:calc(var(--f)*.4)}
  .hs-want {min-height:clamp(54px,calc(var(--f)*1.45),64px)}
  .hs-kid {right:calc(50vw - var(--kid)/2);bottom:0}
- .hs-kid :is(.hs-r-class,.hs-r-alien,.hs-r-crowd) {display:none}
- .hs-r-port {--x:14.5;--y:-7.5;--w:27} .hs-r-stage {--x:19;--y:-31;--w:36} .hs-r-idin {--x:54;--y:-27;--w:21} .hs-r-mit {--x:83;--y:-19;--w:33} .hs-r-frog {--x:59;--y:-1.5;--w:12} .hs-r-slap {--x:92.5;--y:1;--w:14} .hs-r-road {--x:86;--y:25;--w:17}
+ .hs-r-web {--x:20;--y:-20;--w:35;--r:-5deg} .hs-r-kmitl {--x:10.5;--y:-2;--w:20;--r:-4deg} .hs-r-mit {--x:53;--y:-15.5;--w:32;--r:1deg} .hs-r-idin {--x:86;--y:-18.5;--w:26;--r:4deg} .hs-r-chula {--x:26.5;--y:22.5;--w:16;--r:-3deg} .hs-r-slash {--x:41;--y:47;--w:31;--r:-6deg} .hs-r-slap {--x:58;--y:49;--w:18;--r:7deg} .hs-r-ku {--x:87.5;--y:27;--w:17;--r:5deg} .hs-kid :is(.hs-r-road,.hs-r-app,.hs-r-rage) {display:none}
  .hs-kid figcaption {left:35%;top:7%;width:43%;height:22.1%;font-size:calc(var(--kid)*.0325)} /* clear of the legs on the stage and of his hair */
  @media(min-width:600px) {.hs {--kid:min(100vw,(var(--h) - var(--f)*6.1 - 215px)*1.02)} .hs-kid {right:0} .hs-kid figcaption {left:36%;top:9%;width:40%;height:19.2%;font-size:calc(var(--kid)*.03)}}
 }
