@@ -725,9 +725,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* the shop's word begins where the words under it begin */
 .h26 .hh-camp-web h3 b {margin-left:0}
 
-/* The foot of the exam sheet on an upright screen (owner, 1 ม.ค.: "ตรงขอบตัด มันแปลกไปไหม"): the sheet ends torn, in front of the students, and lies on the water (dev/hero-kid/paper/rip.py). */
-.hh-rip {display:none}
-@media(max-aspect-ratio:92/100) {.hh-rip {display:block;position:absolute;z-index:0;left:0;top:calc(-9px - 15vw);width:100%;aspect-ratio:1400/448;background:url(/hamtercocol/next/home26/world/rip.webp) 0 0/100% 100%;pointer-events:none}}
 /* The sea of a touch screen is two still pictures; the light of the second comes and goes over the first (Sea.tsx). */
 .hh-sea canvas[data-b] {animation:hh-light 5s ease-in-out infinite alternate}
 @keyframes hh-light {from {opacity:0} to {opacity:1}}
@@ -749,4 +746,4 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-edition #h26-uni .h26-arrows button svg {width:28px;height:28px}
 .hh-edition .h26-fin :is(a.h26-line,#no#no) {box-shadow:0 var(--e) 0 #03893b!important}
 .hh-edition .h26-fin :is(a.h26-line,#no#no):active {box-shadow:0 0 0 #03893b!important}
-@media(max-aspect-ratio:92/100) {.hh-edition .hh-offers .hh-live-events {padding-top:calc(9vw + 18px)} .hh-shoal span:first-child {display:none}}
+@media(max-aspect-ratio:92/100) {.hh-edition .hh-offers .hh-live-events {padding-top:30px} .hh-shoal span:first-child {display:none}}

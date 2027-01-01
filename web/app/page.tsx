@@ -29,7 +29,6 @@ export default function Home() {
       <Premiere />
       <div className="hh-offers">
       <Sea />
-      <i className="hh-rip" aria-hidden="true" />
       <Shoal />
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
