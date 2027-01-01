@@ -229,7 +229,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs {--h:max(600px,100svh);--kid:min((var(--h) - 90px)*1.08,57vw);position:relative;z-index:0;overflow:clip;height:var(--h);margin-top:-60px;background:#ffc93c;color:#2b2358;touch-action:pan-y}
 .hs-kid {position:absolute;right:0;bottom:18px;width:var(--kid);margin:0}
 .hs-kid img {display:block;width:100%;height:auto;max-width:none}
-.hs-kid figcaption {position:absolute;left:50%;top:15%;font:600 calc(var(--kid)*.036)/1.4 var(--head);white-space:nowrap}
+.hs-kid figcaption {position:absolute;left:49%;bottom:72.5%;font:600 calc(var(--kid)*.046)/1.38 var(--head);white-space:nowrap}
 .hs-kid figcaption span {display:block}
 .hs-say {position:absolute;left:max(4.5vw,24px);right:calc(var(--kid) - 2vw);top:44%;translate:0 -50%;--f:min((100vw - var(--kid) - 4.5vw)/7.3,var(--h)*.115)}
 .hs h1 {margin:0;font:600 var(--f)/1.32 var(--head);color:inherit;white-space:nowrap}
@@ -255,7 +255,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs-do {flex-wrap:nowrap;gap:12px;margin-top:calc(var(--f)*.4)}
  .hs-want {min-height:clamp(54px,calc(var(--f)*1.45),64px)}
  .hs-kid {right:calc(50vw - var(--kid)/2)}
- .hs-kid figcaption {font-size:max(15px,4.2vw)}
+ .hs-kid figcaption {left:50%;font-size:calc(var(--kid)*.052)}
 }
 
 /* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */

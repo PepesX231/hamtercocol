@@ -31,7 +31,7 @@ export function Premiere() {
     <section className="hs" aria-labelledby="hs-title" data-live={live || undefined}>
       <figure className="hs-kid">
         <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "booth-m.webp"} /><img src={art + "booth-l.webp"} width={1200} height={1043} alt="น้องๆ เปิดบูธให้คนลองเล่น RE//SLASH เกมที่ทำเอง" fetchPriority="high" draggable={false} /></picture>
-        <figcaption>เกมนี้<span>น้องๆ ทำเอง</span></figcaption>
+        <figcaption><span>ที่นี่ไม่ได้</span><span>ท่องจำอนาคต</span><span>แต่สร้างมันเอง</span></figcaption>
       </figure>
       <div className="hs-say">
         <h1 id="hs-title"><span>เด็กไทยเก่งกว่า</span> <span>ที่ข้อสอบวัดได้</span></h1>
