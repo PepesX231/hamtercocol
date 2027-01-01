@@ -528,7 +528,7 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-edition {--head:var(--font-mitr),var(--font-display);--edge:#332b63;--outline:0.098em 0.000em 0 var(--edge),0.095em 0.025em 0 var(--edge),0.085em 0.049em 0 var(--edge),0.069em 0.069em 0 var(--edge),0.049em 0.085em 0 var(--edge),0.025em 0.095em 0 var(--edge),0.000em 0.098em 0 var(--edge),-0.025em 0.095em 0 var(--edge),-0.049em 0.085em 0 var(--edge),-0.069em 0.069em 0 var(--edge),-0.085em 0.049em 0 var(--edge),-0.095em 0.025em 0 var(--edge),-0.098em 0.000em 0 var(--edge),-0.095em -0.025em 0 var(--edge),-0.085em -0.049em 0 var(--edge),-0.069em -0.069em 0 var(--edge),-0.049em -0.085em 0 var(--edge),-0.025em -0.095em 0 var(--edge),-0.000em -0.098em 0 var(--edge),0.025em -0.095em 0 var(--edge),0.049em -0.085em 0 var(--edge),0.069em -0.069em 0 var(--edge),0.085em -0.049em 0 var(--edge),0.095em -0.025em 0 var(--edge)}
 .hh-edition :is(h1,h2,h3,.hh-clock strong,.hh-kids) {font-weight:600!important;letter-spacing:0!important}
 .hh-edition :is(h2,.hh-kids) {font-weight:500!important}
-.hh-offers {position:relative;isolation:isolate;padding:clamp(28px,3vw,52px) 0 clamp(150px,13vw,210px);background:linear-gradient(#33ccec,#1478bd);color:#fff}
+.hh-offers {position:relative;isolation:isolate;padding:clamp(28px,3vw,52px) 0 clamp(150px,13vw,210px);background:linear-gradient(#45b6f0,#1478bd);color:#fff}
 .hh-sea {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .hh-sea canvas {position:absolute;left:0;width:100%}
 .hh-offers :is(.hh-clock,.hh-clock em) {color:#fff}
@@ -554,7 +554,7 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-edition {--shore:clamp(210px,20vw,330px)}
 .hh-offers {z-index:1;padding-bottom:clamp(90px,8vw,130px)}
 .hh-sea {bottom:calc(var(--shore)*-1);overflow:visible}
-.hh-offers:not(:has(.hh-sea[data-on])) {background:linear-gradient(#33ccec,#1478bd calc(100% - 180px),#f8ecd2)}
+.hh-offers:not(:has(.hh-sea[data-on])) {background:linear-gradient(#45b6f0,#1478bd calc(100% - 180px),#f8ecd2)}
 /* 2026 Success Story (11): the year cut through the map. */
 .hh-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .hh-year {--deep:0;padding:clamp(10px,2vw,30px) 0 clamp(30px,3vw,56px);text-align:center}

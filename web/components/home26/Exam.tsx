@@ -16,7 +16,7 @@ export function Exam() {
       g.fillStyle = "#2b2358"; const foot = up && kid.offsetLeft < 30 ? kid.offsetTop + kid.clientHeight * .12 : h; for (let y = row * 2.4; y < foot; y += row) g.fillRect(0, y - row * .14, up ? 7 : 16, row * .28);
       const bits = [...host.querySelectorAll<HTMLElement>(".hs-bit")].filter(b => b.clientWidth).map(b => [kid.offsetLeft + b.offsetLeft, kid.offsetTop + b.offsetTop, b.clientWidth / 2, b.clientHeight / 2]); // the print fades behind people too: a face is read before a number
       for (let x = edge, n = 1; x < w + row; x += row * 5.6) for (let y = row * 2.4; y < h; y += row, n++) {
-        if (y > h - 56) continue; // no half rows at the water
+        if (y > h - 36) continue; // no half rows at the water
         // where there is something to read the print is as good as gone
         for (let i = -1; i < 4; i++) { const cx = x + row * (1.3 + i * .95), dx = Math.max(x0 - cx, cx - x1, 0), dy = Math.max(Math.abs(y - mid) - half, 0), a = Math.min(1, .13 + Math.hypot(dx, dy) / (row * 5), ...bits.map(([X, Y, W, H]) => .16 + Math.hypot(Math.max(Math.abs(cx - X) - W, 0), Math.max(Math.abs(y - Y) - H, 0)) / (row * 4))); g.globalAlpha = a; g.fillStyle = g.strokeStyle = "#f4cba6";
           if (i < 0) { g.font = `600 ${row * .36}px ${font}`; g.fillText(String(n), cx, y); continue; }
