@@ -1,1 +1,1 @@
-(function(){function f(){document.documentElement.classList.toggle('nv-dk',/^#about/.test(location.hash))}f();addEventListener('hashchange',f)})();
+/* the About page is paper now (1 ม.ค. 2570): the bar no longer turns dark on it */(function(){function f(){document.documentElement.classList.remove('nv-dk')}f();addEventListener('hashchange',f)})();

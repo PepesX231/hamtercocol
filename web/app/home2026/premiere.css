@@ -229,7 +229,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 
 /* 31 ธ.ค. 2569 (21): the first screen. One flat yellow of the brand, a real student, one sentence, one button; the sea of the next part runs up on it (Sea.tsx, z-index 1, over the foot of the photo).
    The photo stands on the right edge of the screen (upright: from edge to edge), because the camera cut the boy there. --kid = its width. */
-.hs {--h:max(600px,100svh);--kid:min((var(--h) - 90px)*1.04,57vw);position:relative;z-index:0;overflow:clip;height:var(--h);margin-top:-60px;background:#fffaf0;color:#2b2358;touch-action:pan-y}
+.hs {--h:max(600px,100svh);--kid:min((var(--h) - 168px)*1.1,52.5vw);position:relative;z-index:0;overflow:clip;height:var(--h);margin-top:-60px;background:#fffaf0;color:#2b2358;touch-action:pan-y}
 /* the exam sheet, torn open (22): .hs-kid is the students' picture, 1000 x 869; the tear round them reaches further */
 .hs-sheet {position:absolute;inset:0;width:100%;height:100%}
 .hs-kid {position:absolute;right:0;bottom:0;width:var(--kid);aspect-ratio:1000/869;margin:0}
@@ -244,21 +244,15 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs h1 path {vector-effect:non-scaling-stroke;stroke-dasharray:1}
 /* the label of the pictures: small, the headline is the only loud thing here (owner, 1 ม.ค.: two points equally strong) */
 /* the cup at the tear, its strip of paper under it; the seniors' books under the words, as wide as the headline, their feet in the water */
-.hs-bit {position:absolute}
-.hs-idin {z-index:1;left:20.5%;top:-16.5%;width:30%;rotate:-2deg}
-.hs-kid .hs-idin > img {position:static;width:100%}
-.hs-idin p {position:absolute;left:50%;top:91%;translate:-46% 0;margin:0;rotate:3deg;font:700 calc(var(--kid)*.0192)/1 var(--font-mali),var(--head);color:#1b4fc2;white-space:nowrap;text-align:center;padding:.66em 1.9em .62em 1em}
-.hs-kid .hs-idin p img {inset:0;width:100%;height:100%}
-.hs-idin p span {position:relative}
-.hs-books {left:max(4.2vw,20px);bottom:58px;width:min(var(--f)*6.5,(var(--h)*.42 - 120px)*2.165);padding:0;border:0;background:none;cursor:pointer}
-.hs-books img {display:block;width:100%;height:auto;transition:translate .25s cubic-bezier(.2,1.4,.4,1)}
-.hs-books:focus-visible {outline:3px solid #2b2358;outline-offset:4px}
-@media(hover:hover) {.hs-books:hover img {translate:0 -7px}}
-.hs-kid figcaption {position:absolute;z-index:2;left:54%;top:7%;width:37%;height:17.8%;rotate:-2.5deg;display:grid;place-content:center;justify-items:center;text-align:center;white-space:nowrap;font:600 calc(var(--kid)*.025)/1.3 var(--head)}
+/* the arc round the tear: x y is the middle of each piece, in parts of the students' picture */
+.hs-kid .hs-bit {z-index:1;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);translate:-50% -50%;rotate:var(--r);--fx:calc((52 - var(--x))*var(--kid)/100);--fy:calc((38 - var(--y))*var(--kid)/115)}
+.hs-r-port {--x:4.5;--y:20.5;--w:18;--r:-8deg} .hs-r-stage {--x:16.5;--y:-1;--w:27;--r:-7deg} .hs-kid .hs-r-class {--x:34;--y:-15;--w:24;--r:-4deg;z-index:0}
+.hs-kid .hs-r-idin {--x:49;--y:-9;--w:18;--r:2deg;z-index:2} .hs-r-mit {--x:69;--y:-11;--w:28;--r:3deg} .hs-kid .hs-r-crowd {--x:91;--y:-9;--w:25;--r:6deg;z-index:0} .hs-r-boxing {--x:85;--y:7;--w:20;--r:5deg} .hs-kid .hs-r-iot {--x:98;--y:17;--w:18;--r:10deg;z-index:0}
+.hs-kid figcaption {position:absolute;z-index:3;left:29%;top:12%;width:37%;height:17.8%;rotate:-2deg;display:grid;place-content:center;justify-items:center;text-align:center;white-space:nowrap;font:600 calc(var(--kid)*.025)/1.3 var(--head)}
 .hs-kid figcaption img {left:0;top:0;width:100%;height:auto}
 .hs-kid figcaption > span {position:relative}
-.hs {--f:min((100vw - var(--kid) - 4.5vw)/6.95,var(--h)*.098)}
-.hs-say {position:absolute;left:max(4.5vw,24px);right:calc(var(--kid) - 2vw);top:39%;translate:0 -50%}
+.hs {--f:min((100vw - var(--kid) - 4.5vw)/6.95,var(--h)*.105)}
+.hs-say {position:absolute;left:max(4.5vw,24px);right:calc(var(--kid) - 2vw);top:49%;translate:0 -50%}
 .hs h1 {margin:0;font:600 var(--f)/1.32 var(--head);color:inherit;white-space:nowrap}
 .hs h1 span {display:block}
 .hs-say p {margin:calc(var(--f)*.16) 0 0;font:500 calc(var(--f)*.36)/1.7 var(--head);color:inherit;white-space:nowrap}
@@ -277,7 +271,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs :is(h1 span,p,.hs-do) {transition:translate .8s cubic-bezier(.2,1.15,.4,1),opacity .35s}
  .hs-tear {transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .18s}
  .hs:not([data-live]) .hs-tear {transform:scale(.45);opacity:0}
- .hs-bit {transition:transform .8s .12s cubic-bezier(.2,1.25,.4,1),opacity .15s .12s}
+ .hs-bit {transition:transform .8s calc(.08s + var(--x)*.003s) cubic-bezier(.2,1.25,.4,1),opacity .15s calc(.08s + var(--x)*.003s)}
  .hs:not([data-live]) .hs-bit {transform:translate(var(--fx),var(--fy)) scale(.3) rotate(80deg);opacity:0}
  .hs h1 path {transition:stroke-dashoffset .7s .9s ease-in-out}
  .hs:not([data-live]) h1 path {stroke-dashoffset:1}
@@ -288,18 +282,17 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 }
 /* upright screens: the sentence and the button above, he fills the rest from edge to edge */
 @media(max-aspect-ratio:92/100) {
- .hs {--h:max(100svh,98vw + 440px);--f:min(12vw,var(--h)*.055);--kid:clamp(100vw,(var(--h) - var(--f)*6.1 - 250px)*1.02,112vw)}
+ .hs {--h:max(100svh,122vw + 330px);--f:min(12vw,var(--h)*.055);--kid:clamp(100vw,(var(--h) - var(--f)*6.1 - 200px)*1.02,106vw)}
  .hs-say {left:max(20px,5vw);right:max(20px,5vw);top:80px;translate:none}
  .hs h1 {line-height:1.27}
  .hs-say p {font-size:min(var(--f)*.46,4.9vw)}
  .hs-do {flex-wrap:nowrap;gap:12px;margin-top:calc(var(--f)*.4)}
  .hs-want {min-height:clamp(54px,calc(var(--f)*1.45),64px)}
  .hs-kid {right:calc(50vw - var(--kid)/2);bottom:0}
- .hs-kid figcaption {left:1.5%;top:8%;width:45%;height:21.6%;font-size:calc(var(--kid)*.034)} /* clear of the legs on the stage and of his hair */
- .hs-books {left:3vw;top:calc(80px + var(--f)*3.9 + 78px);bottom:auto;width:94vw}
- .hs-idin {left:auto;right:5%;top:-15%;width:27%;rotate:3deg}
- .hs-idin p {left:auto;right:-10%;translate:none;top:91%;rotate:-3deg;font-size:calc(var(--kid)*.0285)}
- @media(min-width:600px) {.hs {--kid:min(100vw,(var(--h) - var(--f)*6.1 - 160px)*1.02)} .hs-kid {right:0} .hs-books {left:4vw;width:58vw} .hs-kid figcaption {left:16%;top:6%;width:42%;height:20.2%;font-size:calc(var(--kid)*.03)} .hs-idin p {font-size:calc(var(--kid)*.022)}}
+ .hs-kid :is(.hs-r-crowd,.hs-r-iot) {display:none}
+ .hs-r-port {--x:16;--y:7;--w:27} .hs-r-stage {--x:28;--y:-19;--w:37} .hs-kid .hs-r-class {display:none} .hs-kid .hs-r-idin {--x:56;--y:-18;--w:25} .hs-r-mit {--x:81;--y:-17;--w:35} .hs-r-boxing {--x:88;--y:6;--w:25}
+ .hs-kid figcaption {left:29%;top:7%;width:45%;height:21.6%;font-size:calc(var(--kid)*.034)} /* clear of the legs on the stage and of his hair */
+ @media(min-width:600px) {.hs {--kid:min(100vw,(var(--h) - var(--f)*6.1 - 160px)*1.02)} .hs-kid {right:0} .hs-kid figcaption {left:31%;top:9%;width:40%;height:19.2%;font-size:calc(var(--kid)*.03)}}
 }
 
 
