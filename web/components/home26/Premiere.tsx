@@ -38,11 +38,11 @@ const HOLE = "polygon(8.3% 148.6%,8.9% 147.5%,9.3% 146.7%,9.1% 146.0%,8.9% 145.5
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Premiere() {
-  const [open, setOpen] = useState(false), [live, setLive] = useState(false), [pick, setPick] = useState(0), [torn, setTorn] = useState(false);
+  const [open, setOpen] = useState(false), [live, setLive] = useState(false), [pick, setPick] = useState(0), [torn, setTorn] = useState(false), [burst, setBurst] = useState(false);
   const hole = useRef<HTMLDivElement>(null), lips = useRef<HTMLCanvasElement>(null);
   const dialog = useRef<HTMLDialogElement>(null), film = useRef<HTMLVideoElement>(null);
   useEffect(() => afterLoader(() => setLive(true)), []);
-  useEffect(() => { if (!live) return; if (calm()) { setTorn(true); return; } return rip(hole.current!, lips.current!, HOLE, () => setTorn(true)); }, [live]);
+  useEffect(() => { if (!live) return; if (calm()) { setBurst(true); setTorn(true); return; } return rip(hole.current!, lips.current!, HOLE, () => setBurst(true), () => setTorn(true)); }, [live]);
   useEffect(() => {
     if (new URLSearchParams(location.search).get("to") !== "h26-courses") return;
     const timer = window.setTimeout(() => goTo("h26-courses", false), 750);
@@ -65,7 +65,7 @@ export function Premiere() {
   }, [torn, open]);
   useEffect(() => { if (open) dialog.current?.showModal(); }, [open]);
   return (
-    <section className="hs" aria-labelledby="hs-title" data-live={live || undefined} data-torn={torn || undefined}>
+    <section className="hs" aria-labelledby="hs-title" data-live={live || undefined} data-burst={burst || undefined} data-torn={torn || undefined}>
       <Exam />
       <figure className="hs-kid">
         {bits(0, 8)}{/* people stand behind the torn sheet, so the film must cover them too */}

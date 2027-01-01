@@ -248,7 +248,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-kid .hs-bit {left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);translate:-50% -50%;rotate:var(--r);--fx:calc((52 - var(--x))*var(--kid)/100);--fy:calc((38 - var(--y))*var(--kid)/115)}
 .hs-r-slash {--x:-20;--y:85;--w:19;--r:-5deg} .hs-r-app {--x:-6;--y:82;--w:15;--r:-6deg} .hs-r-kmitl {--x:-7.5;--y:60;--w:13.5;--r:-4deg} .hs-r-web {--x:6;--y:6.5;--w:24;--r:-5deg} .hs-r-road {--x:21;--y:-11.5;--w:27;--r:-7deg} .hs-r-mit {--x:48.5;--y:-13.2;--w:26;--r:1deg} .hs-r-chula {--x:67.5;--y:-17.5;--w:13;--r:3deg} .hs-r-idin {--x:84.5;--y:-13.5;--w:20;--r:4deg} .hs-r-slap {--x:21;--y:15;--w:14;--r:-8deg} .hs-r-ku {--x:91.3;--y:24.5;--w:14.5;--r:5deg}
 .hs-kid :is(.hs-kids,.hs-rim) {z-index:2}
-.hs-open {position:absolute;inset:0;z-index:2} .hs-lips {position:absolute;z-index:2;left:-10%;top:-16%;width:120%;height:120%;pointer-events:none}
+.hs-open {position:absolute;inset:0;z-index:2} .hs-lips {position:absolute;z-index:2;left:-35%;top:-45%;width:145%;height:149%;pointer-events:none}
 @media(prefers-reduced-motion:reduce) {.hs-lips {display:none}}
 .hs-kid figcaption {position:absolute;z-index:3;left:37%;top:8%;width:36%;height:17.8%;rotate:-2deg;display:grid;place-content:center;justify-items:center;text-align:center;white-space:nowrap;font:600 calc(var(--kid)*.025)/1.3 var(--head)}
 .hs-kid figcaption img {left:0;top:0;width:100%;height:auto}
@@ -271,11 +271,11 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs :is(.hs-want,.hs-see):focus-visible {outline:3px solid #2b2358;outline-offset:5px}
 @media(prefers-reduced-motion:no-preference) {
  .hs :is(h1 span,p,.hs-do) {transition:translate .8s cubic-bezier(.2,1.15,.4,1),opacity .35s}
- /* the sheet is torn open (rip.ts); then the painted rim lies down over the drawn lips, and the pictures jump out round it */
- .hs-rim {transition:opacity .22s} .hs-lips {transition:opacity .3s .12s}
- .hs:not([data-live]) .hs-open,.hs:not([data-torn]) .hs-rim,.hs[data-torn] .hs-lips {opacity:0}
+ /* the sheet bursts open (rip.ts), the students and the pictures shoot out of it, and the painted rim lies down over the drawn lips */
+ .hs-rim {transition:opacity .22s} .hs-kids {transform-origin:56% 100%;transition:transform .6s cubic-bezier(.2,1.9,.4,1)} .hs:not([data-burst]) .hs-kids {transform:scale(.84)}
+ .hs:not([data-live]) .hs-open,.hs:not([data-torn]) .hs-rim {opacity:0}
  .hs-bit {transition:transform .8s calc(.08s + var(--x)*.003s) cubic-bezier(.2,1.25,.4,1),opacity .15s calc(.08s + var(--x)*.003s)}
- .hs:not([data-torn]) .hs-bit {transform:translate(var(--fx),var(--fy)) scale(.3) rotate(80deg);opacity:0}
+ .hs:not([data-burst]) .hs-bit {transform:translate(var(--fx),var(--fy)) scale(.3) rotate(80deg);opacity:0}
  .hs h1 path {transition:stroke-dashoffset .7s .9s ease-in-out}
  .hs:not([data-live]) h1 path {stroke-dashoffset:1}
  .hs-kid figcaption {transition:transform .6s .1s cubic-bezier(.2,1.5,.4,1),opacity .2s .1s}
