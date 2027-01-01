@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import "@/app/bar.css";
 
 // The trial pages' menu words (พี่ไอดิน, 23 ธ.ค.): short English ones. The shared header comes from LegacyRuntime a moment after the page
 // opens, so its words are changed here, on these pages only. LINE leaves the bar ; it stays in the footer and the closing.
@@ -7,7 +8,8 @@ const WORDS: [string, string][] = [[".nv-a .roll > span:first-child, .drawer a:n
 // The menu takes the colour of whatever is under it (owner, 30 ธ.ค.): html[data-bar] carries the name of the
 // place; since 31 ธ.ค. only the opened phone menu uses its colour, the bar itself has no ground. Only the section crossing the bar's middle counts.
 const BARS: [string, string][] = [[".hs", "sky"], [".hh-offers", "sea"], [".hh-land", "paper"], [".hh-dusk i", "dusk"], [".h26-fin", "night"], ["main.hh-edition footer, body > footer", "paper"]];
-export function Menu() {
+// still: a page on cream paper all the way down, the bar stands on the same paper
+export function Menu({ still = false }: { still?: boolean }) {
   useEffect(() => {
     const t = setInterval(() => {
       const nav = document.querySelector("body > header.nav");
@@ -19,6 +21,7 @@ export function Menu() {
     return () => clearInterval(t);
   }, []);
   useEffect(() => {
+    if (still) { const h = document.documentElement; h.dataset.bar = "sky"; h.dataset.barStill = ""; return () => { delete h.dataset.bar; delete h.dataset.barStill; }; }
     const html = document.documentElement, fin = document.querySelector(".h26-fin");
     let io: IntersectionObserver | undefined, now = "sky"; const under = new Set<Element>();
     const paint = () => { html.dataset.bar = html.classList.contains("nv-dk") || now === "dusk" ? "night" : now === "night" && !fin?.hasAttribute("data-night") ? "paper" : now; };
@@ -32,7 +35,7 @@ export function Menu() {
     const mo = new MutationObserver(paint); if (fin) mo.observe(fin, { attributes: true, attributeFilter: ["data-night"] });
     mo.observe(html, { attributes: true, attributeFilter: ["class"] }); // the closing scene darkens the page through html.nv-dk
     return () => { io?.disconnect(); mo.disconnect(); clearTimeout(late); removeEventListener("resize", watch); delete html.dataset.bar; };
-  }, []);
+  }, [still]);
   // Out of the way while reading on, back at the first move up.
   useEffect(() => {
     const html = document.documentElement; let last = scrollY;

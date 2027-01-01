@@ -302,29 +302,6 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  @media(min-width:600px) {.hs {--kid:min(100vw,(var(--h) - var(--f)*6.1 - 160px)*1.02)} .hs-kid {right:0} .hs-books {left:4vw;width:58vw} .hs-kid figcaption {left:16%;top:6%;width:42%;height:20.2%;font-size:calc(var(--kid)*.03)} .hs-idin p {font-size:calc(var(--kid)*.022)}}
 }
 
-/* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */
-@layer theme {
- html[data-bar] header.nav {background:none!important;color:var(--on)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:color .45s!important}
- html[data-bar] :is(header.nav .brand,.nav-in > a.v,.nav-in > a.v > span,header.nav .menu) {color:var(--on)!important;transition:color .45s,background .3s!important}
- html[data-bar] .nav-in > a.v {background:none!important}
- html[data-bar] .nav-in > a.v:hover {background:var(--tint)!important}
- html[data-bar] .nav-in {transform:none!important}
- html[data-bar] header.nav:has(.menu[aria-expanded=true]) {background:var(--sheet)!important}
- html[data-bar] .nav-in > .login {background:none!important;box-shadow:none!important;border:0!important;color:#ffd84a!important}
- html[data-bar=paper] .nav-in > .login {color:#b4470f!important}
- html[data-bar=sky] .nav-in > .login {color:#2b2358!important}
- html[data-bar] .nav-in > .login:is(::before,::after) {display:none!important}
- html[data-bar] .nav-in > .login i {display:none!important}
- html[data-bar] .nav-in > .login .lg-t {background:none!important;box-shadow:none!important;color:inherit!important;padding:0!important;text-shadow:var(--outline)!important}
- html[data-bar].nv-dk header.nav:not(:has(.menu[aria-expanded=true])) {background:none!important;box-shadow:none!important}
- html[data-bar] .nav-in > a.v:hover {background:none!important}
- html[data-bar] .drawer {position:absolute!important;top:100%;left:0;right:0;border-top:0!important;background:var(--sheet)!important;color:var(--on)!important}
- html[data-bar] .drawer a {color:var(--on)!important;border-bottom-color:var(--tint)!important}
-}
-html[data-bar] {--on:#fff;--tint:#ffffff2e;--sheet:#1d5fae}
-html[data-bar=deep] {--sheet:#05080d}
-html[data-bar=paper] {--sheet:#fffaf3}
-html[data-bar=night] {--sheet:#0b0710}
 
 /* Light through water behind the events and camps. */
 .hh-water {position:absolute;inset:0;z-index:-1}
@@ -503,7 +480,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-land .h26-mapsec iframe {transition:opacity .4s}
 @keyframes hh-show {to {opacity:1}}
 .hh-land :is(h2,.hh-kids) {color:#2f1a08}
-html[data-bar=paper] {--sheet:#f8ecd2}
 .hh-offers .hh-clock {color:#2f1a08}
 .hh-offers .hh-clock em {color:#2f1a08}
 .hh-offers .hh-clock strong {background:#3b2110;box-shadow:none}
@@ -639,22 +615,6 @@ html[data-bar=paper] {--sheet:#f8ecd2}
 
 /* The bar (16, owner: "มองบ่เห็นเท่าไหร่ แต่ไม่อยากให้มีสี่เหลี่ยม"): no band, glass or box behind it anywhere. White words with the mascots' dark line round them read on every picture.
    It slips away while the visitor scrolls down and comes back on the way up (data-away, Menu.tsx), so it never lies over what is being read. */
-html[data-bar] header.nav {--edge:#332b63;--outline:0.098em 0.000em 0 var(--edge),0.095em 0.025em 0 var(--edge),0.085em 0.049em 0 var(--edge),0.069em 0.069em 0 var(--edge),0.049em 0.085em 0 var(--edge),0.025em 0.095em 0 var(--edge),0.000em 0.098em 0 var(--edge),-0.025em 0.095em 0 var(--edge),-0.049em 0.085em 0 var(--edge),-0.069em 0.069em 0 var(--edge),-0.085em 0.049em 0 var(--edge),-0.095em 0.025em 0 var(--edge),-0.098em 0.000em 0 var(--edge),-0.095em -0.025em 0 var(--edge),-0.085em -0.049em 0 var(--edge),-0.069em -0.069em 0 var(--edge),-0.049em -0.085em 0 var(--edge),-0.025em -0.095em 0 var(--edge),-0.000em -0.098em 0 var(--edge),0.025em -0.095em 0 var(--edge),0.049em -0.085em 0 var(--edge),0.069em -0.069em 0 var(--edge),0.085em -0.049em 0 var(--edge),0.095em -0.025em 0 var(--edge);transition:translate .35s cubic-bezier(.3,0,.1,1)}
-html[data-bar][data-away] header.nav:not(:has(:focus-visible),:has(.menu[aria-expanded=true])) {translate:0 -110%}
-html[data-bar] .nav-in > :is(.brand,.v,.login) {font-family:var(--font-mitr),var(--font-display)!important;font-weight:600!important;text-shadow:var(--outline)}
-html[data-bar] .nav-in > :is(.v,.login) {font-size:18px!important}
-html[data-bar] .nav-in > a.v:hover {color:#ffd84a!important}
-html[data-bar] .nav-in > .login:hover {color:#fff!important}
-html[data-bar] header.nav .menu > * {width:27px;height:27px;stroke-width:3;overflow:visible;filter:drop-shadow(1.5px 0 0 var(--edge)) drop-shadow(-1.5px 0 0 var(--edge)) drop-shadow(0 1.5px 0 var(--edge)) drop-shadow(0 -1.5px 0 var(--edge))}
-/* on the paper the same thing turned round: dark words with a light line */
-html[data-bar=paper] {--on:#2a1609}
-/* over the exam sheet: plain navy, the sheet's own colour round it where a scrap passes under */
-html[data-bar=sky] {--on:#2b2358;--tint:#2b235820;--sheet:#fffaf0}
-html[data-bar=sky] header.nav {--edge:#fffaf0}
-html[data-bar=sky] .nav-in > :is(a.v,.login):hover {color:#1b4fc2!important}
-html[data-bar=paper] header.nav {--edge:#fdf3dc}
-html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
-@media(prefers-reduced-motion:reduce) {html[data-bar] header.nav {transition:none}}
 
 .hh-edition #h26-uni .h26-shelf {margin-top:calc(var(--bw)*.14)}
 /* while its pieces fall the map fades out under its title, so nothing crosses the words or is cut at the top */
@@ -745,8 +705,6 @@ html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
  .h26 .hh-camp-web .hh-shop-blue {left:150px}
  .h26 .hh-camp-web h3 b {font-size:150px;margin-top:-30px}
 }
-/* the bar stands on the same two edges as the words and the picture under it */
-@media(min-width:1000px) {html[data-bar] .nav-in {max-width:none!important;padding-inline:max(4.5vw,24px)!important}}
 
 /* Three first places (Firsts.tsx): prints of different sizes that lie together, the largest in the middle, each with its prize under it. */
 .hh-firsts {padding:clamp(70px,7vw,112px) 0 clamp(70px,7vw,112px);text-align:center}
@@ -774,6 +732,3 @@ html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
 .hh-clock small {font:500 max(12px,.42em)/1.2 var(--font-display);color:#fff;opacity:.92}
 /* the shop's word begins where the words under it begin */
 .h26 .hh-camp-web h3 b {margin-left:0}
-/* the old menu turns "Award" into pale gold under the mouse: on paper it vanished. Here it only takes the colour of the others. */
-html[data-bar] body header.nav .nav-in > a.nv-w:is(:hover,:focus-visible) > span > .na-w0 {background:none!important;color:inherit!important;-webkit-text-fill-color:currentColor;text-shadow:none!important;filter:none!important;animation:none!important;font-weight:inherit!important}
-html[data-bar] .nav-in > a.nv-w :is(.na-w,.na-x) {display:none!important}

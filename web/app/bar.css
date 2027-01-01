@@ -1,0 +1,54 @@
+/* The bar at the top, one for every page (Menu.tsx). On the home page it has no ground and takes its colour from what lies under it; on the other pages it stands on their cream paper. */
+/* The bar follows the page (Menu.tsx). Declared in @layer theme because the old page's own !important colours sit in a later layer. */
+@layer theme {
+ html[data-bar] header.nav {background:none!important;color:var(--on)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:color .45s!important}
+ html[data-bar] :is(header.nav .brand,.nav-in > a.v,.nav-in > a.v > span,header.nav .menu) {color:var(--on)!important;transition:color .45s,background .3s!important}
+ html[data-bar] .nav-in > a.v {background:none!important}
+ html[data-bar] .nav-in > a.v:hover {background:var(--tint)!important}
+ html[data-bar] .nav-in {transform:none!important}
+ html[data-bar] header.nav:has(.menu[aria-expanded=true]) {background:var(--sheet)!important}
+ html[data-bar] .nav-in > .login {background:none!important;box-shadow:none!important;border:0!important;color:#ffd84a!important}
+ html[data-bar=paper] .nav-in > .login {color:#b4470f!important}
+ html[data-bar=sky] .nav-in > .login {color:#2b2358!important}
+ html[data-bar] .nav-in > .login:is(::before,::after) {display:none!important}
+ html[data-bar] .nav-in > .login i {display:none!important}
+ html[data-bar] .nav-in > .login .lg-t {background:none!important;box-shadow:none!important;color:inherit!important;padding:0!important;text-shadow:var(--outline)!important}
+ html[data-bar].nv-dk header.nav:not(:has(.menu[aria-expanded=true])) {background:none!important;box-shadow:none!important}
+ html[data-bar] .nav-in > a.v:hover {background:none!important}
+ html[data-bar] .drawer {position:absolute!important;top:100%;left:0;right:0;border-top:0!important;background:var(--sheet)!important;color:var(--on)!important}
+ html[data-bar] .drawer a {color:var(--on)!important;border-bottom-color:var(--tint)!important}
+}
+html[data-bar] {--on:#fff;--tint:#ffffff2e;--sheet:#1d5fae}
+html[data-bar=deep] {--sheet:#05080d}
+html[data-bar=paper] {--sheet:#fffaf3}
+html[data-bar=night] {--sheet:#0b0710}
+html[data-bar=paper] {--sheet:#f8ecd2}
+html[data-bar] header.nav {--edge:#332b63;--outline:0.098em 0.000em 0 var(--edge),0.095em 0.025em 0 var(--edge),0.085em 0.049em 0 var(--edge),0.069em 0.069em 0 var(--edge),0.049em 0.085em 0 var(--edge),0.025em 0.095em 0 var(--edge),0.000em 0.098em 0 var(--edge),-0.025em 0.095em 0 var(--edge),-0.049em 0.085em 0 var(--edge),-0.069em 0.069em 0 var(--edge),-0.085em 0.049em 0 var(--edge),-0.095em 0.025em 0 var(--edge),-0.098em 0.000em 0 var(--edge),-0.095em -0.025em 0 var(--edge),-0.085em -0.049em 0 var(--edge),-0.069em -0.069em 0 var(--edge),-0.049em -0.085em 0 var(--edge),-0.025em -0.095em 0 var(--edge),-0.000em -0.098em 0 var(--edge),0.025em -0.095em 0 var(--edge),0.049em -0.085em 0 var(--edge),0.069em -0.069em 0 var(--edge),0.085em -0.049em 0 var(--edge),0.095em -0.025em 0 var(--edge);transition:translate .35s cubic-bezier(.3,0,.1,1)}
+html[data-bar][data-away] header.nav:not(:has(:focus-visible),:has(.menu[aria-expanded=true])) {translate:0 -110%}
+html[data-bar] .nav-in > :is(.brand,.v,.login) {font-family:var(--font-mitr),var(--font-display)!important;font-weight:600!important;text-shadow:var(--outline)}
+html[data-bar] .nav-in > :is(.v,.login) {font-size:18px!important}
+html[data-bar] .nav-in > a.v:hover {color:#ffd84a!important}
+html[data-bar] .nav-in > .login:hover {color:#fff!important}
+html[data-bar] header.nav .menu > * {width:27px;height:27px;stroke-width:3;overflow:visible;filter:drop-shadow(1.5px 0 0 var(--edge)) drop-shadow(-1.5px 0 0 var(--edge)) drop-shadow(0 1.5px 0 var(--edge)) drop-shadow(0 -1.5px 0 var(--edge))}
+/* on the paper the same thing turned round: dark words with a light line */
+html[data-bar=paper] {--on:#2a1609}
+/* over the exam sheet: plain navy, the sheet's own colour round it where a scrap passes under */
+html[data-bar=sky] {--on:#2b2358;--tint:#2b235820;--sheet:#fffaf0}
+html[data-bar=sky] header.nav {--edge:#fffaf0}
+html[data-bar=sky] .nav-in > :is(a.v,.login):hover {color:#1b4fc2!important}
+html[data-bar=paper] header.nav {--edge:#fdf3dc}
+html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
+@media(prefers-reduced-motion:reduce) {html[data-bar] header.nav {transition:none}}
+/* the bar stands on the same two edges as the words and the picture under it */
+@media(min-width:1000px) {html[data-bar] .nav-in {max-width:none!important;padding-inline:max(4.5vw,24px)!important}}
+/* the old menu turns "Award" into pale gold under the mouse: on paper it vanished. Here it only takes the colour of the others. */
+html[data-bar] body header.nav .nav-in > a.nv-w:is(:hover,:focus-visible) > span > .na-w0 {background:none!important;color:inherit!important;-webkit-text-fill-color:currentColor;text-shadow:none!important;filter:none!important;animation:none!important;font-weight:inherit!important}
+html[data-bar] .nav-in > a.nv-w :is(.na-w,.na-x) {display:none!important}
+html[data-bar-still] header.nav {background:#fffaf0!important}
+/* Activity, a page of the old site: the same paper, ink and headings as the rest (1 ม.ค.). Its content is 1200 wide, About's 1240: the bar stands on that edge. */
+@media(min-width:1000px) {html[data-bar-still] header.nav .nav-in {padding-inline:max(4.5vw,(100vw - 1240px)/2)!important}}
+html[data-bar-still] body header.nav :is(.nav-in > a.v) {box-shadow:none!important}
+html[data-bar-still],html[data-bar-still] body,html[data-bar-still] [data-view="activity"] {background:#fffaf0!important}
+html[data-bar-still] body .av-next.av-next {margin-top:clamp(20px,2.6vw,40px)!important;padding-top:0!important}
+html[data-bar-still] [data-view="activity"] :is(h1,h2,h3) {font-family:var(--font-mitr),var(--font-display)!important;font-weight:600!important}
+html[data-bar-still] [data-view="activity"] :is(.av-top h2,.av-ph h2,.av-all h3) {color:#2b2358!important}
