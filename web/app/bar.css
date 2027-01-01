@@ -57,4 +57,5 @@ html[data-bar-still] [data-view="activity"] :is(.av-top h2,.av-ph h2,.av-all h3)
 /* the page one is on: its word in the blue of the pen, no box */
 html[data-bar-still] body header.nav .nav-in > a.v[aria-current="page"]::after {display:none!important}
 html[data-bar-still] body header.nav .nav-in > a.v[aria-current="page"],html[data-bar-still] body header.nav .nav-in > a.v[aria-current="page"] span {color:#1b4fc2!important;background:none!important}
+html[data-bar-still] body #main .av-next :is(.avn,.avn-m,.av-in) {box-shadow:none!important}
 }

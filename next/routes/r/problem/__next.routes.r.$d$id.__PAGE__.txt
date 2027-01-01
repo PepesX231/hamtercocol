@@ -17,7 +17,7 @@ d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$",
 b:[["children",{"s":{"n":"id","t":"d","k":"problem","s":[]},"h":65632,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@c","v":"$7","s":"$8"},"c":"$Qd"}]]
 9:[["children",{"s":"r","h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$7","s":"$8"},"c":"$Qb"}]]
 1:[["children",{"s":"routes","h":131136,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
-0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#F6AE55"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ค้นหาปัญหา Problem Discovery | Hams Route"}],["$","meta","1",{"name":"description","content":"หาโจทย์จากคนที่เจอปัญหาจริง"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$8"}},"a":"$@22","u":"$@23","b":"E9wTVinnled2xipAuXdC2"}
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#F6AE55"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$20",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ค้นหาปัญหา Problem Discovery | Hams Route"}],["$","meta","1",{"name":"description","content":"หาโจทย์จากคนที่เจอปัญหาจริง"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@21","v":null,"s":"$8"}},"a":"$@22","u":"$@23","b":"8EcKG2XmyHxDKKfcer-LD"}
 24:"/hamtercocol/next/_next/static/chunks/1z96voz66zn--.js"
 25:I[86974,["$3","$24"],"BuyBar"]
 26:I[79553,["$3","$24"],"Menu"]
@@ -25,7 +25,7 @@ b:[["children",{"s":{"n":"id","t":"d","k":"problem","s":[]},"h":65632,"d":{"r":[
 28:I[97367,["$3"],"OutletBoundary"]
 :HL["/hamtercocol/next/route-art/w-demo.webp","image"]
 :HL["/hamtercocol/next/route-art/w-pitch.webp","image"]
-:HL["/hamtercocol/next/_next/static/chunks/0fidh8oxnt8dw.css","style"]
+:HL["/hamtercocol/next/_next/static/chunks/3jaet8yxfuzrn.css","style"]
 e:["$","b",null,{"children":"เดโมผลิตภัณฑ์"}]
 f:["$","em",null,{"children":"Product Demo"}]
 10:["$","span",null,{"className":"st-price","children":"ถามราคาใน LINE"}]
@@ -36,7 +36,7 @@ f:["$","em",null,{"children":"Product Demo"}]
 15:["$","$L25",null,{"name":"ค้นหาปัญหา","price":"","watch":"buy"}]
 16:["$","$L26",null,{"still":true}]
 17:["$","$L27",null,{"view":"shell"}]
-18:["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/0fidh8oxnt8dw.css","precedence":"next"}]
+18:["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/3jaet8yxfuzrn.css","precedence":"next"}]
 19:["$","script","script-0",{"src":"/hamtercocol/next/_next/static/chunks/1z96voz66zn--.js","async":true}]
 1a:["$","$L28",null,{"children":["$","$20",null,{"name":"Next.MetadataOutlet","children":"$@29"}]}]
 23:true

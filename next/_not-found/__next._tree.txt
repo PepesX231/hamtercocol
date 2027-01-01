@@ -1,7 +1,7 @@
-:HL["/hamtercocol/next/_next/static/chunks/2qgbqs9hp2-mp.css","style"]
+:HL["/hamtercocol/next/_next/static/chunks/21dbu8yqm74rc.css","style"]
 :HL["/hamtercocol/next/legacy/legacy.css","style"]
 :HL["/hamtercocol/next/legacy/body.html","fetch",{"crossOrigin":"anonymous"}]
 :HL["/hamtercocol/next/legacy/manifest.json","fetch",{"crossOrigin":"anonymous"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"E9wTVinnled2xipAuXdC2","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"8EcKG2XmyHxDKKfcer-LD","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

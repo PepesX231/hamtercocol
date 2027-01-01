@@ -210,7 +210,7 @@ html { overflow-x: clip; }
 .st .st-row, .hm-store .st-row { margin-left: calc(-1 * var(--edge)); margin-right: calc(-1 * var(--edge)); padding-left: var(--edge); padding-right: var(--edge); scroll-padding-left: var(--edge); }
 
 /* Hams Route pages run edge to edge like the Apple Store: content starts close to the left of the screen */
-.st { --edge: clamp(20px, 2.8vw, 64px) !important; }
+.st { --edge: max(20px, 4.5vw, calc((100vw - 1240px) / 2)) !important; } /* the edge the bar stands on (bar.css) */
 .st .st-wrap { max-width: none; padding-left: var(--edge); padding-right: var(--edge); }
 /* room under each row for the card shadow, so the scroll box never cuts it off in a hard line */
 .st-row { padding-top: 16px !important; padding-bottom: 64px !important; margin-top: -6px; margin-bottom: -30px; }

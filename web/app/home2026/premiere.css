@@ -246,8 +246,8 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 /* the cup at the tear, its strip of paper under it; the seniors' books under the words, as wide as the headline, their feet in the water */
 /* the arc round the tear: x y is the middle of each piece, in parts of the students' picture */
 .hs-kid .hs-bit {z-index:1;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);translate:-50% -50%;rotate:var(--r);--fx:calc((52 - var(--x))*var(--kid)/100);--fy:calc((38 - var(--y))*var(--kid)/115)}
-.hs-r-port {--x:4.5;--y:20.5;--w:18;--r:-8deg} .hs-r-stage {--x:16.5;--y:-1;--w:27;--r:-7deg} .hs-kid .hs-r-class {--x:34;--y:-15;--w:24;--r:-4deg;z-index:0}
-.hs-kid .hs-r-idin {--x:49;--y:-9;--w:18;--r:2deg;z-index:2} .hs-r-mit {--x:69;--y:-11;--w:28;--r:3deg} .hs-kid .hs-r-crowd {--x:91;--y:-9;--w:25;--r:6deg;z-index:0} .hs-r-boxing {--x:85;--y:7;--w:20;--r:5deg} .hs-kid .hs-r-iot {--x:98;--y:17;--w:18;--r:10deg;z-index:0}
+.hs-r-port {--x:5.6;--y:20.5;--w:18;--r:-8deg} .hs-r-stage {--x:16.5;--y:-1;--w:27;--r:-7deg} .hs-kid .hs-r-class {--x:34;--y:-15;--w:24;--r:-4deg;z-index:0}
+.hs-kid .hs-r-idin {--x:49;--y:-9;--w:18;--r:2deg;z-index:2} .hs-r-mit {--x:67.5;--y:-12;--w:26;--r:3deg} .hs-kid .hs-r-crowd {--x:87.3;--y:-7;--w:22;--r:5deg;z-index:0} .hs-r-boxing {--x:79;--y:7;--w:18;--r:5deg} .hs-r-iot {--x:91;--y:14;--w:15;--r:8deg}
 .hs-kid figcaption {position:absolute;z-index:3;left:29%;top:12%;width:37%;height:17.8%;rotate:-2deg;display:grid;place-content:center;justify-items:center;text-align:center;white-space:nowrap;font:600 calc(var(--kid)*.025)/1.3 var(--head)}
 .hs-kid figcaption img {left:0;top:0;width:100%;height:auto}
 .hs-kid figcaption > span {position:relative}

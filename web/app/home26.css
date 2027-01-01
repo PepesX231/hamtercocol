@@ -272,3 +272,5 @@ body:has(.h26-fin) footer { position: relative; z-index: 21; --cream: #0b0710; c
   .h26-home .h26-fin h2 { --fz: min(18.5vw, 12.5svh); line-height: 1.22; text-align: center; } .h26-fin h2 span:nth-child(n) { left: 0; right: 0; top: 1.5%; } .h26-fin h2 span:nth-child(2) { top: calc(1.5% + 1.22em); }
   .h26-home .h26-fin .h26-go { left: 0; right: 0; top: auto; bottom: max(20px, 3.5%); justify-content: center; } .h26-fin .h26-btn { padding: 0 18px; font-size: 18px; }
 }
+.h26-tp { --pad: max(20px, 4.5vw, calc((100vw - 1240px) / 2)); }
+.h26-tp .h26-sec { max-width: none; }

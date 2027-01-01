@@ -17,8 +17,8 @@
 .tv .ab-ok{margin-top:6px;color:var(--nv);font-weight:600}
 .tv a:focus-visible,.tv button:focus-visible{outline:3px solid var(--nv);outline-offset:5px}
 
-/* 1. the promise, beside one student who did it */
-.tv .ab-first{--gap:clamp(28px,4vw,72px);--pw:min(clamp(330px,calc((100svh - 176px)*.765),590px),46vw);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--gap);min-height:min(100svh - 64px,980px);padding-top:16px;padding-bottom:24px}
+/* 1. the promise, beside students who did it */
+.tv .ab-first{--gap:clamp(28px,4vw,72px);--pw:min(calc((100svh - 200px)*1.4),48vw,680px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:var(--gap);min-height:min(100svh - 64px,980px);padding-top:16px;padding-bottom:24px}
 /* the longest line is 6.8 letters' height wide: it always ends before the photograph */
 .ab-say{--f:min(10svh,calc((min(1240px,100vw - 2*var(--gut)) - var(--pw) - var(--gap))/6.9))}
 .tv h1{font-size:var(--f);line-height:1.32}
@@ -28,7 +28,6 @@
 .ab-go:hover{background:#3a3174}
 .ab-go:active{translate:0 6px;box-shadow:0 0 0 #120d33}
 .ab-go svg{width:1.5em;height:1.5em;padding:.28em;background:#ffc93c;color:#2b2358}
-/* the sheet is never turned, cropped or written on: the certificate on it is a royal one */
 .tv .ab-who{width:var(--pw)}
 .ab-who img{filter:drop-shadow(0 14px 22px rgba(43,35,88,.24))}
 .ab-who figcaption{padding:10px 4% 0;font-size:17px;line-height:1.5;color:var(--tx)}
@@ -142,8 +141,8 @@
     tv.appendChild(el('section','ab-first','<div class="ab-say"><h1><span>เราพาน้องมัธยม</span><span>สร้างผลงาน</span><span>ที่มีคนใช้จริง</span></h1>'+
       '<p>เราสอน พาสร้าง และพาลงเวทีจริง <span class="nb">ตั้งแต่เกม เว็บ จนถึงแอป</span> <span class="nb">และช่วยน้องเตรียมพอร์ตเข้ามหาลัย</span></p>'+
       '<a class="ab-go" href="#about-real">ดูผลงานของน้อง'+GO+'</a></div>'+
-      '<figure class="ab-who"><img src="img/about-idin.webp" srcset="img/about-idin-s.webp 720w, img/about-idin.webp 1064w" sizes="(max-width:700px) 100vw, 46vw" width="1064" height="1382" fetchpriority="high" alt="น้องไอดินถือถ้วยรางวัลและเกียรติบัตรชนะเลิศ NSC 2025">'+
-      '<figcaption><b>น้องไอดิน</b> ชนะเลิศ NSC 2025 <span class="nb">ด้วยแอป REVOICE</span></figcaption></figure>'));
+      '<figure class="ab-who"><img src="img/about-team.webp" srcset="img/about-team-s.webp 720w, img/about-team.webp 1434w" sizes="(max-width:700px) 100vw, 48vw" width="1434" height="974" fetchpriority="high" alt="น้องๆ ห้าคนบนเวที Rising Star Student">'+
+      '<figcaption>น้องๆ บนเวที Rising Star Student</figcaption></figure>'));
     /* works people use */
     var ws=el('section','ab-use2','<h2 class="ab-in">ผลงานที่มีคนใช้จริง</h2>'+
       '<figure class="ab-one ab-in"><video src="img/h26-phcmap.mp4" poster="img/w-hmap.webp" muted loop playsinline data-autoplay preload="none" aria-label="ภาพจากเกม PHC Map"></video><figcaption><h3>PHC Map</h3><p>เกมสอนเขียนโปรแกรม Python <span class="nb">ผ่านด่านบนแผนที่</span></p><p class="ab-ok">สอนเด็กไปแล้วกว่า 1,000 คน</p></figcaption></figure>'+

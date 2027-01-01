@@ -10,8 +10,8 @@
     tv.appendChild(el('section','ab-first','<div class="ab-say"><h1><span>เราพาน้องมัธยม</span><span>สร้างผลงาน</span><span>ที่มีคนใช้จริง</span></h1>'+
       '<p>เราสอน พาสร้าง และพาลงเวทีจริง <span class="nb">ตั้งแต่เกม เว็บ จนถึงแอป</span> <span class="nb">และช่วยน้องเตรียมพอร์ตเข้ามหาลัย</span></p>'+
       '<a class="ab-go" href="#about-real">ดูผลงานของน้อง'+GO+'</a></div>'+
-      '<figure class="ab-who"><img src="/hamtercocol/img/about-idin.webp" srcset="/hamtercocol/img/about-idin-s.webp 720w, /hamtercocol/img/about-idin.webp 1064w" sizes="(max-width:700px) 100vw, 46vw" width="1064" height="1382" fetchpriority="high" alt="น้องไอดินถือถ้วยรางวัลและเกียรติบัตรชนะเลิศ NSC 2025">'+
-      '<figcaption><b>น้องไอดิน</b> ชนะเลิศ NSC 2025 <span class="nb">ด้วยแอป REVOICE</span></figcaption></figure>'));
+      '<figure class="ab-who"><img src="/hamtercocol/img/about-team.webp" srcset="/hamtercocol/img/about-team-s.webp 720w, /hamtercocol/img/about-team.webp 1434w" sizes="(max-width:700px) 100vw, 48vw" width="1434" height="974" fetchpriority="high" alt="น้องๆ ห้าคนบนเวที Rising Star Student">'+
+      '<figcaption>น้องๆ บนเวที Rising Star Student</figcaption></figure>'));
     /* works people use */
     var ws=el('section','ab-use2','<h2 class="ab-in">ผลงานที่มีคนใช้จริง</h2>'+
       '<figure class="ab-one ab-in"><video src="/hamtercocol/img/h26-phcmap.mp4" poster="/hamtercocol/img/w-hmap.webp" muted loop playsinline data-autoplay preload="none" aria-label="ภาพจากเกม PHC Map"></video><figcaption><h3>PHC Map</h3><p>เกมสอนเขียนโปรแกรม Python <span class="nb">ผ่านด่านบนแผนที่</span></p><p class="ab-ok">สอนเด็กไปแล้วกว่า 1,000 คน</p></figcaption></figure>'+

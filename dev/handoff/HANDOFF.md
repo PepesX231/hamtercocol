@@ -710,3 +710,5 @@ To add words, extend `INTENTS` in `lib/understand.ts`, then run `harness.js`. Th
 - **แถบเมนูเดียวทุกหน้า:** `app/bar.css` + `<Menu still />` (หน้าพื้นครีม) หน้าที่อยู่ตอนนี้เป็นตัวหนังสือสีปากกาน้ำเงิน. กฎที่ต้องชนะ CSS เก่าอยู่ใน `@layer theme`
 - **หน้าใน:** About ทำใหม่บนกระดาษครีม (`dev/builds/layers/99zz-about.html`). Activity พื้นและฟอนต์เดียวกัน. Routes, หมวด, Route, แพ็กเกจ, /start ใช้รูปฉีกจากกระดาษ (`components/store/Torn.tsx`, `dev/builds/tear.py`)
 - **ราคา Route/แพ็กเกจยังไม่ยืนยัน:** `PRICES_CONFIRMED=false` ใน `lib/routes.ts` ทุกที่ขึ้น "ถามราคาใน LINE" ยืนยันแล้วเปลี่ยนเป็น true
+- About จอแรกเปลี่ยนจากไอดินคนเดียวเป็นทีมบนเวที Rising Star (`img/about-team.webp`, `dev/builds/about_photo.py`). สมการในฉากแรกของ `works-l/m.mp4` ถูกลบพื้นหลังออก (delogo) เพราะโผล่หลังป้าย
+- ขอบซ้ายขวาทุกหน้าตรงกับแถบเมนู: `max(20px,4.5vw,(100vw - 1240px)/2)`

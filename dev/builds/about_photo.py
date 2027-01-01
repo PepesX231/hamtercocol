@@ -1,6 +1,6 @@
-"""The torn photograph at the top of the About page: img/win-idin.webp on a sheet of torn white paper -> img/about-idin{,-s}.webp
+"""The torn photograph at the top of the About page: img/win-depa.webp on a sheet of torn white paper -> img/about-team{,-s}.webp
 
-The photo is kept whole. The tear only nibbles its outermost 9 px (the certificate ends 25 px from the edge), the rest of
+The photo is kept whole. The tear only nibbles its outermost 9 px (nobody stands that near the edge), the rest of
 the irregular edge is paper added outside it. Needs pillow and numpy. Usage: python3 dev/builds/about_photo.py
 """
 import os
@@ -30,7 +30,7 @@ def sheet(w, h, inset, parts):
     return np.clip(d + .5, 0, 1)
 
 
-photo = Image.open(os.path.join(IMG, 'win-idin.webp')).convert('RGB')
+photo = Image.open(os.path.join(IMG, 'win-depa.webp')).convert('RGB')
 w, h = photo.size
 W, H = w + PAD * 2, h + PAD * 2
 paper = sheet(W, H, 27, [(270, 15), (95, 8), (26, 3), (4, 1.1)])
@@ -45,7 +45,7 @@ pic = np.zeros((H, W, 3))
 pic[PAD:-PAD, PAD:-PAD] = np.asarray(photo, float)
 rgb = rgb * (1 - inner[..., None]) + pic * inner[..., None]
 out = Image.fromarray(np.dstack([np.clip(rgb, 0, 255), paper * 255]).astype('uint8'), 'RGBA').crop((8, 8, W - 8, H - 8))
-out.save(os.path.join(IMG, 'about-idin.webp'), quality=84, method=6)
+out.save(os.path.join(IMG, 'about-team.webp'), quality=84, method=6)
 s = out.resize((720, round(720 * out.height / out.width)), Image.LANCZOS)
-s.save(os.path.join(IMG, 'about-idin-s.webp'), quality=82, method=6)
+s.save(os.path.join(IMG, 'about-team-s.webp'), quality=82, method=6)
 print(out.size, s.size)
