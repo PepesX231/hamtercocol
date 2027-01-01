@@ -14,7 +14,7 @@ const fit = (cv, cap = 1.75) => { const r = cv.getBoundingClientRect(), k = Math
   const at = x => { const f = clamp(x / W) * (N - 1), i = Math.min(N - 2, f | 0); return h[i] + (h[i + 1] - h[i]) * (f - i); };
   const poke = (x, f) => { if (W < 760) f *= .6; const i = clamp(x / W) * (N - 1); for (let j = 0; j < N; j++) { const d = (j - i) * W / N / 46; v[j] += f * Math.exp(-d * d); } };
   const splash = (x, y, n, p) => { for (let i = 0; i < n; i++) drops.push({ x, y, vx: rnd(-p, p) * .7, vy: rnd(-p * 1.5, -p * .3), r: rnd(3, 10) }); };
-  const bw = () => tall() ? Math.min(W * .98, H * .395) : Math.min(W * .49, H * .95);
+  const bw = () => tall() ? Math.min(W * .98, H * .3) : Math.min(W * .49, H * .95);
   const bx = () => tall() ? W * .5 : W - Math.max(W * .015, 24) - bw() / 2;
   const step = d => {
     t += d; for (let s = 0; s < 2; s++) { for (let i = 0; i < N; i++) { const l = h[Math.max(0, i - 1)], r = h[Math.min(N - 1, i + 1)]; v[i] += ((l + r - 2 * h[i]) * 210 - h[i] * 7) * d * .5; v[i] *= .994; } for (let i = 0; i < N; i++) h[i] += v[i] * d * .5; }

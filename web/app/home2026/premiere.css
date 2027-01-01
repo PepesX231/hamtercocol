@@ -236,8 +236,8 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-kid img {position:absolute;display:block;height:auto;max-width:none}
 .hs-tear {position:absolute;inset:0;transform-origin:56% 64%}
 .hs-burst {left:-19%;top:-29.9%;width:119.2%}
-.hs-film {position:absolute;left:-.8%;top:-9.67%;width:101%;height:87.46%;transform:scale(.985);transform-origin:100% 60%}
-.hs-film :is(img,video) {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hs-film {position:absolute;left:-4%;top:-9.67%;width:104.2%;height:87.46%}
+.hs-film :is(img,video) {position:absolute;left:0;top:-16%;width:100%;height:116%;object-fit:cover} /* the games' own score boards at the top stay out of the hole */
 /* a pen stroke under the word, drawn by hand as the page opens */
 .hs h1 em {position:relative;font-style:normal}
 .hs h1 svg {position:absolute;left:-2%;bottom:-.02em;width:104%;height:.13em;overflow:visible;fill:none;stroke:#1b4fc2;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
@@ -246,13 +246,12 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 /* the cup at the tear, its strip of paper under it; the seniors' books under the words, as wide as the headline, their feet in the water */
 /* the arc round the tear: x y is the middle of each piece, in parts of the students' picture */
 .hs-kid .hs-bit {z-index:1;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);translate:-50% -50%;rotate:var(--r);--fx:calc((52 - var(--x))*var(--kid)/100);--fy:calc((38 - var(--y))*var(--kid)/115)}
-.hs-r-port {--x:-11;--y:75;--w:27;--r:-5deg} .hs-r-stage {--x:12;--y:12;--w:30;--r:-7deg} .hs-r-strike {--x:3;--y:33;--w:17;--r:9deg} .hs-r-class {--x:30.5;--y:-7;--w:23;--r:-4deg}
-.hs-r-alien {--x:27;--y:24;--w:13;--r:-12deg} .hs-r-idin {--x:48;--y:-9;--w:18;--r:-3deg} .hs-r-mit {--x:72;--y:-8;--w:30;--r:4deg} .hs-r-frog {--x:58.5;--y:6;--w:11;--r:-8deg} .hs-r-slap {--x:91;--y:-3;--w:13;--r:10deg}
-.hs-r-crowd {--x:87;--y:13;--w:22;--r:-5deg} .hs-r-road {--x:91;--y:31;--w:15;--r:9deg}
-.hs-kid .hs-kids {z-index:2}
-.hs-kid figcaption {position:absolute;z-index:3;left:36%;top:15%;width:36%;height:17.8%;rotate:-2deg;display:grid;place-content:center;justify-items:center;text-align:center;white-space:nowrap;font:600 calc(var(--kid)*.025)/1.3 var(--head)}
+.hs-r-port {--x:-16.5;--y:78;--w:27;--r:-5deg} .hs-r-stage {--x:10.5;--y:.5;--w:23;--r:-7deg} .hs-r-crowd {--x:-4.6;--y:58.5;--w:18;--r:-4deg} .hs-r-alien {--x:27;--y:13;--w:13;--r:-12deg}
+.hs-r-idin {--x:28.5;--y:-16.5;--w:16;--r:-3deg} .hs-r-class {--x:52;--y:-18;--w:22;--r:2deg} .hs-r-mit {--x:82;--y:-15;--w:28;--r:4deg} .hs-r-frog {--x:59;--y:-1;--w:11;--r:-8deg} .hs-r-slap {--x:93.5;--y:2;--w:11;--r:10deg} .hs-r-road {--x:87;--y:26;--w:14;--r:9deg}
+.hs-kid :is(.hs-kids,.hs-rim) {z-index:2}
+.hs-kid figcaption {position:absolute;z-index:3;left:36%;top:13%;width:36%;height:17.8%;rotate:-2deg;display:grid;place-content:center;justify-items:center;text-align:center;white-space:nowrap;font:600 calc(var(--kid)*.025)/1.3 var(--head)}
 .hs-kid figcaption img {left:0;top:0;width:100%;height:auto}
-.hs-kid figcaption > span {position:relative}
+.hs-kid figcaption > span {position:relative;left:-2.2%}
 .hs {--f:min((100vw - var(--kid) - 4.5vw)/6.95,var(--h)*.105)}
 .hs-say {position:absolute;left:max(4.5vw,24px);right:calc(var(--kid) - 2vw);top:49%;translate:0 -50%}
 .hs h1 {margin:0;font:600 var(--f)/1.32 var(--head);color:inherit;white-space:nowrap}
@@ -271,8 +270,8 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs :is(.hs-want,.hs-see):focus-visible {outline:3px solid #2b2358;outline-offset:5px}
 @media(prefers-reduced-motion:no-preference) {
  .hs :is(h1 span,p,.hs-do) {transition:translate .8s cubic-bezier(.2,1.15,.4,1),opacity .35s}
- :is(.hs-tear,.hs-kids) {transform-origin:56% 64%;transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .18s}
- .hs:not([data-live]) :is(.hs-tear,.hs-kids) {transform:scale(.45);opacity:0}
+ :is(.hs-tear,.hs-kids,.hs-rim) {transform-origin:56% 64%;transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .18s}
+ .hs:not([data-live]) :is(.hs-tear,.hs-kids,.hs-rim) {transform:scale(.45);opacity:0}
  .hs-bit {transition:transform .8s calc(.08s + var(--x)*.003s) cubic-bezier(.2,1.25,.4,1),opacity .15s calc(.08s + var(--x)*.003s)}
  .hs:not([data-live]) .hs-bit {transform:translate(var(--fx),var(--fy)) scale(.3) rotate(80deg);opacity:0}
  .hs h1 path {transition:stroke-dashoffset .7s .9s ease-in-out}
@@ -291,10 +290,10 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs-do {flex-wrap:nowrap;gap:12px;margin-top:calc(var(--f)*.4)}
  .hs-want {min-height:clamp(54px,calc(var(--f)*1.45),64px)}
  .hs-kid {right:calc(50vw - var(--kid)/2);bottom:0}
- .hs-kid :is(.hs-r-class,.hs-r-alien) {display:none}
- .hs-r-port {--x:18;--y:16;--w:33} .hs-r-stage {--x:25;--y:-12;--w:38} .hs-r-strike {--x:10.5;--y:0;--w:17} .hs-r-idin {--x:53;--y:-18;--w:23} .hs-r-mit {--x:81;--y:-15;--w:36} .hs-r-frog {--x:66;--y:-1;--w:13} .hs-r-slap {--x:93;--y:0;--w:14} .hs-r-crowd {--x:88.5;--y:13;--w:22} .hs-r-road {--x:89;--y:31;--w:17}
- .hs-kid figcaption {left:35%;top:7%;width:42%;height:21.6%;font-size:calc(var(--kid)*.034)} /* clear of the legs on the stage and of his hair */
- @media(min-width:600px) {.hs {--kid:min(100vw,(var(--h) - var(--f)*6.1 - 160px)*1.02)} .hs-kid {right:0} .hs-kid figcaption {left:36%;top:9%;width:40%;height:19.2%;font-size:calc(var(--kid)*.03)}}
+ .hs-kid :is(.hs-r-class,.hs-r-alien,.hs-r-crowd) {display:none}
+ .hs-r-port {--x:14.5;--y:-7.5;--w:27} .hs-r-stage {--x:19;--y:-31;--w:36} .hs-r-idin {--x:54;--y:-27;--w:21} .hs-r-mit {--x:83;--y:-19;--w:33} .hs-r-frog {--x:59;--y:-1.5;--w:12} .hs-r-slap {--x:92.5;--y:1;--w:14} .hs-r-road {--x:86;--y:25;--w:17}
+ .hs-kid figcaption {left:35%;top:7%;width:43%;height:22.1%;font-size:calc(var(--kid)*.0325)} /* clear of the legs on the stage and of his hair */
+ @media(min-width:600px) {.hs {--kid:min(100vw,(var(--h) - var(--f)*6.1 - 215px)*1.02)} .hs-kid {right:0} .hs-kid figcaption {left:36%;top:9%;width:40%;height:19.2%;font-size:calc(var(--kid)*.03)}}
 }
 
 
@@ -390,7 +389,7 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
  .hh-edition #tgs :is(.gd,.tgx) {width:calc(100% - 36px)}
 }
 @media(max-width:720px) {
- .hh-live-banner {height:560px}
+ .hh-live-banner {height:612px}
  .hh-edition .tgw-card[data-slot="0"] .tgw-lab b {font-size:14.5px;letter-spacing:-.02em}
  .hh-edition .gd-say {white-space:pre-line}
 }
@@ -718,8 +717,8 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 @media(hover:hover) {.hh-firsts-all:hover {background:#fff3c4}}
 @media(max-width:700px) {
  .hh-firsts > div {display:block;width:100%;padding:0 18px}
- .hh-firsts figure {left:0;width:78%;margin:0 0 22px!important}
- .hh-first-depa {width:92%!important;margin-left:8%!important} .hh-first-obec {margin-left:6%!important}
+ .hh-firsts figure {left:0;width:84%;margin:0 auto 26px!important}
+ .hh-first-depa {width:94%!important}
 }
 .mp-title p {margin:2px 0 0;font:500 clamp(15px,1.3vw,19px)/1.5 var(--font-display);color:#2f1a08}
 /* what the numbers of the clock count stands inside the tile, not on the water */

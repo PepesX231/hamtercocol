@@ -13,8 +13,9 @@ export function Exam() {
       const k = Math.min(2, devicePixelRatio || 1), g = c.getContext("2d")!, row = Math.max(25, kid.clientWidth * .044), up = w < h * .92, font = getComputedStyle(host).getPropertyValue("--font-mitr") || "sans-serif";
       c.width = w * k; c.height = h * k; g.scale(k, k); g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = row * .045;
       const edge = up ? 20 : 44, x0 = say.offsetLeft - row * .3, x1 = up ? w : kid.offsetLeft, mid = up ? say.offsetTop + say.offsetHeight / 2 : say.offsetTop, half = say.offsetHeight / 2;
-      g.fillStyle = "#2b2358"; for (let y = row * 2.4; y < h; y += row) g.fillRect(0, y - row * .14, up ? 7 : 16, row * .28);
+      g.fillStyle = "#2b2358"; const foot = up && kid.offsetLeft < 30 ? kid.offsetTop + kid.clientHeight * .12 : h; for (let y = row * 2.4; y < foot; y += row) g.fillRect(0, y - row * .14, up ? 7 : 16, row * .28);
       for (let x = edge, n = 1; x < w + row; x += row * 5.6) for (let y = row * 2.4; y < h; y += row, n++) {
+        if (y > h - 56) continue; // no half rows at the water
         // where there is something to read the print is as good as gone
         for (let i = -1; i < 4; i++) { const cx = x + row * (1.3 + i * .95), dx = Math.max(x0 - cx, cx - x1, 0), dy = Math.max(Math.abs(y - mid) - half, 0), a = Math.min(1, .13 + Math.hypot(dx, dy) / (row * 5)); g.globalAlpha = a; g.fillStyle = g.strokeStyle = "#f4cba6";
           if (i < 0) { g.font = `600 ${row * .36}px ${font}`; g.fillText(String(n), cx, y); continue; }

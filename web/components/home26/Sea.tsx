@@ -23,7 +23,7 @@ vec4 shore(vec2 px,float y,vec3 c,float tide,float seed,float soak){
    
     float e=22.+tide*n*go, m=22.+tide*n*top; front=max(front,e); float pull=exp(clamp(e,0.,400.)*.06-12.); sum+=pull; back+=pull*(ph<.42?0.:smoothstep(.42,.75,ph)); damp=max(damp,smoothstep(6.,-46.,y-m)*(1.-smoothstep(.55,1.,ph))); }
   back/=sum; float d=front-y, lace=seaNet(tx,q*vec2(1.5,1.1),T), hug=exp(-max(d,0.)/(26.+60.*back)), g=fwidth(lace)+.01;
-  float edge=smoothstep(-1.,1.,d), rim=5.+9.*seaN(tx,q*.9+T*.02), white=max(smoothstep(rim+1.5,rim-1.5,d),smoothstep(.62-g,.62+g,lace+hug*.42-.0022*max(d,0.))*smoothstep(170.,30.,d)*.85);
+  float edge=smoothstep(-1.,1.,d), rim=5.+9.*seaN(tx,q*.9+T*.02), white=max(smoothstep(rim+1.5,rim-1.5,d),smoothstep(.62-g,.62+g,lace+hug*(soak<1.?.1:.42)-.0022*max(d,0.))*smoothstep(170.,30.,d)*(soak<1.?.3:.85));
   float thin=smoothstep(150.,0.,d)*smoothstep(0.,90.,y); vec3 w=mix(c,vec3(.36,.88,.92),thin*.72); w=mix(w,vec3(.96,1.,1.),white); float aw=edge*mix(1.,mix(.80,.96,white),thin);
   float wet=max(damp*.24,edge*.24)*soak, shad=.34*exp(min(d,0.)/7.)*(1.-edge); vec4 under=vec4(vec3(.24,.13,.04)*(wet+shad*(1.-wet)),wet+shad*(1.-wet)); return vec4(w,1.)*aw+under*(1.-aw); }
 void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=smoothstep(.0,1.,px.y/H)*(1.-.92*smoothstep(-460.,-20.,px.y-H)), foam=0., sh=0.;
@@ -49,7 +49,7 @@ export function Sea() {
     const paint = (c: HTMLCanvasElement) => {
       const top = Number(c.dataset.top), h = Number(c.dataset.h), k = Math.min(devicePixelRatio || 1, W < 700 ? 1.3 : 1.25, 2400 / W) * soft, w1 = Math.round(W * k), h1 = Math.round(h * k);
       if (c.width !== w1 || c.height !== h1) { c.width = w1; c.height = h1; } const full = Math.round((STRIP + 1) * k); if (pen.width !== w1 || pen.height !== full) { pen.width = w1; pen.height = full; gl.viewport(0, 0, w1, full); } gl.scissor(0, full - h1, w1, h1); // one size for every strip: a new size each time is dear
-      gl.uniform2f(U.r, w1, full); gl.uniform1f(U.k, k); gl.uniform2f(U.at, -W / 2, top - LEAD); gl.uniform1f(U.T, now); gl.uniform1f(U.H, H - tail - LEAD); gl.uniform1f(U.tide, tail * .52); gl.uniform1f(U.rise, Math.min(W < 700 ? 42 : 62, innerHeight * .046)); gl.drawArrays(gl.TRIANGLES, 0, 3); const g = c.getContext("2d")!; g.clearRect(0, 0, w1, h1); g.drawImage(pen, 0, 0);
+      gl.uniform2f(U.r, w1, full); gl.uniform1f(U.k, k); gl.uniform2f(U.at, -W / 2, top - LEAD); gl.uniform1f(U.T, now); gl.uniform1f(U.H, H - tail - LEAD); gl.uniform1f(U.tide, tail * .52); gl.uniform1f(U.rise, Math.min(W < 700 ? 18 : 20, innerHeight * .02)); gl.drawArrays(gl.TRIANGLES, 0, 3); const g = c.getContext("2d")!; g.clearRect(0, 0, w1, h1); g.drawImage(pen, 0, 0);
     };
     const all = (every = false) => { if (!ready || gl.isContextLost()) return; now = seaTime(); (every ? ([...el.children] as HTMLCanvasElement[]) : seen).forEach(paint); }; // one moment for all strips, or their waves would not meet
     let moved = 0; const roll = () => { moved = performance.now(); }; // while the thumb moves the page a phone paints half as often: the water travels with the page anyway
