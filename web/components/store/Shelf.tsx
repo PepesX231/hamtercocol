@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** A horizontal shelf: scroll, swipe, or use the two buttons (always shown, like the Apple Store; greyed out when there is nowhere to go). Nothing moves on its own. */
+/** A horizontal shelf: scroll, swipe, or use the two buttons (each one is there only while there is somewhere to go). Nothing moves on its own. */
 export function Shelf({ title, sub, more, children, label, top }: { title: string; sub?: string; more?: ReactNode; children: ReactNode; label: string; top?: ReactNode }) {
   const row = useRef<HTMLDivElement>(null);
-  const [edge, setEdge] = useState({ start: true, end: false });
+  const [edge, setEdge] = useState({ start: true, end: true });
   useEffect(() => {
     const el = row.current;
     if (!el) return;
@@ -24,19 +24,17 @@ export function Shelf({ title, sub, more, children, label, top }: { title: strin
           {sub && <>{" "}<span>{sub}</span></>}
         </h2>
         {more}
+        <div className="st-arrows" hidden={edge.start && edge.end}>
+          <button className="st-arrow" type="button" aria-label="เลื่อนไปทางซ้าย" disabled={edge.start} onClick={() => go(-1)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button className="st-arrow" type="button" aria-label="เลื่อนไปทางขวา" disabled={edge.end} onClick={() => go(1)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
       </div>
       {top}
       <div className="st-row" ref={row}>{children}</div>
-      {(
-        <div className="st-arrows">
-          <button className="st-arrow" type="button" aria-label="เลื่อนไปทางซ้าย" disabled={edge.start} onClick={() => go(-1)}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M15 5l-7 7 7 7" /></svg>
-          </button>
-          <button className="st-arrow" type="button" aria-label="เลื่อนไปทางขวา" disabled={edge.end} onClick={() => go(1)}>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4"><path d="M9 5l7 7-7 7" /></svg>
-          </button>
-        </div>
-      )}
     </section>
   );
 }
