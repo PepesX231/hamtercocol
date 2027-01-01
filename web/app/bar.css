@@ -62,3 +62,18 @@ html[data-bar-still] body #main .av-next :is(.avn,.avn-m,.av-in) {box-shadow:non
 
 /* the "!" of HamsQuest stood above the word and was cut by the top of the window (owner, 1 ม.ค.): it stands behind the word now */
 html body header.nav .nav-in>a.nv-q .nq-mk {left:calc(100% + 1px);top:calc(50% - 10px)}
+
+/* each word has its own way of answering the mouse again, as the old menu had (owner, 1 ม.ค.): Activity rolls over, a shine runs through Projects, a pen draws a ring round About, HamsQuest hops */
+@property --sweep {syntax:"<percentage>";inherits:false;initial-value:100%}
+@property --pen {syntax:"<angle>";inherits:false;initial-value:0deg}
+@layer theme {
+html[data-bar] {--bar-gold:#ffc93c;--bar-light:#fff} html:is([data-bar=sky],[data-bar=paper]) {--bar-gold:#b25f00;--bar-light:#ffc93c}
+html[data-bar] body header.nav .nav-in > a.nv-w:is(:hover,:focus-visible) > span {color:transparent!important;text-shadow:none!important;background:linear-gradient(105deg,var(--bar-gold) 38%,var(--bar-light) 50%,var(--bar-gold) 62%) var(--sweep) 0/280% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;animation:bar-shine 1.5s cubic-bezier(.4,0,.2,1) infinite!important}
+html[data-bar] body header.nav .nav-in > a.nv-b .na-b {display:none!important}
+html[data-bar] body header.nav .nav-in > a.nv-b {overflow:visible!important}
+html[data-bar] body header.nav .nav-in > a.nv-b > span {position:relative;display:inline-block}
+html[data-bar] body header.nav .nav-in > a.nv-b > span::before {content:""!important;position:absolute!important;inset:-9px -15px -8px!important;display:block!important;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none'%3E%3Cpath d='M70 4C40 1 8 6 5 19c-3 14 40 19 72 17 30-2 42-11 38-21C111 4 86 1 56 4' fill='none' stroke='%23f2882e' stroke-width='2.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat!important;--pen:0deg;-webkit-mask:conic-gradient(from 10deg,#0000 calc(360deg - var(--pen)),#000 0);mask:conic-gradient(from 10deg,#0000 calc(360deg - var(--pen)),#000 0);transition:--pen .6s cubic-bezier(.5,0,.2,1)!important}
+html[data-bar] body header.nav .nav-in > a.nv-b:is(:hover,:focus-visible) > span::before {--pen:360deg}
+}
+@keyframes bar-shine {from {--sweep:100%} 75%,to {--sweep:0%}}
+@media(prefers-reduced-motion:reduce) {@layer theme {html[data-bar] body header.nav .nav-in > a.nv-w > span {animation:none!important} html[data-bar] body header.nav .nav-in > a.nv-b > span::before {transition:none!important}}}

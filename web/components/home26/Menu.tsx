@@ -4,7 +4,7 @@ import "@/app/bar.css";
 
 // The trial pages' menu words (พี่ไอดิน, 23 ธ.ค.): short English ones. The shared header comes from LegacyRuntime a moment after the page
 // opens, so its words are changed here, on these pages only. LINE leaves the bar ; it stays in the footer and the closing.
-const WORDS: [string, string][] = [[".nv-a .roll > span:first-child, .drawer a:nth-child(1)", "Activity"], [".nv-w span, .drawer a:nth-child(2)", "Award"], [".nv-b span, .drawer a:nth-child(3)", "About"]];
+const WORDS: [string, string][] = [[".nv-a .roll > span:first-child, .drawer a:nth-child(1)", "Activity"], [".nv-w span, .drawer a:nth-child(2)", "Projects"], [".nv-b span, .drawer a:nth-child(3)", "About"]];
 // The menu takes the colour of whatever is under it (owner, 30 ธ.ค.): html[data-bar] carries the name of the
 // place; since 31 ธ.ค. only the opened phone menu uses its colour, the bar itself has no ground. Only the section crossing the bar's middle counts.
 const BARS: [string, string][] = [[".hs", "sky"], [".hh-offers", "sea"], [".hh-land", "paper"], [".hh-dusk i", "dusk"], [".h26-fin", "night"], ["main.hh-edition footer, body > footer", "paper"]];
@@ -17,6 +17,8 @@ export function Menu({ still = false }: { still?: boolean }) {
       clearInterval(t);
       nav.querySelectorAll('.lbtn, .drawer a[href*="line.me"]').forEach((e) => e.remove());
       WORDS.forEach(([q, w]) => nav.querySelectorAll(q).forEach((e) => { e.textContent = w; }));
+      // Activity stands last (owner, 1 ม.ค.), only the way in comes after it
+      for (const [a, q] of [[nav.querySelector(".nv-a"), ".nv-q"], [nav.querySelector(".drawer a:nth-child(1)"), '.drawer a[href*="hamsterquest"]']] as const) { const after = nav.querySelector(q); if (a && after) after.after(a); }
     }, 60);
     return () => clearInterval(t);
   }, []);

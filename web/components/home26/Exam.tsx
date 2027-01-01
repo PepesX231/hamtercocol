@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { still, touch } from "./still";
 
 // The answer sheet under the first screen (owner, 1 ม.ค.: the paper version of December is the reference). Printed once per size, never again: numbered rows,
-// four choices, a few filled in by pencil, and the black marks a scanner looks for down the edge. The tear in it is a picture (dev/hero-kid/burst.js), its print has the same size as here.
+// four choices, a few filled in by pencil. (The black marks a scanner looks for down the left edge are gone: nobody knew what they were; owner, 1 ม.ค.) The tear in it is a picture (dev/hero-kid/burst.js), its print has the same size as here.
 const rnd = (n: number) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
 export function Exam() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -16,7 +16,6 @@ export function Exam() {
       const k = Math.min(2, devicePixelRatio || 1), g = c.getContext("2d")!, row = Math.max(25, kid.clientWidth * .044), up = w < h * .92, font = getComputedStyle(host).getPropertyValue("--font-mitr") || "sans-serif";
       c.width = w * k; c.height = h * k; g.scale(k, k); g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = row * .045;
       const edge = up ? 20 : 44, x0 = say.offsetLeft - row * .3, x1 = up ? w : say.offsetLeft + say.offsetWidth + row * .3, mid = say.offsetTop + say.offsetHeight / 2, half = say.offsetHeight / 2; // the print is only a breath (owner, 1 ม.ค.: paler)
-      g.fillStyle = "#2b2358"; const foot = up && kid.offsetLeft < 30 ? kid.offsetTop + kid.clientHeight * .12 : h; for (let y = row * 2.4; y < foot; y += row) g.fillRect(0, y - row * .14, up ? 7 : 16, row * .28);
       const bits = [...host.querySelectorAll<HTMLElement>(".hs-bit")].filter(b => b.clientWidth).map(b => [kid.offsetLeft + b.offsetLeft, kid.offsetTop + b.offsetTop, b.clientWidth / 2, b.clientHeight / 2]); // the print fades behind people too: a face is read before a number
       for (let x = edge, n = 1; x < w + row; x += row * 5.6) for (let y = row * 2.4; y < h; y += row, n++) {
         if (y > h - 36) continue; // no half rows at the water

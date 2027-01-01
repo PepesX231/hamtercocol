@@ -278,20 +278,20 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs {--h:calc(max(620px,100svh) - 12px);--f:min(var(--h)*.078,4.2vw);--kid:min((var(--h) - max(var(--f)*2.3,110px) - 134px)/.95,64vw)}
  .hs-say {left:0;right:0;width:fit-content;margin:auto;top:80px;translate:none;text-align:center}
  .hs h1 {line-height:1.3} .hs h1 span {display:inline-block}
- .hs-say p {margin:calc(var(--f)*.24) 0 0;font-size:max(17px,calc(var(--f)*.38));line-height:1.5}
+ .hs-say p {margin:0 0 calc(var(--f)*.06);font-size:max(18px,calc(var(--f)*.42));line-height:1.5}
  .hs-kid {right:auto;left:calc(50% - var(--kid)*.504)}
  .hs-burst {width:139%} .hs-film {width:110%} .hs-film :is(img,video) {top:-25%;height:125%} .hs-lips {width:175%}
  .hs-kid .hs-bit {--fx:calc((50 - var(--x))*var(--kid)/100)}
- .hs-r-road {--x:-4;--y:6;--w:36;--r:-7deg} .hs-r-web {--x:-24;--y:31;--w:35} .hs-r-kmitl {--x:-20;--y:58;--w:22} .hs-r-slash {--x:-41;--y:75;--w:31} .hs-r-app {--x:-15;--y:81;--w:22}
- .hs-r-mit {--x:108;--y:4;--w:29;--r:3deg} .hs-r-idin {--x:124.5;--y:27;--w:27;--r:5deg} .hs-r-chula {--x:117;--y:56;--w:18} .hs-r-stress {--x:139;--y:70;--w:18;--r:6deg} .hs-r-ku {--x:115.5;--y:80;--w:17}
+ .hs-r-road {--x:-4;--y:6;--w:36;--r:-7deg} .hs-r-web {--x:-24;--y:31;--w:35} .hs-r-kmitl {--x:-19;--y:57;--w:24} .hs-r-slash {--x:-41;--y:75;--w:31} .hs-r-app {--x:-15;--y:86;--w:20}
+ .hs-r-mit {--x:108;--y:4;--w:29;--r:3deg} .hs-r-idin {--x:124.5;--y:27;--w:27;--r:5deg} .hs-r-chula {--x:136;--y:59;--w:20.5} .hs-r-stress {--x:141;--y:87;--w:15.5;--r:6deg} .hs-r-ku {--x:114.5;--y:73;--w:18.5}
  .hs-kid .hs-r-slap {display:none}
 }
-@media(min-aspect-ratio:92/100) and (max-aspect-ratio:150/100) {.hs-kid :is(.hs-r-slash,.hs-r-stress) {display:none}}
+@media(min-aspect-ratio:92/100) and (max-aspect-ratio:150/100) {.hs-kid :is(.hs-r-slash,.hs-r-stress) {display:none} .hs-r-chula {--x:129;--y:61} .hs-r-ku {--x:113;--y:79}}
 @media(max-aspect-ratio:92/100) {
  .hs {--h:calc(max(100svh,122vw + 250px) - 22px);--f:min(10.3vw,var(--h)*.054);--kid:clamp(100vw,(var(--h) - var(--f)*6.1 - 130px)*1.02,100.5vw)}
  .hs-say {left:0;right:0;top:86px;translate:none;text-align:center}
  .hs h1 {line-height:1.27}
- .hs-say p {font-size:min(var(--f)*.46,4.6vw)}
+ .hs-say p {margin:0 0 calc(var(--f)*.1);font-size:min(var(--f)*.46,4.6vw)}
  .hs-do {flex-wrap:nowrap;gap:12px;margin-top:calc(var(--f)*.4)}
  .hs-want {min-height:clamp(54px,calc(var(--f)*1.45),64px)}
  .hs-kid {right:calc(50vw - var(--kid)/2);bottom:0}

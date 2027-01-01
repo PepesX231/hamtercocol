@@ -17,15 +17,15 @@ d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$",
 b:[["children",{"s":{"n":"id","t":"d","k":"ux","s":[]},"h":65632,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@c","v":"$7","s":"$8"},"c":"$Qd"}]]
 9:[["children",{"s":"r","h":131168,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$7","s":"$8"},"c":"$Qb"}]]
 1:[["children",{"s":"routes","h":131136,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
-0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#F6AE55"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ออกแบบหน้าจอ UX/UI Design | Hams Route"}],["$","meta","1",{"name":"description","content":"ออกแบบหน้าจอตามโจทย์ผู้ใช้"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$8"}},"a":"$@20","u":"$@21","b":"OfVnTAJetAgLZvAljLcM_"}
-22:"/hamtercocol/next/_next/static/chunks/02en92-z8ne-8.js"
+0:{"t":{"t":{"s":"","h":131088,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1b",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#F6AE55"}]]}],["$","$L1d",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ออกแบบหน้าจอ UX/UI Design | Hams Route"}],["$","meta","1",{"name":"description","content":"ออกแบบหน้าจอตามโจทย์ผู้ใช้"}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1f","v":null,"s":"$8"}},"a":"$@20","u":"$@21","b":"-TPCEkMoDmw7ArD-Ql7Q5"}
+22:"/hamtercocol/next/_next/static/chunks/1u04sm-j_wm_8.js"
 23:I[86974,["$3","$22"],"BuyBar"]
 24:I[79553,["$3","$22"],"Menu"]
 25:I[69668,["$3","$22"],"LegacyRuntime"]
 26:I[97367,["$3"],"OutletBoundary"]
 :HL["/hamtercocol/next/route-art/w-app.webp","image"]
 :HL["/hamtercocol/next/route-art/w-backend.webp","image"]
-:HL["/hamtercocol/next/_next/static/chunks/16-_1zn7wmuxd.css","style"]
+:HL["/hamtercocol/next/_next/static/chunks/082auwyuz4rx6.css","style"]
 e:["$","span",null,{"className":"st-price","children":"ถามราคาใน LINE"}]
 f:["$","img",null,{"src":"/hamtercocol/next/route-art/w-app.webp","alt":"","decoding":"async"}]
 10:["$","span",null,{"className":"st-plus","aria-hidden":true,"children":["$","svg",null,{"width":"14","height":"14","viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":"2.6","strokeLinecap":"square","children":["$","path",null,{"d":"M9 5l7 7-7 7"}]}]}]
@@ -34,8 +34,8 @@ f:["$","img",null,{"src":"/hamtercocol/next/route-art/w-app.webp","alt":"","deco
 13:["$","$L23",null,{"name":"ออกแบบหน้าจอ","price":"","watch":"buy"}]
 14:["$","$L24",null,{"still":true}]
 15:["$","$L25",null,{"view":"shell"}]
-16:["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/16-_1zn7wmuxd.css","precedence":"next"}]
-17:["$","script","script-0",{"src":"/hamtercocol/next/_next/static/chunks/02en92-z8ne-8.js","async":true}]
+16:["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/082auwyuz4rx6.css","precedence":"next"}]
+17:["$","script","script-0",{"src":"/hamtercocol/next/_next/static/chunks/1u04sm-j_wm_8.js","async":true}]
 18:["$","$L26",null,{"children":["$","$1e",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
 21:true
 8:300
