@@ -28,8 +28,8 @@ vec4 shore(vec2 px,float y,vec3 c,float tide,float seed,float soak){
   float wet=max(damp*.24,edge*.24)*soak, shad=.34*exp(min(d,0.)/7.)*(1.-edge); vec4 under=vec4(vec3(.24,.13,.04)*(wet+shad*(1.-wet)),wet+shad*(1.-wet)); return vec4(w,1.)*aw+under*(1.-aw); }
 void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=smoothstep(.0,1.,px.y/H)*(1.-.92*smoothstep(-460.,-20.,px.y-H)), foam=0., sh=0.;
   for(int i=0;i<${MAX};i++) if(box[i].z>0.&&rb(px-box[i].xy,box[i].zw,min(rad,box[i].w*.3))<-18.){ o=vec4(.05,.36,.62,1.); return; } // under a card nobody sees the sea: not worked out
-  for(int i=0;i<${MAX};i++){ if(box[i].z<=0.)continue; vec2 v=px-box[i].xy; float a=atan(v.y/box[i].w,v.x/box[i].z), d=rb(v,box[i].zw,min(rad,box[i].w*.3)), n=seaN(tx,px*.0011+T*.012)-.42, w1=i==0?.4+1.1*sin(px.x*.047+T*1.1)+1.*sin(px.y*.071-px.x*.021-T*.8):4.+12.*n+2.*sin(a*14.+T*1.6), f=d-w1;
-    foam=max(foam,smoothstep(1.4,-1.4,f)*(i==0?.5:1.)); float b=20.+9.*sin(T*.7+a*3.)+16.*n; foam=max(foam,.55*smoothstep(2.6+4.*n,.6,abs(d-b))*smoothstep(-.02,.06,n+.05*sin(a*9.-T)));
+  for(int i=0;i<${MAX};i++){ if(box[i].z<=0.)continue; vec2 v=px-box[i].xy; float a=atan(v.y/box[i].w,v.x/box[i].z), d=rb(v,box[i].zw,min(rad,box[i].w*.3)), n=seaN(tx,px*.0011+T*.012)-.42, w1=i==0?4.6+1.5*sin(px.x*.047+T*1.1)+1.3*sin(px.y*.071-px.x*.021-T*.8):4.+12.*n+2.*sin(a*14.+T*1.6), f=d-w1;
+    foam=max(foam,smoothstep(1.4,-1.4,f)); float b=20.+9.*sin(T*.7+a*3.)+16.*n; foam=max(foam,.55*smoothstep(2.6+4.*n,.6,abs(d-b))*smoothstep(-.02,.06,n+.05*sin(a*9.-T)));
     sh=max(sh,smoothstep(46.,-10.,rb(v-vec2(10.,20.),box[i].zw,min(rad,box[i].w*.3)))*.5); }
   vec3 c=sea(tx,px,L,deep); if(px.y<240.) { // the first screen's water: clear and light where it is shallow, deeper blue further out, with the sun glittering on it. No drawn swells (owner, 1 ม.ค.: "ไม่ใช่แบบนั้น แค่ให้ดูสวยๆ")
     float fade=smoothstep(240.,120.,px.y), net=seaLit(tx,px/150.+3.7,T*1.15); c=mix(c,vec3(.36,.84,.97),.50*smoothstep(62.,-34.,px.y)); c=mix(c,vec3(.03,.42,.78),.30*smoothstep(0.,110.,px.y)*fade);
@@ -74,7 +74,9 @@ export function Sea() {
     const io = new IntersectionObserver((es) => { es.forEach((e) => { const c = e.target as HTMLCanvasElement; if (e.isIntersecting) seen.add(c); else seen.delete(c); }); sync(); }, { rootMargin: "8px 0px" });
     const lay = () => {
       still = 0; const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; const o = el.getBoundingClientRect(), f = new Float32Array(MAX * 4);
-      [...document.querySelectorAll(".hs-want"), ...host.querySelectorAll(baked ? ".hh-live-banner" : "[data-float]")].forEach((b, i) => { if (i >= MAX) return; const r = b.getBoundingClientRect(); f.set([r.left + r.width / 2 - o.left - w / 2, r.top + r.height / 2 - o.top - LEAD, (b as HTMLElement).offsetWidth / 2, (b as HTMLElement).offsetHeight / 2], i * 4); });
+      [...document.querySelectorAll(".hs-want"), ...host.querySelectorAll(baked ? ".hh-live-banner" : "[data-float]")].forEach((b, i) => { if (i >= MAX) return; const t = b as HTMLElement; let r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        if (t.className === "hs-want") { r = t.offsetParent!.getBoundingClientRect(); x = r.left + t.offsetLeft + t.offsetWidth / 2; y = r.top + t.offsetTop + t.offsetHeight / 2; } // where the button rests, not where it happens to be while it comes in or is pointed at: the water stayed 24px too low for some (1 ม.ค.)
+        f.set([x - o.left - w / 2, y - o.top - LEAD, t.offsetWidth / 2, t.offsetHeight / 2], i * 4); });
       gl.uniform4fv(U.box, f); gl.uniform1f(U.rad, w < 700 ? 24 : 34);
       if (w !== W || h !== H) { W = w; H = h; tail = h - LEAD - host.clientHeight; el.dataset.on = ""; io.disconnect(); seen.clear(); const m = 1 + Math.ceil((H - LEAD) / STRIP); // the first strip is only the lead, so nothing more is drawn while the first screen stands still
         if (baked) { old.push(...[...el.children].filter((c) => c.tagName === "IMG")); old.forEach((o) => o.remove()); el.querySelectorAll("canvas[data-b]").forEach((b) => b.remove()); } while (el.children.length > m) el.lastChild!.remove(); while (el.children.length < m) el.append(document.createElement("canvas"));

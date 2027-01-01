@@ -746,8 +746,8 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 
 /* the one button, on the water at the foot of the first screen */
 .hs-do {position:relative;z-index:5;height:0;margin:0;display:flex;justify-content:center;align-items:flex-start;gap:0}
-.hh-edition .hs-do button.hs-want {--lift:0px;top:-52px;min-height:50px;gap:.35em;font-size:clamp(17px,1.15vw,22px)!important;padding:0 .7em 0 1em!important;background:#ffc93c!important;box-shadow:inset 0 2px 0 #ffe391,7px 13px 16px -3px #06467f80!important;overflow:hidden;animation:hs-drift 7s ease-in-out infinite} /* seen from above, like the koi: no side, its shadow lies under the water; pressed, it dips */
-.hh-edition .hs-do button.hs-want:hover {background:#ffd75c!important;transform:scale(1.03)!important;box-shadow:inset 0 2px 0 #fff0bd,10px 18px 18px -3px #06467f8c!important} .hh-edition .hs-do button.hs-want:active {transform:scale(.97)!important;box-shadow:inset 0 2px 0 #ffe391,2px 4px 6px -1px #06467fb3!important}
+.hh-edition .hs-do button.hs-want {--lift:0px;top:-52px;min-height:50px;gap:.35em;font-size:clamp(17px,1.15vw,22px)!important;padding:0 .7em 0 1em!important;background:#ffc93c!important;box-shadow:inset 0 2px 0 #ffe391,inset 0 -3px 0 #f0ac22,7px 13px 14px -3px #06467f99!important;animation:hs-drift 7s ease-in-out infinite} /* seen from above, like the koi: no side, its shadow lies under the water; pressed, it dips */
+.hh-edition .hs-do button.hs-want:hover {background:#ffd75c!important;transform:scale(1.03)!important;box-shadow:inset 0 2px 0 #fff0bd,inset 0 -3px 0 #f0ac22,10px 18px 18px -3px #06467f8c!important} .hh-edition .hs-do button.hs-want:active {transform:scale(.97)!important;box-shadow:inset 0 2px 0 #ffe391,inset 0 -3px 0 #f0ac22,2px 4px 6px -1px #06467fb3!important}
 @keyframes hs-drift {0%,to {rotate:-.6deg} 50% {rotate:.7deg}}
 .hh-edition .hh-offers .hh-live-events {padding-top:clamp(64px,5.2vw,92px)}
 @media(max-aspect-ratio:92/100) {.hh-edition .hs-do button.hs-want {top:-46px;flex:none;gap:.35em;font-size:clamp(17px,4.5vw,23px)!important} .hh-edition .hh-offers .hh-live-events {padding-top:76px}}
@@ -788,10 +788,17 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
  .hh-edition .h26-own:not([aria-current]) > * {translate:calc(var(--s)*var(--bw)*.32)!important;scale:.46}
  .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.1 + var(--d)*.28))) scale(calc(1 - var(--s)*var(--s)*.2));box-shadow:3px 4px 0 #0000001f}
 }
-/* the button lies in the water, not on it (owner, 1 ม.ค.: "ให้เป็นเนื้อเดียวกันกับน้ำ"): the sea washes over its lower edge, slowly to and fro */
-.hh-edition .hs-do button.hs-want::after {content:"";position:absolute;left:-60%;bottom:-1px;width:220%;height:46%;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='.3' stop-color='%2387e0f5' stop-opacity='.35'/%3E%3Cstop offset='1' stop-color='%231f9fe0' stop-opacity='.92'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 20C30 12 62 12 100 20S170 30 200 20 262 12 300 20 370 30 400 20V40H0Z' fill='url(%23g)'/%3E%3Cpath d='M0 20C30 12 62 12 100 20S170 30 200 20 262 12 300 20 370 30 400 20' fill='none' stroke='%23fff' stroke-opacity='.85' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/50% 100%;animation:hs-wash 9s ease-in-out infinite alternate}
-@keyframes hs-wash {from {transform:translate(0,14%)} to {transform:translate(22%,-4%)}}
-@media(prefers-reduced-motion:reduce),(pointer:coarse) {.hh-edition .hs-do button.hs-want::after {animation:none}}
+/* pointed at (owner, 1 ม.ค.: the button as it was, only better when one points at it): it comes up level out of the water, the arrow sets off, and rings run out over the water from it */
+@media(hover:hover) {
+ .hh-edition .hs-do button.hs-want {transition:translate .8s .3s cubic-bezier(.2,1.15,.4,1),opacity .35s .3s,transform .35s cubic-bezier(.2,1.5,.4,1),box-shadow .35s,background .2s!important}
+ .hh-edition .hs-do button.hs-want svg {transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+ .hh-edition .hs-do button.hs-want:hover {background:#ffd45a!important;transform:translateY(-4px) scale(1.045)!important;box-shadow:inset 0 2px 0 #fff0bd,inset 0 -3px 0 #f0ac22,12px 24px 22px -5px #06467f85!important}
+ .hh-edition .hs-do button.hs-want svg,.hh-edition .hs-do button.hs-want:hover svg {background:none!important} .hh-edition .hs-do button.hs-want:hover svg {transform:translateX(7px)}
+ .hh-edition .hs-do button.hs-want:active {transform:translateY(1px) scale(.98)!important;transition-duration:.1s!important;transition-delay:0s!important}
+ .hh-edition .hs-do button.hs-want::before,.hh-edition .hs-do button.hs-want::after {content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;outline:2.5px solid #fff;outline-offset:6px;opacity:0}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {.hh-edition .hs-do button.hs-want:hover::before {animation:hs-ring 1.9s ease-out infinite} .hh-edition .hs-do button.hs-want:hover::after {animation:hs-ring 1.9s .95s ease-out infinite}}
+@keyframes hs-ring {from {outline-offset:5px;border-radius:6px;opacity:.85} to {outline-offset:20px;border-radius:14px;opacity:0}}
 /* on a phone nothing stands inside the picture but the students and their film */
 @media(max-aspect-ratio:92/100) {.hs-bit:is(.hs-r-slap,.hs-r-ku) {display:none}}
 .hh-edition .h26-fin[data-lit] .h26-hero2 {filter:none}
