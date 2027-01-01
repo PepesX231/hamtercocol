@@ -275,15 +275,15 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 /* a wide window: the works spread towards the words */
 /* a lying screen (owner, 1 ม.ค., after apple.com): one line, one sentence, the buttons, and under them in the middle the torn sheet; the pictures stand down both its sides, never over it */
 @media(min-aspect-ratio:92/100) {
- .hs {--h:calc(max(620px,100svh) - 54px);--f:min(var(--h)*.112,7.2vw);--kid:min((var(--h) - var(--f)*2.1 - 74px)/.968,64vw)}
- .hs-say {left:0;right:0;width:fit-content;margin:auto;top:68px;translate:none;text-align:center}
+ .hs {--h:calc(max(620px,100svh) - 64px);--f:min(var(--h)*.094,5.7vw);--kid:min((var(--h) - var(--f)*2.24 - 84px)/.95,64vw)}
+ .hs-say {left:0;right:0;width:fit-content;margin:auto;top:76px;translate:none;text-align:center}
  .hs h1 {line-height:1.3} .hs h1 span {display:inline-block}
- .hs-say p {margin:calc(var(--f)*.2) 0 0;font-size:calc(var(--f)*.34);line-height:1.5}
+ .hs-say p {margin:calc(var(--f)*.22) 0 0;font-size:calc(var(--f)*.36);line-height:1.5}
  .hs-kid {right:auto;left:calc(50% - var(--kid)*.504)}
  .hs-burst {width:139%} .hs-film {width:110%} .hs-film :is(img,video) {top:-25%;height:125%} .hs-lips {width:175%}
  .hs-kid .hs-bit {--fx:calc((50 - var(--x))*var(--kid)/100)}
- .hs-r-road {--x:-4;--y:6;--w:36;--r:-7deg} .hs-r-web {--x:-24;--y:31;--w:35} .hs-r-kmitl {--x:-20;--y:58;--w:22} .hs-r-slash {--x:-41;--y:80;--w:31} .hs-r-app {--x:-15;--y:85;--w:24}
- .hs-r-mit {--x:108;--y:4;--w:29;--r:3deg} .hs-r-idin {--x:124.5;--y:27;--w:27;--r:5deg} .hs-r-chula {--x:117;--y:60;--w:19} .hs-r-stress {--x:139;--y:73;--w:19;--r:6deg} .hs-r-ku {--x:115.5;--y:84;--w:18}
+ .hs-r-road {--x:-4;--y:6;--w:36;--r:-7deg} .hs-r-web {--x:-24;--y:31;--w:35} .hs-r-kmitl {--x:-20;--y:58;--w:22} .hs-r-slash {--x:-41;--y:75;--w:31} .hs-r-app {--x:-15;--y:81;--w:22}
+ .hs-r-mit {--x:108;--y:4;--w:29;--r:3deg} .hs-r-idin {--x:124.5;--y:27;--w:27;--r:5deg} .hs-r-chula {--x:117;--y:56;--w:18} .hs-r-stress {--x:139;--y:70;--w:18;--r:6deg} .hs-r-ku {--x:115.5;--y:80;--w:17}
  .hs-kid .hs-r-slap {display:none}
 }
 @media(min-aspect-ratio:92/100) and (max-aspect-ratio:150/100) {.hs-kid :is(.hs-r-slash,.hs-r-stress) {display:none}}
@@ -746,10 +746,10 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 
 /* the one button, on the water at the foot of the first screen */
 .hs-do {position:relative;z-index:5;height:0;margin:0;display:flex;justify-content:center;align-items:flex-start;gap:0}
-.hh-edition .hs-do .hs-want {top:-24px;min-height:62px;font-size:clamp(20px,1.5vw,27px)!important;padding:0 .7em 0 1.15em!important}
-.hh-edition .hh-offers .hh-live-events {padding-top:clamp(56px,4.6vw,84px)}
-@media(max-aspect-ratio:92/100) {.hh-edition .hs-do .hs-want {top:8px;flex:none;gap:.8em;font-size:clamp(19px,5.3vw,26px)!important} .hh-edition .hh-offers .hh-live-events {padding-top:96px}}
-@media(prefers-reduced-motion:no-preference) {.hs-do .hs-want {transition:translate .8s .3s cubic-bezier(.2,1.15,.4,1),opacity .35s .3s,transform .12s,box-shadow .12s,background .2s!important} .hs-do:not([data-live]) .hs-want {opacity:0;translate:0 24px}}
+.hh-edition .hs-do button.hs-want {--lift:5px;top:-12px;min-height:54px;font-size:clamp(19px,1.3vw,25px)!important;padding:0 1em 0 1.25em!important;background:#ffc93c!important;box-shadow:0 5px 0 #dd8f12,0 14px 22px -8px #0a4d8a8c!important} .hh-edition .hs-do button.hs-want:hover {background:#ffd75c!important;box-shadow:0 7px 0 #dd8f12,0 18px 24px -8px #0a4d8a8c!important} .hh-edition .hs-do button.hs-want:active {box-shadow:0 0 0 #dd8f12!important}
+.hh-edition .hh-offers .hh-live-events {padding-top:clamp(64px,5.2vw,92px)}
+@media(max-aspect-ratio:92/100) {.hh-edition .hs-do button.hs-want {top:8px;min-height:58px;flex:none;gap:.8em;font-size:clamp(19px,5.3vw,26px)!important} .hh-edition .hh-offers .hh-live-events {padding-top:96px}}
+@media(prefers-reduced-motion:no-preference) {.hs-do button.hs-want {transition:translate .8s .3s cubic-bezier(.2,1.15,.4,1),opacity .35s .3s,transform .12s,box-shadow .12s,background .2s!important} .hs-do:not([data-live]) .hs-want {opacity:0;translate:0 24px}}
 /* the New Year film after Mo's is an upright one */
 .hh-newyear[data-tall] {width:min(100vw,calc((100svh - 130px)*.5625))} .hh-newyear[data-tall] video {aspect-ratio:9/16}
-@media(max-aspect-ratio:92/100) and (max-height:700px) {.hh-edition .hs-do .hs-want {top:-48px} .hs {--f:min(12vw,var(--h)*.053)} .hs-say {top:68px}}
+@media(max-aspect-ratio:92/100) and (max-height:700px) {.hh-edition .hs-do button.hs-want {top:-48px} .hs {--f:min(12vw,var(--h)*.053)} .hs-say {top:68px}}
