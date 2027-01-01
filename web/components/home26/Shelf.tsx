@@ -5,7 +5,7 @@ import { img } from "@/lib/site";
 import { Arrow } from "./Arrow";
 
 // Universities: seniors' covers standing like portfolios, the visitor's own orange one in the middle and it stays there until somebody moves it (owner, 31 ธ.ค.: "มันต้องขึ้นอันนี้ค้างไว้ เด็ก69"), a real senior on both sides.
-// Only as many covers stand there as fit whole: none is cut by the edge of the screen (fit).
+// The row runs on past both edges of the screen (owner, 1 ม.ค.: "ให้มันสุดขอบซ้ายและขวาเลย"); those nobody sees are put away (fit).
 // posters in an order that mixes the universities
 const WALL = [6, 13, 11, 9, 14, 5, 7, 1, 0, 16, 2, 12, 8, 15, 4, 10, 17, 3];
 // What the posters say in small print, large enough to read (เก้น, 1 ม.ค.: "รูปรุ่นพี่ที่ติดมหาลัยอ่านยาก ติดคณะอะไรก็ไปเล็กๆ อยู่ขวาล่าง"): university, seal, name, course. A cover further back shows only its university, the face and the seal, all of them inside the part that can be seen.
@@ -21,7 +21,7 @@ export function Shelf() {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { box.current!.dataset.go = ""; io.disconnect(); } }, { threshold: 0.35 });
     io.observe(box.current!);
     // how far each further cover reaches, measured from the places in premiere.css
-    const ro = new ResizeObserver(([e]) => { const w = e.contentRect.width, b = (box.current!.firstElementChild as HTMLElement).offsetWidth; setFit(Math.max(1, Math.min(8, Math.floor(innerWidth <= 860 ? (innerWidth / 2 / b - .5) / .28 : (Math.min(innerWidth, w * 1.2) / 2 / b - .93) / .36)))); });
+    const ro = new ResizeObserver(() => { const b = (box.current!.firstElementChild as HTMLElement).offsetWidth; setFit(Math.min(8, Math.ceil(innerWidth / 2 / b / (innerWidth <= 860 ? .28 : .5)))); });
     ro.observe(box.current!); return () => { io.disconnect(); ro.disconnect(); };
   }, []);
   return (

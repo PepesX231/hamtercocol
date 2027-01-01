@@ -32,3 +32,4 @@ m=np.stack([np.asarray(Image.open(R+f'img/dek69-{n}.webp').convert('RGB')).astyp
 a=((cv2.GaussianBlur(d,(0,0),.8)<13)&(med.max(2)>105)).astype('u1'); a=cv2.morphologyEx(a,cv2.MORPH_OPEN,np.ones((2,2)));a=cv2.morphologyEx(a,cv2.MORPH_CLOSE,np.ones((5,5))); k,l,st,_=cv2.connectedComponentsWithStats(a); b=1+st[1:,4].argmax(); a=(l==b).astype('f4'); a=cv2.GaussianBlur(a,(0,0),.7)
 Image.fromarray(np.dstack([med,(a*255).astype('u1')])).resize((136*2,188*2),Image.LANCZOS).save(O+'cu.webp',quality=90,method=6)
 # 1 ม.ค.: the seal of KMITL (kmitl.webp) was afterwards printed stronger, same lines in #c44a12, because its pale orange could not be read on the cover.
+# 1 ม.ค.: afterwards the lowest fifth of every s1..s17 fades out (alpha * clip((.99-y)/.19,0,1)), so the senior goes over into the colour of the cover; in the picture itself, a css mask cost frames on phones.

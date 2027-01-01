@@ -249,9 +249,9 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-say p {margin:calc(var(--f)*.16) 0 0;font:500 calc(var(--f)*.36)/1.7 var(--head);color:inherit;white-space:nowrap}
 .hs-say p b {font:700 1.14em/1 var(--font-mali),var(--head);color:#1b4fc2}
 .hs-first {height:1.7em;font-size:1.6em;line-height:1.7;overflow:hidden;overflow:clip;font-family:var(--font-mali),var(--head);color:#1b4fc2}
-.hs-roll {display:block;animation:hs-roll 15.4s .8s cubic-bezier(.6,0,.2,1) infinite}
+.hs-roll {display:block;animation:hs-roll 24.2s .8s cubic-bezier(.6,0,.2,1) infinite}
 .hs-roll b {display:block;height:2.4em;font-weight:700} /* more than the window: the tone marks of the next word stay out of sight */
-@keyframes hs-roll {0.00%,11.71% {transform:translateY(0.000%)} 14.29%,26.00% {transform:translateY(-12.500%)} 28.57%,40.29% {transform:translateY(-25.000%)} 42.86%,54.57% {transform:translateY(-37.500%)} 57.14%,68.86% {transform:translateY(-50.000%)} 71.43%,83.14% {transform:translateY(-62.500%)} 85.71%,97.43% {transform:translateY(-75.000%)} 100% {transform:translateY(-87.500%)}}
+@keyframes hs-roll {0.00%,7.45% {transform:translateY(0.000%)} 9.09%,16.55% {transform:translateY(-8.333%)} 18.18%,25.64% {transform:translateY(-16.667%)} 27.27%,34.73% {transform:translateY(-25.000%)} 36.36%,43.82% {transform:translateY(-33.333%)} 45.45%,52.91% {transform:translateY(-41.667%)} 54.55%,62.00% {transform:translateY(-50.000%)} 63.64%,71.09% {transform:translateY(-58.333%)} 72.73%,80.18% {transform:translateY(-66.667%)} 81.82%,89.27% {transform:translateY(-75.000%)} 90.91%,98.36% {transform:translateY(-83.333%)} 100% {transform:translateY(-91.667%)}}
 @media(prefers-reduced-motion:reduce) {.hs-roll {animation:none}}
 .hs-do {display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:calc(var(--f)*.5)}
 .hs-want {min-height:max(58px,min(var(--f)*.86,var(--h)*.09))}
@@ -746,8 +746,8 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 
 /* the one button, on the water at the foot of the first screen */
 .hs-do {position:relative;z-index:5;height:0;margin:0;display:flex;justify-content:center;align-items:flex-start;gap:0}
-.hh-edition .hs-do button.hs-want {--lift:0px;top:-52px;min-height:50px;gap:.35em;font-size:clamp(17px,1.15vw,22px)!important;padding:0 .7em 0 1em!important;background:#ffc93c!important;box-shadow:inset 0 2px 0 #ffe391,inset 0 -3px 0 #f0ac22,7px 13px 14px -3px #06467f99!important;animation:hs-drift 7s ease-in-out infinite} /* seen from above, like the koi: no side, its shadow lies under the water; pressed, it dips */
-.hh-edition .hs-do button.hs-want:hover {background:#ffd75c!important;transform:scale(1.03)!important;box-shadow:inset 0 2px 0 #fff0bd,inset 0 -3px 0 #f0ac22,10px 18px 18px -3px #06467f8c!important} .hh-edition .hs-do button.hs-want:active {transform:scale(.97)!important;box-shadow:inset 0 2px 0 #ffe391,inset 0 -3px 0 #f0ac22,2px 4px 6px -1px #06467fb3!important}
+.hh-edition .hs-do button.hs-want {--lift:0px;top:-52px;min-height:50px;gap:.35em;font-size:clamp(17px,1.15vw,22px)!important;padding:0 .7em 0 1em!important;background:#ffc93c!important;box-shadow:inset 0 2px 0 #ffe391,7px 13px 16px -3px #06467f80!important;overflow:hidden;animation:hs-drift 7s ease-in-out infinite} /* seen from above, like the koi: no side, its shadow lies under the water; pressed, it dips */
+.hh-edition .hs-do button.hs-want:hover {background:#ffd75c!important;transform:scale(1.03)!important;box-shadow:inset 0 2px 0 #fff0bd,10px 18px 18px -3px #06467f8c!important} .hh-edition .hs-do button.hs-want:active {transform:scale(.97)!important;box-shadow:inset 0 2px 0 #ffe391,2px 4px 6px -1px #06467fb3!important}
 @keyframes hs-drift {0%,to {rotate:-.6deg} 50% {rotate:.7deg}}
 .hh-edition .hh-offers .hh-live-events {padding-top:clamp(64px,5.2vw,92px)}
 @media(max-aspect-ratio:92/100) {.hh-edition .hs-do button.hs-want {top:-46px;flex:none;gap:.35em;font-size:clamp(17px,4.5vw,23px)!important} .hh-edition .hh-offers .hh-live-events {padding-top:76px}}
@@ -757,36 +757,43 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-newyear[data-tall] {width:min(100vw,calc((100svh - 130px)*.5625))} .hh-newyear[data-tall] video {aspect-ratio:9/16}
 @media(max-aspect-ratio:92/100) and (max-height:700px) {.hh-edition .hs-do button.hs-want {top:-90px}}
 
-/* the seniors' covers (Shelf.tsx). Everything is measured by the width of the cover. The seal of the university stands largest and on top (owner, 1 ม.ค.: "ขอ logo มหาลัยเด่นๆ เลย"), then the face, then the words. The one in the middle can be read from a chair; of the others only the strip that shows is used */
+/* the seniors' covers (Shelf.tsx). Everything is measured by the width of the cover. The seal of the university is largest and on top, the senior under it goes over into the colour of the cover, the words stand on that colour: no box (owner, 1 ม.ค.). The one in the middle can be read from a chair; of the others only the strip that shows is used */
+.hh-edition #h26-uni .h26-shelf {height:calc(var(--bw)*1.48 + 64px);max-width:none}
+.hh-edition .h26-book {aspect-ratio:1/1.48}
 .hh-edition .h26-book:not(.h26-own) {overflow:hidden;color:#fff;font-family:var(--head)}
-.hh-edition .h26-book > .bk-seal {position:absolute;z-index:1;left:50%;top:calc(var(--bw)*.025);box-sizing:border-box;width:calc(var(--bw)*.43);height:calc(var(--bw)*.43);margin-left:calc(var(--bw)*-.215);padding:calc(var(--bw)*.022);border-radius:50%;background:#fffdf8;object-fit:contain;transition:translate .5s,scale .5s}
-.hh-edition .h26-book > .bk-seal[data-u=c] {padding:calc(var(--bw)*.035)}
-.hh-edition .h26-book > .bk-who {position:absolute;z-index:2;left:7%;bottom:calc(var(--bw)*.385);width:86%;height:auto;object-fit:fill;transition:translate .5s}
-.h26-book > span {position:absolute;z-index:3;inset:auto 0 0;height:calc(var(--bw)*.39);display:grid;align-content:center;padding:0 calc(var(--bw)*.05) 0 calc(var(--bw)*.09);background:#fffaf0;color:#2b2358;text-align:left}
-.h26-book span b {font:700 calc(var(--bw)*.12)/1.25 var(--head);transition:translate .5s}
+.hh-edition .h26-book > .bk-seal {position:absolute;z-index:1;left:50%;top:calc(var(--bw)*.05);box-sizing:border-box;width:calc(var(--bw)*.58);height:calc(var(--bw)*.58);margin-left:calc(var(--bw)*-.29);padding:calc(var(--bw)*.02);border-radius:50%;background:#fffdf8;object-fit:contain;transition:translate .5s,scale .5s}
+.hh-edition .h26-book > .bk-seal[data-u=c] {padding:calc(var(--bw)*.04)}
+.hh-edition .h26-book > .bk-who {position:absolute;z-index:2;left:0;top:calc(var(--bw)*.545);width:100%;height:auto;object-fit:fill;transition:translate .5s}
+.h26-book > span {position:absolute;z-index:3;inset:calc(var(--bw)*1.01) 0 0 5%;display:grid;align-content:start;justify-items:center;text-align:center}
+.h26-book span b {font:700 calc(var(--bw)*.145)/1.17 var(--head);transition:translate .5s}
 .h26-own > b {font:700 calc(var(--bw)*.125)/1.3 var(--head);width:auto}
-.h26-book strong {font:600 calc(var(--bw)*.074)/1.28 var(--head)} .h26-book strong i {display:block;font-style:normal;white-space:nowrap}
+.h26-book strong {font:600 calc(var(--bw)*.076)/1.3 var(--head)} .h26-book strong i {display:inline-block;font-style:normal;white-space:nowrap} .h26-book strong[data-long] {font-size:calc(var(--bw)*.07)} .h26-book strong[data-long] i {display:block}
 .h26-own strong {font-size:calc(var(--bw)*.17);font-weight:700}
-.h26-book small {position:absolute;right:calc(var(--bw)*.06);top:calc(var(--bw)*.045);font:600 calc(var(--bw)*.075)/1.3 var(--head);color:#5b5480}
-.h26-book:not([aria-current]) > .bk-who {translate:calc(var(--s)*var(--bw)*.29)}
-.h26-book:not([aria-current]) > .bk-seal {translate:calc(var(--s)*var(--bw)*.3);scale:.84}
-.h26-book:not([aria-current]) > span {padding:0;text-align:center} .h26-book:not([aria-current]) span b {translate:calc(var(--s)*var(--bw)*.3)}
-.h26-book > span > :is(strong,small) {transition:opacity .3s} .h26-book:not([aria-current]) > span > :is(strong,small) {display:none}
-.hh-edition .h26-own > * {transition:translate .5s,scale .5s} .hh-edition .h26-own:not([aria-current]) > * {translate:calc(var(--s)*var(--bw)*.27)!important;scale:.56}
+.h26-book small {font:500 calc(var(--bw)*.078)/1.3 var(--head);transition:translate .5s} .h26-book:not([aria-current]) small {translate:calc(var(--s)*var(--bw)*.25)}
+.h26-book:not([aria-current]) > .bk-who {translate:calc(var(--s)*var(--bw)*.25)}
+.h26-book:not([aria-current]) > .bk-seal {translate:calc(var(--s)*var(--bw)*.25);scale:.84}
+.h26-book:not([aria-current]) span b {translate:calc(var(--s)*var(--bw)*.25);font-size:calc(var(--bw)*.13)}
+.h26-book:not([aria-current]) > span > strong {display:none}
+.hh-edition .h26-own > * {transition:translate .5s,scale .5s} .hh-edition .h26-own:not([aria-current]) > * {translate:calc(var(--s)*var(--bw)*.24)!important;scale:.62}
+@media(min-width:861px) {
+ .hh-edition #h26-uni .h26-shelf {--bw:clamp(160px,min(17.5vw,30svh),290px)}
+ .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.42 + var(--d)*.5))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-30deg))}
+ /* the two beside the middle show more of themselves: their course can be read too */
+ .h26-book[data-near] > .bk-who {translate:calc(var(--s)*var(--bw)*.1)} .h26-book[data-near] > .bk-seal {translate:calc(var(--s)*var(--bw)*.1);scale:1}
+ .h26-book[data-near] :is(span b,small) {translate:calc(var(--s)*var(--bw)*.1)} .h26-book[data-near] > span > strong {display:block;translate:calc(var(--s)*var(--bw)*.1)}
+}
 @media(max-width:860px) {
- .hh-edition #h26-uni .h26-shelf {--bw:min(46vw,300px);perspective:none}
- .h26-book:not([aria-current]) span b {font-size:calc(var(--bw)*.1)} .h26-book:not([aria-current]) > .bk-seal {scale:.68}
- .hh-edition .h26-own:not([aria-current]) > * {translate:calc(var(--s)*var(--bw)*.3)!important;scale:.5}
+ .hh-edition #h26-uni .h26-shelf {--bw:min(48vw,300px);perspective:none}
+ .h26-book:not([aria-current]) > .bk-seal {translate:calc(var(--s)*var(--bw)*.32);scale:.56} .h26-book:not([aria-current]) :is(.bk-who,span b,small) {translate:calc(var(--s)*var(--bw)*.32)} .h26-book:not([aria-current]) span b {font-size:calc(var(--bw)*.1)}
+ .hh-edition .h26-own:not([aria-current]) > * {translate:calc(var(--s)*var(--bw)*.32)!important;scale:.46}
  .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.1 + var(--d)*.28))) scale(calc(1 - var(--s)*var(--s)*.2));box-shadow:3px 4px 0 #0000001f}
 }
+/* the button lies in the water, not on it (owner, 1 ม.ค.: "ให้เป็นเนื้อเดียวกันกับน้ำ"): the sea washes over its lower edge, slowly to and fro */
+.hh-edition .hs-do button.hs-want::after {content:"";position:absolute;left:-60%;bottom:-1px;width:220%;height:46%;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='0' y2='1'%3E%3Cstop offset='.3' stop-color='%2387e0f5' stop-opacity='.35'/%3E%3Cstop offset='1' stop-color='%231f9fe0' stop-opacity='.92'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 20C30 12 62 12 100 20S170 30 200 20 262 12 300 20 370 30 400 20V40H0Z' fill='url(%23g)'/%3E%3Cpath d='M0 20C30 12 62 12 100 20S170 30 200 20 262 12 300 20 370 30 400 20' fill='none' stroke='%23fff' stroke-opacity='.85' stroke-width='1.6' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/50% 100%;animation:hs-wash 9s ease-in-out infinite alternate}
+@keyframes hs-wash {from {transform:translate(0,14%)} to {transform:translate(22%,-4%)}}
+@media(prefers-reduced-motion:reduce),(pointer:coarse) {.hh-edition .hs-do button.hs-want::after {animation:none}}
 /* on a phone nothing stands inside the picture but the students and their film */
 @media(max-aspect-ratio:92/100) {.hs-bit:is(.hs-r-slap,.hs-r-ku) {display:none}}
-@media(min-width:861px) { /* the two beside the middle show two thirds of themselves: their course can be read too */
- .h26-book[data-near] > .bk-who {translate:calc(var(--s)*var(--bw)*.16)} .h26-book[data-near] > .bk-seal {translate:calc(var(--s)*var(--bw)*.16);scale:1}
- .h26-book[data-near] > span {text-align:left;padding:0 calc(var(--bw)*.06) 0 calc(var(--bw)*.08)} .h26-book[data-near="r"] > span {text-align:right}
- .h26-book[data-near] span b {translate:none} .h26-book[data-near] > span > strong {display:block}
-}
-.h26-book strong[data-long] {font-size:calc(var(--bw)*.066)}
 .hh-edition .h26-fin[data-lit] .h26-hero2 {filter:none}
 @media(pointer:coarse) {.h26-fin[data-play] h2 {animation-name:h26-late}}
 /* a phone (owner, 1 ม.ค.: nothing stuck round the picture, and the picture higher up): the words, and the torn picture right under them. --top = above the words; a tall phone gives its room to the picture first, then to the water below */
