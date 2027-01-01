@@ -1,4 +1,5 @@
 "use client";
+import { wave } from "./wave";
 import { doze } from "./doze";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { afterLoader } from "@/lib/afterLoader";
@@ -62,6 +63,7 @@ export function Premiere() {
     const timer = window.setTimeout(() => goTo("h26-courses", false), 750);
     return () => clearTimeout(timer);
   }, []);
+  useEffect(() => torn ? wave(document.getElementById("hs-title")!) : undefined, [torn]);
   // the film in the tear plays only while it is seen
   useEffect(() => {
     const v = film.current;
@@ -90,7 +92,7 @@ export function Premiere() {
       </figure>
       <div className="hs-say">{/* the smaller line first, then the large one over the picture, as apple.com has it (owner, 1 ม.ค.) */}
         <p><span>ที่นี่ไม่ได้สอนให้ท่องจำเพื่ออนาคต</span> <b>แต่ให้สร้างมันขึ้นมาเอง</b></p>
-        <h1 id="hs-title"><span><em>อนาคต<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15C60 6 150 4 294 9C210 11 120 15 62 22" /></svg></em>ไม่ได้อยู่</span><span>แค่ในข้อสอบ</span><i className="hs-wave" aria-hidden="true"><i><span>อนาคตไม่ได้อยู่</span><span>แค่ในข้อสอบ</span></i></i></h1>
+        <h1 id="hs-title"><span><em>อนาคต<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15C60 6 150 4 294 9C210 11 120 15 62 22" /></svg></em>ไม่ได้อยู่</span><span>แค่ในข้อสอบ</span></h1>
       </div>
     </section>
     {/* the one button floats on the water at the foot of the first screen, in the middle, as on apple.com (owner, 1 ม.ค.); it stands outside .hs because the sea is painted over that */}

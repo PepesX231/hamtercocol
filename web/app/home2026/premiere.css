@@ -833,12 +833,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 @media(max-aspect-ratio:92/100) {.hs-kid figcaption {left:4%;top:2%;rotate:-6deg}}
 @media(max-aspect-ratio:92/100) and (min-width:600px) {.hs-say p span,.hs-say p b {display:inline} .hs-kid figcaption {left:-6%;top:9.5%;width:39%;height:18.7%}}
 
-/* every 7.5 seconds a wave runs through the headline and its letters turn to lit water (owner, 2 ม.ค.). Only two moves that cancel out: the window slides, the words in it slide back, so nothing is painted again while it runs */
+/* every 7.5 seconds the headline turns to water (wave.ts): its canvas shows only while the wave runs */
 .hs h1 {position:relative}
-.hs-wave,.hs-wave > i {position:absolute;inset:-.3em;display:block;font-style:normal;pointer-events:none}
-.hs-wave {visibility:hidden;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20200'%20preserveAspectRatio='none'%3E%3Cfilter%20id='b'%20x='-20%25'%20width='140%25'%3E%3CfeGaussianBlur%20stdDeviation='13%202'/%3E%3C/filter%3E%3Cpath%20filter='url%28%23b%29'%20d='M120%20-30C190%2020%2070%2060%20120%20105S170%20180%2090%20230H270C330%20180%20240%20150%20285%20105S330%2020%20290%20-30Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20200'%20preserveAspectRatio='none'%3E%3Cfilter%20id='b'%20x='-20%25'%20width='140%25'%3E%3CfeGaussianBlur%20stdDeviation='13%202'/%3E%3C/filter%3E%3Cpath%20filter='url%28%23b%29'%20d='M120%20-30C190%2020%2070%2060%20120%20105S170%20180%2090%20230H270C330%20180%20240%20150%20285%20105S330%2020%20290%20-30Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
-.hs-wave > i {inset:0;padding:.3em;color:transparent;background:linear-gradient(#0a5fd6,#0a5fd6),linear-gradient(#0b86f5,#0b86f5),url(/hamtercocol/next/home26/world/water.webp) 30% 40%/3.4em;background-blend-mode:lighten,color,normal;-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 .1em #35c9ff) drop-shadow(0 0 .28em #6fdcffb0)}
-@media(prefers-reduced-motion:no-preference) {.hs[data-torn] .hs-wave {animation:hs-wave 7.5s 1.2s linear infinite} .hs[data-torn] .hs-wave > i {animation:hs-wave-in 7.5s 1.2s linear infinite}}
-html[data-doze] .hs-wave,html[data-doze] .hs-wave > i {animation-play-state:paused!important}
-@keyframes hs-wave {0% {transform:translateX(-90%);visibility:visible} 32% {transform:translateX(90%);visibility:visible} 32.1%,100% {transform:translateX(90%);visibility:hidden}}
-@keyframes hs-wave-in {0% {transform:translateX(90%)} 32%,100% {transform:translateX(-90%)}}
+.hs-wet {position:absolute;max-width:none;pointer-events:none;display:none} .hs h1[data-wet] .hs-wet {display:block} .hs h1[data-wet] > span {color:transparent}
