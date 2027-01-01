@@ -31,3 +31,4 @@ seal('kmitl',1,467,553,79); seal("ku",11,451,526,84); seal('mu',13,475,565,72)
 m=np.stack([np.asarray(Image.open(R+f'img/dek69-{n}.webp').convert('RGB')).astype('f4')[440:628,420:556] for n in range(6,11)]); med=np.median(m,0).astype('u1'); d=np.sort(np.abs(m-np.median(m,0)).mean(3),0)[3]
 a=((cv2.GaussianBlur(d,(0,0),.8)<13)&(med.max(2)>105)).astype('u1'); a=cv2.morphologyEx(a,cv2.MORPH_OPEN,np.ones((2,2)));a=cv2.morphologyEx(a,cv2.MORPH_CLOSE,np.ones((5,5))); k,l,st,_=cv2.connectedComponentsWithStats(a); b=1+st[1:,4].argmax(); a=(l==b).astype('f4'); a=cv2.GaussianBlur(a,(0,0),.7)
 Image.fromarray(np.dstack([med,(a*255).astype('u1')])).resize((136*2,188*2),Image.LANCZOS).save(O+'cu.webp',quality=90,method=6)
+# 1 ม.ค.: the seal of KMITL (kmitl.webp) was afterwards printed stronger, same lines in #c44a12, because its pale orange could not be read on the cover.

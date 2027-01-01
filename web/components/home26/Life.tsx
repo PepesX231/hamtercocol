@@ -12,8 +12,8 @@ export function Shoal() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current!; if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let W = 0, H = 0, raf = 0, last = 0, on = false, keep: number[][] = [], home: number[][] = [[0, 100], [0, 100]], top = 0, left = 0, mx = -1e4, my = -1e4, heat = 0;
-    const small = innerWidth < 700, k = Math.min(2, devicePixelRatio || 1), many = small ? 6 : 12, fish: Fish[] = [];
+    let moved = -1e9, W = 0, H = 0, raf = 0, last = 0, on = false, keep: number[][] = [], home: number[][] = [[0, 100], [0, 100]], top = 0, left = 0, mx = -1e4, my = -1e4, heat = 0;
+    const small = innerWidth < 700, k = Math.min(2, devicePixelRatio || 1), many = small ? 4 : 12, fish: Fish[] = [];
     const lay = () => {
       W = el.clientWidth; H = el.clientHeight; const o = el.getBoundingClientRect(); top = o.top + scrollY; left = o.left;
       keep = [...el.parentElement!.querySelectorAll<HTMLElement>(".hh-clock > *, #h26-courses > h2")].map((e) => { const r = e.getBoundingClientRect(); return [r.left - left + r.width / 2, r.top + scrollY - top + r.height / 2, r.width / 2 + 46, r.height / 2 + 34]; });
@@ -43,7 +43,8 @@ export function Shoal() {
       g.globalAlpha = 1; g.fillStyle = "#2b2358"; for (const q of [1, -1]) { const [x, y] = side(0, q * R * .5); g.beginPath(); g.arc(x + Math.cos(dir[0]) * R * .42, y + Math.sin(dir[0]) * R * .42, Math.max(1, R * .15), 0, TAU); g.fill(); }
     };
     const tick = (ms: number) => {
-      raf = requestAnimationFrame(tick); const d = Math.min(.05, (ms - last) / 1000); if (small && ms - last < 30) return; last = ms; heat = Math.max(0, heat - d); const lo = scrollY - top - 160, hi = lo + innerHeight + 320, T = ms / 1000;
+      raf = requestAnimationFrame(tick); const d = Math.min(.05, (ms - last) / 1000); if (small && (ms - last < 30 || ms - moved < 140)) return; // on a phone they hold still while the page moves, nobody sees it
+       last = ms; heat = Math.max(0, heat - d); const lo = scrollY - top - 160, hi = lo + innerHeight + 320, T = ms / 1000;
       for (const f of fish) {
         const see = f.y > lo && f.y < hi; if (f.on !== see) { f.on = see; f.c.style.visibility = see ? "" : "hidden"; } if (!see) continue;
         let ax = Math.cos(f.want), ay = Math.sin(f.want) * .45; f.want += (Math.sin(T * .31 + f.seed * 3) + .7 * Math.sin(T * .83 + f.seed * 5)) * d * .5;
@@ -62,8 +63,9 @@ export function Shoal() {
     };
     const sync = () => { const go = on && !document.hidden; if (go && !raf) { lay(); last = performance.now(); raf = requestAnimationFrame(tick); } else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } };
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; sync(); }), ro = new ResizeObserver(() => { if (fish.length) lay(); }), move = (e: PointerEvent) => { mx = e.clientX; my = e.clientY; heat = .5; };
+    const slid = () => { moved = performance.now(); }; if (small) addEventListener("scroll", slid, { passive: true });
     io.observe(el); ro.observe(el); addEventListener("pointermove", move, { passive: true }); addEventListener("pointerdown", move, { passive: true }); document.addEventListener("visibilitychange", sync);
-    return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener("pointermove", move); removeEventListener("pointerdown", move); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); };
+    return () => { removeEventListener("scroll", slid); cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener("pointermove", move); removeEventListener("pointerdown", move); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); };
   }, []);
   return <div ref={ref} className="hh-shoal" aria-hidden="true" />;
 }

@@ -25,7 +25,7 @@ export function Story2026() {
     const load = () => { const src = ART + (small.matches ? "reel-m.mp4" : "reel.mp4"); if (calm || v.getAttribute("src") === src) return; delete v.dataset.live; v.preload = "auto"; v.src = src; };
     const play = () => { if (!on || calm || document.hidden || document.querySelector("dialog[open]")) { v.pause(); return; } load(); v.play().catch(() => {}); }; // without it the still faces stay
     const live = () => { v.dataset.live = ""; }, touch = () => { if (on && v.paused) play(); };
-    const early = new IntersectionObserver(([e]) => { if (e.isIntersecting) { early.disconnect(); load(); } }, { rootMargin: "1600px 0px" });
+    const early = new IntersectionObserver(([e]) => { if (e.isIntersecting) { early.disconnect(); load(); } }, { rootMargin: small.matches ? "700px 0px" : "1600px 0px" });
     early.observe(el); v.addEventListener("playing", live); small.addEventListener("change", play);
     addEventListener("touchend", touch, { passive: true }); addEventListener("click", touch);
     // the pictures lie deeper than the paper: they slide a little against it as the page moves

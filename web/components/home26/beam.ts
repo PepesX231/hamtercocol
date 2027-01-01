@@ -41,7 +41,7 @@ export function beam(show: HTMLCanvasElement) {
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
   for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   const letters = (t: HTMLCanvasElement) => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, t);
-  let q = 1, slow = 0; // a device that cannot keep up draws the light coarser; it is soft light, so it looks the same
+  let q = matchMedia("(pointer: coarse)").matches ? .5 : 1, slow = 0; // a device that cannot keep up draws the light coarser; it is soft light, so it looks the same
   const draw = (b: Beam) => {
     const t0 = performance.now(), k = q * Math.min(1, 1500 / Math.max(b.w, b.h)), w = Math.round(b.w * k), h = Math.round(b.h * k); // soft light needs few pixels
     if (cv.width !== w || cv.height !== h) { cv.width = show.width = w; cv.height = show.height = h; gl.viewport(0, 0, w, h); }
