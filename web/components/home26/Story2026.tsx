@@ -30,7 +30,7 @@ export function Story2026() {
     addEventListener("touchend", touch, { passive: true }); addEventListener("click", touch);
     // the pictures lie deeper than the paper: they slide a little against it as the page moves
     const move = () => { raf = 0; const r = el.getBoundingClientRect(); el.style.setProperty("--deep", String(Math.max(-1, Math.min(1, (r.top + r.height / 2 - innerHeight / 2) / innerHeight)).toFixed(3))); };
-    const ask = () => { if (on && !raf && !calm) raf = requestAnimationFrame(move); };
+    const ask = () => { if (on && !raf && !calm && !small.matches) raf = requestAnimationFrame(move); };
     const later = () => setTimeout(play, 60); // the big window is open: this one waits
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting; el.toggleAttribute("data-on", on); play(); if (on) { el.dataset.seen = ""; ask(); } }, { rootMargin: "0px 0px -18% 0px" });
     io.observe(el); addEventListener("scroll", ask, { passive: true }); document.addEventListener("visibilitychange", play); document.addEventListener("close", play, true); addEventListener("hh-newyear", later);

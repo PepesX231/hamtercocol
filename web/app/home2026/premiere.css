@@ -724,3 +724,29 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-clock small {font:500 max(12px,.42em)/1.2 var(--font-display);color:#fff;opacity:.92}
 /* the shop's word begins where the words under it begin */
 .h26 .hh-camp-web h3 b {margin-left:0}
+
+/* The foot of the exam sheet on an upright screen (owner, 1 ม.ค.: "ตรงขอบตัด มันแปลกไปไหม"): the sheet ends torn, in front of the students, and lies on the water (dev/hero-kid/paper/rip.py). */
+.hh-rip {display:none}
+@media(max-aspect-ratio:92/100) {.hh-rip {display:block;position:absolute;z-index:0;left:0;top:calc(-9px - 8.98vw);width:100%;aspect-ratio:1400/401;background:url(/hamtercocol/next/home26/world/rip.webp) 0 0/100% 100%;pointer-events:none}}
+/* The sea of a touch screen is two still pictures; the light of the second comes and goes over the first (Sea.tsx). */
+.hh-sea canvas[data-b] {animation:hh-light 5s ease-in-out infinite alternate}
+@keyframes hh-light {from {opacity:0} to {opacity:1}}
+@media(prefers-reduced-motion:reduce) {.hh-sea canvas[data-b] {animation:none;opacity:0}}
+
+/* Buttons without the heavy frame (owner, 1 ม.ค.: "ปุ่มมันดูไม่สวยเลย"): one clean block of colour on an edge of the same colour, darker, and it still goes down under the finger.
+   Navy = the main one, yellow = go on, white = look at something, green = LINE. */
+.hh-edition :is(.hs-want,.hs-see,.h26-fin button.h26-btn,.h26-fin a.h26-line,.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-rail-go,.hh-firsts-all,.hh-year-play) {border:0!important}
+.hh-edition :is(.h26-fin button.h26-btn,.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-rail-go,.hh-year-play) {--lip:#dd8f12;background:#ffc93c!important}
+.hh-edition .h26-fin button.h26-btn {box-shadow:0 var(--lift) 0 var(--lip)!important}
+.hh-edition .h26-fin button.h26-btn:hover {background:#ffd75c!important;box-shadow:0 calc(var(--lift) + 2px) 0 var(--lip)!important}
+.hh-edition .h26-fin button.h26-btn:active {box-shadow:0 0 0 var(--lip)!important}
+.hh-edition :is(.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-rail-go,.hh-year-play) {box-shadow:0 5px 0 var(--lip)!important}
+.hh-edition :is(.hs-see,.hh-firsts-all,#no#no) {background:#fff;color:#2b2358!important;box-shadow:0 5px 0 #d8cbb4,0 12px 18px -8px #5a3a1a4d!important}
+.hh-edition :is(.hh-camp:active .hh-camp-out,#h26-uni .h26-arrows button:active,.hh-rail-go:active,.hh-year h2:active .hh-year-play,.hh-year button:active + h2 .hh-year-play) {translate:0 5px;box-shadow:0 0 0 var(--lip)!important}
+.hh-edition :is(.hs-see,.hh-firsts-all,#no#no):active {translate:0 5px;box-shadow:0 0 0 #d8cbb4!important}
+.hh-edition #h26-uni .h26-arrows {gap:12px}
+.hh-edition #h26-uni .h26-arrows button {width:62px;height:54px;color:#2b2358!important}
+.hh-edition #h26-uni .h26-arrows button svg {width:28px;height:28px}
+.hh-edition .h26-fin :is(a.h26-line,#no#no) {box-shadow:0 var(--e) 0 #03893b!important}
+.hh-edition .h26-fin :is(a.h26-line,#no#no):active {box-shadow:0 0 0 #03893b!important}
+@media(max-aspect-ratio:92/100) {.hh-edition .hh-offers .hh-live-events {padding-top:calc(5vw + 22px)} .hh-shoal span:first-child {display:none}}

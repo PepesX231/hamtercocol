@@ -12,9 +12,11 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v)), out = (v: number) => 1
 const back = (v: number) => { const x = clamp(v) - 1; return 1 + 2.2 * x ** 3 + 1.2 * x ** 2; }; // a little too far, then home
 const DARK = 0.5; // seconds until the page is dark
 
-export function Finale({ autoScroll = true }: { autoScroll?: boolean }) {
+// On a touch screen the page is never held: a listener that may stop a touch makes every scroll of the whole page wait for the code (owner, 1 ม.ค.: "แล็คมากๆ").
+export function Finale({ autoScroll: hold0 = true }: { autoScroll?: boolean }) {
   const root = useRef<HTMLElement>(null), dim = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
+    const thumb = matchMedia("(pointer: coarse)").matches, autoScroll = hold0 && !thumb;
     const el = root.current!, q = (s: string) => el.querySelector<HTMLElement>(s)!, sun = q(".h26-sunat"), ham = q(".h26-hero2"), words = [...el.querySelectorAll<HTMLElement>("h2 span")];
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, light = beam(cv.current!), html = document.documentElement;
     let raf = 0, on = false, start = 0, seen = false, last = 0, mx = 0, tx = 0, size = "", hold = 0, from = 0;
@@ -26,12 +28,12 @@ export function Finale({ autoScroll = true }: { autoScroll?: boolean }) {
     };
     document.fonts.ready.then(() => { size = ""; wake(); });
     // while it plays the page stands still; release both directions together when the shot finishes
-    const HOLD = 2600, free = () => { hold = 0; };
+    const HOLD = 2600, free = () => { hold = 0; removeEventListener("wheel", wheel); };
     const keep = (now: number) => {
       const t = now - hold; if (t > HOLD) free(); const goal = scrollY + el.getBoundingClientRect().top - 60, y = from + (goal - from) * (t < 750 ? 1 - (1 - t / 750) ** 3 : 1);
       if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: "instant" });
     };
-    const wheel = (e: WheelEvent) => { if (hold && !e.ctrlKey && e.cancelable) e.preventDefault(); }, touch = (e: TouchEvent) => { if (hold && e.cancelable) e.preventDefault(); };
+    const wheel = (e: WheelEvent) => { if (hold && !e.ctrlKey && e.cancelable) e.preventDefault(); };
     const step = (now: number) => {
       if (hold) keep(now);
       raf = 0; const t = calm ? 9 : (now - start) / 1000; mx += (tx - mx) * 0.06;
@@ -40,7 +42,7 @@ export function Finale({ autoScroll = true }: { autoScroll?: boolean }) {
         const g = back((t - 1.15) / 1.15), w = ham.offsetWidth; el.style.setProperty("--mx", mx.toFixed(3)); el.style.setProperty("--lit", clamp((t - 1.1) / 0.8).toFixed(3));
         light?.draw({ w: W, h: H, x: sun.offsetLeft + mx * W * 0.03, y: sun.offsetTop, fx: ham.offsetLeft + w * 0.4 - mx * 12, fy: ham.offsetTop + ham.offsetHeight * 0.975, half: w * 0.2, g, line: out((t - DARK) / 0.8) * 1.3, rise: 1 - out((t - 0.8) / 1), flash: calm ? 0 : Math.max(0, 1 - Math.abs(t - 1.5) / 0.45), word: clamp((t - 1.8) / 0.6), t: calm ? 0 : now / 1000 });
       }
-      if (on && (seen || hold) && !calm) raf = requestAnimationFrame(step);
+      if (on && (seen || hold) && !calm && !(thumb && t > 7)) raf = requestAnimationFrame(step);
     };
     const wake = () => { if (!raf) raf = requestAnimationFrame(step); };
     // lights out when the scene has come up far enough, lights on again when the visitor goes back up
@@ -52,7 +54,7 @@ export function Finale({ autoScroll = true }: { autoScroll?: boolean }) {
     };
     const look = () => {
       const top = el.getBoundingClientRect().top / innerHeight;
-      if (!on && top < (autoScroll ? 1 : 0.98)) { on = true; start = performance.now() - (autoScroll ? 0 : 620); el.setAttribute("data-play", ""); if (autoScroll && !calm && top > -0.2) { hold = start; from = scrollY; } }
+      if (!on && top < (autoScroll ? 1 : 0.98)) { on = true; start = performance.now() - (autoScroll ? 0 : 620); el.setAttribute("data-play", ""); if (autoScroll && !calm && top > -0.2) { hold = start; from = scrollY; addEventListener("wheel", wheel, { passive: false }); } }
       else if (on && !hold && top >= (autoScroll ? 1 : 1.03)) { on = false; free(); el.removeAttribute("data-play"); el.removeAttribute("data-night"); }
       clearTimeout(returnTimer);
       if (autoScroll && on && !hold && !calm && top * innerHeight > 64)
@@ -63,9 +65,9 @@ export function Finale({ autoScroll = true }: { autoScroll?: boolean }) {
     };
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; el.toggleAttribute("data-live", seen); if (seen) wake(); }); io.observe(el);
     const move = (e: PointerEvent) => { if (e.pointerType === "mouse") tx = e.clientX / innerWidth - 0.5; };
-    addEventListener("scroll", look, { passive: true }); addEventListener("wheel", wheel, { passive: false }); addEventListener("touchmove", touch, { passive: false }); addEventListener("resize", wake); el.addEventListener("pointermove", move); look();
-    return () => { clearTimeout(returnTimer); cancelAnimationFrame(raf); io.disconnect(); removeEventListener("scroll", look); removeEventListener("wheel", wheel); removeEventListener("touchmove", touch); removeEventListener("resize", wake); el.removeEventListener("pointermove", move); html.classList.remove("nv-dk"); };
-  }, [autoScroll]);
+    addEventListener("scroll", look, { passive: true }); addEventListener("resize", wake); el.addEventListener("pointermove", move); look();
+    return () => { clearTimeout(returnTimer); cancelAnimationFrame(raf); io.disconnect(); removeEventListener("scroll", look); removeEventListener("wheel", wheel); removeEventListener("resize", wake); el.removeEventListener("pointermove", move); html.classList.remove("nv-dk"); };
+  }, [hold0]);
   return (
     <>
       <div className="h26-dim" ref={dim} aria-hidden="true" />

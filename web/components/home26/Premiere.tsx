@@ -96,7 +96,7 @@ export function Premiere() {
 
 const BANNERS = [
  {src:"dekday-site/banner.html",href:"https://www.hamsterhub.co/dekday",label:"วันเด็ก 2570 ไปล่าสมบัติกัน อายุต่ำกว่า 20 ปี สมัครฟรี",
- trim:"#top .wb,#top .btn{border-radius:0!important}#top .btn{border:3px solid #332b63;box-shadow:0 6px 0 #332b63;color:#2b2358}#bar,#bub,#diver,.hc,.cl.c1{display:none!important}.wb{margin-top:14px!important}.hx{padding-top:44px!important}@media(max-width:760px){#top{height:100vh!important;min-height:0!important}.do{display:none!important}.hx{padding-top:18px!important}.hx .ev{font-size:17px}.hook,.wb{margin-bottom:10px!important}.wb{padding-block:6px!important}.hx .btn{padding-block:8px!important;min-height:0!important}}"}
+ trim:"#top .wb,#top .btn{border-radius:0!important}#top .btn{border:0!important;box-shadow:0 6px 0 #dd8f12;color:#2b2358}#bar,#bub,#diver,.hc,.cl.c1{display:none!important}.wb{margin-top:14px!important}.hx{padding-top:44px!important}@media(max-width:760px){#top{height:100vh!important;min-height:0!important}.do{display:none!important}.hx{padding-top:18px!important}.hx .ev{font-size:17px}.hook,.wb{margin-bottom:10px!important}.wb{padding-block:6px!important}.hx .btn{padding-block:8px!important;min-height:0!important}}"}
 ];
 
 const start=Date.parse("2027-01-09T19:00:00+07:00");

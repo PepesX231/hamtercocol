@@ -76,6 +76,11 @@ def main():
 
     # hooks for the 2026 home (web/components/home26/MapStage.tsx raises the provinces themselves); without window.__hhMap.* set they do nothing
     hooks = [
+        # a phone draws the map less often, and not at all while the page moves (MapStage.tsx)
+        [
+                "K=e=>{pe=0;let t=le?.active()??!1,",
+                "K=e=>{pe=0;if(!Ye&&globalThis.__hhMap?.rest?.(e)){pe=requestAnimationFrame(K);return}let t=le?.active()??!1,"
+        ],
         [
                 "i=r.clone().sub(w.target);Qe(",
                 "i=(globalThis.__hhMap?.aim?.(r,e.ids),r.clone().sub(w.target));Qe("

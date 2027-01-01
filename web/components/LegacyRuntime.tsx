@@ -14,9 +14,10 @@ const ROUTES: Record<string, string> = { home: "/", courses: "/routes/", activit
 let started = false;
 
 // `current`: on a shell page, the nav link to mark as this page ("nv-c" Hams Route, "nv-w" ผลงาน, …).
+// `lean`: only the header and the footer, none of the old page behind them and none of its 47 scripts (home, 1 ม.ค.: 4,500 hidden elements and a dozen scroll handlers made the phone stick).
 // `move`: legacy parts to put somewhere else before the old scripts run: [what, "into" | "after", where].
 type Move = [string, "into" | "after", string];
-export function LegacyRuntime({ view, hide = [], current = "nv-c", move = [] }: { view: keyof typeof ROUTES | "shell"; hide?: string[]; current?: string; move?: Move[] }) {
+export function LegacyRuntime({ view, hide = [], current = "nv-c", move = [], lean = false }: { view: keyof typeof ROUTES | "shell"; hide?: string[]; current?: string; move?: Move[]; lean?: boolean }) {
   const shell = view === "shell";
   const box = useRef<HTMLDivElement>(null);
 
@@ -58,7 +59,7 @@ export function LegacyRuntime({ view, hide = [], current = "nv-c", move = [] }: 
         document.head.appendChild(st);
         setTimeout(done, 4000);
       });
-      const html = await bodyP;
+      const html = lean ? (await bodyP).replace(/<main id="main">[\s\S]*<\/main>/, "") : await bodyP;
       if (cancelled) return;
       if (!shell) history.replaceState(history.state, "", location.pathname + location.search + "#" + view);
       el.innerHTML = html;
@@ -74,6 +75,15 @@ export function LegacyRuntime({ view, hide = [], current = "nv-c", move = [] }: 
       const home = el.querySelector('[data-view="home"]');
       const mark = () => { document.documentElement.dataset.nxView = home && home.classList.contains("on") ? "home" : "other"; };
       if (home) new MutationObserver(mark).observe(home, { attributes: true, attributeFilter: ["class", "hidden", "style"] });
+      if (lean) {
+        const btn = nav?.querySelector<HTMLElement>("#menuBtn"), drawer = nav?.querySelector<HTMLElement>("#drawer");
+        btn?.addEventListener("click", () => { btn.setAttribute("aria-expanded", String(drawer!.hidden)); drawer!.hidden = !drawer!.hidden; });
+        el.dataset.ready = "1"; document.documentElement.classList.remove("hh-pc");
+        if ((window as unknown as { __hhSkip?: number }).__hhSkip) document.getElementById("hhL")?.remove();
+        try { sessionStorage.removeItem("hh-pt"); } catch {}
+        load("script", `${BASE}/legacy/js/046.js`); // the small button back to the top
+        return;
+      }
       patch(document);
       patch(window);
       // all scripts download at once and still run in order (async = false); waiting for each in turn took ~10 s

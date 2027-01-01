@@ -15,7 +15,7 @@ type V3 = { x: number; y: number; z: number };
 type Hook = {
   groups: Map<string, { scale: V3; children: { geometry: { getAttribute(n: string): { count: number; getX(i: number): number; getY(i: number): number; getZ(i: number): number } } }[] }>;
   camera: { zoom: number; top: number; bottom: number; left: number; right: number; matrixWorld: { elements: number[] }; matrixWorldInverse: { elements: number[] }; projectionMatrix: { elements: number[] } };
-  controls: { maxZoom: number }; draw(): void; near?: number;
+  controls: { maxZoom: number }; draw(): void; near?: number; rest?(t: number): boolean;
   paint?(all: { code: string; material: { color: { setHex(n: number): void }; emissive: { setHex(n: number): void } } }[]): void; ground?(x: number, z: number, id: string): number; fit?(ids: string[]): number; aim?(at: V3, ids: string[]): void;
 };
 const THICK = 0.24; // how thick the map's pieces are, in its own units
@@ -80,10 +80,12 @@ export function MapStage() {
     // Let the embedded map run its own province landing while it is visible.
     const node = root.current!;
     const threshold = Math.min(0.48, innerHeight * 0.48 / Math.max(1,node.offsetHeight));
-    const io = new IntersectionObserver(([entry]) => {
+    let wait = 0; const io = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || entry.intersectionRatio < threshold) return;
-      setNear(true);
       io.disconnect();
+      if (!matchMedia("(pointer: coarse)").matches) { setNear(true); return; }
+      // a phone starts the map only once the thumb rests: starting it takes a fifth of a second, and that showed as a jerk in the scroll
+      let y = NaN; wait = window.setInterval(() => { const r = node.getBoundingClientRect(), still = scrollY === y; y = scrollY; if (still && r.top < innerHeight && r.bottom > 0) { clearInterval(wait); setNear(true); } }, 160);
     }, { threshold });
     io.observe(node);
     // Fetch the map's files a little early, so the visitor does not look at an empty stage. Names change when map-app is rebuilt.
@@ -95,7 +97,7 @@ export function MapStage() {
       });
     }, { rootMargin: "150% 0px" });
     warm.observe(node);
-    return () => { io.disconnect(); warm.disconnect(); };
+    return () => { clearInterval(wait); io.disconnect(); warm.disconnect(); };
   }, []);
 
   useEffect(() => {
@@ -104,7 +106,7 @@ export function MapStage() {
     const provOf = new Map<string, string>(), title = el.querySelector<HTMLElement>(".mp-title")!;
     // the map runs under the title and keeps that much room free; so when the title leaves, nothing has to change size
     const room = () => { const f = el.querySelector("iframe"); if (f) f.dataset.room = String(title.offsetHeight); }; room(); const ro = new ResizeObserver(room); ro.observe(title);
-    let stop = () => {};
+    let stop = () => {}, unroll = () => {};
     let loaded = false, dead = false, up = false, lay = 0, fold = 0, sig = "", mo: MutationObserver | null = null, mo2: MutationObserver | null = null;
     const file = fetch("/hamtercocol/map-app/hall-of-fame.json").then((r) => r.json())
       .then((d: { kids: { id: string; province: string }[] }) => d.kids.forEach((k) => provOf.set(k.id, k.province))).catch(() => {});
@@ -187,6 +189,10 @@ export function MapStage() {
         hook.draw(); if (busy) spring = requestAnimationFrame(move);
       };
       const aim = () => { if (!box.hasAttribute("data-pins")) return; if (hot && !hot.isConnected) hot = null; const up = provs(hot); land.forEach((l, c) => { l.goal = tall(l.kids) + (up.has(c) ? 9 : 0); }); if (!spring) { last = performance.now(); spring = requestAnimationFrame(move); } };
+      if (matchMedia("(pointer: coarse)").matches) { // its pins bob for ever: 12 pictures a second are enough for that, none while the thumb moves the page (owner, 1 ม.ค.: "แล็ค")
+        let moved = 0, drawn = 0; const roll = () => { moved = performance.now(); }; window.addEventListener("scroll", roll, { passive: true }); unroll = () => window.removeEventListener("scroll", roll);
+        hook.rest = (t) => { if (performance.now() - moved < 180 || t - drawn < 80) return true; drawn = t; return false; };
+      }
       hook.controls.maxZoom = 14; hook.near = canvas.clientWidth < 700 ? 38 : 28;
       hook.paint = (all) => {
         const k = px(), lit = provs(hot && hot.isConnected ? hot : null), chosen = canvas.dataset.selectedProvince;
@@ -331,7 +337,7 @@ export function MapStage() {
       }
     }, 25);
     window.addEventListener("keydown", esc);
-    return () => { dead = true; stop(); ro.disconnect(); clearInterval(wait); clearInterval(lay); clearTimeout(fold); mo?.disconnect(); mo2?.disconnect(); window.removeEventListener("keydown", esc); };
+    return () => { dead = true; stop(); unroll(); ro.disconnect(); clearInterval(wait); clearInterval(lay); clearTimeout(fold); mo?.disconnect(); mo2?.disconnect(); window.removeEventListener("keydown", esc); };
   }, [near]);
 
   // laid out as on the current home (owner, 24 ธ.ค.): the title above, the map in the middle under it

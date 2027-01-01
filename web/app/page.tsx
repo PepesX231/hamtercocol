@@ -29,6 +29,7 @@ export default function Home() {
       <Premiere />
       <div className="hh-offers">
       <Sea />
+      <i className="hh-rip" aria-hidden="true" />
       <Shoal />
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
@@ -38,19 +39,20 @@ export default function Home() {
       </div>
       <div className="hh-land">
       <Sheet />
-      <section id="h26-uni" className="h26-sec">
-        <h2>ทุกพอร์ต <span className="nw">เริ่มจากหน้าว่าง</span></h2>
-        <p className="hh-uni-say">รุ่นพี่ DEK69 ที่ติดมหาลัยแล้ว <span className="nw">กดดูชื่อกับคณะได้</span></p>
-        <Shelf />
-      </section>
       <Firsts />
       <Story2026 />
       <div className="hh-map-scroll"><MapStage /></div>
+      {/* last of all, under the map, and its name: พี่อุ๋ย at the meeting of 30 ธ.ค. */}
+      <section id="h26-uni" className="h26-sec">
+        <h2 lang="en">Hamster in <span className="nw">Top University</span></h2>
+        <p className="hh-uni-say">รุ่นพี่ DEK69 กดดูชื่อกับคณะได้</p>
+        <Shelf />
+      </section>
       <div className="hh-dusk" aria-hidden="true"><i /></div>
       </div>
       <Finale />
       <NewYear />
-      <LegacyRuntime view="shell" current="nv-none" />
+      <LegacyRuntime view="shell" current="nv-none" lean />
     </main>
   );
 }
