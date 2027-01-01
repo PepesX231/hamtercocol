@@ -30,10 +30,15 @@ void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=sm
   for(int i=0;i<${MAX};i++){ if(box[i].z<=0.)continue; vec2 v=px-box[i].xy; float a=atan(v.y/box[i].w,v.x/box[i].z), d=rb(v,box[i].zw,rad), n=seaN(tx,px*.0011+T*.012)-.42, w1=4.+12.*n+2.*sin(a*14.+T*1.6), f=d-w1;
     foam=max(foam,smoothstep(1.4,-1.4,f)); float b=20.+9.*sin(T*.7+a*3.)+16.*n; foam=max(foam,.55*smoothstep(2.6+4.*n,.6,abs(d-b))*smoothstep(-.02,.06,n+.05*sin(a*9.-T)));
     sh=max(sh,smoothstep(46.,-10.,rb(v-vec2(10.,20.),box[i].zw,rad))*.5); }
-  vec3 c=sea(tx,px,L,deep); c=mix(c,vec3(.04,.33,.60),sh); c=mix(c,vec3(1.),foam); float y=px.y-H; if(y<-260.&&(px.y>260.||rise<.5)){ float a=1.; if(px.y<80.&&rise<.5) { // upright screens: one long clear wave stands before the students; through it their table is seen to sink, and nothing ends on a line (owner, 1 ม.ค.)
-    float u=px.x*k/r.x, e=(30.+8.*sin(u*5.1+2.3)+4.*sin(u*11.3+.6)+4.*(seaN(tx,vec2(u*.9,.3))-.45))*clamp(r.x/k/412.,.86,1.5), d=e+px.y, n=seaN(tx,px*.006+3.), w=1.3+3.4*n*n+1.4*sin(u*17.)*sin(u*7.+1.);
-    float crest=smoothstep(w+1.2,w-.6,d), low2=smoothstep(1.5,.2,abs(d-9.-9.*n-4.*sin(u*9.)))*smoothstep(.42,.62,seaN(tx,px*.0045+9.));
-    c=mix(c,vec3(.50,.88,1.),.55*smoothstep(46.,0.,d)); c=mix(c,vec3(1.),max(crest,.55*low2)); a=smoothstep(-.8,.8,d)*max(mix(.30,1.,smoothstep(0.,min(50.,e-3.),d)),max(crest,.55*low2)); }
+  vec3 c=sea(tx,px,L,deep); if(px.y<240.) { // the first screen's water: clear and light where it is shallow, deeper blue further out, with the sun glittering on it. No drawn swells (owner, 1 ม.ค.: "ไม่ใช่แบบนั้น แค่ให้ดูสวยๆ")
+    float fade=smoothstep(240.,120.,px.y), net=seaLit(tx,px/150.+3.7,T*1.15); c=mix(c,vec3(.36,.84,.97),.50*smoothstep(62.,-34.,px.y)); c=mix(c,vec3(.03,.42,.78),.30*smoothstep(0.,110.,px.y)*fade);
+    c+=vec3(.50,.58,.52)*min(pow(net,2.6)*.42,.30)*fade; c=mix(c,min(c,vec3(.80,.97,1.)),fade); vec2 g=px/15.+vec2(0.,T*.05), id=floor(g), h=fract(sin(vec2(dot(id,vec2(127.1,311.7)),dot(id,vec2(269.5,183.3))))*43758.5453), v=(fract(g)-.25-.5*h)*15.; // one small glint in some of the squares, each in its own time
+    float on=step(.86,h.x)*pow(max(0.,sin(T*(.7+h.y)+h.y*40.)),6.)*smoothstep(.25,.75,net), star=exp(-dot(v,v)/1.6)+.55*exp(-abs(v.x)*1.5-abs(v.y)*.38)+.55*exp(-abs(v.y)*1.5-abs(v.x)*.38); c=mix(c,vec3(1.),min(1.,on*star*1.3*fade)); }
+  c=mix(c,vec3(.04,.33,.60),sh); c=mix(c,vec3(1.),foam); float y=px.y-H; if(y<-260.&&(px.y>260.||rise<.5)){ float a=1.; if(px.y<80.&&rise<.5) { // upright screens: one long clear wave stands before the students; through it their table is seen to sink, and nothing ends on a line (owner, 1 ม.ค.)
+    float u=px.x*k/r.x, e=(30.+8.*sin(u*5.1+2.3)+4.*sin(u*11.3+.6)+4.*(seaN(tx,vec2(u*.9,.3))-.45))*clamp(r.x/k/412.,.86,1.5), d=e+px.y, n=seaN(tx,px*.006+3.), w=2.2+2.6*n;
+    if(d<-.8) { o=L<T+.1?vec4(.03,.10,.20,1.)*.22*exp(d/9.):vec4(0.); return; } // the wave's shade on the table behind it
+    float crest=smoothstep(w+3.2,w-1.6,d)*.96; // a soft rim of foam
+    c=mix(c,vec3(.50,.88,1.),.55*smoothstep(46.,0.,d)); c=mix(c,vec3(1.),crest); a=smoothstep(-.8,.8,d)*max(mix(.30,1.,smoothstep(0.,min(50.,e-3.),d)),crest); }
     if(L>T+.1) a*=smoothstep(10.,80.,px.y); // the second light begins lower, so the clear part stays as clear
     o=vec4(min(c,1.),1.)*a; return; }
   o=y<-260.?shore(px,-px.y,c,rise,31.,.7):shore(px,y,c,tide,0.,1.); }`;
