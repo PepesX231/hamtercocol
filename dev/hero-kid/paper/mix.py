@@ -11,10 +11,10 @@ H=(np.array(json.load(open('hole.json')))-[X0,Y0])*E; m=np.zeros(S[::-1],'u1'); 
 y,x=np.mgrid[0:S[1],0:S[0]].astype('f4')/E; x+=X0; y+=Y0
 hd=np.zeros(S[::-1],'u1'); cv2.fillPoly(hd,[((np.array([(200,470),(480,470),(470,690),(304,752),(284,742),(262,728),(222,712)])*E).round()).astype('i4')],255,cv2.LINE_AA); hd=cv2.GaussianBlur(hd,(0,0),1.2).astype('f4')/255 # his head is out in front of the paper
 K[...,3]*=np.maximum(np.maximum(mi,(x>420).astype('f4')),hd)
-p=over(K,over(shade(K[...,3],(10,12),16,.45),fr))
+b=over(K,shade(K[...,3],(10,12),16,.45)) # the students and their shadow: their own layer, the pasted pieces lie between them and the paper
 side=np.clip((330-x)/30,0,1)*np.clip((y-300)/24,0,1); F=fr.copy(); lit=F[...,:3].max(2)>.45; F[...,3]*=side*np.where(lit,1,K[...,3]*np.clip((y-470)/110,0,1)); F[...,3]*=1-hd*K[...,3]
-p=over(F,p)[:,:int((1002-X0)*E)]; im=Image.fromarray((p[...,[2,1,0,3]]*255).clip(0,255).astype('u1')); im.save('hero.png')
-im.save('burst-l.webp',quality=84,alpha_quality=90,method=6); q=im.resize((1120,round(im.height*1120/im.width)),Image.LANCZOS); q.save('burst-m.webp',quality=78,alpha_quality=85,method=6); print(im.size,q.size)
+CW=int((1002-X0)*E)
+for n,a,q in (('burst',fr,84),('kids',over(F,b),86)):
+    im=Image.fromarray((a[:,:CW][...,[2,1,0,3]]*255).clip(0,255).astype('u1')); im.save(n+'-l.webp',quality=q,alpha_quality=90,method=6); m2=im.resize((1120,round(im.height*1120/im.width)),Image.LANCZOS); m2.save(n+'-m.webp',quality=q-6,alpha_quality=85,method=6); print(n,im.size)
 b=H/E+[X0,Y0]; P=b[::6]; print('bbox',P.min(0),P.max(0)); L,T=-8,-84; W_,H_=1010,760   # the film's box in units of .hs-kid
 json.dump([[round((a-L)/W_*100,1),round((c-T)/H_*100,1)] for a,c in P],open('clip.json','w'))
-t=Image.new('RGBA',im.size,'#fffaf0'); mm=Image.fromarray((m[:,:im.width]*255).astype('u1')); v=Image.open('../clipsel/v.png').convert('RGBA').resize((int(W_*E),int(H_*E))); f=Image.new('RGBA',im.size,(0,0,0,0)); f.paste(v,(int((L-X0)*E),int((T-Y0)*E))); f.putalpha(Image.composite(f.getchannel('A'),Image.new('L',im.size),mm)); t.alpha_composite(f); t.alpha_composite(im); t.convert('RGB').save('p.png')
