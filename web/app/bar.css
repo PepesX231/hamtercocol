@@ -41,6 +41,8 @@ html[data-bar=paper] .nav-in > a.v:hover {color:#b4470f!important}
 @media(prefers-reduced-motion:reduce) {html[data-bar] header.nav {transition:none}}
 /* the bar stands on the same two edges as the words and the picture under it */
 @media(min-width:1000px) {html[data-bar] .nav-in {max-width:none!important;padding-inline:max(4.5vw,24px)!important}}
+/* in @layer theme for the same reason as above */
+@layer theme {
 /* the old menu turns "Award" into pale gold under the mouse: on paper it vanished. Here it only takes the colour of the others. */
 html[data-bar] body header.nav .nav-in > a.nv-w:is(:hover,:focus-visible) > span > .na-w0 {background:none!important;color:inherit!important;-webkit-text-fill-color:currentColor;text-shadow:none!important;filter:none!important;animation:none!important;font-weight:inherit!important}
 html[data-bar] .nav-in > a.nv-w :is(.na-w,.na-x) {display:none!important}
@@ -49,6 +51,10 @@ html[data-bar-still] header.nav {background:#fffaf0!important}
 @media(min-width:1000px) {html[data-bar-still] header.nav .nav-in {padding-inline:max(4.5vw,(100vw - 1240px)/2)!important}}
 html[data-bar-still] body header.nav :is(.nav-in > a.v) {box-shadow:none!important}
 html[data-bar-still],html[data-bar-still] body,html[data-bar-still] [data-view="activity"] {background:#fffaf0!important}
-html[data-bar-still] body .av-next.av-next {margin-top:clamp(20px,2.6vw,40px)!important;padding-top:0!important}
+html[data-bar-still] body #main .av-next.av-next {margin-top:clamp(20px,2.6vw,40px)!important;padding-top:0!important}
 html[data-bar-still] [data-view="activity"] :is(h1,h2,h3) {font-family:var(--font-mitr),var(--font-display)!important;font-weight:600!important}
 html[data-bar-still] [data-view="activity"] :is(.av-top h2,.av-ph h2,.av-all h3) {color:#2b2358!important}
+/* the page one is on: its word in the blue of the pen, no box */
+html[data-bar-still] body header.nav .nav-in > a.v[aria-current="page"]::after {display:none!important}
+html[data-bar-still] body header.nav .nav-in > a.v[aria-current="page"],html[data-bar-still] body header.nav .nav-in > a.v[aria-current="page"] span {color:#1b4fc2!important;background:none!important}
+}
