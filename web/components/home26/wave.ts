@@ -1,29 +1,19 @@
 // Every 7.5 seconds a wave runs through the headline (owner, 2 ม.ค.: first "เรืองแสงเป็นน้ำเท่ๆ", then "สวยแต่แข็งไป ไม่มีชีวิตชีวา" about a light that only slid over stiff letters).
-// So the letters themselves become water: the swell lifts and bends them, they run soft at the rim, light plays in them while they flow, drops jump off the crest, and behind it they settle
-// again with a few smaller ripples. While it runs a small canvas draws the words and the real ones are only made clear; the rest of the time there is no canvas at work at all.
-const EVERY = 7500, LONG = 3600;
+// Letters that bent and floated on a wave were wrong too ("ไม่ได้อยากให้ข้อความเป็น wave แค่ให้ดูมีชีวิต"). So the words stand still and sharp; what lives is inside them: water seeps in,
+// its threads of light open and close, a gleam wanders through, the glow breathes, and it drains away again. While it runs a small canvas draws the words and the real ones are only made clear.
+const EVERY = 7500, LONG = 5000;
 const FRAG = `#version 300 es
-precision highp float; out vec4 o; uniform sampler2D tx,wa; uniform vec2 r; uniform float k,f,t,w,seed; uniform vec3 ink;
-float h1(float n){ return fract(sin(n*91.7+seed*7.3)*43758.5453); }
-float cau(vec2 p){ return pow(min(texture(wa,p*.5+vec2(t*.07,t*.04),1.).g,texture(wa,p*.42+vec2(.37-t*.06,.2+t*.07),1.).g)*1.5,2.6); }
-void main(){ vec2 p=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k, e=p/f; float W=w/f;
-  float c=mix(-1.6,W+4.4,t/3.6), s=c-e.x-.35*e.y+.18*sin(e.y*2.2+t*3.); // how far behind the front this place lies, in letters
-  float on=smoothstep(-1.1,.6,s)*(1.-smoothstep(2.2,5.2,s)), sw=smoothstep(-2.1,.1,s)*exp(-max(s,0.)*.5);
-  if(s<-2.6||s>6.5){ float m=texture(tx,p*k/r).r; o=vec4(ink,1.)*m; return; } // still or again still: just the letter
-  vec2 d=vec2(.05*cos(s*1.9)*sw+.014*sin(e.y*6.+t*6.)*on, -.17*sw*cos(s*1.55)+.018*sin(e.x*5.-t*7.)*on); // the swell, and the small trembling of water
-  vec2 q=(p-d*f)*k/r; vec2 px=1./r;
-  float sharp=texture(tx,q).r, n=texture(wa,e*.55+vec2(-t*.11,t*.07)).g-.45, lod=log2(f*k*.042);
-  float soft=textureLod(tx,q,lod).r, body=mix(sharp,smoothstep(.40,.56,soft+n*.05),on*.85);
-  float drops=0.; for(int i=0;i<9;i++){ float a=h1(float(i)),b=h1(float(i)+20.),x=.3+(W-.6)*(float(i)+a)/9.,t0=(x+1.6+.5)/(W+6.)*3.6,u=(t-t0)/(.62+.3*b); if(u<0.||u>1.)continue;
-    vec2 at=vec2(x+.5*(a-.35)*u, .98+(b>.5&&r.y/k/f>3.?1.3:0.)-(.34+.14*b)*4.*u*(1.-u)+.95*u*u), v=e-at; v.y*=.82; drops=max(drops,smoothstep(1.,.72,length(v)/(.038+.045*a)*(1.+.6*u*u))); }
-  float g=2.2*exp2(lod)/k; vec2 gr=vec2(textureLod(tx,q+vec2(px.x*k*g,0.),lod).r-textureLod(tx,q-vec2(px.x*k*g,0.),lod).r, textureLod(tx,q+vec2(0.,px.y*k*g),lod).r-textureLod(tx,q-vec2(0.,px.y*k*g),lod).r);
-  float line=.5-.5*cos((e.y-.75)/1.3*6.2832); vec2 flow=e*.40+gr*.16+vec2(-t*.14,0.);
-  vec3 wat=mix(vec3(.02,.33,.88),vec3(.05,.50,.96),line); wat+=vec3(.30,.44,.26)*min(cau(flow),.8); wat=mix(wat,vec3(.30,.74,1.),.40*smoothstep(.55,.1,soft)*on);
-  float shine=smoothstep(.16,.62,dot(gr,normalize(vec2(.45,1.)))); wat=mix(wat,vec3(1.),shine*.85); // the sun on the upper rim, as on a drop
-  float crest=exp(-pow((s-.05+n*.8)*3.2,2.)); wat=mix(wat,vec3(.62,.93,1.),crest*.55*smoothstep(.35,.8,on)); // foam where the front runs
-  vec3 col=mix(mix(ink,vec3(.04,.26,.80),smoothstep(0.,.45,on)),wat,smoothstep(.25,.9,on)); float a=body; col=mix(col,mix(vec3(.10,.56,.98),vec3(.55,.9,1.),.25),drops*(1.-a)); a=max(a,drops);
-  float shade=textureLod(tx,q-vec2(0.,px.y*k*f*.07),lod+1.).r*on*.20; // a soft light under it, no neon rim
-  o=vec4(col,1.)*a+vec4(vec3(.25,.72,1.),1.)*shade*(1.-a); }`;
+precision highp float; out vec4 o; uniform sampler2D tx; uniform vec2 r; uniform float k,f,t,w,seed; uniform vec3 ink;
+float net(vec2 u,float T){ vec2 p=mod(u*6.28319,6.28319)-250., i=p; float c=1.; for(int n=0;n<4;n++){ float a=T*(1.-3.5/float(n+1)); i=p+vec2(cos(a-i.x)+sin(a+i.y),sin(a-i.y)+cos(a+i.x)); c+=1./length(vec2(p.x/(sin(i.x+a)/.005),p.y/(cos(i.y+a)/.005))); } c=1.17-pow(c/4.,1.4); return pow(abs(c),8.); } // threads of light on a sea bed: they stretch, meet and part all the time
+float soft(vec2 e){ return .5+.25*sin(e.x*1.1+t*.9+1.7*sin(e.y*1.3-t*.5))+.25*sin(e.x*.53-e.y*1.9-t*.7+seed*6.); }
+void main(){ vec2 p=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k, e=p/f, q=p*k/r; float W=w/f, sharp=texture(tx,q).r;
+  float n=soft(e*1.7)-.5, x=(e.x+.5*e.y)/(W+1.5)+n*.34; // the water seeps in with an uneven rim, fills the words, and drains after itself
+  float on=smoothstep(0.,.30,t/1.7*1.5-.15-x)*(1.-smoothstep(0.,.34,(t-2.9)/1.9*1.5-.15-x)); if(on<=.001){ o=vec4(ink,1.)*sharp; return; }
+  float slow=soft(e), c=net(e*.36+vec2(-t*.02,seed),t*.75+seed*9.);
+  vec3 wat=mix(vec3(.02,.24,.74),vec3(.04,.53,.98),smoothstep(.1,.9,slow)); wat+=vec3(.06,.34,.28)*smoothstep(.02,.35,c); wat=mix(wat,vec3(.86,.99,1.),smoothstep(.16,.75,c)*.9);
+  float glint=smoothstep(.55,1.,sin(e.x*.8+e.y*.5-t*2.3+n*3.)); wat+=vec3(.10,.16,.14)*glint; // a slow gleam that wanders through
+  float lod=log2(f*k*.10), glow=textureLod(tx,q,lod+.6).r*.34+textureLod(tx,q,lod+1.8).r*.30; glow*=on*(.62+.30*sin(t*2.1-e.x*.55)+.5*(slow-.4)); // it breathes, never an even neon rim
+  vec3 col=mix(ink,wat,on); o=vec4(col,1.)*sharp+vec4(vec3(.16,.70,1.),1.)*clamp(glow,0.,.6)*(1.-sharp); }`;
 
 export function wave(title: HTMLElement) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
@@ -32,10 +22,10 @@ export function wave(title: HTMLElement) {
   const pr = gl.createProgram()!; for (const [type, src] of [[gl.VERTEX_SHADER, "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0,1);}"], [gl.FRAGMENT_SHADER, FRAG]] as const) { const s = gl.createShader(type)!; gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s)); }
   gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return () => {};
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.bindAttribLocation(pr, 0, "a"); const loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const u = (n: string) => gl.getUniformLocation(pr, n), U = { r: u("r"), k: u("k"), f: u("f"), t: u("t"), w: u("w"), seed: u("seed"), ink: u("ink") }; gl.uniform1i(u("wa"), 1); gl.uniform1i(u("tx"), 0);
+  const u = (n: string) => gl.getUniformLocation(pr, n), U = { r: u("r"), k: u("k"), f: u("f"), t: u("t"), w: u("w"), seed: u("seed"), ink: u("ink") }; gl.uniform1i(u("tx"), 0);
   const small = matchMedia("(pointer: coarse)").matches; // a phone: a little coarser, and 30 pictures a second
-  const im = new Image(), words = gl.createTexture(); let ready = false, raf = 0, timer = 0, poor = 0, key = "", dead = false;
-  im.src = "/hamtercocol/next/home26/world/water.webp"; Promise.all([im.decode(), document.fonts.ready]).then(() => { if (dead) return; gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); ready = true; }).catch(() => {});
+  const words = gl.createTexture(); let ready = false, raf = 0, timer = 0, poor = 0, key = "", dead = false;
+  document.fonts.ready.then(() => { ready = !dead; });
   title.append(c);
   // the same words in the same places, as a picture the water can bend
   const write = () => {
