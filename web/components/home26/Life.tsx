@@ -17,7 +17,7 @@ export function Shoal() {
     const lay = () => {
       W = el.clientWidth; H = el.clientHeight; const o = el.getBoundingClientRect(); top = o.top + scrollY; left = o.left;
       keep = [...el.parentElement!.querySelectorAll<HTMLElement>(".hh-clock > *, #h26-courses > h2")].map((e) => { const r = e.getBoundingClientRect(); return [r.left - left + r.width / 2, r.top + scrollY - top + r.height / 2, r.width / 2 + 46, r.height / 2 + 34]; });
-      const at = (q: string, low: boolean) => { const r = el.parentElement!.querySelector(q)!.getBoundingClientRect(); return (low ? r.bottom : r.top) + scrollY - top; }; home = [[small ? 44 : 62, Math.max(100, at(".hh-clock", false) + 30)], [at(".hh-camps", true) + 34, H - 26]];
+      const at = (q: string, low: boolean) => { const r = el.parentElement!.querySelector(q)!.getBoundingClientRect(); return (low ? r.bottom : r.top) + scrollY - top; }; home = [[small ? 26 : 34, Math.max(100, at(".hh-clock", false) + 30)], [at(".hh-camps", true) + 34, H - 26]];
       if (!fish.length && W) for (let i = 0; i < many; i++) {
         const c = document.createElement("canvas"), L = (small ? 50 : 74) * (.72 + .5 * ((i * 7) % 5) / 4), s = Math.ceil(L * 2.1); c.width = c.height = s * k; c.style.width = c.style.height = s + "px"; el.append(c);
         const band = i % 2, a = band ? Math.PI : 0, x = W * (.1 + .8 * ((i * .37 + band * .2) % 1)), y = home[band][0] + (home[band][1] - home[band][0]) * ((i * .29 + .2) % 1);
