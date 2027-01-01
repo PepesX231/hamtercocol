@@ -7,7 +7,7 @@ const LOOK: Record<string, [number, Tile["put"]]> = { game: [0.27, [0.6, 0.5, 0.
 const TILES: Tile[] = PATHS.filter(p => p.id === "web").map((p) => ({ id: p.id, kind: p.kind ?? "ยังไม่แน่ใจ", label: p.name, price: p.price.v, src: p.cut, href: START(p.id), tint: p.tint, floor: p.floor, band: LOOK[p.id][0], put: LOOK[p.id][1] }));
 TILES.push({
   id: "aib", kind: "Path of AI Battlefield", label: "สร้างเกมใน 2 สัปดาห์",
-  price: "490 บาท", href: "https://www.hamsterhub.co/aib",
+  price: "190 บาท", href: "https://www.hamsterhub.co/aib",
   clip: "/hamtercocol/next/home26/live/pob-site/img/v/hero.mp4",
   src: "/hamtercocol/next/home26/live/pob-site/img/v/hero.webp",
   tint: "#e3d5ff", floor: "#9264dc", band: 0.3, put: [0.68, 0.5, 0]

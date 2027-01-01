@@ -12,7 +12,7 @@
    ข้อเท็จจริงทุกช่องมาจากเจ้าของหรือหน้าเว็บของงานนั้น ห้ามเดา */
 window.HH_EVENTS = [
   { title: 'วันเด็ก 2570 ไป\u2060ล่า\u2060สมบัติกัน', start: '2027-01-09', time: '19:00', timeText: '19:00–21:00 น.', where: 'ออนไลน์บน Discord', type: 'เวิร์กชอป',
-    desc: 'ล่า skill สุดยอดของเด็ก “การออกแบบ” สมัครฟรี', img: 'ev-dekday', link: 'https://www.hamsterhub.co/dekday', color: '#1C74D9' },
+    desc: 'ล่า skill สุดยอดของเด็ก “การออกแบบ” อายุต่ำกว่า 20 ปี สมัครฟรี', img: 'ev-dekday', link: 'https://www.hamsterhub.co/dekday', color: '#1C74D9' },
   { title: 'AI Kickoff', start: '2026-12-18', time: '19:00', timeText: '19:00–21:00 น.', where: 'ออนไลน์ผ่าน Discord', type: 'เวิร์กชอป',
     desc: 'ใช้ AI เป็นใน 2 ชั่วโมง เข้าร่วมฟรี', img: 'ev-kickoff', link: 'https://www.hamsterhub.co/kickoff', color: '#2F4FA8' },
   { title: 'AI Kickstarter 3', start: '2026-12-11', end: '2026-12-13', where: 'ออนไลน์ผ่าน Discord', type: 'ค่าย',

@@ -8,7 +8,7 @@ import { InView } from "./InView";
 // decoration, and words on plain ground, never on the picture). camp/play.mp4 = the fight in Save The (real)World by Pun, กร, อัด, ปลื้ม, from hero.mp4 of the camp's page; robot.webp = dev/hero3d/robot.py.
 // The web camp follows his ref pin.it/8vcSYy8Fl: white, one huge black word cut by the edges, a parcel and the shop itself on a phone (dev/hero3d/shop; the two blurred shapes went on 1 ม.ค.).
 // On a phone the cards are one row that slides sideways: the next one shows its edge, the row nudges once, an arrow moves it.
-// Facts: hamsterhub.co/aib and lib/pathway.ts (the web camp has no class dates yet).
+// Facts: hamsterhub.co/aib and lib/pathway.ts (the web camp has no class dates yet). Prices 190 and 590: the owner, 1 ม.ค. 2570.
 const art = "/hamtercocol/next/home26/camp/";
 export function Camps() {
   const row = useRef<HTMLDivElement>(null), [end, setEnd] = useState(false);
@@ -30,13 +30,13 @@ export function Camps() {
         <small>Path of AI Battlefield</small>
         <h3>สร้างเกมใน 2 สัปดาห์</h3>
         <p>ไม่เคยทำเกมก็มาได้</p>
-        <p className="hh-camp-price">490 บาท <span className="nw">28 ธ.ค. ถึง 8 ม.ค.</span></p>
+        <p className="hh-camp-price">190 บาท <span className="nw">28 ธ.ค. ถึง 8 ม.ค.</span></p>
         <span className="hh-camp-out" aria-hidden="true">ดูแคมป์<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></span>
       </a>
       <a data-float="" className="hh-camp hh-camp-web" href={START("web")}>
         <h3><b>ร้าน</b>ออนไลน์<span>ของตัวเอง</span></h3>
         <p>มีของอยากขาย<br />มาทำเว็บกัน</p>
-        <p className="hh-camp-price">990 บาท<br />รอประกาศวันเรียน</p>
+        <p className="hh-camp-price">590 บาท<br />รอประกาศวันเรียน</p>
         <span className="hh-camp-out" aria-hidden="true">ดูแคมป์<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></span>
         {(["orange", "phone"] as const).map((n) => <i key={n} className={"hh-shop-" + n}><img src={art + n + ".webp"} alt="" loading="lazy" /></i>)}
       </a>

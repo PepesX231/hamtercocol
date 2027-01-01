@@ -12,7 +12,7 @@ const g = new T.Group(); g.rotation.set(+(Q.get("rx") || -.2), +(Q.get("ry") || 
 const floor = new T.Mesh(new T.PlaneGeometry(W * 3, H * 3), new T.ShadowMaterial({ color: "#4a2c10", opacity: .34 })); floor.receiveShadow = true; g.add(floor);
 // one book: back cover, pages a little inside it, front cover bent up at its free edge
 async function book([id, x, y, turn, z = 0, lift = 10]) {
-  const w = 560 * S, h = 700 * S, t = 44 * S, k = 3.4 * S, o = new T.Group(); o.position.set(x, y, z); o.rotation.z = -turn * Math.PI / 180; g.add(o);
+  const w = 560 * S, h = +(Q.get("bh") || 700) * S, t = 44 * S, k = 3.4 * S, o = new T.Group(); o.position.set(x, y, z); o.rotation.z = -turn * Math.PI / 180; g.add(o);
   const map = await load(`bk-${id}.png`), ic = document.createElement("canvas"); ic.width = ic.height = 1; const x2 = ic.getContext("2d"); x2.drawImage(map.image, 0, 0, 20, 700, 0, 0, 1, 1); const [R, G, L] = x2.getImageData(0, 0, 1, 1).data, tone = new T.Color(`rgb(${R},${G},${L})`);
   const side = new T.MeshStandardMaterial({ color: tone, roughness: .7 }), paper = new T.MeshStandardMaterial({ map: pages, roughness: 1 });
   const bend = (px) => lift * S * Math.pow(Math.max(0, (px / w + .5)), 3);

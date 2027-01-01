@@ -3,7 +3,7 @@ import { img } from "./site";
 // What a visitor can pick: Paths. One Path = one work the kid makes, by quests in HamsQuest, in any order (พี่ไอดิน, 23 ธ.ค. 2569).
 // "free" is the trial Path (part of a work). Home shows them as a row of cards; app/start/[id] is the one template for all of them:
 // a new Path is one more entry here, no new page.
-// Prices: the team's "Course 2027" post (Pathway 990, with a mentor = Starways 1,990). Path names are proposals, not a list from the team.
+// Prices: the team's "Course 2027" post (Pathway 990, with a mentor = Starways 1,990; the web shop 590: the owner, 1 ม.ค. 2570). Path names are proposals, not a list from the team.
 // On the pages a Path is called "Route", the same word as the Hams Route store. No start date yet: the page says to ask in LINE (when: null).
 export type Fact = { v: string };
 const F = (v: string): Fact => ({ v });
@@ -42,7 +42,7 @@ export const FREE: Course =
 export const PATHS: Course[] = [
   { ...PATH, id: "game", kind: "เกม", name: "เกมที่เพื่อนขอเล่นซ้ำ", hook: "ออกแบบเอง เขียนเอง แล้วส่งให้เพื่อนเล่นได้จริง", line: "", bg: "#ffc93c", cut: img("p-game.webp"), tint: "#ffe28f", floor: "#f5a800",
     pic: img("afo-reslash.webp"), clip: img("afo-reslash.mp4"), picNote: "ตัวอย่าง: RE//SLASH ของน้องดินสอ", get: [F("เกมของตัวเอง 1 เกม"), F("พื้นฐานเขียนโปรแกรมที่เอาไปทำเกมถัดไปได้")], works: [W.reslash, W.potato, W.overblend] },
-  { ...PATH, id: "web", kind: "เว็บ", name: "ร้านออนไลน์ของตัวเอง", hook: "มีหน้าร้าน มีสินค้า ลูกค้าสแกนจ่ายได้", line: "", bg: "#8fd0f2", cut: img("p-web.webp"), tint: "#c3e2f8", floor: "#2273b5",
+  { ...PATH, price: F("590 บาท"), id: "web", kind: "เว็บ", name: "ร้านออนไลน์ของตัวเอง", hook: "มีหน้าร้าน มีสินค้า ลูกค้าสแกนจ่ายได้", line: "", bg: "#8fd0f2", cut: img("p-web.webp"), tint: "#c3e2f8", floor: "#2273b5",
     pic: img("path-web.webp"), picNote: "ตัวอย่าง: DealerHub ของน้องแฟนต้า", get: [F("เว็บร้านของตัวเอง 1 เว็บ"), F("พื้นฐานทำเว็บที่เอาไปทำงานอื่นต่อได้")], works: [W.dealer, W.tax, W.thiew] },
   { ...PATH, id: "app", kind: "แอป", name: "แอปล่าแสตมป์ทั่วไทย", hook: "ไปถึงที่ไหน กดเช็กอิน แล้วเก็บแสตมป์", line: "", bg: "#a9dc8f", cut: img("p-app.webp"), tint: "#cfecc2", floor: "#3f8f35",
     pic: img("h26-giggles.webp"), picNote: "ตัวอย่าง: Giggles Map ของน้องคริส", get: [F("แอปของตัวเอง 1 แอป"), F("พื้นฐานทำแอปที่เอาไปทำงานอื่นต่อได้")], works: [W.giggles, W.tripora, W.growa] },

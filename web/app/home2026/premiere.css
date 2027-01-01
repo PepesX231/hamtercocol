@@ -246,7 +246,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 /* the cup at the tear, its strip of paper under it; the seniors' books under the words, as wide as the headline, their feet in the water */
 /* the arc round the tear: x y is the middle of each piece, in parts of the students' picture */
 .hs-kid .hs-bit {z-index:1;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);translate:-50% -50%;rotate:var(--r);--fx:calc((52 - var(--x))*var(--kid)/100);--fy:calc((38 - var(--y))*var(--kid)/115)}
-.hs-r-port {--x:-3;--y:71;--w:21;--r:-9deg} .hs-r-stage {--x:12;--y:12;--w:30;--r:-7deg} .hs-r-strike {--x:3;--y:33;--w:17;--r:9deg} .hs-r-class {--x:30.5;--y:-7;--w:23;--r:-4deg}
+.hs-r-port {--x:-11;--y:75;--w:27;--r:-5deg} .hs-r-stage {--x:12;--y:12;--w:30;--r:-7deg} .hs-r-strike {--x:3;--y:33;--w:17;--r:9deg} .hs-r-class {--x:30.5;--y:-7;--w:23;--r:-4deg}
 .hs-r-alien {--x:27;--y:24;--w:13;--r:-12deg} .hs-r-idin {--x:48;--y:-9;--w:18;--r:-3deg} .hs-r-mit {--x:72;--y:-8;--w:30;--r:4deg} .hs-r-frog {--x:58.5;--y:6;--w:11;--r:-8deg} .hs-r-slap {--x:91;--y:-3;--w:13;--r:10deg}
 .hs-r-crowd {--x:87;--y:13;--w:22;--r:-5deg} .hs-r-road {--x:91;--y:31;--w:15;--r:9deg}
 .hs-kid .hs-kids {z-index:2}
@@ -292,9 +292,9 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs-want {min-height:clamp(54px,calc(var(--f)*1.45),64px)}
  .hs-kid {right:calc(50vw - var(--kid)/2);bottom:0}
  .hs-kid :is(.hs-r-class,.hs-r-alien) {display:none}
- .hs-r-port {--x:15;--y:17;--w:25} .hs-r-stage {--x:25;--y:-12;--w:38} .hs-r-strike {--x:10.5;--y:0;--w:17} .hs-r-idin {--x:53;--y:-18;--w:23} .hs-r-mit {--x:81;--y:-15;--w:36} .hs-r-frog {--x:66;--y:-1;--w:13} .hs-r-slap {--x:93;--y:0;--w:14} .hs-r-crowd {--x:87;--y:13;--w:25} .hs-r-road {--x:89;--y:31;--w:17}
- .hs-kid figcaption {left:29%;top:7%;width:45%;height:21.6%;font-size:calc(var(--kid)*.034)} /* clear of the legs on the stage and of his hair */
- @media(min-width:600px) {.hs {--kid:min(100vw,(var(--h) - var(--f)*6.1 - 160px)*1.02)} .hs-kid {right:0} .hs-kid figcaption {left:31%;top:9%;width:40%;height:19.2%;font-size:calc(var(--kid)*.03)}}
+ .hs-r-port {--x:18;--y:16;--w:33} .hs-r-stage {--x:25;--y:-12;--w:38} .hs-r-strike {--x:10.5;--y:0;--w:17} .hs-r-idin {--x:53;--y:-18;--w:23} .hs-r-mit {--x:81;--y:-15;--w:36} .hs-r-frog {--x:66;--y:-1;--w:13} .hs-r-slap {--x:93;--y:0;--w:14} .hs-r-crowd {--x:88.5;--y:13;--w:22} .hs-r-road {--x:89;--y:31;--w:17}
+ .hs-kid figcaption {left:35%;top:7%;width:42%;height:21.6%;font-size:calc(var(--kid)*.034)} /* clear of the legs on the stage and of his hair */
+ @media(min-width:600px) {.hs {--kid:min(100vw,(var(--h) - var(--f)*6.1 - 160px)*1.02)} .hs-kid {right:0} .hs-kid figcaption {left:36%;top:9%;width:40%;height:19.2%;font-size:calc(var(--kid)*.03)}}
 }
 
 
