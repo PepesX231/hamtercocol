@@ -818,7 +818,7 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* a phone (owner, 1 ม.ค.: nothing stuck round the picture, and the picture higher up): the words, and the torn picture right under them. --top = above the words; a tall phone gives its room to the picture first, then to the water below */
 @media(max-aspect-ratio:92/100) and (max-width:599px) {
  .hs-kid .hs-bit {display:none}
- .hs {--top:clamp(64px,10svh,92px);--f:min(11.3vw,6.3svh);--kid:clamp(100vw,(100svh - 22px - var(--top) - var(--f)*4.1)/1.02,112vw);--h:calc(var(--top) + var(--f)*4.1 + var(--kid)*.99)}
+ .hs {--top:clamp(64px,10svh,92px);--f:min(11.3vw,6.3svh);--kid:clamp(100vw,(100svh - 22px - var(--top) - var(--f)*3.1)/1.02,112vw);--h:calc(var(--top) + var(--f)*3.1 + var(--kid)*.99)}
  .hs-say {top:var(--top)}
 }
 .hs[data-away] *,:is(.hs-do,.hh-camps,.hh-year,.hh-live-banner)[data-away] *,html[data-doze] .h26 :is(.hh-sea,.hs-do,.hh-camps,.h26-fin) *,body:has(.hs[data-away]):has(.hs-do[data-away]):has(.hh-live-banner[data-away]) .hh-sea [data-b],.h26-fin:not([data-live]) * {animation-play-state:paused!important}
@@ -836,3 +836,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* every 7.5 seconds the headline turns to water (wave.ts): its canvas shows only while the wave runs */
 .hs h1 {position:relative}
 .hs-wet {position:absolute;max-width:none;pointer-events:none;display:none} .hs h1[data-wet] .hs-wet {display:block} .hs h1[data-wet] > span {color:transparent}
+
+/* a phone has the headline alone (owner, 2 ม.ค.: "ในมือถือลบข้อความข้างบนไปเลย"); the picture comes up into its room */
+@media(max-aspect-ratio:92/100) and (max-width:599px) {.hs-say p {display:none}}

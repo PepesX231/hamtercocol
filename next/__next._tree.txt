@@ -16,9 +16,9 @@
 :HL["/hamtercocol/next/_next/static/chunks/082auwyuz4rx6.css","style"]
 :HL["/hamtercocol/next/_next/static/chunks/32i8_x4knpo9f.css","style"]
 :HL["/hamtercocol/next/_next/static/chunks/41hpsarh7cygs.css","style"]
-:HL["/hamtercocol/next/_next/static/chunks/1yv2f2_d5lbs0.css","style"]
+:HL["/hamtercocol/next/_next/static/chunks/01r7b8watnp8t.css","style"]
 :HL["/hamtercocol/next/legacy/legacy.css","style"]
 :HL["/hamtercocol/next/legacy/body.html","fetch",{"crossOrigin":"anonymous"}]
 :HL["/hamtercocol/next/legacy/manifest.json","fetch",{"crossOrigin":"anonymous"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"1yo3TMQ0TYuLoBh7mr3K0","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"EGluj6WfIYHtpX0fKfhiP","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
