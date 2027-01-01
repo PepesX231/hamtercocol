@@ -23,7 +23,7 @@ vec4 shore(vec2 px,float y,vec3 c,float tide,float seed,float soak){
    
     float e=low+tide*n*go, m=low+tide*n*top; front=max(front,e); float pull=exp(clamp(e,0.,400.)*.06-12.); sum+=pull; back+=pull*(ph<.42?0.:smoothstep(.42,.75,ph)); damp=max(damp,smoothstep(6.,-46.,y-m)*(1.-smoothstep(.55,1.,ph))); }
   back/=sum; float d=front-y, lace=seaNet(tx,q*vec2(1.5,1.1),T), hug=exp(-max(d,0.)/(26.+60.*back)), g=fwidth(lace)+.01;
-  float edge=smoothstep(-1.,1.,d), rim=(5.+9.*seaN(tx,q*.9+T*.02))*(soak<1.?.55:1.), white=max(smoothstep(rim+1.5,rim-1.5,d),smoothstep(.62-g,.62+g,lace+hug*(soak<1.?.1:.42)-.0022*max(d,0.))*smoothstep(170.,30.,d)*(soak<1.?.3:.85));
+  float edge=smoothstep(-1.,1.,d), rim=(5.+9.*seaN(tx,q*.9+T*.02))*(soak<1.?.55:1.), white=max(smoothstep(rim+1.5,rim-1.5,d),smoothstep(.62-g,.62+g,lace+hug*(soak<1.?.1:.42)-.0022*max(d,0.))*smoothstep(170.,30.,d)*(soak<1.?0.:.85)); // no lace under the first screen: cut off there it lay in the water like a grey smear (owner, 1 ม.ค.)
   float thin=smoothstep(150.,0.,d)*smoothstep(0.,90.,y); vec3 w=mix(c,vec3(.47,.84,.98),thin*(soak<1.?.45:.72)); w=mix(w,vec3(.96,1.,1.),white); float aw=edge*mix(1.,mix(.80,.96,white),thin);
   float wet=max(damp*.24,edge*.24)*soak, shad=.34*exp(min(d,0.)/7.)*(1.-edge); vec4 under=vec4(vec3(.24,.13,.04)*(wet+shad*(1.-wet)),wet+shad*(1.-wet)); return vec4(w,1.)*aw+under*(1.-aw); }
 void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=smoothstep(.0,1.,px.y/H)*(1.-.92*smoothstep(-460.,-20.,px.y-H)), foam=0., sh=0.;
