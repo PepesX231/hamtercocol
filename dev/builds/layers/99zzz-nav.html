@@ -114,7 +114,7 @@ html.nv-dk .nav-in>a.v:hover,html.nv-dk .nav-in>a.v[aria-current="page"],html.nv
 html.nv-dk .nav-in>a.v[aria-current="page"]::after{background:#FFB45E!important}
 html.nv-dk header.nav .menu{color:#FFF6E8!important}
 </style>
-<script>(function(){function f(){document.documentElement.classList.toggle('nv-dk',/^#about/.test(location.hash))}f();addEventListener('hashchange',f)})();</script><style id="ly-navpill">
+<script>/* the About page is paper now (1 ม.ค. 2570): the bar no longer turns dark on it */(function(){function f(){document.documentElement.classList.remove('nv-dk')}f();addEventListener('hashchange',f)})();</script><style id="ly-navpill">
 /* the four links sit together in one soft pill; the page you are on is a white chip inside it */
 @media (min-width:900px){
   .nav-in>a.v{padding:9px 18px!important;background:rgba(29,23,18,.05);transition:background .2s,color .2s}
