@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { still, touch } from "./still";
 
 // The answer sheet under the first screen (owner, 1 ม.ค.: the paper version of December is the reference). Printed once per size, never again: numbered rows,
 // four choices, a few filled in by pencil, and the black marks a scanner looks for down the edge. The tear in it is a picture (dev/hero-kid/burst.js), its print has the same size as here.
@@ -8,7 +9,9 @@ export function Exam() {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current!, host = c.parentElement!;
-    const print = () => {
+    let pic: HTMLImageElement | null = null, turn = 0;
+    const print = () => { pic?.remove(); pic = null; c.style.visibility = ""; draw(); const my = ++turn; if (touch()) still(c, false).then((i) => { if (!i || my !== turn) return; i.className = "hs-sheet"; i.ariaHidden = "true"; c.after(i); pic = i; c.style.visibility = "hidden"; }); };
+    const draw = () => {
       const w = c.clientWidth, h = c.clientHeight, kid = host.querySelector<HTMLElement>(".hs-kid")!, say = host.querySelector<HTMLElement>(".hs-say")!; if (!w) return;
       const k = Math.min(2, devicePixelRatio || 1), g = c.getContext("2d")!, row = Math.max(25, kid.clientWidth * .044), up = w < h * .92, font = getComputedStyle(host).getPropertyValue("--font-mitr") || "sans-serif";
       c.width = w * k; c.height = h * k; g.scale(k, k); g.textAlign = "center"; g.textBaseline = "middle"; g.lineWidth = row * .045;
@@ -26,12 +29,8 @@ export function Exam() {
             for (const [m, op, lw] of [[19, .42, .06], [13, .38, .05]]) { g.globalAlpha = a * op; g.lineWidth = row * lw; g.beginPath(); for (let j = 0; j < m; j++) { const q = (j / (m - 1) - .5) * .6, e = Math.sqrt(.108 - q * q) * (.93 + rnd(n * 9 + j + m) * .16); g.lineTo((j % 2 ? e : -e) * row, q * row); } g.stroke(); }
             g.restore(); }
         } }
-      // a question with four answers, and somebody who wrote a fifth (the headline, as a joke in ballpoint)
-      const qx = edge + row * 5.02, qy = row * 3.4; if (up || say.offsetLeft < qx + row * 1.2) return; // it would sit on the headline
-      g.globalAlpha = 1; g.strokeStyle = g.fillStyle = "#1b4fc2"; g.lineCap = "round"; g.font = `700 ${row * .6}px ${getComputedStyle(host).getPropertyValue("--font-mali") || font}`; g.save(); g.translate(qx, qy); g.rotate(-.1); g.fillText("จ", 0, row * .03);
-      g.lineWidth = Math.max(1.6, row * .062); g.beginPath(); for (let i = 0; i <= 90; i++) { const t = i / 90 * 12.1 - 2.2, e = row * (.43 + .035 * Math.sin(t * .8 + 1) + i * .0005); g.lineTo(Math.cos(t) * e * 1.06, Math.sin(t) * e); } g.stroke(); g.restore();
     };
-    print(); const ro = new ResizeObserver(print); ro.observe(c); document.fonts?.ready.then(print); return () => ro.disconnect();
+    print(); const ro = new ResizeObserver(print); ro.observe(c); document.fonts?.ready.then(print); return () => { turn++; pic?.remove(); ro.disconnect(); };
   }, []);
   return <canvas ref={ref} className="hs-sheet" aria-hidden="true" />;
 }

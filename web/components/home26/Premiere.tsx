@@ -6,6 +6,7 @@ import { Arrow } from "./Arrow";
 import { Exam } from "./Exam";
 import { goTo } from "./goTo";
 import { rip } from "./rip";
+import { still, swap, touch } from "./still";
 
 const media = "/hamtercocol/next/home26/", art = media + "world/";
 // The first screen answers three things at a glance (31 ธ.ค., owner: "หน้าแรกคืออะไร มีไว้ทำไม"; เก้น: "สวยแต่ไม่สื่อ"): what Hamster Hub is for (the owner, 1 ม.ค.: to change Thai education, to grow children into the nation's future; said so that it moves, never as an offer) and where that starts (the line under it), that it is true (students
@@ -112,6 +113,11 @@ function Countdown(){
   <h2 className="hh-kids">กิจกรรมวันเด็ก</h2>
  </div>
 }
+// The sea in the ticket paints itself all the time. On a phone that took half the frames of the place (19 a second, 1 ม.ค.), so there it is painted once (banner.js) and then stands as a picture, before the thumb gets to it.
+function rest(w:Window|null){
+ if(!w || !touch())return;
+ w.setTimeout(()=>{const c=w.document.querySelector<HTMLCanvasElement>("canvas#sea");if(c)still(c,false).then(i=>{if(i&&c.isConnected){i.id=c.id;i.className=c.className;swap(c,i)}})},900);
+}
 export function EventTicket(){
  const b=BANNERS[0];
  const [size,setSize]=useState({w:0,h:0}),[near,setNear]=useState(false);
@@ -119,9 +125,9 @@ export function EventTicket(){
  useEffect(()=>{
    const el=ref.current!;
    const ro=new ResizeObserver(([e])=>setSize({w:e.contentRect.width,h:e.contentRect.height}));
-   const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setNear(true);io.disconnect()}},{rootMargin:"360px"});
-   ro.observe(el);const off=afterLoader(()=>io.observe(el));
-   return()=>{off();ro.disconnect();io.disconnect()};
+   const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setNear(true);io.disconnect()}},{rootMargin:"360px"}); let early=0;
+   ro.observe(el);const off=afterLoader(()=>{io.observe(el);if(touch())early=window.setTimeout(()=>setNear(true),2600)}); // on a phone it is ready before the thumb gets there
+   return()=>{off();clearTimeout(early);ro.disconnect();io.disconnect()};
  },[]);
  const scale=size.w>760?size.w/1700:size.w>680?1:0.94;
  return <section id="join" className="hh-live-events" aria-label={b.label}>
@@ -130,7 +136,7 @@ export function EventTicket(){
    <div className="hh-live-slide">
      {size.w>0 && near && <iframe title={b.label} src={media+"live/"+b.src} tabIndex={-1} scrolling="no" aria-hidden="true"
       style={{width:size.w/scale,height:size.h/scale,scale:String(scale)}}
-      onLoad={e=>{const doc=e.currentTarget.contentDocument;if(doc){const style=doc.createElement("style");style.textContent=b.trim;doc.head.appendChild(style)}}}/>}
+      onLoad={e=>{rest(e.currentTarget.contentWindow);const doc=e.currentTarget.contentDocument;if(doc){const style=doc.createElement("style");style.textContent=b.trim;doc.head.appendChild(style)}}}/>}
      <a href={b.href} aria-label={b.label}/>
    </div>
   </div>

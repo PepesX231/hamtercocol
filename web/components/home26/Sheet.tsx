@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { afterLoader } from "@/lib/afterLoader";
+import { still, swap, touch } from "./still";
 
 // The ground of everything after the sea: one long old treasure map (review 30 ธ.ค.: from the bright sea into black hurt;
 // "กระดาษลายแทงโจรสลัด ขอบไหม้"). The waves of the sea above run up on it. Below the seniors evening falls on it (--dusk): sand, honey, ember, then the very colour of the ending,
@@ -53,7 +54,7 @@ export function Sheet() {
       const { c, y } = j, top = Number(c.dataset.top), h = parseFloat(c.style.height), k = Math.min(devicePixelRatio || 1, 1.5, 4096 / W), w1 = Math.round(W * k), h1 = Math.round(h * k), n = Math.min(ROWS, h1 - y);
       if (!y) { c.width = w1; c.height = h1; } if (pen.width !== w1 || pen.height !== ROWS) { pen.width = w1; pen.height = ROWS; gl.viewport(0, 0, w1, ROWS); }
       gl.uniform2f(U.r, w1, ROWS); gl.uniform1f(U.k, k); gl.uniform1f(U.top, top + y / k); gl.uniform1f(U.H, H); gl.uniform1f(U.D, D); gl.drawArrays(gl.TRIANGLES, 0, 3);
-      c.getContext("2d")!.drawImage(pen, 0, 0, w1, n, 0, y, w1, n); if (y + n < h1) jobs.unshift({ c, y: y + n, near: (j as { near?: boolean }).near ?? false }); else c.dataset.done = "";
+      c.getContext("2d")!.drawImage(pen, 0, 0, w1, n, 0, y, w1, n); if (y + n < h1) jobs.unshift({ c, y: y + n, near: (j as { near?: boolean }).near ?? false }); else { c.dataset.done = ""; if (touch()) { const my = was; still(c, true).then((i) => { if (i && !dead && my === was && c.isConnected) swap(c, i); }); } }
     };
     const work = () => { run = 0; if (dead) return; for (let n = jobs[0]?.near ? 5 : 1; n-- && jobs.length;) slice(jobs.shift()!); if (jobs.length) run = requestAnimationFrame(work); };
     const go = () => { if (open && !run && jobs.length) run = requestAnimationFrame(work); };
@@ -61,7 +62,7 @@ export function Sheet() {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); open = true; jobs.forEach((j) => { if (j.c === e.target) j.near = true; }); jobs.sort((a, b) => Number(b.near) - Number(a.near)); go(); }), { rootMargin: "900px 0px" });
     const lay = () => {
       raf = 0; W = el.clientWidth; H = el.clientHeight; D = (el.parentElement!.querySelector(".hh-dusk") as HTMLElement)?.offsetHeight || 1; if (!W || !H || was === W + "," + H) return; was = W + "," + H;
-      io.disconnect(); const n = Math.ceil(H / STRIP); while (el.children.length > n) el.lastChild!.remove(); while (el.children.length < n) el.append(document.createElement("canvas"));
+      io.disconnect(); el.querySelectorAll("img").forEach((i) => { URL.revokeObjectURL(i.src); i.remove(); }); const n = Math.ceil(H / STRIP); while (el.children.length > n) el.lastChild!.remove(); while (el.children.length < n) el.append(document.createElement("canvas"));
       [...el.children].forEach((c, i) => { const s = c as HTMLCanvasElement; s.dataset.top = String(i * STRIP); s.style.top = i * STRIP + "px"; s.style.height = Math.min(STRIP + 1, H - i * STRIP) + "px"; delete s.dataset.done; io.observe(s); }); // one line over the next strip, or a hairline shows between them
       jobs = ([...el.children] as HTMLCanvasElement[]).map((c) => ({ c, y: 0, near: false })); go();
     };

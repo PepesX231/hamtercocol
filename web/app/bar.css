@@ -59,3 +59,6 @@ html[data-bar-still] body header.nav .nav-in > a.v[aria-current="page"]::after {
 html[data-bar-still] body header.nav .nav-in > a.v[aria-current="page"],html[data-bar-still] body header.nav .nav-in > a.v[aria-current="page"] span {color:#1b4fc2!important;background:none!important}
 html[data-bar-still] body #main .av-next :is(.avn,.avn-m,.av-in) {box-shadow:none!important}
 }
+
+/* the "!" of HamsQuest stood above the word and was cut by the top of the window (owner, 1 ม.ค.): it stands behind the word now */
+html body header.nav .nav-in>a.nv-q .nq-mk {left:calc(100% + 1px);top:calc(50% - 10px)}

@@ -13,7 +13,7 @@
 :HL["/hamtercocol/next/_next/static/media/e2b1e0023710773f-s.p.3rroua0c3mb_u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/hamtercocol/next/_next/static/media/fb0e2aa825b52995-s.p.3i1t85x_jyyil.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/hamtercocol/next/_next/static/media/fe99e0d97b1bdacf-s.p.2chmmw5jncpj5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/hamtercocol/next/_next/static/chunks/3jaet8yxfuzrn.css","style"]
+:HL["/hamtercocol/next/_next/static/chunks/16-_1zn7wmuxd.css","style"]
 :HL["/hamtercocol/next/legacy/legacy.css","style"]
 :HL["/hamtercocol/next/legacy/body.html","fetch",{"crossOrigin":"anonymous"}]
 :HL["/hamtercocol/next/legacy/manifest.json","fetch",{"crossOrigin":"anonymous"}]
@@ -26,4 +26,4 @@
 3:[["children",{"s":{"n":"id","t":"d","k":"web","s":[]},"h":65632,"c":"$Q4"}]]
 2:[["children",{"s":"r","h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"routes","h":131136,"c":"$Q2"}]]
-0:{"b":"ohKljPW6ZHAuxhM9glKSN","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"3GrXtiu1aphTFJdSmN9lJ","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}

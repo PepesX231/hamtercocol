@@ -19,7 +19,7 @@ export function Finale({ autoScroll: hold0 = true }: { autoScroll?: boolean }) {
     const thumb = matchMedia("(pointer: coarse)").matches, autoScroll = hold0 && !thumb;
     const el = root.current!, q = (s: string) => el.querySelector<HTMLElement>(s)!, sun = q(".h26-sunat"), ham = q(".h26-hero2"), words = [...el.querySelectorAll<HTMLElement>("h2 span")];
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, light = beam(cv.current!), html = document.documentElement;
-    let raf = 0, on = false, start = 0, seen = false, last = 0, mx = 0, tx = 0, size = "", hold = 0, from = 0;
+    let raf = 0, on = false, start = 0, seen = false, last = 0, mx = 0, tx = 0, size = "", was = "", hold = 0, from = 0;
     // the letters as a picture for the shader, at the places where they stand on the page
     const letters = () => {
       const t = document.createElement("canvas"), k = 0.5; t.width = Math.ceil(el.clientWidth * k); t.height = Math.ceil(el.clientHeight * k); const c = t.getContext("2d")!; c.scale(k, k); c.fillStyle = "#fff";
@@ -37,12 +37,12 @@ export function Finale({ autoScroll: hold0 = true }: { autoScroll?: boolean }) {
     const step = (now: number) => {
       if (hold) keep(now);
       raf = 0; const t = calm ? 9 : (now - start) / 1000; mx += (tx - mx) * 0.06;
-      if (on && t > DARK && now - last > 26) {
+      if (on && t > DARK && now - last > (thumb ? 45 : 26)) {
         last = now; el.setAttribute("data-night", ""); const W = el.clientWidth, H = el.clientHeight; if (size !== `${W},${H}`) { size = `${W},${H}`; letters(); }
-        const g = back((t - 1.15) / 1.15), w = ham.offsetWidth; el.style.setProperty("--mx", mx.toFixed(3)); el.style.setProperty("--lit", clamp((t - 1.1) / 0.8).toFixed(3));
+        const g = back((t - 1.15) / 1.15), w = ham.offsetWidth; const lit = clamp((t - 1.1) / 0.8).toFixed(3); if (!thumb) el.style.setProperty("--mx", mx.toFixed(3)); if (lit !== was) { was = lit; el.style.setProperty("--lit", lit); el.toggleAttribute("data-lit", lit === "1.000"); }
         light?.draw({ w: W, h: H, x: sun.offsetLeft + mx * W * 0.03, y: sun.offsetTop, fx: ham.offsetLeft + w * 0.4 - mx * 12, fy: ham.offsetTop + ham.offsetHeight * 0.975, half: w * 0.2, g, line: out((t - DARK) / 0.8) * 1.3, rise: 1 - out((t - 0.8) / 1), flash: calm ? 0 : Math.max(0, 1 - Math.abs(t - 1.5) / 0.45), word: clamp((t - 1.8) / 0.6), t: calm ? 0 : now / 1000 });
       }
-      if (on && (seen || hold) && !calm && !(thumb && t > 7)) raf = requestAnimationFrame(step);
+      if (on && (seen || hold) && !calm && !(thumb && t > 4)) raf = requestAnimationFrame(step);
     };
     const wake = () => { if (!raf) raf = requestAnimationFrame(step); };
     // lights out when the scene has come up far enough, lights on again when the visitor goes back up

@@ -4,7 +4,7 @@
 2. `node bake.js 1.5 front` = กระดาษกับเงา (front.png)
 3. `python3 kids2.py` = ไดคัทน้องๆ จาก `img/win-booth.webp` ด้วยหน้ากาก `../b-*.png` (เก็บกางเกงและของใต้โต๊ะจริงไว้ครบ) ได้ kids.npy
 4. `python3 mix.py` = รวมเป็น burst-l/m.webp และเขียน clip.json (ค่า `HOLE` ใน Premiere.tsx)
-5. คลิป: `bash reel.sh 960 722 25 works-l.mp4` และ `bash reel.sh 560 422 26 works-m.mp4` (Eugation Strike, RE//SLASH, Potatogame, Apocalypis สีลดลงเล็กน้อยไม่ให้แย่งพาดหัว) ตอนจบต่อกับตอนต้นพอดี ภาพนิ่ง works-l/m.webp = เฟรมแรก
+5. คลิป: `bash reel.sh 960 722 21 works-l.mp4` และ `bash reel.sh 560 422 26 works-m.mp4` (Eugation Strike, RE//SLASH, Potatogame, Apocalypis สีลดลงเล็กน้อยไม่ให้แย่งพาดหัว) ตอนจบต่อกับตอนต้นพอดี ภาพนิ่ง works-l/m.webp = เฟรมแรก
 6. รูปคนกับสถานที่: ตัดรูปจาก `img/` เป็น p-*.png แล้ว `node bake.js 2 's31=["p-stage.png",300,206,41,4,0.5,0.5,1.0,0.2]' 's33=["p-class.png",320,186,43,4,0.5,0.5,1.0,0.16]' 's34=["p-iot.png",230,164,44,-4,0.5,0.5,1.0,0.2]' 's35=["p-camp.png",230,176,45,4,0.5,0.5,1.0,0.2]'` ตัวสุดท้ายคือความเบี้ยวของมุม (น้อย = ไม่ตัดโดนคน) แล้วตัดขอบใสเป็น scrap-{stage,class,iot,camp}.webp
 7. เล่มพอร์ตรุ่นพี่ (`scrap-port.webp`) = หนังสือ 3D จริง มีสัน ปก ขอบกระดาษ: แปลงปก `img/dek69-N.webp` เป็น bk-N.png แล้ว `node bakeb.js out.png 'k=2&w=620&h=560&s=.62&rx=-.24&ry=-.14&b=[[1,-120,10,-9,0,12],[6,90,-4,6,18,16]]'` (ปก, x, y, เอียง, สูงจากพื้น, ปกเผยอ) แล้วตัดขอบใส
 8. ปลากระดาษข้อสอบ (`fish-paper1/2.webp`): เปิด `fish.html?k=2&v=0` หรือ `v=1` แบบเดียวกับข้อ 7

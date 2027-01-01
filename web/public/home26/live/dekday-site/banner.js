@@ -1,7 +1,7 @@
 // The top of main.js alone: the sea, the boat and its screen, the letters. The home page shows only this part of the site in its card (Premiere.tsx), so the rest is not loaded there.
 (() => {
 const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
-const RM = matchMedia('(prefers-reduced-motion:reduce)').matches, clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, rnd = (a, b) => a + Math.random() * (b - a);
+const RM = matchMedia('(prefers-reduced-motion:reduce)').matches || matchMedia('(pointer: coarse)').matches /* on a phone it is painted once (owner, 1 ม.ค.: lag) */, clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, rnd = (a, b) => a + Math.random() * (b - a);
 const img = n => { const i = new Image(); i.src = `img/${n}.webp`; return i; }, COIN = img('coin');
 const seenBy = (el, fn, o) => new IntersectionObserver(e => fn(e[e.length - 1].isIntersecting), o).observe(el);
 const fit = (cv, cap = 1.75) => { const r = cv.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, cap), w = Math.round(r.width * k), h = Math.round(r.height * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } return [r.width, r.height, k]; };
