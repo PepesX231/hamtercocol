@@ -2,6 +2,10 @@
 
 For the next person or Claude taking over. Read all of it before changing anything. The owner is strict about look and copy, and many ideas have already been tried and rejected (section 8).
 
+## หน้าแรกจอนอนแบบล่าสุด (1 ม.ค. เจ้าของส่ง apple.com มาเป็นแบบ)
+หัวข้อบรรทัดเดียวกลางจอ → ประโยครองกับปุ่มแถวเดียว → กระดาษฉีกอยู่กลางจอ รูปเรียงลงสองข้างเท่าๆ กัน ห้ามทับรู (ข้อความเก่าในไฟล์นี้ที่บอกว่ารูอยู่ขวาหรือคำอยู่ซ้าย ใช้กับจอตั้งเท่านั้น) จอมือถือคงแบบเดิม
+ลำดับหน้า: หน้าแรก → วันเด็ก → แคมป์ → 2026 Success Story → Hams for Thailand → คำตอบที่ไม่มีในข้อสอบ → Hamster in Top University
+
 ## 1. The project in one minute
 
 - 2026-11-29: Project Track copy = concept only (owner: no "เกม"/"ผลงาน" as the outcome): get "ได้คอนเซ็ปเกม", bubble "ยังไม่มีผลงาน อยากเริ่มคิดเกม", clip tag "ตัวอย่างเกม: COMMAND SELECT", heading swap พอร์ต/คอนเซ็ปเกม. Map scroll cue: one orange chevron (#e07a1f), slow dip every 3.6s (owner: just one line, good colour). Official camp page still says "เกม 1 เกม" — team to fix there.

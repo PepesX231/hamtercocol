@@ -38,9 +38,9 @@ export default function Home() {
       </div>
       <div className="hh-land">
       <Sheet />
-      <Firsts />
       <Story2026 />
       <div className="hh-map-scroll"><MapStage /></div>
+      <Firsts />
       {/* last of all, under the map, and its name: พี่อุ๋ย at the meeting of 30 ธ.ค. */}
       <section id="h26-uni" className="h26-sec">
         <h2 lang="en">Hamster in <span className="nw">Top University</span></h2>

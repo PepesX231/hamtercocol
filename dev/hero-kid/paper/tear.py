@@ -1,11 +1,13 @@
 # The torn exam sheet, made as paper is: the sheet bursts towards us, its lips roll back over the front. Each lip = a rounded fold at the hole, the blank back of the paper with its crinkles and
 # a white, hairy torn edge; a shadow under it. Front layer of the first screen (owner, 1 ม.ค.: the tear in front of all, and its details right). The line of the tear goes round the boy's head, never through it.
 # out: rim-l/m.webp (paper + its shadow), kids-l/m.webp (shadow in the hole + students), clip.json (the hole, for Premiere.tsx). Units = .hs-kid 1000 x 869; picture from (-190,-260), 1192 x 1160.
-import json,numpy as np,cv2
+# `python3 tear.py c` = the one in the middle of a lying screen (rim-c, kids-c, clip-c.json): the sheet closes round the students on the right as well
+import sys,json,numpy as np,cv2
 from PIL import Image
 from scipy.interpolate import splprep,splev
-X0,Y0,w,h=-190,-260,1192,1160; E=2.; W,H=int(w*E),int(h*E); rng=np.random.default_rng(21)
+C=sys.argv[1:2]==['c']; X0,Y0,w,h=-190,-260,1390 if C else 1192,1160; E=2.; W,H=int(w*E),int(h*E); rng=np.random.default_rng(21)
 PTS=[(60,1040),(34,900),(24,800),(33,705),(20,610),(27,530),(24,486),(-2,440),(-14,370),(-10,300),(20,238),(80,184),(150,134),(230,84),(315,32),(400,-14),(490,-44),(600,-50),(705,-30),(800,15),(890,76),(965,150),(1035,245),(1130,400),(1180,1000),(600,1160)]
+if C: PTS=PTS[:PTS.index((890,76))]+[(880,64),(950,118),(1008,180),(1034,245),(1024,300),(996,352),(986,440),(976,530),(980,620),(970,705),(982,800),(974,900),(950,1040),(600,1160)]
 t,_=splprep(np.array(PTS+[PTS[0]]).T,s=0,per=1); c=np.array(splev(np.linspace(0,1,6001)[:-1],t)).T
 L=np.r_[0,np.cumsum(np.hypot(*np.diff(np.vstack([c,c[:1]]),axis=0).T))]; T=L[-1]; N=int(T*2); s=np.arange(N)/N*T; c=np.stack([np.interp(s,L,np.r_[c[:,i],c[0,i]]) for i in(0,1)],1)
 tan=np.roll(c,-1,0)-np.roll(c,1,0); tan/=np.hypot(*tan.T)[:,None]; out=np.stack([tan[:,1],-tan[:,0]],1)   # clockwise on the screen: outwards is to the left of the way
@@ -76,9 +78,11 @@ xx=(np.arange(W)/E+X0)[None]; yy=(np.arange(H)/E+Y0)[:,None]; r_,g_,b_=K[...,0],
 K[...,3]*=hf
 kids=over(K,over(sh(.42*bl(move(K[...,3],6,8),10)*hf),sh(holeS)))
 for nme,a,qq in (('kids',kids,84),('rim',rim,84)):
-    im=Image.fromarray((a*255).clip(0,255).astype('u1')); l=im.resize((1788,1740),Image.LANCZOS) if nme=='kids' else im.resize((2086,2030),Image.LANCZOS); l.save(nme+'-l.webp',quality=qq,alpha_quality=88,method=6); m=im.resize((1120,1090),Image.LANCZOS); m.save(nme+'-m.webp',quality=qq-4,alpha_quality=85,method=6)
-Lf,Tf,Wf,Hf=-40,-84,1042,760; P=fold[::10]; P=P[(P[:,0]<1010)|(P[:,1]>860)]
-json.dump([[round((a-Lf)/Wf*100,1),round((b-Tf)/Hf*100,1)] for a,b in P],open('clip.json','w')); print(len(P))
+    im=Image.fromarray((a*255).clip(0,255).astype('u1'))
+    if C: im.resize((2085,1740),Image.LANCZOS).save(nme+'-c.webp',quality=qq,alpha_quality=88,method=6); continue
+    l=im.resize((1788,1740),Image.LANCZOS) if nme=='kids' else im.resize((2086,2030),Image.LANCZOS); l.save(nme+'-l.webp',quality=qq,alpha_quality=88,method=6); m=im.resize((1120,1090),Image.LANCZOS); m.save(nme+'-m.webp',quality=qq-4,alpha_quality=85,method=6)
+Lf,Tf,Wf,Hf=-40,-84,1100 if C else 1042,760; P=fold[::10]; P=P[(P[:,0]<(2000 if C else 1010))|(P[:,1]>860)]
+json.dump([[round((a-Lf)/Wf*100,1),round((b-Tf)/Hf*100,1)] for a,b in P],open('clip-c.json' if C else 'clip.json','w')); print(len(P))
 bg=np.ones((H,W,3),'f4')*np.array([1,.98,.94]); film=np.array([.45,.66,.80]); bg=bg*(1-hf[...,None])+film*hf[...,None]
 for a in (kids,rim): bg=a[...,:3]*a[...,3:]+bg*(1-a[...,3:])
-v=Image.fromarray((bg*255).clip(0,255).astype('u1')); v.save('see.png'); v.resize((1192,1160),Image.LANCZOS).save('../q.png'); v.crop((300,900,1100,2000)).save('../p.png')
+v=Image.fromarray((bg*255).clip(0,255).astype('u1')); v.save('see.png')
