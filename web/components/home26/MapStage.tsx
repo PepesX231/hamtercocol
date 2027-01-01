@@ -15,16 +15,18 @@ type V3 = { x: number; y: number; z: number };
 type Hook = {
   groups: Map<string, { scale: V3; children: { geometry: { getAttribute(n: string): { count: number; getX(i: number): number; getY(i: number): number; getZ(i: number): number } } }[] }>;
   camera: { zoom: number; top: number; bottom: number; left: number; right: number; matrixWorld: { elements: number[] }; matrixWorldInverse: { elements: number[] }; projectionMatrix: { elements: number[] } };
-  controls: { maxZoom: number }; draw(): void; near?: number; rest?(t: number): boolean;
+  controls: { maxZoom: number }; draw(): void; land?(): void; near?: number; rest?(t: number): boolean | number;
   paint?(all: { code: string; material: { color: { setHex(n: number): void }; emissive: { setHex(n: number): void } } }[]): void; ground?(x: number, z: number, id: string): number; fit?(ids: string[]): number; aim?(at: V3, ids: string[]): void;
 };
 const THICK = 0.24; // how thick the map's pieces are, in its own units
 const size = (w: number) => (w < 700 ? [54, 38] : [84, 57]);
 const PIN_CSS = `
 .map-marker :is(.award-decoration,.marker-core,.marker-ribbon,.building-label){opacity:0!important;visibility:hidden!important}
+.award-constellation,.award-constellation *{animation:none!important}
+html[data-far] *{animation-play-state:paused!important}html[data-far] .character-guides{visibility:hidden!important}
 .map-stage{height:100%!important;min-height:0!important}
 html,html[data-theme],html body,html[data-theme] body,html[data-theme] .map-preview{background:none!important}
-.map-canvas canvas{-webkit-mask:linear-gradient(#0000,#000 var(--f,0px),#000 calc(100% - var(--f,0px)),#0000),linear-gradient(90deg,#0000,#000 var(--f,0px),#000 calc(100% - var(--f,0px)),#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+:is([data-zoom] .map-canvas,.map-canvas[data-zoom]) canvas{-webkit-mask:linear-gradient(#0000,#000 var(--f,0px),#000 calc(100% - var(--f,0px)),#0000),linear-gradient(90deg,#0000,#000 var(--f,0px),#000 calc(100% - var(--f,0px)),#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
 [data-zoom] .map-canvas canvas,.map-canvas[data-zoom] canvas{--f:90px}
 body:has(.map-home) .character-guides{opacity:0!important}body:has(.map-home) .character-guides *{pointer-events:none!important}
 [data-pins] .map-marker{pointer-events:none!important}[data-pins] .map-marker[data-edge]{visibility:hidden}
@@ -78,27 +80,11 @@ export function MapStage() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    // Let the embedded map run its own province landing while it is visible.
-    const node = root.current!;
-    const threshold = Math.min(0.48, innerHeight * 0.48 / Math.max(1,node.offsetHeight));
-    let wait = 0; const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting || entry.intersectionRatio < threshold) return;
-      io.disconnect();
-      if (!matchMedia("(pointer: coarse)").matches) { setNear(true); return; }
-      // a phone starts the map only once the thumb rests: starting it takes a fifth of a second, and that showed as a jerk in the scroll
-      let y = NaN; wait = window.setInterval(() => { const r = node.getBoundingClientRect(), still = scrollY === y; y = scrollY; if (still && r.top < innerHeight && r.bottom > 0) { clearInterval(wait); setNear(true); } }, 160);
-    }, { threshold });
-    io.observe(node);
-    // Fetch the map's files a little early, so the visitor does not look at an empty stage. Names change when map-app is rebuilt.
-    const warm = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      warm.disconnect();
-      ["assets/index-4NlYcTrH.js", "assets/ThailandMap-0eYhqerk.js", "assets/index-D-AdORze.css", "data/thailand-provinces.geojson", "hall-of-fame.json"].forEach((file) => {
-        const link = document.createElement("link"); link.rel = "prefetch"; link.href = "/hamtercocol/map-app/" + file; document.head.append(link);
-      });
-    }, { rootMargin: "150% 0px" });
-    warm.observe(node);
-    return () => { clearInterval(wait); io.disconnect(); warm.disconnect(); };
+    // The map is built behind the loading screen, long before anybody gets to it, and waits above its place (data-wait on the iframe);
+    // it falls the moment the visitor comes down to it (owner, 2 ม.ค.: "โหลดไว้ก่อน พอเลื่อนลงมาก็ตกลงมาเลย"). Built on arrival it froze a phone for most of a second and the works stood up after four.
+    if (document.getElementById("hhL") && !(window as unknown as { __hhSkip?: number }).__hhSkip) { setNear(true); return; }
+    const t = setTimeout(() => setNear(true), 1800); // came from another page, no loading screen: once the first screen has settled
+    return () => clearTimeout(t);
   }, []);
 
   useEffect(() => {
@@ -106,13 +92,13 @@ export function MapStage() {
     const el = root.current!, calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const provOf = new Map<string, string>(), title = el.querySelector<HTMLElement>(".mp-title")!;
     // the map runs under the title and keeps that much room free; so when the title leaves, nothing has to change size
-    const room = () => { const f = el.querySelector("iframe"); if (f) f.dataset.room = String(title.offsetHeight); }; room(); const ro = new ResizeObserver(room); ro.observe(title);
+    const room = () => { const f = el.querySelector("iframe"); if (f) f.dataset.room = String(title.offsetHeight); }; room(); if (!calm) el.querySelector("iframe")!.dataset.wait = ""; const ro = new ResizeObserver(room); ro.observe(title);
     let stop = () => {}, unroll = () => {};
     let loaded = false, dead = false, up = false, lay = 0, fold = 0, sig = "", mo: MutationObserver | null = null, mo2: MutationObserver | null = null;
     const file = fetch("/hamtercocol/map-app/hall-of-fame.json").then((r) => r.json())
       .then((d: { kids: { id: string; province: string }[] }) => d.kids.forEach((k) => provOf.set(k.id, k.province))).catch(() => {});
     // the fall waits until most of the map is really in view (it was over before slow scrollers got there; owner, 25 ธ.ค.)
-    const away = () => { const r = el.getBoundingClientRect(); return document.hidden || Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) < Math.min(r.height, innerHeight) * 0.66; };
+    const away = () => { const r = el.getBoundingClientRect(); return document.hidden || Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) < Math.min(r.height, innerHeight) * 0.5; };
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") el.querySelector("iframe")?.contentDocument?.querySelector<HTMLButtonElement>(".map-home")?.click(); };
 
     const setup = (doc: Document, box: HTMLElement, canvas: HTMLElement, hook: Hook) => {
@@ -197,10 +183,11 @@ export function MapStage() {
         hook.draw(); if (busy) spring = requestAnimationFrame(move);
       };
       const aim = () => { if (!box.hasAttribute("data-pins")) return; if (hot && !hot.isConnected) hot = null; const up = provs(hot); land.forEach((l, c) => { l.goal = tall(l.kids) + (up.has(c) ? 9 : 0); }); if (!spring) { last = performance.now(); spring = requestAnimationFrame(move); } };
-      if (matchMedia("(pointer: coarse)").matches) { // its pins bob for ever: 12 pictures a second are enough for that, none while the thumb moves the page, none at all once nobody has touched it for eight seconds (it was the hottest thing on the page: three quarters of a processor, for ever) (owner, 1 ม.ค.: "แล็ค")
-        let moved = performance.now(), drawn = 0, used = moved; const use = () => { used = performance.now(); }; ["pointerdown", "pointermove", "wheel"].forEach((e) => doc.addEventListener(e, use, { passive: true, capture: true })); const roll = () => { moved = performance.now(); }; window.addEventListener("scroll", roll, { passive: true }); unroll = () => window.removeEventListener("scroll", roll);
-        hook.rest = (t) => { const now = performance.now(); if (now - moved < 180 || now - Math.max(moved, used) > 8000 || t - drawn < 80) return true; drawn = t; return false; };
-      }
+      // Once the works stand, a phone's map is a picture: it is drawn again only while a finger uses it and three seconds after (owner, 2 ม.ค.: "แล็คมาก"; its little scenes used to keep it drawing).
+      // Any screen: nothing is drawn while the page itself moves. The number is how long the map may sleep before it asks again.
+      const coarse = matchMedia("(pointer: coarse)").matches; let moved = 0, used = -9999;
+      { const use = () => { used = performance.now(); }; ["pointerdown", "pointermove", "wheel"].forEach((e) => doc.addEventListener(e, use, { passive: true, capture: true })); const roll = () => { moved = performance.now(); }; window.addEventListener("scroll", roll, { passive: true }); unroll = () => window.removeEventListener("scroll", roll);
+        let drawn = 0; hook.rest = (t) => { const now = performance.now(); if (now - moved < 180) return 120; if (!coarse) return false; if (now - used > 3000) return 250; if (t - drawn < 60) return true; drawn = t; return false; }; }
       hook.controls.maxZoom = 14; hook.near = canvas.clientWidth < 700 ? 38 : 28;
       hook.paint = (all) => {
         const k = px(), lit = provs(hot && hot.isConnected ? hot : null), chosen = canvas.dataset.selectedProvince;
@@ -280,6 +267,7 @@ export function MapStage() {
         if (dead || !loaded || document.hidden || !inView) return;
         if (up) { tidy(); return; }
         if (away()) return;
+        const held = el.querySelector("iframe")!; if ("wait" in held.dataset) { if (!hook.land) return; delete held.dataset.wait; hook.land(); }
         layout();
         if (canvas.dataset.landing === "falling") entered = true;
         if (canvas.dataset.landing !== "settled" || !all().some(pp)) return;
@@ -291,10 +279,13 @@ export function MapStage() {
       };
       file.then(() => { if (dead) return; loaded = true; all().forEach(dress); tick(); });
       mo = new MutationObserver(() => { if (loaded) { all().forEach(dress); tick(); } }); mo.observe(box, { childList: true });
+      // out of sight, or on a phone nobody touches (doze.ts), nothing in the map moves either: the hidden stars on its old pins never stopped
+      const html = doc.documentElement, nap = () => { const far = !inView || document.documentElement.hasAttribute("data-doze"); if (far !== html.hasAttribute("data-far")) html.toggleAttribute("data-far", far); }; nap();
       const watch = new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;
         clearInterval(lay);
-        if (inView) { adjust(); tick(); lay = window.setInterval(tick, 140); }
+        nap();
+        if (inView) { adjust(); tick(); lay = window.setInterval(() => { if (up && performance.now() - moved < 180) return; nap(); tick(); }, 140); }
       });
       watch.observe(el);
       // The stage extends below the sticky viewport. Keep the guide and its speech together.

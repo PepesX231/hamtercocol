@@ -79,7 +79,12 @@ def main():
         # a phone draws the map less often, and not at all while the page moves (MapStage.tsx)
         [
                 "K=e=>{pe=0;let t=le?.active()??!1,",
-                "K=e=>{pe=0;if(!Ye&&globalThis.__hhMap?.rest?.(e)){pe=requestAnimationFrame(K);return}let t=le?.active()??!1,"
+                "K=e=>{pe=0;if(window.frameElement&&`wait`in window.frameElement.dataset){he=null;return}let rz=!Ye&&globalThis.__hhMap?.rest?.(e);if(rz){if(rz===!0)pe=requestAnimationFrame(K);else{let q=-setTimeout(()=>{pe===q&&(pe=requestAnimationFrame(K))},rz);pe=q}return}let t=le?.active()??!1,"
+        ],
+        # data-wait on the iframe: the map is built and its pictures are on the graphics chip, but it falls only when the page calls __hhMap.land()
+        [
+                "qe=e=>{Fe||Ie||Ue||(He??=e,",
+                "qe=e=>{if(!Ue&&!Fe&&!Ie&&window.frameElement&&`wait`in window.frameElement.dataset){globalThis.__hhMap.land=()=>{He=null,Ve=requestAnimationFrame(qe)},Be.forEach(e=>{e.position.y=0}),c.render(u,b),Be.forEach((e,t)=>{e.position.y=mm(0,t,Be.length,Ge)}),c.render(u,b),window.parent.dispatchEvent(new Event(`hh:map`));return}Fe||Ie||Ue||(He??=e,"
         ],
         [
                 "i=r.clone().sub(w.target);Qe(",
