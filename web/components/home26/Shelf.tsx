@@ -15,7 +15,7 @@ export function Shelf() {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { box.current!.dataset.go = ""; io.disconnect(); } }, { threshold: 0.35 });
     io.observe(box.current!);
     // how far each further cover reaches, measured from the places in premiere.css
-    const ro = new ResizeObserver(([e]) => { const w = e.contentRect.width, b = (box.current!.firstElementChild as HTMLElement).offsetWidth; setFit(Math.max(1, Math.min(7, Math.floor(innerWidth <= 860 ? (innerWidth / 2 / b - .95) / .2 : (Math.min(innerWidth, w * 1.2) / 2 / b - .95) / .6)))); });
+    const ro = new ResizeObserver(([e]) => { const w = e.contentRect.width, b = (box.current!.firstElementChild as HTMLElement).offsetWidth; setFit(Math.max(1, Math.min(8, Math.floor(innerWidth <= 860 ? (innerWidth / 2 / b - .93) / .125 : (Math.min(innerWidth, w * 1.2) / 2 / b - .93) / .36)))); });
     ro.observe(box.current!); return () => { io.disconnect(); ro.disconnect(); };
   }, []);
   return (

@@ -10,13 +10,7 @@ import { rip } from "./rip";
 const media = "/hamtercocol/next/home26/", art = media + "world/";
 // The first screen answers three things at a glance (31 ธ.ค., owner: "หน้าแรกคืออะไร มีไว้ทำไม"; เก้น: "สวยแต่ไม่สื่อ"): what Hamster Hub is for (the owner, 1 ม.ค.: to change Thai education, to grow children into the nation's future; said so that it moves, never as an offer) and where that starts (the line under it), that it is true (students
 // whose own game is being played at their booth, the real photo cut out with everything they wear and stand at; an exam sheet is torn open, and behind them play the works of our students: the headline again, without words), where to go (one button). The sea of the page below runs up round him (Sea.tsx), which is why one scrolls.
-// One silent film of four works cut together (works-l/m.mp4) plays inside the tear and rests when it is out of sight; the single films open from the white button.
-const FILMS = [
-  { name: "RE//SLASH", src: media + "reslash.mp4" },
-  { name: "TripOra", src: media + "tripora.mp4" },
-  { name: "ไอดิน", src: img("story-nsc.mp4") },
-  { name: "Apocalypis", src: media + "apocalypis.mp4" },
-];
+// One silent film of four works cut together (works-l/m.mp4) plays inside the tear and rests when it is out of sight.
 // the many first times one has here, one after another (owner, 1 ม.ค.); moved by css alone. Seven words: @keyframes hs-roll counts on it.
 const FIRSTS = ["เกมแรก", "เว็บแรก", "แอปแรก", "ทีมแรก", "เวทีแรก", "ถ้วยแรก", "พอร์ตแรก"];
 // Stuck round the tear like the first paper version (owner, 1 ม.ค.): a game is its own screen, a web sits on a laptop, an app on phones; the three seniors apart, each with the seal of his university; prizes in the winners' hands.
@@ -42,9 +36,9 @@ const tall = () => matchMedia("(max-aspect-ratio:92/100)").matches;
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Premiere() {
-  const [open, setOpen] = useState(false), [live, setLive] = useState(false), [pick, setPick] = useState(0), [torn, setTorn] = useState(false), [burst, setBurst] = useState(false);
+  const [live, setLive] = useState(false), [torn, setTorn] = useState(false), [burst, setBurst] = useState(false);
   const hole = useRef<HTMLDivElement>(null), lips = useRef<HTMLCanvasElement>(null);
-  const dialog = useRef<HTMLDialogElement>(null), film = useRef<HTMLVideoElement>(null);
+  const film = useRef<HTMLVideoElement>(null);
   useEffect(() => afterLoader(() => setLive(true)), []);
   useEffect(() => { if (!live) return; if (calm()) { setBurst(true); setTorn(true); return; } return rip(hole.current!, lips.current!, tall() ? HOLE : HOLE_C, tall(), () => setBurst(true), () => setTorn(true)); }, [live]);
   useEffect(() => {
@@ -52,8 +46,7 @@ export function Premiere() {
     const timer = window.setTimeout(() => goTo("h26-courses", false), 750);
     return () => clearTimeout(timer);
   }, []);
-  const mouse = useRef(false); // pressed with a pointer: no keyboard frame is left on the button after the film closes
-  // the film in the tear: fetched after the page stands, plays only while it is seen and no other film is open
+  // the film in the tear: fetched after the page stands, plays only while it is seen
   useEffect(() => {
     const v = film.current;
     if (!live || !v || calm()) return;
@@ -62,13 +55,12 @@ export function Premiere() {
   }, [live]);
   useEffect(() => {
     const v = film.current;
-    if (!torn || open || !v || calm()) return; // the film starts when the paper is open
+    if (!torn || !v || calm()) return; // the film starts when the paper is open
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); });
     io.observe(v);
     return () => { io.disconnect(); v.pause(); };
-  }, [torn, open]);
-  useEffect(() => { if (open) dialog.current?.showModal(); }, [open]);
-  return (
+  }, [torn]);
+  return (<>
     <section className="hs" aria-labelledby="hs-title" data-live={live || undefined} data-burst={burst || undefined} data-torn={torn || undefined}>
       <Exam />
       <figure className="hs-kid">
@@ -89,19 +81,11 @@ export function Premiere() {
       <div className="hs-say">
         <h1 id="hs-title"><span>เด็กไทย<em>เก่งกว่า<svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 15C60 6 150 4 294 9C210 11 120 15 62 22" /></svg></em></span> <span>ที่ข้อสอบวัดได้</span></h1>
         <p>ที่นี่ไม่ได้ท่องจำอนาคต <b>แต่สร้างมันเอง</b></p>
-        <div className="hs-do">
-          <button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button>
-          <button type="button" className="hs-see" onClick={(e) => { mouse.current = e.detail > 0; setPick(0); setOpen(true); }}>ดูคลิป<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3 21 12 6 21Z" /></svg></button>
-        </div>
       </div>
-      <dialog ref={dialog} className="hh-screen" aria-label="คลิปของนักเรียน" onClose={() => { setOpen(false); if (mouse.current) (document.activeElement as HTMLElement | null)?.blur(); }} onClick={e => { if (e.target === e.currentTarget) dialog.current?.close(); }}>
-        {open && <div>
-          <div className="hh-bar">{FILMS.map((f, i) => <button key={f.name} type="button" className="hh-pick" aria-pressed={i === pick} onClick={() => setPick(i)}>{f.name}</button>)}<button autoFocus type="button" className="hh-shut" aria-label="ปิดวิดีโอ" onClick={() => dialog.current?.close()}>×</button></div>
-          <video key={pick} src={FILMS[pick].src} controls autoPlay playsInline loop aria-label={FILMS[pick].name} />
-        </div>}
-      </dialog>
     </section>
-  );
+    {/* the one button floats on the water at the foot of the first screen, in the middle, as on apple.com (owner, 1 ม.ค.); it stands outside .hs because the sea is painted over that */}
+    <div className="hs-do" data-live={live || undefined}><button type="button" className="hs-want" onClick={() => goTo("h26-courses", !calm())}>เริ่มเส้นทางของน้อง<Arrow /></button></div>
+  </>);
 }
 
 const BANNERS = [

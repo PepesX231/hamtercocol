@@ -10,16 +10,7 @@
   @keyframes hh-paper { from { opacity:.5; transform:translateY(18px) } }
   @keyframes hh-slide { from { opacity:0; scale:.8; transform:translateX(35%) } }
 }
-html:has(.hh-screen[open],.hh-cover[open],.hh-newyear[open]) { overflow:hidden; }
-.hh-screen { width:min(94vw,calc(148svh - 80px),1280px); margin:auto; padding:0; background:#16120f; color:white; border:none; overflow:auto; max-height:95svh; }
-.hh-screen::backdrop { background:#120c08e8; }
-.hh-screen video { width:100%; display:block; aspect-ratio:16/9; background:black; }
-.hh-bar { display:flex; align-items:center; gap:12px; padding:4px 6px 4px 18px; font-size:17px; }
-.hh-bar span { color:#ffcf80; font-size:.9em; }
-.hh-bar .hh-shut { margin-left:auto; font:32px/1 Arial,sans-serif; width:44px; height:44px; flex:none; }
-.hh-bar .hh-pick { min-height:44px; padding:0 .7em; color:#cfc6bd; font:500 1em/1.2 var(--head); white-space:nowrap; }
-.hh-bar .hh-pick[aria-pressed=true] { color:#ffd23f; }
-@media(hover:hover) { .hh-bar .hh-pick:hover { color:#fff; } }
+html:has(.hh-cover[open],.hh-newyear[open]) { overflow:hidden; }
 @media(prefers-reduced-motion:no-preference) {
   @keyframes hh-tide { from{transform:translateY(3px) rotate(-1.3deg)}to{transform:translateY(-4px) rotate(1.3deg)} }
 }
@@ -33,11 +24,6 @@ html:has(.hh-screen[open],.hh-cover[open],.hh-newyear[open]) { overflow:hidden; 
 .hh-edition .h26-fin button.h26-btn { color:var(--ink); }
 @media(min-width:861px){ .hh-edition .h26-bend { --th:min(25vw,51svh,455px); } }
 @media(max-width:860px){
-  .hh-bar { font-size:14px; padding-left:10px; }
-  .hh-bar span { display:none; }
-  .hh-bar { gap:0; padding:4px 2px; justify-content:space-between; font-size:clamp(12px,3.7vw,15px); }
-  .hh-bar .hh-pick { padding:0 .45em; }
-  .hh-bar .hh-shut { margin:0; }
   .hh-games h2,.hh-year h2 { font-size:clamp(26px,7vw,46px); }
   .hh-edition .h26-fin .h26-go { gap:6px; }
   .hh-edition .h26-fin .h26-btn { padding:0 10px; font-size:clamp(14px,4.05vw,18px); }
@@ -269,9 +255,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 @media(prefers-reduced-motion:reduce) {.hs-roll {animation:none}}
 .hs-do {display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:calc(var(--f)*.5)}
 .hs-want {min-height:max(58px,min(var(--f)*.86,var(--h)*.09))}
-.hs-see {white-space:nowrap;display:inline-flex;align-items:center;gap:.5em;min-height:max(52px,min(var(--f)*.68,var(--h)*.072));font:500 max(18px,calc(var(--f)*.26))/1.2 var(--head)}
-.hs-see svg {width:.9em;height:.9em}
-.hs :is(.hs-want,.hs-see):focus-visible {outline:3px solid #2b2358;outline-offset:5px}
+.hs-want:focus-visible {outline:3px solid #2b2358;outline-offset:5px}
 @media(prefers-reduced-motion:no-preference) {
  .hs :is(h1 span,p,.hs-do) {transition:translate .8s cubic-bezier(.2,1.15,.4,1),opacity .35s}
  /* the sheet bursts open (rip.ts), the students and the pictures shoot out of it, and the painted rim lies down over the drawn lips */
@@ -291,22 +275,20 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 /* a wide window: the works spread towards the words */
 /* a lying screen (owner, 1 ม.ค., after apple.com): one line, one sentence, the buttons, and under them in the middle the torn sheet; the pictures stand down both its sides, never over it */
 @media(min-aspect-ratio:92/100) {
- .hs {--f:min(var(--h)*.1,7vw);--do:max(56px,var(--f)*.7);--kid:min((var(--h) - var(--f)*1.62 - var(--do) - 72px)/.968,64vw)}
- .hs-say {left:0;right:0;width:fit-content;margin:auto;top:70px;translate:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;column-gap:calc(var(--f)*.42);max-width:calc(var(--f)*13)}
- .hs h1 {flex:0 0 100%;text-align:center;line-height:1.3} .hs h1 span {display:inline-block}
- .hs-say p {margin:0;font-size:calc(var(--f)*.34);line-height:1.5}
- .hs-do {flex-wrap:nowrap;gap:14px;margin:0;padding-top:calc(var(--f)*.1)} .hs-say p {padding-top:calc(var(--f)*.1)}
- .hh-edition .hs .hs-do button {min-height:calc(var(--do)*.94);font-size:max(17px,calc(var(--f)*.24))!important}
+ .hs {--h:calc(max(620px,100svh) - 54px);--f:min(var(--h)*.112,7.2vw);--kid:min((var(--h) - var(--f)*2.1 - 74px)/.968,64vw)}
+ .hs-say {left:0;right:0;width:fit-content;margin:auto;top:68px;translate:none;text-align:center}
+ .hs h1 {line-height:1.3} .hs h1 span {display:inline-block}
+ .hs-say p {margin:calc(var(--f)*.2) 0 0;font-size:calc(var(--f)*.34);line-height:1.5}
  .hs-kid {right:auto;left:calc(50% - var(--kid)*.504)}
  .hs-burst {width:139%} .hs-film {width:110%} .hs-film :is(img,video) {top:-25%;height:125%} .hs-lips {width:175%}
  .hs-kid .hs-bit {--fx:calc((50 - var(--x))*var(--kid)/100)}
  .hs-r-road {--x:-4;--y:6;--w:36;--r:-7deg} .hs-r-web {--x:-24;--y:31;--w:35} .hs-r-kmitl {--x:-20;--y:58;--w:22} .hs-r-slash {--x:-41;--y:80;--w:31} .hs-r-app {--x:-15;--y:85;--w:24}
- .hs-r-mit {--x:107;--y:1.5;--w:29;--r:3deg} .hs-r-idin {--x:124.5;--y:27;--w:27;--r:5deg} .hs-r-chula {--x:117;--y:60;--w:19} .hs-r-stress {--x:139;--y:73;--w:19;--r:6deg} .hs-r-ku {--x:115.5;--y:84;--w:18}
+ .hs-r-mit {--x:108;--y:4;--w:29;--r:3deg} .hs-r-idin {--x:124.5;--y:27;--w:27;--r:5deg} .hs-r-chula {--x:117;--y:60;--w:19} .hs-r-stress {--x:139;--y:73;--w:19;--r:6deg} .hs-r-ku {--x:115.5;--y:84;--w:18}
  .hs-kid .hs-r-slap {display:none}
 }
 @media(min-aspect-ratio:92/100) and (max-aspect-ratio:150/100) {.hs-kid :is(.hs-r-slash,.hs-r-stress) {display:none}}
 @media(max-aspect-ratio:92/100) {
- .hs {--h:max(100svh,122vw + 330px);--f:min(12vw,var(--h)*.055);--kid:clamp(100vw,(var(--h) - var(--f)*6.1 - 200px)*1.02,106vw)}
+ .hs {--h:calc(max(100svh,122vw + 268px) - 84px);--f:min(12vw,var(--h)*.06);--kid:clamp(100vw,(var(--h) - var(--f)*6.1 - 130px)*1.02,106vw)}
  .hs-say {left:max(20px,5vw);right:max(20px,5vw);top:80px;translate:none}
  .hs h1 {line-height:1.27}
  .hs-say p {font-size:min(var(--f)*.46,4.9vw)}
@@ -315,7 +297,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs-kid {right:calc(50vw - var(--kid)/2);bottom:0}
  .hs-r-web {--x:19;--y:-21;--w:33;--r:-5deg} .hs-r-kmitl {--x:9;--y:-3;--w:17.5;--r:-4deg} .hs-r-mit {--x:50;--y:-15.5;--w:28;--r:1deg} .hs-r-chula {--x:70;--y:-23;--w:15.5;--r:3deg} .hs-r-idin {--x:87.5;--y:-18;--w:24;--r:4deg} .hs-r-slap {--x:21;--y:19;--w:15;--r:-8deg} .hs-r-ku {--x:90.5;--y:25.5;--w:16;--r:5deg} .hs-kid :is(.hs-r-slash,.hs-r-app,.hs-r-road,.hs-r-stress) {display:none}
  .hs-kid figcaption {left:35%;top:7%;width:43%;height:22.1%;font-size:calc(var(--kid)*.0325)} /* clear of the legs on the stage and of his hair */
- @media(min-width:600px) {.hs {--kid:min(100vw,(var(--h) - var(--f)*6.1 - 215px)*1.02)} .hs-kid {right:0} .hs-kid figcaption {left:36%;top:9%;width:40%;height:19.2%;font-size:calc(var(--kid)*.03)}}
+ @media(min-width:600px) {.hs {--h:calc(100svh - 84px);--kid:min(100vw,(var(--h) - var(--f)*3.5 - 80px)/1.1)} .hs-kid {right:0} .hs-kid figcaption {left:36%;top:9%;width:40%;height:19.2%;font-size:calc(var(--kid)*.03)}}
 }
 
 
@@ -523,12 +505,11 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-dusk {position:relative;height:clamp(340px,52svh,560px)}
 .hh-dusk i {position:absolute;inset:48% 0 0}
 .hh-land:has(.hh-sheet:not([data-on])) .hh-dusk {background:linear-gradient(#f8ecd2,#e07a24 45%,#5a1c0c 70%,#0b0710)}
-.hh-uni-say {margin:10px 0 clamp(8px,1.6vw,24px);font:600 clamp(17px,1.5vw,22px)/1.5 var(--font-display)}
 .hh-edition #h26-uni .h26-shelf {width:100%}
-@media(min-width:861px) {.hh-edition #h26-uni .h26-shelf {--bw:clamp(170px,min(21vw,34svh),290px)}}
+@media(min-width:861px) {.hh-edition #h26-uni .h26-shelf {--bw:clamp(160px,min(17.5vw,31svh),270px)}}
 /* fewer covers, further apart: every face can be seen, and the pictures are the proof */
 @media(min-width:861px) {
- .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.44 + var(--d)*.64))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-34deg))}
+ .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.46 + var(--d)*.4))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-34deg))}
 }
 
 /* The camps: together as wide as the event above. The one with class dates is the big one, the other waits beside it. */
@@ -614,11 +595,11 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* The one button of the page: thick, with an edge you can push down, in the mascots' own dark line. The same in the first screen and at the end. */
 .hh-edition :is(.hs-want,.h26-fin button.h26-btn) {--lift:clamp(6px,.5vw,9px);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.7em;padding:0 .7em 0 1.15em;border:3px solid #332b63!important;background:linear-gradient(#ffe07a 0 9%,#ffc93c 9%)!important;color:#2b2358!important;font:600 max(21px,calc(var(--u,8px)*2.9))/1.2 var(--head);white-space:nowrap;box-shadow:0 var(--lift) 0 #332b63,0 calc(var(--lift) + 12px) 22px -6px #0a4d8a66!important;transform:none;transition:transform .12s,box-shadow .12s,background .2s!important;cursor:pointer}
 /* on the yellow it is the dark one */
-.hh-edition .hs .hs-do .hs-want {background:#2b2358!important;color:#fff!important;box-shadow:0 var(--lift) 0 #120d33!important;border-color:#2b2358!important}
-.hh-edition .hs .hs-do .hs-want svg {background:#ffc93c!important;color:#2b2358!important}
-@media(min-width:701px) {.hh-edition .hs .hs-do .hs-want {font-size:max(20px,calc(var(--f)*.28))}}
-.hh-edition .hs .hs-do .hs-want:hover {background:#3a3174!important;box-shadow:0 calc(var(--lift) + 2px) 0 #120d33!important}
-.hh-edition .hs .hs-do .hs-want:active {box-shadow:0 0 0 #120d33!important}
+.hh-edition .hs-do .hs-want {background:#2b2358!important;color:#fff!important;box-shadow:0 var(--lift) 0 #120d33!important;border-color:#2b2358!important}
+.hh-edition .hs-do .hs-want svg {background:#ffc93c!important;color:#2b2358!important}
+@media(min-width:701px) {.hh-edition .hs-do .hs-want {font-size:max(20px,calc(var(--f)*.28))}}
+.hh-edition .hs-do .hs-want:hover {background:#3a3174!important;box-shadow:0 calc(var(--lift) + 2px) 0 #120d33!important}
+.hh-edition .hs-do .hs-want:active {box-shadow:0 0 0 #120d33!important}
 .hh-edition :is(.hs-want,.h26-fin button.h26-btn) svg {width:1.5em;height:1.5em;flex:none;padding:.28em;background:#332b63;color:#fff;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
 .hh-edition :is(.hs-want,.h26-fin button.h26-btn):hover {background:linear-gradient(#ffeb9e 0 9%,#ffd75c 9%)!important;transform:translateY(-2px)!important;box-shadow:0 calc(var(--lift) + 2px) 0 #332b63,0 calc(var(--lift) + 16px) 26px -6px #0a4d8a66!important}
 .hh-edition :is(.hs-want,.h26-fin button.h26-btn):hover svg {transform:translateX(5px)}
@@ -636,14 +617,9 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* while its pieces fall the map fades out under its title, so nothing crosses the words or is cut at the top */
 .hh-land .h26-mapsec:not([data-up]):not([data-sheet]) iframe {mask-image:linear-gradient(transparent clamp(56px,8vw,130px),#000 clamp(110px,14vw,230px))}
 .hh-edition #h26-uni {padding-top:clamp(20px,2vw,32px)}
-.hh-shoal {position:absolute;z-index:-1;inset:0 0 clamp(150px,13vw,210px);overflow:clip;pointer-events:none}
-.hh-shoal span {position:absolute;left:0;width:clamp(38px,3.6vw,58px);animation:hhSwim 30s linear infinite}
-.hh-shoal span[data-back] {animation-direction:reverse}
-.hh-shoal img {display:block;width:100%;height:auto;filter:drop-shadow(0 12px 5px #0a4f8a59);animation:hhFin 1.1s ease-in-out infinite alternate}
-.hh-shoal span[data-back] img {scale:-1 1}
-@keyframes hhSwim {from {transform:translateX(-90px)} to {transform:translateX(calc(100vw + 30px))}}
-@keyframes hhFin {from {transform:translateY(-5px) rotate(-3deg)} to {transform:translateY(5px) rotate(3deg)}}
-@media(prefers-reduced-motion:reduce) {.hh-shoal img {animation:none!important} .hh-shoal {display:none}}
+.hh-shoal {position:absolute;z-index:-1;inset:0;overflow:clip;pointer-events:none}
+.hh-shoal canvas {position:absolute;left:0;top:0;will-change:transform}
+@media(prefers-reduced-motion:reduce) {.hh-shoal {display:none}}
 
 /* Phone (owner, 31 ธ.ค.: "มันยาวเกินไปไหม"): the things for sale are short cards, words on the left and the picture on the right, as wide as the event.
    Headings stand in the middle and past the first screen the bar keeps only the round mark, so its name never lies on top of a heading. */
@@ -687,13 +663,13 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-sea {top:-190px}
 /* a phone shows three covers and all three whole, inside the screen */
 @media(max-width:860px) {
- .hh-edition #h26-uni .h26-shelf {--bw:min(42vw,240px)}
- .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.50 + var(--d)*.22))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-34deg))}
+ .hh-edition #h26-uni .h26-shelf {--bw:min(38vw,220px)}
+ .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.50 + var(--d)*.14))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-34deg))}
 }
 
 /* Whatever can be pressed looks like it (20, owner: "อะไรที่เป็นปุ่ม กดได้ต้องดูกดได้น่ากด"): one family with the main button, a dark line, a thick edge under it, and it goes down under the finger.
    Yellow = go on; white = look at something. Nothing else on the page wears this edge. */
-.hh-edition :is(.hs-see,.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.h26-fin a.h26-line) {--e:5px;border:3px solid #332b63!important;border-radius:0;box-shadow:0 var(--e) 0 #332b63!important;color:#2b2358!important;transition:translate .1s,box-shadow .1s,background .2s;-webkit-tap-highlight-color:transparent}
+.hh-edition :is(.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.h26-fin a.h26-line) {--e:5px;border:3px solid #332b63!important;border-radius:0;box-shadow:0 var(--e) 0 #332b63!important;color:#2b2358!important;transition:translate .1s,box-shadow .1s,background .2s;-webkit-tap-highlight-color:transparent}
 .hh-edition :is(.hh-camp .hh-camp-out,#h26-uni .h26-arrows button) {background:#ffc93c!important}
 .hh-edition .h26-fin a.h26-line {--e:clamp(6px,.5vw,9px);border-color:#04502a!important;box-shadow:0 var(--e) 0 #04502a!important;color:#03301a!important}
 .hh-edition .hh-camp .hh-camp-out {padding:9px 14px;font:600 18px/1.3 var(--head)}
@@ -703,18 +679,13 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 @media(hover:hover) {
  .hh-edition :is(.hh-camp:hover .hh-camp-out,#h26-uni .h26-arrows button:hover) {background:#ffd96a!important}
 }
-.hh-edition :is(.hs-see:active,.hh-camp:active .hh-camp-out,#h26-uni .h26-arrows button:active,.h26-fin a.h26-line:active) {translate:0 var(--e);box-shadow:0 0 0 #332b63!important}
+.hh-edition :is(.hh-camp:active .hh-camp-out,#h26-uni .h26-arrows button:active,.h26-fin a.h26-line:active) {translate:0 var(--e);box-shadow:0 0 0 #332b63!important}
 .hh-edition .hh-year h2:active .hh-year-play {translate:0 5px;box-shadow:0 0 0 #332b63}
 .hh-edition .hh-year button:active + h2 .hh-year-play {translate:0 5px;box-shadow:0 0 0 #332b63}
 .hh-edition .h26-book:active {filter:brightness(1.05)}
 @media(max-width:700px) {.hh-edition .hs-want {white-space:nowrap}}
 @media(max-width:700px) {.hh-edition .hh-camp-web .hh-camp-out {bottom:15px;padding:5px 12px}}
 @media(max-width:700px) {.hh-edition .hs-want {flex:1;justify-content:space-between;font-size:max(15px,5.1vw)!important;gap:.4em;padding:0 .5em 0 .8em!important}}
-.hh-edition .hs-see {background:#fff}
-.hh-edition .hs-see {padding:0 .9em}
-.hh-edition .hs-see svg {color:#c22f12}
-@media(hover:hover) {.hh-edition .hs-see:hover {background:#fff3c4}}
-@media(max-width:700px) {.hh-edition .hs-see {font-size:max(14px,4.3vw);padding:0 .7em}}
 /* the web camp is drawn 1.28 times as large on a wide screen, its button is not: the same button as on the game beside it, clear of the phone and of the words */
 @media(min-width:1000px) {
  .h26 .hh-camp-web .hh-camp-out {zoom:.78125;left:28px;bottom:54px;z-index:3}
@@ -756,21 +727,29 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 
 /* Buttons without the heavy frame (owner, 1 ม.ค.: "ปุ่มมันดูไม่สวยเลย"): one clean block of colour on an edge of the same colour, darker, and it still goes down under the finger.
    Navy = the main one, yellow = go on, white = look at something, green = LINE. */
-.hh-edition :is(.hs-want,.hs-see,.h26-fin button.h26-btn,.h26-fin a.h26-line,.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-rail-go,.hh-firsts-all,.hh-year-play) {border:0!important}
+.hh-edition :is(.hs-want,.h26-fin button.h26-btn,.h26-fin a.h26-line,.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-rail-go,.hh-firsts-all,.hh-year-play) {border:0!important}
 .hh-edition :is(.h26-fin button.h26-btn,.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-rail-go,.hh-year-play) {--lip:#dd8f12;background:#ffc93c!important}
 .hh-edition .h26-fin button.h26-btn {box-shadow:0 var(--lift) 0 var(--lip)!important}
 .hh-edition .h26-fin button.h26-btn:hover {background:#ffd75c!important;box-shadow:0 calc(var(--lift) + 2px) 0 var(--lip)!important}
 .hh-edition .h26-fin button.h26-btn:active {box-shadow:0 0 0 var(--lip)!important}
 .hh-edition :is(.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-rail-go,.hh-year-play) {box-shadow:0 5px 0 var(--lip)!important}
-.hh-edition :is(.hs-see,.hh-firsts-all,#no#no) {background:#fff;color:#2b2358!important;box-shadow:0 5px 0 #d8cbb4,0 12px 18px -8px #5a3a1a4d!important}
+.hh-edition :is(.hh-firsts-all,#no#no) {background:#fff;color:#2b2358!important;box-shadow:0 5px 0 #d8cbb4,0 12px 18px -8px #5a3a1a4d!important}
 .hh-edition :is(.hh-camp:active .hh-camp-out,#h26-uni .h26-arrows button:active,.hh-rail-go:active,.hh-year h2:active .hh-year-play,.hh-year button:active + h2 .hh-year-play) {translate:0 5px;box-shadow:0 0 0 var(--lip)!important}
-.hh-edition :is(.hs-see,.hh-firsts-all,#no#no):active {translate:0 5px;box-shadow:0 0 0 #d8cbb4!important}
+.hh-edition :is(.hh-firsts-all,#no#no):active {translate:0 5px;box-shadow:0 0 0 #d8cbb4!important}
 .hh-edition #h26-uni .h26-arrows {gap:12px}
 .hh-edition #h26-uni .h26-arrows button {width:62px;height:54px;color:#2b2358!important}
 .hh-edition #h26-uni .h26-arrows button svg {width:28px;height:28px}
 .hh-edition .h26-fin :is(a.h26-line,#no#no) {box-shadow:0 var(--e) 0 #03893b!important}
 .hh-edition .h26-fin :is(a.h26-line,#no#no):active {box-shadow:0 0 0 #03893b!important}
-@media(max-aspect-ratio:92/100) {.hh-edition .hh-offers .hh-live-events {padding-top:30px} .hh-shoal span:first-child {display:none}}
+@media(max-aspect-ratio:92/100) {.hh-edition .hh-offers .hh-live-events {padding-top:30px}}
 
-/* the white button carries the same yellow square as the dark one, with the play mark of 2026 */
-.hh-edition .hs .hs-see {gap:.7em;padding:0 .7em 0 1.05em} .hh-edition .hs .hs-see svg {width:1.5em;height:1.5em;padding:.28em .2em .28em .32em;background:#ffc93c;color:#2b2358}
+
+/* the one button, on the water at the foot of the first screen */
+.hs-do {position:relative;z-index:5;height:0;margin:0;display:flex;justify-content:center;align-items:flex-start;gap:0}
+.hh-edition .hs-do .hs-want {top:-24px;min-height:62px;font-size:clamp(20px,1.5vw,27px)!important;padding:0 .7em 0 1.15em!important}
+.hh-edition .hh-offers .hh-live-events {padding-top:clamp(56px,4.6vw,84px)}
+@media(max-aspect-ratio:92/100) {.hh-edition .hs-do .hs-want {top:8px;flex:none;gap:.8em;font-size:clamp(19px,5.3vw,26px)!important} .hh-edition .hh-offers .hh-live-events {padding-top:96px}}
+@media(prefers-reduced-motion:no-preference) {.hs-do .hs-want {transition:translate .8s .3s cubic-bezier(.2,1.15,.4,1),opacity .35s .3s,transform .12s,box-shadow .12s,background .2s!important} .hs-do:not([data-live]) .hs-want {opacity:0;translate:0 24px}}
+/* the New Year film after Mo's is an upright one */
+.hh-newyear[data-tall] {width:min(100vw,calc((100svh - 130px)*.5625))} .hh-newyear[data-tall] video {aspect-ratio:9/16}
+@media(max-aspect-ratio:92/100) and (max-height:700px) {.hh-edition .hs-do .hs-want {top:-48px} .hs {--f:min(12vw,var(--h)*.053)} .hs-say {top:68px}}

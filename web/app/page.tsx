@@ -44,7 +44,6 @@ export default function Home() {
       {/* last of all, under the map, and its name: พี่อุ๋ย at the meeting of 30 ธ.ค. */}
       <section id="h26-uni" className="h26-sec">
         <h2 lang="en">Hamster in <span className="nw">Top University</span></h2>
-        <p className="hh-uni-say">รุ่นพี่ DEK69 กดดูชื่อกับคณะได้</p>
         <Shelf />
       </section>
       <div className="hh-dusk" aria-hidden="true"><i /></div>

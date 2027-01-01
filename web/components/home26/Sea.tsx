@@ -13,17 +13,16 @@ const FRAG = `#version 300 es
 precision highp float; out vec4 o; uniform sampler2D tx; uniform vec2 r,at; uniform float k,T,L,H,tide,rise; uniform vec4 box[${MAX}]; uniform float rad;
 ${SEA}
 float rb(vec2 p,vec2 b,float q){ vec2 a=abs(p)-b+q; return length(max(a,0.))+min(max(a.x,a.y),0.)-q; }
-float lobe(float x){ return x*(1.6-.6*x); } // full and round, and flat where it starts: no sharp corner in the edge of a wave
 float soft4(vec2 p,float l,float w){ return (texture(tx,p-vec2(w*1.5,0.),l).g+texture(tx,p-vec2(w*.5,0.),l).g+texture(tx,p+vec2(w*.5,0.),l).g+texture(tx,p+vec2(w*1.5,0.),l).g)*.25; } // smooth, without the corners of one stretched texel
 // a shore: three waves run up over the land one after another, stretch into tongues, and slide back. Each leaves it wet for a while.
 vec4 shore(vec2 px,float y,vec3 c,float tide,float seed,float soak){
   vec2 q=px/430.+seed; q.x+=.05*sin(q.y*6.+T*.5); float front=-1e3, low=soak<1.?9.:22., damp=0., back=0., sum=0.;
   for(int i=0;i<3;i++){ float f=T/10.5+float(i)/3., id=floor(f)*3.+float(i), ph=fract(f), go=ph<.42?1.-pow(1.-ph/.42,2.4):1.-smoothstep(.42,1.,ph), top=ph<.42?go:1.;
-    float s=id*.731, a=soft4(vec2(q.x*.17+s,s*1.7+T*.0012),4.6,.012), b=soft4(vec2(q.x*.42-s,s+.3+T*.004),4.2,.009), n=.10+1.05*lobe(smoothstep(.20,.62,a))+.34*lobe(smoothstep(.20,.66,b))+.035*sin(px.x*.017+T*1.1+s*9.); // round lobes, narrow gaps between them
+    float s=id*.731, u=px.x*.0066+s*4.1, n=.56+.25*sin(u+.5*sin(u*.43+T*.03))+.14*sin(u*2.3+1.7+T*.05)+.05*sin(u*5.1-T*.11)+.10*(soft4(vec2(q.x*.5-s,s+T*.003),3.,.006)-.45); // long round curves that run into each other: no tongues, no points (owner, 1 ม.ค.: "ขอสวยๆ กว่านี้ แต่ลดลง")
    
-    float e=low+tide*n*go, m=low+tide*n*top; front=max(front,e); float pull=exp(clamp(e,0.,400.)*.06-12.); sum+=pull; back+=pull*(ph<.42?0.:smoothstep(.42,.75,ph)); damp=max(damp,smoothstep(6.,-46.,y-m)*(1.-smoothstep(.55,1.,ph))); }
-  back/=sum; float d=front-y, lace=seaNet(tx,q*vec2(1.5,1.1),T), hug=exp(-max(d,0.)/(26.+60.*back)), g=fwidth(lace)+.01;
-  float edge=smoothstep(-1.,1.,d), rim=(5.+9.*seaN(tx,q*.9+T*.02))*(soak<1.?.55:1.), white=max(smoothstep(rim+1.5,rim-1.5,d),smoothstep(.62-g,.62+g,lace+hug*(soak<1.?.1:.42)-.0022*max(d,0.))*smoothstep(170.,30.,d)*(soak<1.?0.:.85)); // no lace under the first screen: cut off there it lay in the water like a grey smear (owner, 1 ม.ค.)
+    float e=low+tide*n*go, m=low+tide*n*top; float pull=exp(clamp(e,0.,400.)*.06-12.); sum+=pull; back+=pull*(ph<.42?0.:smoothstep(.42,.75,ph)); damp=max(damp,smoothstep(6.,-46.,y-m)*(1.-smoothstep(.55,1.,ph))); }
+  back/=sum; front=(log(sum)+12.)/.06; float d=front-y; // the rim, then two thin broken lines of foam that follow it
+  float edge=smoothstep(-1.,1.,d), rim=(3.5+5.*seaN(tx,q*.9+T*.02))*(soak<1.?.55:1.), white=max(smoothstep(rim+1.5,rim-1.5,d),(soak<1.?0.:1.)*max(.62*smoothstep(2.4,.5,abs(d-21.-7.*sin(px.x*.011+T*.4)-10.*back))*smoothstep(.34,.56,seaN(tx,q*.55-T*.008)),.34*smoothstep(1.8,.4,abs(d-46.-12.*sin(px.x*.007-T*.3+1.)-16.*back))*smoothstep(.40,.60,seaN(tx,q*.4+T*.007+.3)))); // no lace under the first screen: cut off there it lay in the water like a grey smear (owner, 1 ม.ค.)
   float thin=smoothstep(150.,0.,d)*smoothstep(0.,90.,y); vec3 w=mix(c,vec3(.47,.84,.98),thin*(soak<1.?.45:.72)); w=mix(w,vec3(.96,1.,1.),white); float aw=edge*mix(1.,mix(.80,.96,white),thin);
   float wet=max(damp*.24,edge*.24)*soak, shad=.34*exp(min(d,0.)/7.)*(1.-edge); vec4 under=vec4(vec3(.24,.13,.04)*(wet+shad*(1.-wet)),wet+shad*(1.-wet)); return vec4(w,1.)*aw+under*(1.-aw); }
 void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=smoothstep(.0,1.,px.y/H)*(1.-.92*smoothstep(-460.,-20.,px.y-H)), foam=0., sh=0.;
@@ -58,7 +57,7 @@ export function Sea() {
     const paint = (c: HTMLCanvasElement) => {
       const top = Number(c.dataset.top), h = Number(c.dataset.h), k = Math.min(devicePixelRatio || 1, baked ? 1.7 : 1.25, 2400 / W) * soft, w1 = Math.round(W * k), h1 = Math.round(h * k);
       if (c.width !== w1 || c.height !== h1) { c.width = w1; c.height = h1; } const full = Math.round((STRIP + 1) * k); if (pen.width !== w1 || pen.height !== full) { pen.width = w1; pen.height = full; gl.viewport(0, 0, w1, full); } gl.scissor(0, full - h1, w1, h1); // one size for every strip: a new size each time is dear
-      gl.uniform2f(U.r, w1, full); gl.uniform1f(U.k, k); gl.uniform2f(U.at, -W / 2, top - LEAD); gl.uniform1f(U.T, baked ? 40 : now); gl.uniform1f(U.L, baked ? (c.dataset.b ? 42.6 : 40) : now); gl.uniform1f(U.H, H - tail - LEAD); gl.uniform1f(U.tide, tail * .52); gl.uniform1f(U.rise, up ? 0 : Math.min(W < 700 ? 9 : 11, innerHeight * .012)); gl.drawArrays(gl.TRIANGLES, 0, 3); const g = c.getContext("2d")!; g.clearRect(0, 0, w1, h1); g.drawImage(pen, 0, 0);
+      gl.uniform2f(U.r, w1, full); gl.uniform1f(U.k, k); gl.uniform2f(U.at, -W / 2, top - LEAD); gl.uniform1f(U.T, baked ? 40 : now); gl.uniform1f(U.L, baked ? (c.dataset.b ? 42.6 : 40) : now); gl.uniform1f(U.H, H - tail - LEAD); gl.uniform1f(U.tide, tail * .36); gl.uniform1f(U.rise, up ? 0 : Math.min(W < 700 ? 9 : 11, innerHeight * .009)); gl.drawArrays(gl.TRIANGLES, 0, 3); const g = c.getContext("2d")!; g.clearRect(0, 0, w1, h1); g.drawImage(pen, 0, 0);
     };
     const all = (every = false) => { if (!ready || gl.isContextLost()) return; if (baked) { if (every) { todo = [...el.children] as HTMLCanvasElement[]; if (!bake) next(); } return; } now = seaTime(); (every ? ([...el.children] as HTMLCanvasElement[]) : seen).forEach(paint); }; // one moment for all strips, or their waves would not meet
     let moved = 0; const roll = () => { moved = performance.now(); }; // while the thumb moves the page a phone paints half as often: the water travels with the page anyway

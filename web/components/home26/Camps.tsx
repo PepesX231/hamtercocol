@@ -35,8 +35,7 @@ export function Camps() {
       </a>
       <a data-float="" className="hh-camp hh-camp-web" href={START("web")}>
         <h3><b>ร้าน</b>ออนไลน์<span>ของตัวเอง</span></h3>
-        <p>มีของอยากขาย<br />มาทำเว็บกัน</p>
-        <p className="hh-camp-price">590 บาท<br />รอประกาศวันเรียน</p>
+        <p className="hh-camp-price">590 บาท</p>
         <span className="hh-camp-out" aria-hidden="true">ดูแคมป์<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></span>
         {(["orange", "phone"] as const).map((n) => <i key={n} className={"hh-shop-" + n}><img src={art + n + ".webp"} alt="" loading="lazy" /></i>)}
       </a>
