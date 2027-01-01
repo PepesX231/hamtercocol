@@ -36,11 +36,6 @@
 .h26-price strong { font-family: var(--font-plex), sans-serif; font-size: 34px; font-weight: 600; margin-right: 8px; }
 .h26-tp .h26-ask { display: inline-block; padding: 8px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
 .h26-mentor { margin-top: 12px !important; font-size: 17px; color: var(--st-sub); }
-/* the work, torn out of a sheet: the rim is the paper (dev/builds/tear.py), the clip wears the tear as its mask; the right edge is off the screen */
-.h26-torn { position: relative; margin: 0 -5% 0 0 !important; }
-.h26-torn > div { position: relative; aspect-ratio: 5 / 4; background: url(/hamtercocol/next/route-art/tear-rim.webp) 0 0 / 100% 100%; }
-.h26-torn :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-mask: url(/hamtercocol/next/route-art/tear-cut.webp) 0 0 / 100% 100%; mask: url(/hamtercocol/next/route-art/tear-cut.webp) 0 0 / 100% 100%; }
-.h26-torn figcaption { padding: 0 4.5%; font-size: 16px; color: var(--st-sub); }
 .h26-two ul li { text-wrap: balance; }
 .h26-do span { text-wrap: pretty; }
 .h26-two ul { margin-top: 16px; display: grid; gap: 6px; font-size: clamp(20px, 2vw, 28px); line-height: 1.5; font-weight: 500; }

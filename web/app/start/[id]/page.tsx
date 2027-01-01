@@ -22,7 +22,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   if (!c) notFound();
   return (
     <main className="h26 h26-tp">
-      <Menu />
+      <Menu still />
       <section className="h26-tph">
         <div>
           <a className="h26-back" href={LINK.store}>ดู Route ทั้งหมด</a>

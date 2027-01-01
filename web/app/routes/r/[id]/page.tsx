@@ -1,5 +1,7 @@
+import { Menu } from "@/components/home26/Menu";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Torn } from "@/components/store/Torn";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
 import { PackageCard, RouteCard } from "@/components/store/Cards";
 import { FaqAndSteps } from "@/components/store/Info";
@@ -29,7 +31,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <a href={LINK.store}>Hams Route</a><span aria-hidden>/</span><a href={LINK.disc(d.id)}>{d.name}</a><span aria-hidden>/</span><span>{r.name}</span>
         </nav>
         <header className="st-hero">
-          <div className="st-hero-art" style={{ background: d.tone }}><img src={tile(r.tile)} alt="" /></div>
           <div>
             <h1 className="st-title">{r.th}</h1>
             <p className="st-note" style={{ fontWeight: 600 }}>{r.name}</p>
@@ -40,6 +41,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
               <a className="st-btn st-btn-ghost" href={LINK.disc(d.id)}>ดู Route อื่นในหมวด</a>
             </div>
           </div>
+          <Torn src={tile(r.tile)} />
         </header>
 
         <section className="st-facts" aria-label="สรุป Route">
@@ -62,6 +64,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <FaqAndSteps />
       </div>
       <BuyBar name={r.th} price={PRICES_CONFIRMED ? baht(r.price) : ""} watch="buy" />
+      <Menu still />
       <LegacyRuntime view="shell" />
     </main>
   );

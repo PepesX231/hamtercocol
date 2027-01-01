@@ -1,3 +1,4 @@
+import { Menu } from "@/components/home26/Menu";
 import type { Metadata } from "next";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
 import { Arrow, RouteCard } from "@/components/store/Cards";
@@ -37,6 +38,7 @@ export default function Page() {
         ))}
         <FaqAndSteps />
       </div>
+      <Menu still />
       <LegacyRuntime view="shell" />
     </main>
   );

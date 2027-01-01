@@ -1,5 +1,7 @@
+import { Menu } from "@/components/home26/Menu";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Torn } from "@/components/store/Torn";
 import { LegacyRuntime } from "@/components/LegacyRuntime";
 import { DisciplineIcons, PackageCard, RouteCard } from "@/components/store/Cards";
 import { FaqAndSteps } from "@/components/store/Info";
@@ -23,12 +25,12 @@ export default async function Page({ params }: { params: Promise<{ d: string }> 
     <main className="st">
       <div className="st-wrap">
         <nav className="st-crumb" aria-label="ตำแหน่ง"><a href={LINK.store}>Hams Route</a><span aria-hidden>/</span><span>{d.name}</span></nav>
-        <header className="st-hero" style={{ paddingBottom: 24 }}>
+        <header className="st-hero">
           <div>
             <h1 className="st-display">{d.name}</h1>
             <p className="st-lead">{d.line} เลือกเรียนทีละ Route หรือเลือกแพ็กเกจที่รวมไว้แล้ว</p>
           </div>
-          <div className="st-hero-art" style={{ background: d.tone, maxWidth: 420, justifySelf: "end", width: "100%" }}><img src={tile(d.tile)} alt="" /></div>
+          <Torn src={tile(d.tile)} />
         </header>
         <DisciplineIcons current={d.id} />
         <section className="st-shelf" aria-label={`Route ในหมวด ${d.name}`}>
@@ -43,6 +45,7 @@ export default async function Page({ params }: { params: Promise<{ d: string }> 
         )}
         <FaqAndSteps />
       </div>
+      <Menu still />
       <LegacyRuntime view="shell" />
     </main>
   );
