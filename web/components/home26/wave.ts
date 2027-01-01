@@ -9,6 +9,7 @@ float cau(vec2 p){ return pow(min(texture(wa,p*.5+vec2(t*.07,t*.04),1.).g,textur
 void main(){ vec2 p=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k, e=p/f; float W=w/f;
   float c=mix(-1.6,W+4.4,t/3.6), s=c-e.x-.35*e.y+.18*sin(e.y*2.2+t*3.); // how far behind the front this place lies, in letters
   float on=smoothstep(-1.1,.6,s)*(1.-smoothstep(2.2,5.2,s)), sw=smoothstep(-2.1,.1,s)*exp(-max(s,0.)*.5);
+  if(s<-2.6||s>6.5){ float m=texture(tx,p*k/r).r; o=vec4(ink,1.)*m; return; } // still or again still: just the letter
   vec2 d=vec2(.05*cos(s*1.9)*sw+.014*sin(e.y*6.+t*6.)*on, -.17*sw*cos(s*1.55)+.018*sin(e.x*5.-t*7.)*on); // the swell, and the small trembling of water
   vec2 q=(p-d*f)*k/r; vec2 px=1./r;
   float sharp=texture(tx,q).r, n=texture(wa,e*.55+vec2(-t*.11,t*.07)).g-.45, lod=log2(f*k*.042);
@@ -32,12 +33,13 @@ export function wave(title: HTMLElement) {
   gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return () => {};
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.bindAttribLocation(pr, 0, "a"); const loc = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u = (n: string) => gl.getUniformLocation(pr, n), U = { r: u("r"), k: u("k"), f: u("f"), t: u("t"), w: u("w"), seed: u("seed"), ink: u("ink") }; gl.uniform1i(u("wa"), 1); gl.uniform1i(u("tx"), 0);
-  const im = new Image(), words = gl.createTexture(); let ready = false, raf = 0, timer = 0, key = "", dead = false;
+  const small = matchMedia("(pointer: coarse)").matches; // a phone: a little coarser, and 30 pictures a second
+  const im = new Image(), words = gl.createTexture(); let ready = false, raf = 0, timer = 0, poor = 0, key = "", dead = false;
   im.src = "/hamtercocol/next/home26/world/water.webp"; Promise.all([im.decode(), document.fonts.ready]).then(() => { if (dead) return; gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); ready = true; }).catch(() => {});
   title.append(c);
   // the same words in the same places, as a picture the water can bend
   const write = () => {
-    const box = title.getBoundingClientRect(), st = getComputedStyle(title), f = parseFloat(st.fontSize), pad = f * .75, k = Math.min(devicePixelRatio || 1, 2), W = box.width + pad * 2, H = box.height + pad * 2, now = [W, H, f, k].join(); if (now === key) return; key = now;
+    const box = title.getBoundingClientRect(), st = getComputedStyle(title), f = parseFloat(st.fontSize), pad = f * .75, k = Math.min(devicePixelRatio || 1, small ? 1.6 : 2), W = box.width + pad * 2, H = box.height + pad * 2, now = [W, H, f, k].join(); if (now === key) return; key = now;
     c.width = Math.round(W * k); c.height = Math.round(H * k); c.style.cssText = `left:${-pad}px;top:${-pad}px;width:${W}px;height:${H}px`;
     const b = document.createElement("canvas"); b.width = c.width; b.height = c.height; const g = b.getContext("2d")!; g.fillStyle = "#000"; g.fillRect(0, 0, b.width, b.height); g.scale(k, k); g.fillStyle = "#fff"; g.font = `${st.fontWeight} ${f}px ${st.fontFamily}`; g.textBaseline = "alphabetic";
     title.querySelectorAll<HTMLElement>(":scope > span").forEach((s) => { const all = document.createTreeWalker(s, NodeFilter.SHOW_TEXT), r = s.getBoundingClientRect(); for (let n = all.nextNode(); n; n = all.nextNode()) { const range = document.createRange(); range.selectNodeContents(n); const m = g.measureText(n.textContent!), up = Math.round(m.fontBoundingBoxAscent), down = Math.round(m.fontBoundingBoxDescent), q = range.getBoundingClientRect(); g.fillText(n.textContent!, q.left - box.left + pad, r.top + Math.floor((r.height - up - down) / 2) + up - box.top + pad); } });
@@ -48,8 +50,9 @@ export function wave(title: HTMLElement) {
   const end = () => { cancelAnimationFrame(raf); raf = 0; delete title.dataset.wet; };
   const go = () => {
     const hs = title.closest<HTMLElement>(".hs")!; if (raf || !ready || gl.isContextLost() || document.hidden || hs.hasAttribute("data-away") || document.documentElement.hasAttribute("data-doze")) return;
-    write(); gl.uniform1f(U.seed, Math.random()); const t0 = performance.now(); draw(0); title.dataset.wet = "";
-    const step = (n: number) => { const t = n - t0; if (t > LONG || hs.hasAttribute("data-away") || gl.isContextLost()) { end(); return; } draw(Math.max(0, t)); raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step);
+    write(); gl.uniform1f(U.seed, Math.random()); const t0 = performance.now(); let last = t0, drawn = 0; draw(0); title.dataset.wet = "";
+    const step = (n: number) => { const t = n - t0; if (t > LONG && drawn < 15 * LONG / 1000) { if (++poor > 1) clearInterval(timer); } else if (t > LONG) poor = 0; // a machine that cannot keep up twice running is left in peace
+      if (t > LONG || hs.hasAttribute("data-away") || gl.isContextLost()) { end(); return; } if (!small || n - last > 30) { last = n; drawn++; draw(Math.max(0, t)); } raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step);
   };
   const first = setTimeout(() => { go(); timer = window.setInterval(go, EVERY); }, 1300);
   title.addEventListener("pointerenter", go); // whoever touches the words sets them going
