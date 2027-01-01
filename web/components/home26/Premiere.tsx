@@ -18,7 +18,10 @@ const FILMS = [
 // the many first times one has here, one after another (owner, 1 ม.ค.); moved by css alone. Seven words: @keyframes hs-roll counts on it.
 const FIRSTS = ["เกมแรก", "บั๊กแรก", "แอปแรก", "ทีมแรก", "เวทีแรก", "ถ้วยแรก", "พอร์ตแรก"];
 // scraps of the sheet, flown off: real works of our students. [picture, left, top, width, turn, where it came from x, y] in % of the picture of the students
-const BITS: [string, number, number, number, number, number, number][] = [["game", -30, 73, 23, -8, 500, -60], ["app", -15, 55, 14, 9, 420, -40], ["craft", 78, -6, 20, 7, -130, 300]];
+const BITS: [string, number, number, number, number, number, number][] = [
+  ["game", -30, 73, 23, -8, 500, -60], ["app", -15, 55, 14, 9, 420, -40], ["craft", 83, -11, 17, 8, -130, 300], ["math", -8, -10, 21, -6, 260, 300],
+  ["boxing", -50, 82, 19, 6, 600, -100], ["roadside", 54, -11, 15, -5, 30, 400], ["rolling", 89, 26, 12, 10, -250, 200],
+];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function Premiere() {
@@ -38,7 +41,8 @@ export function Premiere() {
       <figure className="hs-kid">
         <picture><source media="(max-aspect-ratio:92/100)" srcSet={art + "burst-m.webp"} /><img className="hs-burst" src={art + "burst-l.webp"} width={1788} height={1740} alt="น้องๆ เปิดบูธให้คนลองเล่น RE//SLASH เกมที่ทำเอง" fetchPriority="high" draggable={false} /></picture>
         {BITS.map(([n, x, y, w, r, fx, fy]) => <img key={n} className={"hs-bit hs-" + n} src={art + `scrap-${n}.webp`} alt="" draggable={false} style={{ left: x + "%", top: y + "%", width: w + "%", rotate: r + "deg", "--fx": fx + "%", "--fy": fy + "%" } as React.CSSProperties} />)}
-        <figcaption><span>ที่นี่ไม่ได้</span><span>ท่องจำอนาคต</span><span>แต่สร้างมันเอง</span></figcaption>
+        {/* the second sentence, on a scrap of its own: what one learns by heart is in print, what one makes oneself is in one's own hand */}
+        <figcaption><img src={art + "scrap-note.webp"} alt="" draggable={false} /><span>ที่นี่ไม่ได้ท่องจำอนาคต</span><b>แต่สร้างมันเอง</b></figcaption>
       </figure>
       <div className="hs-say">
         <h1 id="hs-title"><span>เด็กไทยเก่งกว่า</span> <span>ที่ข้อสอบวัดได้</span></h1>

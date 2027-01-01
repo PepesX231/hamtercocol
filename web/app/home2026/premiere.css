@@ -231,10 +231,12 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs-sheet {position:absolute;inset:0;width:100%;height:100%}
 .hs-kid {position:absolute;right:0;bottom:18px;width:var(--kid);aspect-ratio:1000/869;margin:0}
 .hs-kid img {position:absolute;display:block;height:auto;max-width:none}
-@media(min-aspect-ratio:49/100) and (max-aspect-ratio:92/100) {.hs-bit {display:none!important}} /* no room between the button and the tear */
+@media(min-aspect-ratio:49/100) and (max-aspect-ratio:92/100) {.hs-bit:not(.hs-rolling) {display:none!important}} /* no room between the button and the tear */
 .hs-burst {left:-19%;top:-29.9%;width:119.2%;transform-origin:63% 70%}
-.hs-kid figcaption {position:absolute;left:49%;bottom:72.5%;font:600 calc(var(--kid)*.046)/1.38 var(--head);white-space:nowrap}
-.hs-kid figcaption span {display:block}
+.hs-kid figcaption {position:absolute;left:42.5%;top:.5%;width:55%;height:26.5%;rotate:-3deg;display:grid;place-content:center;text-align:center;white-space:nowrap;font:600 calc(var(--kid)*.041)/1.3 var(--head)}
+.hs-kid figcaption img {left:0;top:0;width:100%;height:auto}
+.hs-kid figcaption :is(span,b) {position:relative}
+.hs-kid figcaption b {font:700 calc(var(--kid)*.061)/1.35 var(--font-mali),var(--head);color:#1b4fc2}
 .hs-say {position:absolute;left:max(4.5vw,24px);right:calc(var(--kid) - 2vw);top:44%;translate:0 -50%;--f:min((100vw - var(--kid) - 4.5vw)/7.3,var(--h)*.115)}
 .hs h1 {margin:0;font:600 var(--f)/1.32 var(--head);color:inherit;white-space:nowrap}
 .hs h1 span {display:block}
@@ -254,8 +256,8 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs :is(h1 span,p,.hs-do) {transition:translate .8s cubic-bezier(.2,1.15,.4,1),opacity .35s}
  .hs-burst {transition:transform .6s cubic-bezier(.2,1.5,.4,1),opacity .18s}
  .hs:not([data-live]) .hs-burst {transform:scale(.45);opacity:0}
- .hs-kid figcaption {transition:opacity .3s .3s}
- .hs:not([data-live]) .hs-kid figcaption {opacity:0}
+ .hs-kid figcaption {transition:transform .7s .35s cubic-bezier(.2,1.5,.4,1),opacity .2s .35s}
+ .hs:not([data-live]) .hs-kid figcaption {opacity:0;transform:translateY(60%) scale(.5)}
  .hs-bit {transition:transform .9s .08s cubic-bezier(.15,1.1,.35,1),opacity .2s .08s}
  .hs:not([data-live]) .hs-bit {transform:translate(var(--fx),var(--fy)) scale(.3);opacity:0}
  .hs:not([data-live]) :is(h1 span,p,.hs-do) {opacity:0;translate:0 24px}
@@ -270,8 +272,11 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
  .hs-do {flex-wrap:nowrap;gap:12px;margin-top:calc(var(--f)*.4)}
  .hs-want {min-height:clamp(54px,calc(var(--f)*1.45),64px)}
  .hs-kid {right:calc(50vw - var(--kid)/2)}
- .hs-kid figcaption {left:50%;font-size:calc(var(--kid)*.052)}
- .hs-craft {display:none!important}
+ :is(.hs-craft,.hs-roadside) {display:none!important}
+ .hs-math {left:20%!important;top:-19%!important;width:17%!important}
+ .hs-boxing {left:45%!important;top:-20%!important;width:17%!important;rotate:5deg!important}
+ .hs-kid figcaption {left:40%;width:53%}
+ .hs-rolling {left:83%!important;top:26%!important}
  .hs-game {left:70%!important;top:-19%!important;width:23%!important;rotate:7deg!important}
  .hs-app {left:7%!important;top:-20%!important;width:13%!important;rotate:-9deg!important}
 }

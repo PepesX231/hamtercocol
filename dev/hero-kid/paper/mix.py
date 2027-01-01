@@ -19,5 +19,5 @@ F[...,3]*=1-hd*K[...,3]; p=over(F,p)[:,:int((1002-X0)*E)]; cv2.imwrite('hero.png
 
 from PIL import Image
 im=Image.open('hero.png'); im.save('burst-l.webp',quality=84,alpha_quality=90,method=6); q=im.resize((1120,round(im.height*1120/im.width)),Image.LANCZOS); q.save('burst-m.webp',quality=78,alpha_quality=85,method=6); print(im.size,q.size)
-for i,n in ((1,'game'),(2,'app'),(3,'craft'),(5,'a'),(6,'b')):
+for i,n in ((1,'game'),(2,'app'),(3,'craft'),(11,'math'),(12,'boxing'),(13,'rolling'),(14,'roadside'),(15,'note')):
     c=cv2.imread(f's{i}.png',-1).astype('f4')/255; s0=cv2.GaussianBlur(np.roll(c[...,3],(14,9),(0,1)),(0,0),9)*.30; c=over(c,np.dstack([np.full_like(c[...,:3],1)*np.array([.06,.2,.35]),s0])); cv2.imwrite('t.png',(c*255).clip(0,255).astype('u1')); t=Image.open('t.png'); t=t.crop(t.getbbox()); t.save(f'scrap-{n}.webp',quality=82,alpha_quality=88,method=6); print(n,t.size)
