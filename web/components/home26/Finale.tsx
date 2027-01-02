@@ -75,7 +75,7 @@ export function Finale({ autoScroll: hold0 = true }: { autoScroll?: boolean }) {
         <canvas ref={cv} aria-hidden="true" />
         <span className="h26-sunat" aria-hidden="true" />
         <div className="h26-hero2" role="img" aria-label="แฮมสเตอร์ยืนหันหลัง ผ้าพันคอปลิว มองไปที่แสง">
-          <img src={img("h26-back.webp")} alt="" /><img src={img("h26-back.webp")} alt="" />
+          <img src={"/hamtercocol/next/home26/back.svg"} alt="" /><img src={"/hamtercocol/next/home26/back.svg"} alt="" />
         </div>
         <h2><span><i />ทุกความฝัน</span><span><i />มีวันแรก</span></h2>
         <div className="h26-go"><button type="button" className="h26-btn" onClick={()=>goTo("h26-courses", false)}>เริ่มเส้นทางของน้อง<Arrow /></button><a className="h26-btn h26-line" href={LINE_URL} target="_blank" rel="noopener">ทัก LINE</a></div>

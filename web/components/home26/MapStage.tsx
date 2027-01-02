@@ -75,6 +75,8 @@ body:has(.pp[data-look]) :is(.map-events,.map-events *){pointer-events:none!impo
 .map-markers:not([data-pins]) .pp-c{pointer-events:auto;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.pp *{transition:none!important}}`;
 
+// in a crowded place the best work first, then something that is no game and a game in turn (เก้น, 3 ม.ค.: "ดูเน้นเกมมากไป หาแนวอื่นเพิ่ม")
+const mixed = (works: Pin[]) => { const f = works.filter((p) => p.clip || p.kind !== "game"), [a, ...rest] = f, other = rest.filter((p) => p.kind !== "game"), game = rest.filter((p) => p.kind === "game"), out = a ? [a] : []; while (other.length || game.length) out.push(...other.splice(0, 2), ...game.splice(0, 1)); return out; };
 export function MapStage() {
   const root = useRef<HTMLElement>(null);
   const [near, setNear] = useState(false);
@@ -125,12 +127,13 @@ export function MapStage() {
         e.querySelector(".pp-n b")!.textContent = label.split("(")[0].trim(); e.querySelector(".pp-n em")!.innerHTML = `${n}<i> คน</i>`; e.toggleAttribute("data-many", n >= 10); e.style.setProperty("--fs", `${Math.min(30, 17 + n * 0.5)}px`);
         m.append(e);
         // the card: the best work of the place, playing (owner, 1 ม.ค.: "ผลงานเท่ๆ มีคลิปดีๆ"). Where many live, one work after another
-        const id = m.dataset.id ?? "", here = new Set((id.startsWith("cluster:") ? JSON.parse(id.slice(8)) as string[] : [id]).map((i) => provOf.get(i))), works = PINS.filter((p) => here.has(p.prov)), films = works.filter((p) => p.clip), vid = e.querySelector("video")!; let at = 0;
+        const id = m.dataset.id ?? "", here = new Set((id.startsWith("cluster:") ? JSON.parse(id.slice(8)) as string[] : [id]).map((i) => provOf.get(i))), works = PINS.filter((p) => here.has(p.prov)), films = mixed(works), vid = e.querySelector("video")!; let at = 0;
+        let turn: ReturnType<typeof setTimeout> | undefined; const next = () => { if ("look" in e.dataset) show(films[at = (at + 1) % films.length]); };
         vid.muted = true; const show = (p: Pin) => {
           const im = e.querySelector<HTMLImageElement>(".pp-f img")!, em = e.querySelector<HTMLElement>(".pp-v em")!; im.style.backgroundImage = `url("${p.pic}")`; im.src = mid(p); e.querySelector(".pp-v b")!.textContent = p.name; em.textContent = p.win ?? `${KINDS.find((k) => k.id === p.kind)!.word}ของน้อง${p.by}`; em.toggleAttribute("data-win", !!p.win);
-          delete vid.dataset.on; if (!p.clip || calm) { vid.removeAttribute("src"); return; } vid.loop = films.length < 2; vid.src = p.clip; vid.play().catch(() => {});
+          delete vid.dataset.on; clearTimeout(turn); if (!p.clip || calm) { vid.removeAttribute("src"); if (!calm && films.length > 1) turn = setTimeout(next, 3200); return; } vid.loop = films.length < 2; vid.src = p.clip; vid.play().catch(() => {});
         };
-        vid.onplaying = () => { vid.dataset.on = ""; }; vid.onended = () => { if ("look" in e.dataset) show(films[at = (at + 1) % films.length]); };
+        vid.onplaying = () => { vid.dataset.on = ""; }; vid.onended = next;
         const look = () => { // the picture is fetched on the first look, and kept inside the map
           const v = e.querySelector<HTMLElement>(".pp-v")!, x = parseFloat(m.style.left), W = canvas.clientWidth;
           if (!("look" in e.dataset)) { at = 0; show(films[0] ?? w); }
@@ -138,7 +141,7 @@ export function MapStage() {
           v.toggleAttribute("data-under", parseFloat(m.style.top) - (parseFloat(m.style.getPropertyValue("--h")) || 0) < title.offsetHeight + 250);
           hot = m; e.dataset.look = ""; aim();
         };
-        const leave = () => { delete e.dataset.look; vid.pause(); if (hot === m) { hot = null; aim(); } };
+        const leave = () => { delete e.dataset.look; clearTimeout(turn); vid.pause(); if (hot === m) { hot = null; aim(); } };
         // not on the button itself: the map writes its own onpointerenter there on every frame
         e.onpointerenter = look; e.onpointerleave = leave; m.onfocus = look; m.onblur = leave;
       };
@@ -356,7 +359,7 @@ export function MapStage() {
     <section className="mp-map h26-mapsec" id="map" ref={root} data-still={still ? "" : undefined} data-open={open || undefined}>
       {near ? <MapFrame photo /> : <span className="h26-wait" />}
       {still && <MapStill onAsk={(x, y) => { ask.current = [x, y]; setNear(true); }} />}
-      <div className="mp-title"><h2><i>Hams</i> for Thailand</h2><p>ผลงานน้องๆ จากทั่วไทย</p></div>
+      <div className="mp-title"><h2><i>Ham</i> for Thailand</h2><p>ผลงานน้องๆ จากทั่วไทย</p></div>
     </section>
   );
 }

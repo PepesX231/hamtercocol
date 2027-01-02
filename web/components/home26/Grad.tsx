@@ -14,7 +14,6 @@ export const GRADS: Record<number, G> = {
   2: { full: "ศิริรัตน์ กองคำ", from: "Project For Port69", to: "เทคโนโลยีสิ่งแวดล้อมและการจัดการอย่างยั่งยืน", at: [285, 320, 112] },
   3: { full: "กนกรดา แซ่เฮง", from: "National Project", to: `${ENG} (ชุมพร) และ${COM}`, work: ["LYNO", "เกมปริศนา 3 มิติ", "lyno"], stage: "เข้ารอบชิง NSC", at: [219, 239, 115] },
   4: { full: "ปภังกร ศรีสิงห์", from: "Business Project", to: COM, at: [264, 248, 130] },
-  5: { full: "พีรวิชญ์ เสมอพิทักษ์", from: "National Project", to: COM, at: [354, 299, 135] },
   6: { full: "กวีณภัทร ดาวเรือง", from: "National Project", to: CEDT, at: [212, 232, 145] },
   7: { full: "ประปฐมสิทธิ อัตถ์ภาคนนท์", from: "Project Express", to: CEDT, work: ["Z.O.O.", "เกมสืบสวน", "zoo"], stage: "เข้ารอบชิง NSC", at: [266, 225, 175] },
   8: { full: "ธัญวิสิฏฐ์ อิ่นแก้ว", from: "Port70", to: CEDT, at: [239, 232, 115] },

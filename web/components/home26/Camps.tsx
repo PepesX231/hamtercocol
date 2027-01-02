@@ -26,7 +26,7 @@ export function Camps() {
     <div className="hh-camps" ref={row}>
       <a data-float="" className="hh-camp hh-camp-game" href="https://www.hamsterhub.co/aib">
         <InView src={art + "play.mp4"} phone={art + "play-m.mp4"} poster={art + "play.webp"} />
-        <img className="hh-robot" src={art + "robot-2.webp"} alt="" loading="lazy" width={903} height={675} />
+        <picture><source type="image/avif" srcSet={art + "robot-2.avif"} /><img className="hh-robot" src={art + "robot-2.webp"} alt="" loading="lazy" width={903} height={675} /></picture>
         <small>Path of AI Battlefield</small>
         <h3>สร้างเกมใน 2 สัปดาห์</h3>
         <p>ไม่เคยทำเกมก็มาได้</p>

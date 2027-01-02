@@ -27,7 +27,7 @@ export function NewYear() {
             <b>{f.name}</b><small>{i === at ? (over ? "ดูอีกครั้ง" : "กำลังเล่น") : i === at + 1 ? `ถัดไป · ${f.time}` : f.time}</small>
           </button></li>)}</ol>
         </aside>
-        {at === 0 && <div className="ny-lv" ref={bar}><i aria-hidden="true" />{LEVELS.map(([t, n, name], i) => <button key={t} type="button" aria-current={i === lv || undefined} data-past={i < lv || undefined} aria-label={`ดูตอน LV.${n} ${name}`} onClick={() => { const v = film.current!; v.currentTime = t; v.play().catch(() => {}); }}><b data-new={i === 6 || undefined}><small>LV.</small>{n}</b><span>{name}</span></button>)}</div>}
+        {at === 0 && <div className="ny-lv" ref={bar}><i aria-hidden="true" />{LEVELS.map(([t, n, name], i) => <button key={t} type="button" aria-current={i === lv || undefined} data-past={i < lv || undefined} aria-label={`ดูตอน LV.${n} ${name}`} onClick={() => { const v = film.current!; v.currentTime = t; v.play().catch(() => {}); }}><b data-new={i === 6 || undefined}><small>LV.</small>{n}{i === 6 && <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" /></svg>}</b><span>{name}</span></button>)}</div>}
         <button type="button" className="hh-newyear-x" aria-label="ปิด" onClick={shut}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" /></svg></button>
       </div>}
     </dialog>
