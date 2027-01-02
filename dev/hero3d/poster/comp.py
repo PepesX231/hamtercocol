@@ -2,7 +2,7 @@ import cv2,numpy as np,sys
 from concurrent.futures import ThreadPoolExecutor
 NAVY=np.array([0x3c,0x12,0x1a],'f4')/255 # bgr of #1a123c
 CREAM=np.array([0xe2,0xf6,0xff],'f4')/255
-S={'wide':dict(W=1648,H=1024,s=1.8,ox=176,oy=52,x0=300,L=(.30,.52)),'tall':dict(W=660,H=800,s=1.18,ox=-112,oy=184,x0=300,L=(0,0))}
+S={'wide':dict(W=1648,H=1024,s=1.8,ox=176,oy=52,x0=300,L=(.30,.52)),'tall':dict(W=660,H=800,s=1.14,ox=-74,oy=206,x0=300,L=(0,0))}
 def sky(a): # the dusk without anything in front of it: a smooth surface through its own pixels
     q=cv2.resize(a,(240,135),interpolation=cv2.INTER_AREA);yy,xx=np.mgrid[0:135,0:240]/np.array([135.,240.]).reshape(2,1,1)
     A=np.stack([xx**i*yy**j for i in range(5) for j in range(5-i)],-1).reshape(-1,15);ok=(yy<.72)&(xx>.24)&(xx<.84)&(q.sum(2)>.75)&~((q[...,2]>q[...,0]*2.2)&(yy<.5));ok=ok.ravel()
