@@ -5,8 +5,8 @@ import { Arrow } from "./Arrow";
 
 // A senior's own page (owner, 2 ม.ค.: "กดเข้าไปดูมันก็จะขึ้นเป็นประวัติของรุ่นพี่คนนั้น ทำเป็นอินโฟกราฟิกเท่ๆ"): the cover opens, he stands on the left, and on the right his way goes from the course he began with, over what he made and where it was shown, to the faculty.
 // Only what can be proved: name, course and faculty from his own poster (img/dek69-N.webp); works from the NSC posters that carry the same full name (img/sc-lyno, sc-timekeeper, sc-zoo) and lib/works.ts. Many students share a nickname in Hamster Nest, so nothing is taken from there by nickname alone.
-// What is not known is a dash and nothing else (owner: "อะไรที่หาไม่ได้ก็ขีดไว้เฉยๆ"). To fill one in: work = [name, what it is, picture], stage.
-type G = { full: string; from: string; to: string; work?: [string, string, string]; stage?: string; at: [number, number, number] }; // at: size of the cut picture (dev/shelf/grad.py) and the height of the head in it
+// What is not known is a dash and nothing else (owner: "อะไรที่หาไม่ได้ก็ขีดไว้เฉยๆ"). To fill one in: work = [name, what it is, picture], stage. A film of the work: put it at shelf/w-<picture>.mp4 and add true as the fourth; it then plays by itself as the page opens (owner, 3 ม.ค.). There is none yet of the three.
+type G = { full: string; from: string; to: string; work?: [string, string, string, true?]; stage?: string; at: [number, number, number] }; // at: size of the cut picture (dev/shelf/grad.py) and the height of the head in it
 const COM = "วิทยาการคอมพิวเตอร์", ENG = "วิศวกรรมคอมพิวเตอร์", CEDT = "วิศวกรรมคอมพิวเตอร์และเทคโนโลยีดิจิทัล";
 const DID: Record<string, string> = { Hamstarter: "เริ่มตอนยังไม่มีผลงาน", "National Project": "ทำผลงานไปแข่งระดับประเทศ", "Business Project": "ทำแอปหรือเกมที่มีคนใช้จริง", "Project Express": "มีไอเดียแล้ว ทำให้เสร็จทันยื่น", "Python Pro Pack": "เริ่มจากเขียน Python" };
 export const GRADS: Record<number, G> = {
@@ -65,7 +65,7 @@ export function Grad({ n, name, uni, seal, color, onStep, onClose }: { n: number
         <ol className="srp-way" key={"w" + n} style={{ gridTemplateRows: size.map((h) => `minmax(0,${h}fr)`).join(" ") }}>
           <svg viewBox="0 0 124 100" preserveAspectRatio="none" aria-hidden="true"><path d={way} /></svg>
           <li><Sign i={0} /><div><small>เริ่มจาก</small><b lang="en">{g.from}</b>{DID[g.from] && <p>{DID[g.from]}</p>}</div></li>
-          <li data-no={!g.work || undefined}><Sign i={1} /><div><small>ผลงาน</small>{g.work ? <><b lang="en">{g.work[0]}</b><p>{g.work[1]}</p></> : <No />}</div>{g.work && <img src={art("w-" + g.work[2])} alt={`เกม ${g.work[0]}`} draggable={false} />}</li>
+          <li data-no={!g.work || undefined}><Sign i={1} /><div><small>ผลงาน</small>{g.work ? <><b lang="en">{g.work[0]}</b><p>{g.work[1]}</p></> : <No />}</div>{g.work && (g.work[3] ? <video src={art("w-" + g.work[2]).replace("webp", "mp4")} poster={art("w-" + g.work[2])} aria-label={`เกม ${g.work[0]}`} autoPlay muted loop playsInline /> : <img src={art("w-" + g.work[2])} alt={`เกม ${g.work[0]}`} draggable={false} />)}</li>
           <li data-no={!g.stage || undefined}><Sign i={2} /><div><small>เวที</small>{g.stage ? <b>{g.stage}</b> : <No />}</div></li>
           <li className="srp-end"><img src={art(seal)} alt="" draggable={false} /><div><small>สอบติด</small><b>{g.to}</b><p>{uni}</p></div></li>
         </ol>

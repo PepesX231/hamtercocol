@@ -26,6 +26,6 @@ const L: [number, string, string, string, Kind][] = [
 ];
 // what a work has won (lib/works.ts), and the ones that have five seconds of film (dev/map-clips/cut.sh)
 const WIN: Record<string, string> = { "apocalypse-building": "ชนะ depa 2026 รับ 200,000 บาท", "re-slash": "Top 12 TGGS 2026" };
-const STILL = new Set(["smartparkin", "kepmud", "respira", "thiew-thai", "overblend", "pakkeng", "ecogreen", "dealerhub", "ban-penguin", "smartexit", "voice-g"]);
+const STILL = new Set(["smartparkin", "thiew-thai", "overblend", "dealerhub", "smartexit", "voice-g"]);
 export const PINS: Pin[] = L.map(([p, pic, name, by, kind]) => ({ win: WIN[pic], clip: STILL.has(pic) ? undefined : `/hamtercocol/next/home26/map/${pic}.mp4`, prov: `TH-${p}`, pic: `/hamtercocol/map-app/projects/${pic}/poster-s.webp`, name, by, kind })).map((p) => (p.name === "Overblend" ? { ...p, pic: "/hamtercocol/map-app/projects/overblend/slide-1.jpg" } : p));
 export const mid = (p: Pin) => p.pic.replace("poster-s", "poster-m");

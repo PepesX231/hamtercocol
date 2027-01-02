@@ -15,3 +15,6 @@ p third-eye 55; c trust-me-im-an-engineer $P/trust-me-im-an-engineer/video.mp4 0
 
 # RoomRun (ป้อง): two seconds of the controllers, three of the game that is played by running on the spot; the browser's bars are cropped away
 ffmpeg -v error -y -ss 37 -t 2 -i $P/roomrun/video.mp4 -ss 66 -t 3 -i $P/roomrun/video.mp4 -filter_complex "[0]scale=600:338,fps=24,setsar=1[a];[1]crop=iw:ih*.86:0:ih*.1,scale=600:338:force_original_aspect_ratio=increase,crop=600:338,fps=24,setsar=1[b];[a][b]concat=n=2[v]" -map "[v]" -an -c:v libx264 -profile:v main -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart $O/roomrun.mp4
+
+# the five that had only a still until 3 ม.ค. ("ให้เล่นคลิปอัตโนมัติด้วยถ้ามี"): the seconds where the thing itself is seen working
+p ecogreen 41; p kepmud 45.2; p pakkeng 69; p respira 62; p ban-penguin 29.2; wait
