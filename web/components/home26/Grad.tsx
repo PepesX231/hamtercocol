@@ -29,11 +29,29 @@ export const GRADS: Record<number, G> = {
 };
 const art = (n: string) => `/hamtercocol/next/home26/shelf/${n}.webp`;
 const No = () => <b className="srp-no" aria-label="ไม่มีข้อมูล">–</b>;
+// The window is one sheet of paper, torn open at the upper left like the sheet of the first screen; the senior stands in the hole, the sheet goes on under his name (owner, 3 ม.ค.: "มีขอบตัด"). Drawn once, the same for everybody.
+const tear = (phone: boolean) => {
+  let r = 7; const rnd = () => ((r = (r * 16807) % 2147483647) / 2147483647 - .5), P: [number, number][] = [], n = phone ? 64 : 84;
+  for (let i = 0; i <= n; i++) { // down the right side, round the corner, along the bottom to the left
+    const t = i / n, a = phone ? 0 : Math.max(0, Math.min(1, (t - .44) / .12)) * Math.PI / 2, w = 9 * Math.sin(i * .37) + 7 * Math.sin(i * .91 + 2) + 15 * rnd();
+    const x = phone ? 1010 - 1020 * t : t < .44 ? 946 : t < .56 ? 866 + 80 * Math.cos(a) : 866 - 880 * (t - .56) / .44, y = phone ? 938 : t < .44 ? -10 + 870 * t / .44 : t < .56 ? 860 + 80 * Math.sin(a) : 940;
+    P.push([x + w * Math.cos(phone ? Math.PI / 2 : a), y + w * Math.sin(phone ? Math.PI / 2 : a)]);
+  }
+  const draw = (d: (i: number) => number) => `M${P.map(([x, y], i) => { const k = d(i); return `${(x + (phone ? 0 : i < n * .56 ? k : 0)).toFixed(1)} ${(y + (phone || i > n * .44 ? k : 0)).toFixed(1)}`; }).join("L")}L-20 1020L1020 1020L1020 -20Z`;
+  return [draw(() => 0), draw(() => 13 + 16 * (rnd() + .5))];
+};
+const TEAR = [tear(false), tear(true)];
+// what each stop is: a start, a thing made, a stage
+const SIGN = ["M7 21V4M7 5h11l-3 4 3 4H7", "M12 3 20 7.5v9L12 21l-8-4.5v-9zM4 7.5 12 12l8-4.5M12 12v9", "M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.5c0 4 1.5 5.5 4 5.5M17 6h3.5c0 4-1.5 5.5-4 5.5M12 15v5M8 20.5h8"];
+const Sign = ({ i }: { i: number }) => <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d={SIGN[i]} /></svg></i>;
+const X = [62, 88, 40, 66]; // where the stops stand across the way (px of its 124)
 export function Grad({ n, name, uni, seal, color, onStep, onClose }: { n: number; name: string; uni: string; seal: string; color: string; onStep: (d: number) => void; onClose: () => void }) {
   const box = useRef<HTMLDialogElement>(null), from = useRef(0), g = GRADS[n], [home, setHome] = useState<Element | null>(null);
   useEffect(() => setHome(document.querySelector("main.h26")), []); // it hangs on the page itself: the section it belongs to centres and pads what is in it
   useEffect(() => { const d = box.current; if (!d) return; if (n && !d.open) d.showModal(); d.querySelector(".srp-way")?.scrollTo(0, 0); }, [n, home]);
   const tall = g ? Math.min(Math.max(g.at[1] * 156 / g.at[2], 300), 410) : 0; // heads of about one size, whoever was photographed close stands close
+  const size = g ? [1, g.work ? 1.15 : .5, g.stage ? .9 : .5, 1.35] : [1, 1, 1, 1], sum = size.reduce((a, b) => a + b), mid = size.map((h, i) => (size.slice(0, i).reduce((a, b) => a + b, 0) + h / 2) / sum * 100); // a stop nobody knows about is a small one
+  const stop = [mid[0], mid[1], mid[2], mid[3] - 11], way = stop.slice(1).reduce((d, y, i) => `${d}C${X[i]} ${(stop[i] + y) / 2} ${X[i + 1]} ${(stop[i] + y) / 2} ${X[i + 1]} ${y}`, `M${X[0]} ${mid[0]}`); // it ends at the top of the seal
   return home && createPortal(
     <dialog ref={box} className="hh-grad" aria-label={g ? `${name} ${uni}` : "รุ่นพี่"} onClose={onClose} onClick={(e) => { if (e.target === e.currentTarget) box.current!.close(); }}
       onKeyDown={(e) => { if (e.key === "ArrowRight") onStep(1); if (e.key === "ArrowLeft") onStep(-1); }} onPointerDown={(e) => { from.current = e.clientX; }} onPointerUp={(e) => { const d = e.clientX - from.current; if (e.pointerType !== "mouse" && Math.abs(d) > 60) onStep(d < 0 ? 1 : -1); }}>
@@ -41,13 +59,14 @@ export function Grad({ n, name, uni, seal, color, onStep, onClose }: { n: number
         <div className="srp-face" key={"f" + n}>
           <strong className="srp-uni">{uni}</strong>
           <img className="srp-who" src={art(`g${n}`)} width={g.at[0]} height={g.at[1]} alt="" draggable={false} />
-          <div className="srp-name"><i>DEK<b>69</b></i><div><h2>{name}</h2><p>{g.full}</p></div></div>
         </div>
-        <ol className="srp-way" key={"w" + n}>
-          <svg viewBox="0 0 90 400" preserveAspectRatio="none" aria-hidden="true"><path d="M30 20C84 60 88 96 58 148S-6 214 26 262S92 318 50 372" /></svg>
-          <li><i>1</i><div><small>เริ่มจาก</small><b lang="en">{g.from}</b>{DID[g.from] && <p>{DID[g.from]}</p>}</div></li>
-          <li data-no={!g.work || undefined}><i>2</i><div><small>ผลงาน</small>{g.work ? <><b lang="en">{g.work[0]}</b><p>{g.work[1]}</p></> : <No />}</div>{g.work && <img src={art("w-" + g.work[2])} alt={`เกม ${g.work[0]}`} draggable={false} />}</li>
-          <li data-no={!g.stage || undefined}><i>3</i><div><small>เวที</small>{g.stage ? <b>{g.stage}</b> : <No />}</div></li>
+        {TEAR.map(([rim, sheet], i) => <svg key={i} className="srp-tear" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d={rim} fill="#fffefa" /><path d={sheet} fill="#fff6e2" /></svg>)}
+        <div className="srp-name" key={"n" + n}><i>DEK<b>69</b></i><div><h2>{name}</h2><p>{g.full}</p></div></div>
+        <ol className="srp-way" key={"w" + n} style={{ gridTemplateRows: size.map((h) => `minmax(0,${h}fr)`).join(" ") }}>
+          <svg viewBox="0 0 124 100" preserveAspectRatio="none" aria-hidden="true"><path d={way} /></svg>
+          <li><Sign i={0} /><div><small>เริ่มจาก</small><b lang="en">{g.from}</b>{DID[g.from] && <p>{DID[g.from]}</p>}</div></li>
+          <li data-no={!g.work || undefined}><Sign i={1} /><div><small>ผลงาน</small>{g.work ? <><b lang="en">{g.work[0]}</b><p>{g.work[1]}</p></> : <No />}</div>{g.work && <img src={art("w-" + g.work[2])} alt={`เกม ${g.work[0]}`} draggable={false} />}</li>
+          <li data-no={!g.stage || undefined}><Sign i={2} /><div><small>เวที</small>{g.stage ? <b>{g.stage}</b> : <No />}</div></li>
           <li className="srp-end"><img src={art(seal)} alt="" draggable={false} /><div><small>สอบติด</small><b>{g.to}</b><p>{uni}</p></div></li>
         </ol>
         <div className="srp-step"><button type="button" aria-label="คนก่อนหน้า" onClick={() => onStep(-1)}><Arrow back /></button><button type="button" aria-label="คนถัดไป" onClick={() => onStep(1)}><Arrow /></button></div>
