@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { say } from "@/lib/back";
 import { Arrow } from "./Arrow";
 
 // A senior's own page (owner, 2 ม.ค.: "กดเข้าไปดูมันก็จะขึ้นเป็นประวัติของรุ่นพี่คนนั้น ทำเป็นอินโฟกราฟิกเท่ๆ"): the cover opens, he stands on the left, and on the right his way goes from the course he began with, over what he made and where it was shown, to the faculty.
@@ -49,6 +50,7 @@ export function Grad({ n, name, uni, seal, color, onStep, onClose }: { n: number
   const box = useRef<HTMLDialogElement>(null), from = useRef(0), g = GRADS[n], [home, setHome] = useState<Element | null>(null);
   useEffect(() => setHome(document.querySelector("main.h26")), []); // it hangs on the page itself: the section it belongs to centres and pads what is in it
   useEffect(() => { const d = box.current; if (!d) return; if (n && !d.open) d.showModal(); d.querySelector(".srp-way")?.scrollTo(0, 0); }, [n, home]);
+  useEffect(() => say("senior", n ? 1 : 0, () => box.current?.close()), [n]); // the phone's back closes the page, not the site
   const tall = g ? Math.min(Math.max(g.at[1] * 156 / g.at[2], 300), 410) : 0; // heads of about one size, whoever was photographed close stands close
   const size = g ? [1, g.work ? 1.15 : .5, g.stage ? .9 : .5, 1.35] : [1, 1, 1, 1], sum = size.reduce((a, b) => a + b), mid = size.map((h, i) => (size.slice(0, i).reduce((a, b) => a + b, 0) + h / 2) / sum * 100); // a stop nobody knows about is a small one
   const stop = [mid[0], mid[1], mid[2], mid[3] - 11], way = stop.slice(1).reduce((d, y, i) => `${d}C${X[i]} ${(stop[i] + y) / 2} ${X[i + 1]} ${(stop[i] + y) / 2} ${X[i + 1]} ${y}`, `M${X[0]} ${mid[0]}`); // it ends at the top of the seal

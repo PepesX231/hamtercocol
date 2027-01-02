@@ -5,7 +5,7 @@ const { chromium } = require('playwright'); const [W, H, T] = [+process.argv[2] 
   const b = await chromium.launch(), p = await (await b.newContext({ viewport: { width: W, height: H }, isMobile: T, hasTouch: T })).newPage();
   await p.goto('http://localhost:8791/hamtercocol/next/', { waitUntil: 'commit' }); await p.waitForSelector('.hs[data-torn]', { timeout: 60000 });
   for (let y = 0; y < 9000; y += 800) { await p.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), y); await p.waitForTimeout(60); }
-  await p.evaluate(() => { const c = document.querySelector('.bk-go')?.closest('button,a,[role=button],li'); c?.click(); document.getElementById('menuBtn')?.click(); }); await p.waitForTimeout(1500);
+  await p.evaluate(() => { const c = document.querySelector('#h26-uni button.h26-book'); c?.click(); document.getElementById('menuBtn')?.click(); }); await p.waitForTimeout(1500);
   const r = await p.evaluate(async () => {
     const tag = [...document.querySelectorAll('style')].find((s) => /lean\.css/.test(s.textContent)), put = (n) => new Promise((ok) => { tag.onload = () => setTimeout(ok, 120); tag.textContent = tag.textContent.replace(/(lean|legacy)\.css/, n + '.css'); });
     document.getAnimations().forEach((a) => a.pause()); const els = [...document.querySelectorAll('body *:not(script):not(style)')], skip = /^(transform|opacity|translate|rotate|scale|-webkit-locale|perspective-origin|transform-origin)$/;

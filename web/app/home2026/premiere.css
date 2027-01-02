@@ -248,8 +248,8 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs h1 {margin:0;font:600 var(--f)/1.32 var(--head);color:inherit;white-space:nowrap}
 .hs h1 span {display:block}
 .hs-say p {margin:calc(var(--f)*.16) 0 0;font:500 calc(var(--f)*.36)/1.7 var(--head);color:inherit;white-space:nowrap}
-.hs-say p b {font:700 1.14em/1 var(--font-mali),var(--head);color:#1b4fc2}
-.hs-first {height:1.7em;font-size:1.6em;line-height:1.7;overflow:hidden;overflow:clip;font-family:var(--font-mali),var(--head);color:#1b4fc2}
+.hs-say p b {font-weight:600;color:#1b4fc2}
+.hs-first {height:1.7em;font-size:1.6em;line-height:1.7;overflow:hidden;overflow:clip;color:#1b4fc2}
 .hs-roll {display:block;animation:hs-roll 24.2s .8s cubic-bezier(.6,0,.2,1) infinite}
 .hs-roll b {display:block;height:2.4em;font-weight:700} /* more than the window: the tone marks of the next word stay out of sight */
 @keyframes hs-roll {0.00%,7.45% {transform:translateY(0.000%)} 9.09%,16.55% {transform:translateY(-8.333%)} 18.18%,25.64% {transform:translateY(-16.667%)} 27.27%,34.73% {transform:translateY(-25.000%)} 36.36%,43.82% {transform:translateY(-33.333%)} 45.45%,52.91% {transform:translateY(-41.667%)} 54.55%,62.00% {transform:translateY(-50.000%)} 63.64%,71.09% {transform:translateY(-58.333%)} 72.73%,80.18% {transform:translateY(-66.667%)} 81.82%,89.27% {transform:translateY(-75.000%)} 90.91%,98.36% {transform:translateY(-83.333%)} 100% {transform:translateY(-91.667%)}}
@@ -655,19 +655,14 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 }
 /* The game card: words on plain navy; beside or under them the game, and the robot in front of it. */
 .h26-home.hh-edition .hh-offers .hh-camp-game {background:#0d1230}
-.h26 .hh-offers .hh-camp-game video {mix-blend-mode:normal;transform:none;opacity:.88}
-.hh-robot {position:absolute;z-index:-1;pointer-events:none;height:auto;max-width:none;transform-origin:70% 100%;animation:hh-stand 3.6s ease-in-out infinite alternate}
-.hh-camp-game > :not(video,.hh-robot) {z-index:1}
-.hh-camp-game .hh-robot {width:368px;right:-68px;bottom:-22px} /* its soft shade is in the picture (robot-2 = robot.webp + 52 px all round): a css filter over a film is worked out again for every frame */
-@keyframes hh-stand {to {transform:scale(1.018) translateY(-2px)}}
+.h26 .hh-offers .hh-camp-game video {mix-blend-mode:normal;transform:none;opacity:1}
+.hh-camp-game > :not(video) {z-index:1}
 @media(max-width:1199px) {
- .h26 .hh-offers .hh-camp-game video {top:auto;bottom:0;left:0;right:0;width:100%;height:262px;object-position:62% 50%;-webkit-mask:linear-gradient(#0000,#000 34px);mask:linear-gradient(#0000,#000 34px)}
+ .h26 .hh-offers .hh-camp-game video {top:auto;bottom:0;left:0;right:0;width:100%;height:262px;object-position:50% 50%;-webkit-mask:linear-gradient(#0000,#000 34px);mask:linear-gradient(#0000,#000 34px)}
 }
 @media(min-width:1200px) {
- .h26 .hh-offers .hh-camp-game video {left:auto;right:0;width:57%;object-position:51% 50%;-webkit-mask:linear-gradient(90deg,#0000,#000 90px);mask:linear-gradient(90deg,#0000,#000 90px)}
- .hh-camp-game .hh-robot {width:min(83.2%,679px);right:calc(-9% - 29px);bottom:-39px}
+ .h26 .hh-offers .hh-camp-game video {left:auto;right:0;width:66%;object-position:50% 50%;-webkit-mask:linear-gradient(90deg,#0000,#000 150px);mask:linear-gradient(90deg,#0000,#000 150px)}
 }
-@media(prefers-reduced-motion:reduce) {.hh-robot {animation:none}}
 
 /* The sea begins LEAD (Sea.tsx) higher than its own place, over the foot of the first screen. */
 .hh-sea {top:-190px}
@@ -852,14 +847,14 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .mp-map[data-still] iframe {opacity:0} .mp-map[data-still=gone] iframe {opacity:1} .mp-map[data-still=gone] .mp-still {display:none}
 
 /* a phone that cannot keep up (lite.ts) */
-html[data-lite] .hh-shoal {display:none} html[data-lite] :is(.hh-sea [data-b],.hs-want,.hh-robot,.hh-camps *) {animation:none!important}
+html[data-lite] .hh-shoal {display:none} html[data-lite] :is(.hh-sea [data-b],.hs-want,.hh-camps *) {animation:none!important}
 
 /* A phone after apple.com (owner, 2 ม.ค.: "ทำมือถือแบบ Apple เลย"): no loading screen. Words, button and students stand there from the first paint, the paper tears behind them, and the film in the tear is the one thing that moves. Further down each thing moves once, when one comes to it */
 html.hh-phone .hs:not([data-live]) :is(h1 span,.hs-open) {opacity:1;translate:none}
 html.hh-phone .hs-open {z-index:auto} html.hh-phone .hs-tear {z-index:2} html.hh-phone .hs:not([data-live]) .hs-tear {opacity:0} html.hh-phone .hs-kid .hs-kids {z-index:3} html.hh-phone .hs-kid .hs-rim {z-index:4} html.hh-phone .hs-kid figcaption {z-index:5}
 html.hh-phone .hs-do:not([data-live]) .hs-want {opacity:1;translate:none}
 html.hh-phone :is(.hs-do button.hs-want,.hh-sea [data-b]) {animation:none!important} html.hh-phone .hh-shoal {display:none}
-html.hh-phone :is(.hh-robot,.hh-camps *,.h26-fin *) {animation-iteration-count:2!important}
+html.hh-phone :is(.hh-camps *,.h26-fin *) {animation-iteration-count:2!important}
 html.hh-phone .hs-roll {animation-duration:44s}
 html.hh-phone .hh-sea:not([data-up]) {background:url(/hamtercocol/next/home26/world/sea-m.webp) 50% 0/100% 550px no-repeat}
 html.hh-phone body > header.nav {animation:hh-in .4s both} @keyframes hh-in {from {opacity:0}}
@@ -930,9 +925,8 @@ html.hh-phone .hs:not([data-torn]) .hs-roll {animation-play-state:paused}
 
 .mp-title {transition:opacity .2s} .mp-map[data-covered] .mp-title {opacity:0} /* a card of the map needs its place */
 
-/* ---- the seniors' covers are buttons (owner, 3 ม.ค.: "พอร์ตรุ่นพี่มันยังดูกดไม่ได้เท่าไหร่"): the row as it was, and at the foot of every cover the yellow key of the site, with its lip; the one pointed at turns to you and comes up ---- */
-.hh-edition .h26-book {aspect-ratio:1/1.72;transition-property:transform,opacity,translate,scale,filter} .hh-edition .h26-own {padding-bottom:calc(var(--bw)*.29)}
-.hh-edition #h26-uni .h26-shelf {height:calc(var(--bw)*1.72 + 64px)}
+/* ---- the seniors' covers are buttons: the one pointed at turns to you, grows and comes up (owner, 3 ม.ค.: the yellow "ดูประวัติ" is gone again; only the cover of the one who starts now keeps its key) ---- */
+.hh-edition .h26-book {transition-property:transform,opacity,translate,scale,filter} .hh-edition .h26-own {padding-bottom:calc(var(--bw)*.25)}
 .hh-edition .h26-book > .bk-go {position:absolute;z-index:4;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(var(--bw)*.25);padding-bottom:calc(var(--bw)*.035);display:flex;align-items:center;justify-content:center;gap:calc(var(--bw)*.04);background:#ffc93c;box-shadow:inset 0 calc(var(--bw)*-.035) 0 #dd8f12;color:#2b2358;font:700 calc(var(--bw)*.105)/1 var(--head);text-decoration:none;translate:none!important;scale:none!important;transition:background .2s}
 .h26-book .bk-go s {text-decoration:none;white-space:nowrap} .h26-book .bk-go svg {flex:none;width:calc(var(--bw)*.13);height:calc(var(--bw)*.13);transition:translate .25s cubic-bezier(.2,1.5,.4,1)}
 .h26-book:not([aria-current]) .bk-go {padding-left:max(0px,calc(var(--s)*var(--bw)*.5));padding-right:max(0px,calc(var(--s)*var(--bw)*-.5))} .h26-book:not([aria-current]):not([data-near]) .bk-go s {display:none}
@@ -947,3 +941,6 @@ html.hh-phone .hs:not([data-torn]) .hs-roll {animation-play-state:paused}
  .h26-book[data-near] .bk-go s {display:none} .h26-book:not([aria-current]) .bk-go {padding-left:max(0px,calc(var(--s)*var(--bw)*.64));padding-right:max(0px,calc(var(--s)*var(--bw)*-.64))}
  .hh-edition .h26-book:active {scale:.97;transition-duration:.08s}
 }
+
+/* the last button carries the plain arrow of all the others (3 ม.ค.: the dark square in it was the only one left) */
+.hh-edition .h26-fin button.h26-btn svg {padding:0;width:1.15em;height:1.15em;background:none;color:inherit}

@@ -1,4 +1,5 @@
 "use client";
+import { say } from "@/lib/back";
 import { useEffect, useRef, useState } from "react";
 
 // The two films of 2026 in one window (owner, 1 ม.ค.: after the first nobody knew there was a second, and closed it): the film large, both of them in sight beside it, the one that plays marked, the other one press away. When a film ends the next goes on by itself.
@@ -13,6 +14,7 @@ const FILMS = [
 export function NewYear() {
   const box = useRef<HTMLDialogElement>(null), film = useRef<HTMLVideoElement>(null), [open, setOpen] = useState(false), [at, setAt] = useState(0), [over, setOver] = useState(false), [lv, setLv] = useState(0), bar = useRef<HTMLDivElement>(null);
   useEffect(() => { const ask = () => { setAt(0); setOver(false); setOpen(true); }; addEventListener("hh-newyear", ask); return () => removeEventListener("hh-newyear", ask); }, []);
+  useEffect(() => say("film", open ? 1 : 0, () => box.current?.close()), [open]);
   useEffect(() => { if (!open) return; if (!box.current!.open) box.current!.showModal(); film.current!.play().catch(() => {}); }, [open, at]);
   const tick = () => { const t = film.current!.currentTime, n = Math.max(0, LEVELS.findLastIndex(([s]) => t >= s - .15)); setLv(n); const a = n ? LEVELS[n][0] : 0, b = LEVELS[n + 1]?.[0] ?? END; bar.current?.style.setProperty("--at", ((n + Math.min(1, Math.max(0, (t - a) / (b - a)))) / LEVELS.length).toFixed(4)); };
   const shut = () => box.current!.close(), play = (i: number) => { setOver(false); if (i === at) { film.current!.currentTime = 0; film.current!.play().catch(() => {}); } else setAt(i); };

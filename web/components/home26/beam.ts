@@ -19,9 +19,9 @@ void main(){
  L+=exp(-max(sd,0.)*15.)*mix(.62,.4,fl)+exp(-abs(d.y)*90.)*exp(-abs(d.x)*2.2)*.4;
  // the letters stand in the light: walk from here towards the sun and see how much of them is in the way
  float sw=0.; if(P.w>0.){float j=h(gl_FragCoord.xy); for(int i=0;i<22;i++){float s=1.-(float(i)+j)*.021; vec2 c=(V+d*s)*vec2(1./A,1.); sw+=texture2D(T,c).a*(1.-float(i)/26.);} L*=1.-min(.9,sw*.3)*P.w;}
- float k=d.y/(F.y-V.y), cx=V.x+(F.x-V.x)*k, ax=abs(p.x-cx), so=.003+.035*max(k-1.,0.);
+ float k=d.y/(F.y-V.y), cx=V.x+(F.x-V.x)*k, ax=abs(p.x-cx), so=.004+.13*max(k-1.,0.);
  float sh=smoothstep(F.z*k+so,F.z*k-so,ax); float gap=smoothstep(F.z*.36*k+so,F.z*.36*k-so*.5,ax)*smoothstep(1.32,1.08,k);
- L*=1.-(sh-gap*.85*sh)*smoothstep(.985,1.02,k)*mix(.95,.72,clamp((k-1.)*.8,0.,1.));
+ L*=1.-(sh-gap*.85*sh)*smoothstep(.985,1.02,k)*mix(.86,.30,clamp((k-1.)*1.5,0.,1.));
  float reach=max(A,1.)*1.2/z; L*=smoothstep(0.,.35,min(g,1.)*(reach+.35)-r)*(.35+.65*g)*step(.001,g); L+=P.z*exp(-r*1.3)*.5;
  L*=smoothstep(0.,.2,p.y)*smoothstep(.985,.7,p.y);
  // the sun itself and the first line of light do not wait for the rays

@@ -88,6 +88,11 @@ def main():
                 "h.className=u?`map-marker cluster-marker`:`map-marker`,h.classList.toggle(`is-ambient`,y.size<=30)",
                 "(u?`map-marker cluster-marker`:`map-marker`)!==h.className&&(h.className=u?`map-marker cluster-marker`:`map-marker`)"
         ],
+        # on a phone and a tablet the pages lie over the lower two thirds: the province that was pressed comes to the middle of what is left above (3 ม.ค.: it was hidden behind its own page)
+        [
+                "l=a<=700&&!e({width:a,height:o})?",
+                "l=a<=900&&new URLSearchParams(window.location.search).has(`embed`)?new Y().setFromMatrixColumn(b.matrixWorld,1).multiplyScalar(-.33*(b.top-b.bottom)/c-(b.top+b.bottom)/2):a<=700&&!e({width:a,height:o})?"
+        ],
         ["the-last-host/poster.jpg`", "the-last-host/poster-m.webp`"],
         # data-wait on the iframe: the map is built and its pictures are on the graphics chip, but it falls only when the page calls __hhMap.land()
         [
@@ -117,6 +122,11 @@ def main():
         [
                 "Math.min(w.maxZoom,Math.max(b.zoom*2.2,3))",
                 "Math.min(w.maxZoom,globalThis.__hhMap?.fit?.(e.ids)??Math.max(b.zoom*2.2,3))"
+        ],
+        # closing a province goes back to where the visitor was, not out to the whole country (owner, 3 ม.ค.: "กดกลับแม่งออกมาเลย")
+        [
+                "Ke(),je&&(ke??=Ae?",
+                "Ke(),Xe?.(),Oe===null&&(ke=null),je&&(ke??=Ae?"
         ],
         # data-room on the iframe: px kept free at the top for a title that lies over the map
         [
