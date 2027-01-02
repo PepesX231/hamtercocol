@@ -15,7 +15,7 @@ void main(){
  float floorL=exp(-r*1.15)*(.36+.52*ray+.1*fine)+.34*exp(-r*7.);
  float sky=.62*exp(-r*4.2)+ray*ray*(.5+.3*fine)*exp(-r*2.1)*.62;
  L=mix(sky,floorL,fl);
- L*=1.+.1*sin(t*1.1)+.05*sin(t*2.7+u.x*4.); float R0=.105*(1.+.022*sin(t*1.1)), sd=r-R0;
+ L*=1.+.1*sin(t*1.1)+.05*sin(t*2.7+u.x*4.); float R0=F.z*2.7/z*(1.+.022*sin(t*1.1)), sd=r-R0;
  L+=exp(-max(sd,0.)*15.)*mix(.62,.4,fl)+exp(-abs(d.y)*90.)*exp(-abs(d.x)*2.2)*.4;
  float k=d.y/(F.y-V.y), cx=V.x+(F.x-V.x)*k, ax=abs(p.x-cx), so=.004+.13*max(k-1.,0.);
  float sh=smoothstep(F.z*k+so,F.z*k-so,ax); float gap=smoothstep(F.z*.36*k+so,F.z*.36*k-so*.5,ax)*smoothstep(1.32,1.08,k);
@@ -24,8 +24,11 @@ void main(){
  L*=smoothstep(0.,.2,p.y)*smoothstep(.985,.7,p.y);
  // the English line is made of the light itself (owner, 3 ม.ค.: "แสงศักดิ์สิทธิ์จากแสงแดด"): the sun shines through its letters, and they send its rays on, away from it
  vec2 en=texture2D(T,vec2(p.x/A,p.y)).rg; L+=(1.-fl)*ray*ray*(.7+.5*fine)*exp(-r*1.05)*.62*P.w*smoothstep(.1,.45,r)*smoothstep(0.,.16,p.y)+en.g*.3*ray*max(0.,.5-L)*P.w*smoothstep(0.,.16,p.y); L*=1.-.6*smoothstep(0.,.9,en.r)*smoothstep(.06,.34,r)*P.w;
+ // the light round the sun stays gold, so the sun is a round white thing in it and not a white cloud; only the flare goes white for a moment
+ float top=.13+.3*smoothstep(.5,1.1,P.z); L=L<.7?L:.7+top*(1.-exp((.7-L)/top));
  // the sun itself and the first line of light do not wait for the rays
- L+=(1.-fl)*smoothstep(.004,-.004,length(q-vec2(0.,P.y*R0*1.15))-R0)*smoothstep(1.,.97,P.y);
+ float eg=max(.004,1.3/(R.y*z)); // below the horizon it melts into the floor, it is not cut off
+ L+=(d.y<0.?1.:exp(-d.y*26.)*(1.-.9*P.y))*smoothstep(eg,-eg,length(q-vec2(0.,P.y*R0*1.15))-R0)*smoothstep(1.,.97,P.y);
  L+=exp(-abs(d.y)*420.)*smoothstep(P.x,P.x*.15,abs(d.x))*(1.-.8*min(g,1.));
  gl_FragColor=vec4(ramp(clamp(L,0.,1.))+(h(gl_FragCoord.xy+fract(t))-.5)/110.*step(.004,L),1.);
 }`;
