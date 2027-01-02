@@ -19,8 +19,13 @@ type Hook = {
   controls: { maxZoom: number }; draw(): void; land?(now?: boolean): void; near?: number; rest?(t: number): boolean | number;
   paint?(all: { code: string; material: { color: { setHex(n: number): void }; emissive: { setHex(n: number): void } } }[]): void; ground?(x: number, z: number, id: string): number; fit?(ids: string[]): number; aim?(at: V3, ids: string[]): void;
 };
+type Work = { title: string; thumbnailUrl: string | null }; type Kid = { id: string; nickname: string; province: string; projects: Work[]; featuredProject?: Work | null };
+// covers we keep ourselves
+const OWN: Record<string, string> = Object.fromEntries([["Look At The Sky", "look-at-the-sky"], ["Player//Error", "player-error"], ["Micro Immersive SIM", "micro-immersive-sim"]].map(([t, d]) => [t, `/hamtercocol/map-app/projects/${d}/slide-1.png`]));
 const THICK = 0.24; // how thick the map's pieces are, in its own units
 const size = (w: number) => (w < 700 ? [54, 38] : [84, 57]);
+// some clips were sent with a bar along the top: those are shown a little closer, from the lower left. What is wrong at a bottom edge (a bar, a stamp) lies behind the torn paper
+const ZOOM: Record<string, string> = { "medical-flow-network": "1.08", easytax: "1.07", "trust-me-im-an-engineer": "1.05" };
 const PIN_CSS = `
 .map-marker :is(.award-decoration,.marker-core,.marker-ribbon,.building-label){opacity:0!important;visibility:hidden!important}
 .award-constellation,.award-constellation *{animation:none!important}
@@ -40,14 +45,21 @@ body:has(.map-home) .character-guides{opacity:0!important}body:has(.map-home) .c
 .pp::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:var(--length,100%);transform-origin:bottom;rotate:var(--angle,0rad);background:#1d1712;transition:opacity .2s var(--d,0s)}
 .pp-c{position:absolute;left:calc(-42px + var(--dx,0px));bottom:100%;width:84px;height:57px;padding:3px;box-sizing:border-box;background:#fff;box-shadow:0 8px 16px -8px rgba(60,35,10,.7);transform-origin:50% 100%;transition:scale .35s cubic-bezier(.5,0,.8,.4) var(--d,0s),translate .35s cubic-bezier(.5,0,.8,.4) var(--d,0s)}
 .pp-c img,.pp-v img{display:block;width:100%;height:100%;object-fit:cover}
-.pp-v{position:absolute;left:calc(-146px + var(--vx,0px));bottom:calc(var(--h,0px) + var(--ly,0px) + 26px);width:292px;box-sizing:border-box;padding:6px;background:#fff;box-shadow:0 18px 30px -14px rgba(60,35,10,.7);opacity:0;visibility:hidden;translate:0 6px;transition:opacity .12s,translate .16s ease-out,visibility 0s .16s}
-.pp-v[data-under]{bottom:auto;top:18px}
-.pp-f{display:block;position:relative;height:158px;overflow:hidden;background:#f3e6d3}.pp-f img{background:#f3e6d3 center/cover}.pp-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}.pp-f video[data-on]{opacity:1}.pp-v em{display:block;padding:0 6px 5px;color:#6e6259;font:500 14px/1.4 "IBM Plex Sans Thai",sans-serif;text-align:center;white-space:nowrap}.pp-v em[data-win]{color:#b8430a;font-weight:700;font-size:16px}.pp-v b{display:block;padding:7px 6px 1px;color:#1d1712;font:700 16px/1.35 "IBM Plex Sans Thai",sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pp-v{position:absolute;left:calc(var(--cw)/-2 + var(--vx,0px));bottom:calc(var(--h,0px) + var(--ly,0px) + 30px);width:var(--cw,440px);box-sizing:border-box;background:#fff6e2;box-shadow:0 22px 34px -16px rgba(60,35,10,.75),0 2px 6px rgba(60,35,10,.22);opacity:0;visibility:hidden;scale:.94;translate:0 8px;transform-origin:calc(50% - var(--vx,0px)) 100%;transition:opacity .14s,scale .2s,translate .2s,visibility 0s .2s}
+.pp-v::after{content:"";position:absolute;left:calc(50% - var(--vx,0px) - 13px);top:calc(100% - 1px);border:13px solid transparent;border-top:15px solid #fff6e2;border-bottom:0}
+.pp-v[data-under]{display:flex;flex-direction:column-reverse;bottom:auto;top:24px;transform-origin:calc(50% - var(--vx,0px)) 0}.pp-v[data-under]::after{top:auto;bottom:calc(100% - 1px);border:13px solid transparent;border-bottom:15px solid #fff6e2;border-top:0}
+.pp-f{display:block;position:relative;aspect-ratio:600/338;overflow:hidden;background:#2b2358}.pp-f img{background:#2b2358 center/cover}.pp-f video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.pp-f :is(img,video){scale:var(--z,1.02);transform-origin:0 100%}.pp-f video[data-on]{opacity:1}
+.pp-f svg{position:absolute;left:0;bottom:-1px;width:100%;height:32px}
+.pp-w{display:flex;align-items:center;gap:12px;padding:5px 18px 17px;text-align:left}.pp-w i{flex:none;padding:5px 9px 4px;background:#ffc93c;border:2.5px solid #2b2358;box-shadow:0 3px 0 #2b2358;color:#2b2358;font:700 17px/1.3 "IBM Plex Sans Thai",sans-serif;white-space:nowrap}.pp-w>span{flex:1;min-width:0}
+.pp-v[data-under] .pp-w{padding:15px 18px 6px}.pp-v[data-under] .pp-f svg{bottom:auto;top:-1px;scale:1 -1}.pp-v[data-under] .pp-f :is(img,video){transform-origin:0 0}
+.pp-v b{display:block;color:#2b2358;font:700 23px/1.25 "IBM Plex Sans Thai",sans-serif;text-wrap:balance}.pp-v em{display:block;margin-top:1px;color:#6b5a48;font:500 17px/1.4 "IBM Plex Sans Thai",sans-serif}.pp-v em[data-win]{color:#b4470f;font-weight:700}.pp-v em[data-win]{white-space:nowrap}.pp-w{position:relative}.pp-v small:not(:empty){position:absolute;right:14px;top:6px}.pp-v[data-under] small:not(:empty){top:14px}.pp-w:has(small:not(:empty)) b{padding-right:40px}.pp-v small{color:#8d7f86;font:500 13px/1.6 "IBM Plex Sans Thai",sans-serif}.pp-v small:empty{display:none}
+.map-markers[data-pins]:has(.pp[data-look]){z-index:16}
+body:has(.pp[data-look]) .character-guides{opacity:0!important}
 [data-pins] .pp{height:0}[data-pins] .pp::before{opacity:0}
 [data-pins] .pp-c{scale:0;translate:0 12px}
 .map-marker:focus-visible,.map-canvas:focus-visible{outline:0!important}
 @media (hover:hover){[data-pins] .map-marker:is(:hover,:focus-visible){z-index:60!important}
-[data-pins] .map-marker:is(:hover,:focus-visible) .pp[data-look] .pp-v{opacity:1;visibility:visible;translate:none;transition-delay:0s}}
+[data-pins] .map-marker:is(:hover,:focus-visible) .pp[data-look] .pp-v{opacity:1;visibility:visible;scale:1;translate:none;transition:opacity .14s,scale .28s cubic-bezier(.2,1.5,.4,1),translate .28s cubic-bezier(.2,1.5,.4,1)}}
 .map-markers:not([data-up]) .pp{visibility:hidden}
 @media (max-width:699px){.pp-n{font-size:15px}[data-zoomed] .pp-n b{font-size:var(--ns,16px)}[data-zoomed] .pp-n em{font-size:13px}.pp-c{left:calc(-27px + var(--dx,0px));width:54px;height:38px;padding:2px}}
 
@@ -75,6 +87,59 @@ body:has(.pp[data-look]) :is(.map-events,.map-events *){pointer-events:none!impo
 .map-markers:not([data-pins]) .pp-c{pointer-events:auto;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.pp *{transition:none!important}}`;
 
+// The pages that open beside the map (owner, 3 ม.ค.: "UI UX ทั้งหมดในแผนที่"): the same torn sheet as everywhere, and the works first: every student is a picture of the work, large, with the name under it. data-work, data-pic, --pic: dressPanel.
+const PANEL_CSS = `
+html[data-embed][data-theme] body{--ink:#2b2358;--paper:#fff6e2}
+html[data-embed][data-theme] body :is(.province-recipients,.student-preview__surface){background:var(--paper)!important;box-shadow:none!important;overflow:visible!important}
+html[data-embed][data-theme] body :is(.province-recipients,.student-preview__surface)::before{content:"";position:absolute;top:0;bottom:0;left:-27px;width:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='600'%3E%3Cpath fill='%23fffefa' d='M12.1 0L10.9 10L11.5 20L9.5 30L9.9 40L13.9 50L18.9 60L18.4 70L16.1 80L9.2 90L7.5 100L4.1 110L3.8 120L5.4 130L8.0 140L13.0 150L11.7 160L10.4 170L10.0 180L7.9 190L11.7 200L16.9 210L19.3 220L19.4 230L16.9 240L9.0 250L9.9 260L9.9 270L9.9 280L8.8 290L10.3 300L6.1 310L8.8 320L7.1 330L6.0 340L7.5 350L14.9 360L15.8 370L18.5 380L17.2 390L13.2 400L11.4 410L12.7 420L13.0 430L12.4 440L12.7 450L13.2 460L5.1 470L2.2 480L4.9 490L4.4 500L8.9 510L11.2 520L11.6 530L15.1 540L9.2 550L10.3 560L10.3 570L15.4 580L15.5 590L12.1 600L30 600L30 0Z'/%3E%3Cpath fill='%23fff6e2' d='M19.8 0L16.5 10L18.3 20L18.0 30L14.4 40L18.2 50L24.0 60L26.2 70L23.2 80L14.4 90L13.2 100L9.0 110L10.1 120L9.6 130L15.5 140L21.5 150L20.5 160L18.1 170L18.8 180L12.0 190L17.1 200L25.7 210L27.2 220L25.5 230L25.6 240L16.1 250L18.0 260L15.4 270L14.9 280L15.0 290L15.0 300L12.0 310L17.6 320L12.8 330L10.0 340L11.7 350L19.7 360L23.7 370L24.3 380L22.7 390L17.7 400L20.3 410L18.8 420L18.0 430L16.7 440L17.0 450L18.0 460L12.5 470L6.9 480L9.1 490L10.9 500L14.1 510L20.2 520L16.2 530L21.7 540L17.1 550L16.3 560L19.2 570L21.8 580L20.7 590L19.8 600L30 600L30 0Z'/%3E%3C/svg%3E") 0 0/30px auto repeat-y;filter:drop-shadow(-5px 0 6px #3c230f40);pointer-events:none}
+html[data-embed][data-theme] body .province-recipients__header{padding:26px 28px 12px 24px!important}
+html[data-embed][data-theme] body .province-recipients__header h2{display:flex;flex-direction:column-reverse;gap:0;color:#6b5a48!important;font:500 18px/1.4 "IBM Plex Sans Thai",sans-serif!important}
+html[data-embed][data-theme] body .province-recipients__header h2 strong{font:inherit!important;color:inherit!important;letter-spacing:0!important}
+html[data-embed][data-theme] body .province-recipients__where{font:700 38px/1.2 "IBM Plex Sans Thai",sans-serif!important;color:var(--ink)!important;letter-spacing:-.01em!important}
+html[data-embed][data-theme] body .province-recipients__list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;align-content:start;padding:10px 28px 40px 24px!important}
+html[data-embed][data-theme] body .province-recipients__list li{margin:0!important} html[data-embed][data-theme] body .province-recipients__list li[data-wide]{grid-column:1/-1} html[data-embed][data-theme] body li[data-wide] .province-recipient__identity::before{font-size:25px}
+html[data-embed][data-theme] body :is(.province-recipient,.student-competition){position:relative;display:flex!important;flex-direction:column;align-items:stretch!important;gap:0!important;width:100%;min-height:0!important;padding:0!important;background:#fffefa!important;border:3px solid var(--ink)!important;border-radius:0!important;box-shadow:0 6px 0 var(--ink)!important;text-align:left;overflow:hidden;transform:none!important;transition:translate .16s,box-shadow .16s,background .2s!important}
+html[data-embed][data-theme] body :is(.province-recipient,.student-competition):is(:hover,:focus-visible){background:#ffc93c!important;translate:0 -4px;box-shadow:0 10px 0 var(--ink)!important;outline:0}
+html[data-embed][data-theme] body :is(.province-recipient,.student-competition):active{translate:0 6px!important;box-shadow:0 0 0 var(--ink)!important}
+html[data-embed][data-theme] body :is(.province-recipient,.student-competition)::before{content:"";display:block;width:100%;aspect-ratio:16/9;background:var(--pic,none) 50% 30%/cover #2b2358;transition:scale .35s cubic-bezier(.2,.8,.3,1);transform-origin:50% 100%}
+html[data-embed][data-theme] body :is(.province-recipient,.student-competition):is(:hover,:focus-visible)::before{scale:1.05}
+html[data-embed][data-theme] body :is(.province-recipient,.student-competition):not([data-pic])::before{display:none}
+html[data-embed][data-theme] body .province-recipient[data-pic] .recipient-portrait{display:none!important}
+html[data-embed][data-theme] body .province-recipient:not([data-pic]) .recipient-portrait{width:100%!important;height:auto!important;aspect-ratio:16/9;border-radius:0!important;background:#ffe3a6!important} html[data-embed][data-theme] body .province-recipient:not([data-pic]) .recipient-portrait img{width:100%;height:100%;object-fit:contain!important}
+html[data-embed][data-theme] body .province-recipient__badge{display:none!important}
+html[data-embed][data-theme] body .province-recipient__identity{position:relative;z-index:1;padding:10px 14px 12px;background:inherit}
+html[data-embed][data-theme] body .province-recipient__identity::before{content:attr(data-work);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink);font:700 20px/1.3 "IBM Plex Sans Thai",sans-serif}
+html[data-embed][data-theme] body .province-recipient .province-recipient__identity strong{color:#5f4f40!important;font:500 16px/1.45 "IBM Plex Sans Thai",sans-serif!important;letter-spacing:0!important} html[data-embed][data-theme] body .province-recipient__identity strong::before{content:"น้อง"}
+html[data-embed][data-theme] body .province-recipient:is(:hover,:focus-visible) .province-recipient__identity strong{color:var(--ink)!important}
+html[data-embed][data-theme] body .province-recipient__identity>span:not(.visually-hidden){display:none!important}
+html[data-embed][data-theme] body :is(.province-back-pill,.discovery-back,.hh-back,.map-home,.student-profile-link,.student-project-link,#no#no){background:#ffc93c!important;color:var(--ink)!important;border:0!important;border-radius:0!important;box-shadow:0 5px 0 #dd8f12!important;font-weight:700!important;transition:translate .1s,box-shadow .1s,background .2s!important}
+html[data-embed][data-theme] body :is(.province-back-pill,.discovery-back,.hh-back,.map-home,.student-profile-link,.student-project-link,#no#no) *{color:inherit!important}
+html[data-embed][data-theme] body :is(.province-back-pill,.discovery-back,.hh-back,.map-home,.student-profile-link,.student-project-link,#no#no):is(:hover,:focus-visible){background:#ffdb70!important}
+html[data-embed][data-theme] body :is(.province-back-pill,.discovery-back,.hh-back,.map-home,.student-profile-link,.student-project-link,#no#no):active{translate:0 5px;box-shadow:0 0 0 #dd8f12!important}
+html[data-embed][data-theme] body :is(.student-profile-link,#no#no){background:#fffefa!important;box-shadow:0 5px 0 #d9c7a4!important} html[data-embed][data-theme] body :is(.student-profile-link,#no#no):active{box-shadow:none!important}
+html[data-embed][data-theme] body .competition-bubble{display:none!important}
+html[data-embed][data-theme] body :is(.map-home,#no#no){bottom:calc(26px + var(--below,0px))!important;padding:14px 22px!important;font-size:18px!important} /* --below: how much of the map lies under the edge of the screen */
+html[data-embed][data-theme] body .student-preview__name{background:none!important;box-shadow:none!important} html[data-embed][data-theme] body .student-preview__nickname{color:var(--ink)!important;font-family:"IBM Plex Sans Thai",sans-serif!important} html[data-embed][data-theme] body .student-preview__nickname::before{content:"น้อง"}
+html[data-embed][data-theme] body :is(.competition-list>h3,.competition-list>.discovery-muted){display:none!important}
+html[data-embed][data-theme] body .competition-list ul{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;padding:6px 2px 14px!important;margin:0!important}
+html[data-embed][data-theme] body .competition-list li{margin:0!important} html[data-embed][data-theme] body .competition-list li:first-child{grid-column:1/-1}
+html[data-embed][data-theme] body .student-competition>span:first-of-type{position:relative;z-index:1;display:flex!important;flex-direction:column-reverse;justify-content:flex-end;gap:1px;padding:10px 14px 13px;background:inherit}
+html[data-embed][data-theme] body .student-competition strong{color:#5f4f40!important;font:500 15px/1.4 "IBM Plex Sans Thai",sans-serif!important;letter-spacing:0!important} html[data-embed][data-theme] body .student-competition .student-competition__project{margin:0!important;color:var(--ink)!important;font:700 19px/1.3 "IBM Plex Sans Thai",sans-serif!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+html[data-embed][data-theme] body li:first-child .student-competition__project{font-size:25px!important}
+html[data-embed][data-theme] body :is(.student-competition__arrow,.competition-featured){display:none!important}
+html[data-embed][data-theme] body .student-preview__project-heading{display:flex;flex-direction:column-reverse} html[data-embed][data-theme] body .student-preview__project-heading h3{color:#6b5a48!important;font:500 17px/1.4 "IBM Plex Sans Thai",sans-serif!important;letter-spacing:0!important} html[data-embed][data-theme] body .student-preview__project-heading h4{color:var(--ink)!important;font:700 30px/1.25 "IBM Plex Sans Thai",sans-serif!important}
+html[data-embed][data-theme] body .presentation-media{border:3px solid var(--ink)!important;border-radius:0!important;background:var(--pic,none) center/cover #2b2358!important;box-sizing:border-box}
+html[data-embed][data-theme] body .competition-presentation[data-pic] .presentation-unavailable{visibility:hidden}
+html[data-embed][data-theme] body .pp-n{transition:scale .2s cubic-bezier(.2,1.6,.4,1)}
+@media(hover:hover){html[data-embed][data-theme] body .map-marker:is(:hover,:focus-visible) .pp-n{scale:1.16}}
+@media(max-width:700px){
+html[data-embed][data-theme] body :is(.province-recipients,.student-preview__surface)::before{left:0;right:0;top:-27px;bottom:auto;width:auto;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='30'%3E%3Cpath fill='%23fffefa' d='M0 10.9L10 12.8L20 10.6L30 13.9L40 14.5L50 14.5L60 13.6L70 15.1L80 12.9L90 9.1L100 5.7L110 7.6L120 3.7L130 5.0L140 12.2L150 10.8L160 12.7L170 7.9L180 10.6L190 10.7L200 14.6L210 17.6L220 17.9L230 14.8L240 12.9L250 13.7L260 11.7L270 11.5L280 8.9L290 11.7L300 12.2L310 9.5L320 8.1L330 5.1L340 6.7L350 9.8L360 11.1L370 17.9L380 19.0L390 12.5L400 10.9L400 30L0 30Z'/%3E%3Cpath fill='%23fff6e2' d='M0 19.7L10 20.1L20 14.8L30 22.4L40 19.1L50 23.3L60 20.9L70 19.4L80 17.7L90 16.3L100 12.5L110 15.3L120 12.3L130 10.1L140 16.2L150 19.4L160 16.8L170 16.3L180 15.2L190 18.7L200 22.5L210 26.0L220 24.7L230 23.2L240 17.9L250 21.1L260 17.4L270 20.0L280 16.8L290 18.1L300 18.8L310 13.6L320 12.3L330 12.1L340 13.1L350 18.1L360 18.1L370 22.6L380 24.8L390 20.3L400 19.7L400 30L0 30Z'/%3E%3C/svg%3E") 0 0/auto 30px repeat-x;filter:drop-shadow(0 -5px 6px #3c230f40)}
+html[data-embed][data-theme] body .province-recipients__header{padding:12px 16px 8px!important} html[data-embed][data-theme] body .province-recipients__where{font-size:28px!important} html[data-embed][data-theme] body .province-recipients__header h2{font-size:15px!important}
+html[data-embed][data-theme] body .province-recipients__list{gap:16px 12px;padding:8px 16px 28px!important} html[data-embed][data-theme] body .competition-list ul{gap:16px 12px}
+html[data-embed][data-theme] body .province-recipient__identity{padding:7px 10px 9px} html[data-embed][data-theme] body .province-recipient__identity::before{font-size:16px} html[data-embed][data-theme] body .province-recipient .province-recipient__identity strong{font-size:14px!important}
+html[data-embed][data-theme] body .student-competition .student-competition__project{font-size:16px!important} html[data-embed][data-theme] body li:first-child .student-competition__project{font-size:20px!important} html[data-embed][data-theme] body .student-competition strong{font-size:13px!important}}
+@media(prefers-reduced-motion:reduce){html[data-embed][data-theme] body :is(.province-recipient,.student-competition)::before{transition:none}}`;
+
 // in a crowded place the best work first, then something that is no game and a game in turn (เก้น, 3 ม.ค.: "ดูเน้นเกมมากไป หาแนวอื่นเพิ่ม")
 const mixed = (works: Pin[]) => { const f = works.filter((p) => p.clip || p.kind !== "game"), [a, ...rest] = f, other = rest.filter((p) => p.kind !== "game"), game = rest.filter((p) => p.kind === "game"), out = a ? [a] : []; while (other.length || game.length) out.push(...other.splice(0, 2), ...game.splice(0, 1)); return out; };
 export function MapStage() {
@@ -95,19 +160,19 @@ export function MapStage() {
   useEffect(() => {
     if (!near) return;
     const el = root.current!, calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const provOf = new Map<string, string>(), title = el.querySelector<HTMLElement>(".mp-title")!;
+    const provOf = new Map<string, string>(), kids = new Map<string, Kid>(), title = el.querySelector<HTMLElement>(".mp-title")!;
     // the map runs under the title and keeps that much room free; so when the title leaves, nothing has to change size
-    const room = () => { const f = el.querySelector("iframe"); if (f) f.dataset.room = String(title.offsetHeight); }; room(); if (!calm) el.querySelector("iframe")!.dataset.wait = ""; const ro = new ResizeObserver(room); ro.observe(title);
-    let stop = () => {}, unroll = () => {};
+    const room = () => { const f = el.querySelector("iframe"); if (!f) return; f.dataset.room = String(title.offsetHeight); }; room(); if (!calm) el.querySelector("iframe")!.dataset.wait = ""; const ro = new ResizeObserver(room); ro.observe(title);
+    let sink = () => {}, stop = () => {}, unroll = () => {};
     let loaded = false, dead = false, up = false, lay = 0, fold = 0, sig = "", mo: MutationObserver | null = null, mo2: MutationObserver | null = null;
     const file = fetch("/hamtercocol/map-app/hall-of-fame.json").then((r) => r.json())
-      .then((d: { kids: { id: string; province: string }[] }) => d.kids.forEach((k) => provOf.set(k.id, k.province))).catch(() => {});
+      .then((d: { kids: Kid[] }) => d.kids.forEach((k) => { provOf.set(k.id, k.province); kids.set(k.id, k); })).catch(() => {});
     // the fall waits until most of the map is really in view (it was over before slow scrollers got there; owner, 25 ธ.ค.)
     const away = () => { const r = el.getBoundingClientRect(); return document.hidden || Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) < Math.min(r.height, innerHeight) * 0.5; };
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") el.querySelector("iframe")?.contentDocument?.querySelector<HTMLButtonElement>(".map-home")?.click(); };
 
     const setup = (doc: Document, box: HTMLElement, canvas: HTMLElement, hook: Hook) => {
-      const css = doc.createElement("style"); css.textContent = PIN_CSS; doc.head.append(css); el.dataset.clear = "";
+      const css = doc.createElement("style"); css.textContent = PIN_CSS + PANEL_CSS; doc.head.append(css); room(); el.dataset.clear = "";
       const all = () => [...box.querySelectorAll<HTMLElement>(".map-marker")];
       const pp = (m: HTMLElement) => m.querySelector<HTMLElement>(":scope > .pp");
       // a single pin's id is a kid; a group's id is "cluster:[kids]"
@@ -121,7 +186,7 @@ export function MapStage() {
         if (m.dataset.key === key && pp(m)) return;
         m.dataset.key = key; delete m.dataset.sign; pp(m)?.remove(); if (!w) return;
         const e = doc.createElement("span"); e.className = "pp"; e.setAttribute("aria-hidden", "true");
-        e.innerHTML = '<svg class="pp-a"><path/></svg><span class="pp-c"><img alt=""></span><span class="pp-n"><b></b><em></em></span><span class="pp-v"><span class="pp-f"><img alt=""><video muted playsinline preload="none"></video></span><b></b><em></em></span>';
+        e.innerHTML = '<svg class="pp-a"><path/></svg><span class="pp-c"><img alt=""></span><span class="pp-n"><b></b><em></em></span><span class="pp-v"><span class="pp-f"><img alt=""><video muted playsinline preload="none"></video><svg viewBox="0 0 328 32" preserveAspectRatio="none"><path fill="#fffefa" d="M0 13.6L8 14.3L16 15.4L24 13.0L32 11.9L40 14.0L48 17.8L56 18.3L64 17.7L72 12.9L80 11.4L88 7.9L96 6.9L104 7.7L112 10.0L120 14.4L128 13.6L136 12.6L144 12.2L152 10.3L160 13.3L168 17.5L176 19.4L184 19.4L192 17.5L200 11.5L208 12.9L216 13.5L224 13.4L232 11.9L240 12.1L248 8.0L256 10.2L264 9.6L272 9.7L280 11.3L288 16.5L296 15.7L304 16.6L312 15.6L320 13.8L328 14.5L328 40L0 40Z"/><path fill="#fff6e2" d="M0 20.5L8 20.5L16 20.5L24 18.7L32 19.7L40 18.7L48 22.5L56 25.3L64 23.3L72 19.5L80 17.8L88 13.8L96 15.4L104 13.0L112 16.2L120 19.7L128 20.6L136 18.2L144 18.1L152 17.8L160 19.1L168 24.2L176 27.5L184 24.3L192 22.2L200 16.9L208 20.5L216 20.5L224 18.8L232 17.7L240 17.3L248 14.3L256 14.9L264 16.9L272 17.8L280 19.6L288 23.9L296 24.0L304 21.2L312 21.3L320 22.2L328 22.1L328 40L0 40Z"/></svg></span><span class="pp-w"><i></i><span><b></b><em></em></span><small></small></span></span>';
         e.querySelector<HTMLImageElement>(".pp-c img")!.src = w.pic;
         const label = m.getAttribute("aria-label") ?? "", n = Number(label.match(/\((\d+)/)?.[1] ?? 1);
         e.querySelector(".pp-n b")!.textContent = label.split("(")[0].trim(); e.querySelector(".pp-n em")!.innerHTML = `${n}<i> คน</i>`; e.toggleAttribute("data-many", n >= 10); e.style.setProperty("--fs", `${Math.min(30, 17 + n * 0.5)}px`);
@@ -129,19 +194,26 @@ export function MapStage() {
         // the card: the best work of the place, playing (owner, 1 ม.ค.: "ผลงานเท่ๆ มีคลิปดีๆ"). Where many live, one work after another
         const id = m.dataset.id ?? "", here = new Set((id.startsWith("cluster:") ? JSON.parse(id.slice(8)) as string[] : [id]).map((i) => provOf.get(i))), works = PINS.filter((p) => here.has(p.prov)), films = mixed(works), vid = e.querySelector("video")!; let at = 0;
         let turn: ReturnType<typeof setTimeout> | undefined; const next = () => { if ("look" in e.dataset) show(films[at = (at + 1) % films.length]); };
+        // the next work comes in only when its picture is there, so the card is never empty in between; its words come in with it
+        let wanted = ""; const frame = e.querySelector<HTMLElement>(".pp-f")!, words = e.querySelector<HTMLElement>(".pp-w")!, im = e.querySelector<HTMLImageElement>(".pp-f img")!;
         vid.muted = true; const show = (p: Pin) => {
-          const im = e.querySelector<HTMLImageElement>(".pp-f img")!, em = e.querySelector<HTMLElement>(".pp-v em")!; im.style.backgroundImage = `url("${p.pic}")`; im.src = mid(p); e.querySelector(".pp-v b")!.textContent = p.name; em.textContent = p.win ?? `${KINDS.find((k) => k.id === p.kind)!.word}ของน้อง${p.by}`; em.toggleAttribute("data-win", !!p.win);
-          delete vid.dataset.on; clearTimeout(turn); if (!p.clip || calm) { vid.removeAttribute("src"); if (!calm && films.length > 1) turn = setTimeout(next, 3200); return; } vid.loop = films.length < 2; vid.src = p.clip; vid.play().catch(() => {});
+          const first = !wanted, small = films.length > 1 ? `${at + 1}/${films.length}` : ""; wanted = p.pic; clearTimeout(turn);
+          const put = () => { if (wanted !== p.pic) return; im.style.backgroundImage = `url("${p.pic}")`; im.src = mid(p); frame.style.setProperty("--z", ZOOM[p.pic.split("/").at(-2)!] ?? "1.02"); const em = words.querySelector("em")!; words.querySelector("i")!.textContent = KINDS.find((k) => k.id === p.kind)!.word; words.querySelector("b")!.textContent = p.name; em.textContent = p.win ?? `น้อง${p.by}`; em.toggleAttribute("data-win", !!p.win); words.querySelector("small")!.textContent = small;
+            if (!first && !calm) words.animate([{ opacity: 0, translate: "0 5px" }, { opacity: 1, translate: "0 0" }], { duration: 260, easing: "ease-out" });
+            delete vid.dataset.on; if (!p.clip || calm) { vid.removeAttribute("src"); if (!calm && films.length > 1 && (first || "look" in e.dataset)) turn = setTimeout(next, 3200); return; } vid.loop = films.length < 2; vid.src = p.clip; if (first || "look" in e.dataset) vid.play().catch(() => {}); };
+          if (first) put(); else { const pre = new Image(); pre.src = mid(p); pre.decode().then(put, put); }
         };
         vid.onplaying = () => { vid.dataset.on = ""; }; vid.onended = next;
         const look = () => { // the picture is fetched on the first look, and kept inside the map
           const v = e.querySelector<HTMLElement>(".pp-v")!, x = parseFloat(m.style.left), W = canvas.clientWidth;
           if (!("look" in e.dataset)) { at = 0; show(films[0] ?? w); }
-          v.style.setProperty("--vx", `${Math.max(0, 154 - x) - Math.max(0, x + 154 - W)}px`);
-          v.toggleAttribute("data-under", parseFloat(m.style.top) - (parseFloat(m.style.getPropertyValue("--h")) || 0) < title.offsetHeight + 250);
+          // as large as the map has room for (owner, 3 ม.ค.: "ให้เห็นผลงานใหญ่กว่านี้"): over the province if it fits under the title, else under it, else over the title, which steps back
+          const CH = canvas.clientHeight, cw = Math.round(Math.min(470, W - 40, Math.max(300, CH * .53))), tallCard = cw * .5633 + 96, y = parseFloat(m.style.top), over = y - (parseFloat(m.style.getPropertyValue("--h")) || 0) - 34 - tallCard, seen = Math.min(CH, innerHeight - el.querySelector("iframe")!.getBoundingClientRect().top), under = over < title.offsetHeight && y + 24 + tallCard < seen - 6;
+          v.style.setProperty("--cw", `${cw}px`); v.style.setProperty("--vx", `${Math.max(0, cw / 2 + 8 - x) - Math.max(0, x + cw / 2 + 8 - W)}px`);
+          v.toggleAttribute("data-under", under); el.toggleAttribute("data-covered", !under && over < title.offsetHeight);
           hot = m; e.dataset.look = ""; aim();
         };
-        const leave = () => { delete e.dataset.look; clearTimeout(turn); vid.pause(); if (hot === m) { hot = null; aim(); } };
+        const leave = () => { delete e.dataset.look; delete el.dataset.covered; clearTimeout(turn); vid.pause(); if (hot === m) { hot = null; aim(); } };
         // not on the button itself: the map writes its own onpointerenter there on every frame
         e.onpointerenter = look; e.onpointerleave = leave; m.onfocus = look; m.onblur = leave;
       };
@@ -300,7 +372,7 @@ export function MapStage() {
         inView = entry.isIntersecting;
         clearInterval(lay);
         nap();
-        if (inView) { adjust(); tick(); lay = window.setInterval(() => { if (up && performance.now() - moved < 180) return; nap(); tick(); }, 140); }
+        if (inView) { adjust(); tick(); lay = window.setInterval(() => { if (up && performance.now() - moved < 180) return; nap(); tick(); sink(); }, 140); }
       });
       watch.observe(el);
       // The stage extends below the sticky viewport. Keep the guide and its speech together.
@@ -335,8 +407,22 @@ export function MapStage() {
         doc.removeEventListener("keydown",esc);
 
       };
+      // the lists beside the map are the map's own; each of their rows is told which work it is for, and shows it (PANEL_CSS)
+      const pinOf = (k: Kid) => PINS.find((p) => p.prov === k.province && p.by === k.nickname), picOf = (k: Kid, w?: Work | null) => { const p = pinOf(k); return p && (!w || w.title === k.featuredProject?.title) ? mid(p) : OWN[w?.title.trim() ?? ""] ?? w?.thumbnailUrl ?? ""; };
+      const mark = (b: HTMLElement, pic: string) => { if (b.dataset.pic === pic || !pic) return; b.dataset.pic = pic; b.style.setProperty("--pic", `url("${pic}")`); if (/^https/.test(pic)) { const t = new Image(); t.onerror = () => { delete b.dataset.pic; }; t.src = pic; } }; // a picture that cannot be fetched: the student's own stands there
+      let chosen: Kid | undefined;
+      const dressPanel = () => {
+        doc.querySelectorAll<HTMLElement>(".province-recipient:not([data-work])").forEach((b) => { const k = kids.get(b.dataset.recipientId ?? ""); b.dataset.work = ""; if (!k) return; const w = k.featuredProject ?? k.projects[0]; b.querySelector<HTMLElement>(".province-recipient__identity")!.dataset.work = pinOf(k)?.name ?? w?.title.split(" : ")[0] ?? ""; mark(b, picOf(k, w)); const at = PINS.indexOf(pinOf(k)!); b.parentElement!.style.order = String(at < 0 ? 99 : at); b.addEventListener("click", () => { chosen = k; }); });
+        doc.querySelectorAll<HTMLElement>(".province-recipients__list").forEach((u) => { const li = [...u.children] as HTMLElement[], best = li.length % 2 ? li.reduce((a, b) => (+b.style.order < +a.style.order ? b : a), li[0]) : null; li.forEach((l) => { if (l.hasAttribute("data-wide") !== (l === best)) l.toggleAttribute("data-wide", l === best); }); }); // the strongest work first, and wide where the number is odd
+        const full = doc.querySelector(".student-preview__nickname")?.textContent, box2 = doc.querySelector(".student-preview"); if (!box2) return;
+        const src = box2.querySelector<HTMLImageElement>(".student-portrait img")?.getAttribute("src"); if (!chosen || chosen.nickname !== full) chosen = [...kids.values()].find((k) => k.nickname === full && (!src || (k as unknown as { avatarUrl?: string }).avatarUrl === src)) ?? [...kids.values()].find((k) => k.nickname === full); const k = chosen; if (!k) return;
+        const work = (t?: string | null) => k.projects.find((w) => w.title === t?.trim()) ?? (k.projects.length === 1 ? k.projects[0] : undefined);
+        box2.querySelectorAll<HTMLElement>(".student-competition").forEach((b) => { const w = work(b.querySelector(".student-competition__project")?.textContent); if (w) mark(b, picOf(k, w)); });
+        const show = box2.querySelector<HTMLElement>(".competition-presentation"); if (show) { const w = work(show.querySelector("h4")?.textContent); if (w) mark(show, picOf(k, w)); }
+      };
       let previousOpen = false;
-      const look = () => { attachGuide(); const o = !!doc.querySelector(".map-home, .student-preview, .province-recipients:not([hidden])"); if(o !== previousOpen){previousOpen = o; setOpen(o);} el.toggleAttribute("data-zoom", !!doc.querySelector(".map-home")); };
+      let below = -1; sink = () => { const f = el.querySelector("iframe")!, d = Math.round(Math.max(0, Math.min(f.offsetHeight * .4, f.getBoundingClientRect().bottom - innerHeight)) / 10) * 10; if (d !== below) doc.documentElement.style.setProperty("--below", `${below = d}px`); }; sink(); // the way back stands on the edge of the screen, however much of the map is below it
+      const look = () => { attachGuide(); dressPanel(); const o = !!doc.querySelector(".map-home, .student-preview, .province-recipients:not([hidden])"); if(o !== previousOpen){previousOpen = o; setOpen(o);} el.toggleAttribute("data-zoom", !!doc.querySelector(".map-home")); };
       look(); mo2 = new MutationObserver(look); mo2.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
       doc.addEventListener("keydown", esc);
     };
@@ -359,7 +445,7 @@ export function MapStage() {
     <section className="mp-map h26-mapsec" id="map" ref={root} data-still={still ? "" : undefined} data-open={open || undefined}>
       {near ? <MapFrame photo /> : <span className="h26-wait" />}
       {still && <MapStill onAsk={(x, y) => { ask.current = [x, y]; setNear(true); }} />}
-      <div className="mp-title"><h2><i>Ham</i> for Thailand</h2><p>ผลงานน้องๆ จากทั่วไทย</p></div>
+      <div className="mp-title"><h2><i>Ham</i> for Thailand</h2><p>เลือกจังหวัดสีส้ม ดูผลงานน้องๆ</p></div>
     </section>
   );
 }

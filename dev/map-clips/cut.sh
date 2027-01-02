@@ -12,3 +12,6 @@ p 7-kuen-suad 24; p fog-fear-of-guilt 31; p giggles-map 16; p growa 56; p neuros
 p notify-me-my-air 101; p floodlink 24; p easytax 2; p vegapod 27; p teto-relay 85; p slap-shot 59
 p ham-class 2; p lamp-tag 79; p make-a-railway 35; p 5-mins-till-we-drown 103; p drain-guard 36; p medical-flow-network 26
 p third-eye 55; c trust-me-im-an-engineer $P/trust-me-im-an-engineer/video.mp4 0; c heatshield $P/heatshield/video.mp4 33 "crop=iw:iw*.565:0:ih*.28"; wait
+
+# RoomRun (ป้อง): two seconds of the controllers, three of the game that is played by running on the spot; the browser's bars are cropped away
+ffmpeg -v error -y -ss 37 -t 2 -i $P/roomrun/video.mp4 -ss 66 -t 3 -i $P/roomrun/video.mp4 -filter_complex "[0]scale=600:338,fps=24,setsar=1[a];[1]crop=iw:ih*.86:0:ih*.1,scale=600:338:force_original_aspect_ratio=increase,crop=600:338,fps=24,setsar=1[b];[a][b]concat=n=2[v]" -map "[v]" -an -c:v libx264 -profile:v main -preset slow -crf 30 -pix_fmt yuv420p -movflags +faststart $O/roomrun.mp4

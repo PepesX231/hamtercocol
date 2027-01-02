@@ -154,7 +154,7 @@ export function EventTicket(){
    const el=ref.current!;
    const ro=new ResizeObserver(([e])=>setSize({w:e.contentRect.width,h:e.contentRect.height}));
    const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setNear(true);io.disconnect()}},{rootMargin:"360px"}); let early=0;
-   ro.observe(el);const off=afterLoader(()=>{io.observe(el);if(touch())early=window.setTimeout(()=>setNear(true),2600)}); // on a phone it is ready before the thumb gets there
+   ro.observe(el);const off=afterLoader(()=>{io.observe(el);early=window.setTimeout(()=>setNear(true),touch()?2600:900)}); // it is ready before anybody gets there
    return()=>{off();clearTimeout(early);ro.disconnect();io.disconnect()};
  },[]);
  const scale=size.w>760?size.w/1700:size.w>680?1:0.94;
