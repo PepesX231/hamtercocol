@@ -8,7 +8,7 @@ import { InView } from "./InView";
 // "สร้างเกม" = Save The (real)World by Pun, กร, อัด, ปลื้ม: the robot, the arena, the sword goes up before the red gate. "Roblox" = the two heroes of The Last Host (เข้ารอบชิง NSC) in their neon gate, Slap Shot in between.
 // The words are in the pictures, so that the sword and the heads pass before them; the h3 keeps them for readers. dev/hero3d/camp.sh makes camp/poster* and camp/roblox*.
 // On a phone the cards are one row that slides sideways: the next one shows its edge, the row nudges once, an arrow moves it.
-// Facts: hamsterhub.co/aib and lib/pathway.ts (the Roblox camp has no class dates yet). Prices 190 and 990: the owner, 1 and 3 ม.ค. 2570.
+// Facts: hamsterhub.co/aib and lib/pathway.ts; the Roblox camp is one week, 11 to 17 ม.ค. (เก้น, 3 ม.ค.). Prices 190 and 990: the owner, 1 and 3 ม.ค. 2570.
 const art = "/hamtercocol/next/home26/camp/";
 export function Camps() {
   const row = useRef<HTMLDivElement>(null), [end, setEnd] = useState(false);
@@ -38,9 +38,9 @@ export function Camps() {
         <picture><source media="(min-width:1240px)" srcSet={art + "roblox.webp"} /><img src={art + "roblox-m.webp"} alt="" loading="lazy" decoding="async" /></picture>
         <InView src={art + "roblox.mp4"} phone={art + "roblox-m.mp4"} />
         <small>Roblox Studio</small>
-        <h3><b>Roblox</b>ทำเกมของตัวเอง</h3>
+        <h3><b>Roblox</b>ทำเกมใน 1 สัปดาห์</h3>
         <p>ชวนเพื่อนเข้ามาเล่นได้จริง</p>
-        <p className="hh-camp-price">990 บาท</p>
+        <p className="hh-camp-price">990 บาท <span className="nw">11 ถึง 17 ม.ค.</span></p>
         <span className="hh-camp-out" aria-hidden="true">ดูแคมป์<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></span>
       </a>
     </div>

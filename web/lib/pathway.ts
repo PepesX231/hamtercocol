@@ -51,9 +51,9 @@ export const PATHS: Course[] = [
   { ...PATH, id: "iot", kind: "IoT", name: "ตู้จอดรถคิดเงินเอง", hook: "จับเวลา คิดค่าจอด แล้วให้สแกนจ่าย", line: "", bg: "#ffae85", cut: img("p-iot.webp"), tint: "#ffd3bd", floor: "#c9471a",
     pic: "/hamtercocol/next/route-art/parkin.webp", picNote: "ตัวอย่าง: SmartParkin' ของน้องปันปัน", get: [F("อุปกรณ์ที่ทำงานเองได้ 1 ชิ้น"), F("พื้นฐานต่อวงจรและสั่งงานด้วยโค้ด")], works: [W.parkin, W.voice, W.exit] },
 ];
-// 3 ม.ค. (owner): the second camp on the home page is Roblox, 990; the web shop is no longer offered there. Its length is not known yet: the page says to ask in LINE.
+// 3 ม.ค. (owner): the second camp on the home page is Roblox, 990; the web shop is no longer offered there. One week, 11 to 17 ม.ค. (เก้น, the same night).
 const ROBLOX: Course =
-  { ...PATH, mentor: undefined, id: "roblox", kind: "เกม Roblox", name: "ทำเกม Roblox ของตัวเอง", hook: "ออกแบบเอง เขียนเอง แล้วชวนเพื่อนเข้ามาเล่นได้จริง", line: "", bg: "#1a123c", cut: img("p-game.webp"), tint: "#ffe28f", floor: "#f5a800", cta: "ทัก LINE สมัครแคมป์นี้",
+  { ...PATH, mentor: undefined, when: F("1 สัปดาห์ 11 ถึง 17 ม.ค."), id: "roblox", kind: "เกม Roblox", name: "ทำเกม Roblox ของตัวเอง", hook: "ออกแบบเอง เขียนเอง แล้วชวนเพื่อนเข้ามาเล่นได้จริง", line: "", bg: "#1a123c", cut: img("p-game.webp"), tint: "#ffe28f", floor: "#f5a800", cta: "ทัก LINE สมัครแคมป์นี้",
     pic: "/hamtercocol/next/home26/camp/roblox-page.webp", picNote: "ตัวอย่าง: The Last Host ทำด้วย Roblox Studio เข้ารอบชิง NSC", get: [F("เกม Roblox ของตัวเอง 1 เกม"), F("พื้นฐาน Roblox Studio ที่เอาไปทำเกมถัดไปได้")], works: [W.lasthost, W.slap, W.potato] };
 export const COURSES: Course[] = [FREE, ROBLOX, ...PATHS];
 

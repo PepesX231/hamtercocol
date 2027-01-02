@@ -8,7 +8,7 @@ export type Kind = (typeof KINDS)[number]["id"];
 export type Pin = { prov: string; pic: string; name: string; by: string; kind: Kind; clip?: string; win?: string };
 const L: [number, string, string, string, Kind][] = [
   // the strongest work of a province first: it is the one its card shows, and a crowded spot goes through its works one after another
-  [10, "apocalypse-building", "Apocalypis Building", "ฟาร์", "game"], [11, "re-slash", "RE//SLASH", "ดินสอ", "game"], [10, "chiang-rai-to-kmitl", "Chiang Rai To KMITL", "ทอพ", "game"],
+  [10, "apocalypse-building", "Apocalypse Building", "ฟาร์", "game"], [11, "re-slash", "RE//SLASH", "ดินสอ", "game"], [10, "chiang-rai-to-kmitl", "Chiang Rai To KMITL", "ทอพ", "game"],
   [10, "slop-slayer", "Slop Slayer", "ภู", "game"], [72, "project-none-x", "Project None X", "โกเท็น", "game"],  [11, "roomrun", "RoomRun", "ป้อง", "iot"], [10, "iot-startup", "IOT Startup", "ไท", "game"], [10, "stories-unfold", "Stories Unfold", "เป๊ป", "game"],
   [10, "smartparkin", "Smart Parkin'", "ปันปัน", "iot"], [10, "kepmud", "เก็บหมุด", "แทน", "app"],
  [10, "respira", "Respira", "เจ", "iot"], 

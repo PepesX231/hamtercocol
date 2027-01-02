@@ -186,7 +186,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hh-edition .h26-fin {margin-top:-3px;background:#0b0710} /* it lies 3px over the evening: where the two only met, on a fraction of a pixel, the cream page showed through as a hairline (owner, 3 ม.ค.) */
 .hh-dusk::after {content:"";position:absolute;inset:auto 0 -1px;height:5px;background:#0b0710}
 .hh-edition .h26-fin[data-night] {background:radial-gradient(ellipse at 50% 85%,#432337,#0b0710 65%)}
-.hh-edition .h26-fin[data-play] > .h26-go {animation-delay:1.58s}
+.hh-edition .h26-fin[data-play] > .h26-go {animation-delay:2.3s}
 @media(min-width:861px) {
 }
 @media(max-width:860px) {
@@ -880,15 +880,24 @@ html.hh-phone .hs-kids {clip-path:inset(0);transition:clip-path .22s} html.hh-ph
 /* the last button carries the plain arrow of all the others (3 ม.ค.: the dark square in it was the only one left) */
 .hh-edition .h26-fin button.h26-btn svg {padding:0;width:1.15em;height:1.15em;background:none;color:inherit}
 
-/* the last words (owner, 3 ม.ค.: light from the sun, one with it; เก้น the same evening: "อ่านยากชิบ"): first they are read: large, plain, near white, on a soft shade; the beams start behind them and are seen round them (beam.ts) */
-.h26-fin .h26-sunat {top:45%}
-.h26-home .h26-fin .h26-en {left:0;right:0;top:11.5%;margin:0;pointer-events:none;text-align:center;white-space:nowrap;font:600 min(6.3vw,12svh)/1.25 var(--head);letter-spacing:0;color:#fffaf0;text-shadow:0 0 .03em #2a0a02,0 0 .5em #ff8a1f59}
+/* the last words (owner, 3 ม.ค. 22:24: "เท่ impact อินสไบ เฟี้ยวกว่านี้"; เก้น before: "อ่านยากชิบ"): a block like the title of a film, both lines as wide as each other, "Anything" the largest thing on the page.
+   It stands over the sun and is lit by it: near white at the foot of the letters, gold where they are far from it; the beams start behind it (beam.ts). The hamster stands before it, small under a large word.
+   --lw: how wide the block is; the sizes are the widths of the words in Mitr 700 */
+.h26-fin .h26-sunat {top:57%}
+.h26-fin .h26-hero2 {z-index:2;--w:28svh}
+.h26-home .h26-fin .h26-en {--lw:min(76vw,118svh);left:0;right:0;top:calc(6.5svh - 12px);margin:0;pointer-events:none;text-align:center;white-space:nowrap;font:700 calc(var(--lw)/7.52)/1 var(--font-mitr-bold),var(--head);letter-spacing:-.012em;color:#fff3d6;translate:calc(var(--mx)*-16px) 0}
 .h26-en i {display:inline-block;width:0;height:0}
-.h26-fin[data-play] .h26-en {animation:h26-holy 1.7s cubic-bezier(.2,.7,.2,1) 1.7s backwards}
-@keyframes h26-holy {from {opacity:0;filter:blur(18px)} 35% {opacity:1} 75% {filter:blur(0)}}
-@media(max-width:860px) {.h26-fin .h26-sunat {top:47%} .h26-home .h26-fin .h26-en {top:8%;font-size:min(14vw,7.6svh);line-height:1.2} .h26-en span {display:block}}
-@media(prefers-reduced-motion:reduce) {.h26-fin[data-play] .h26-en {animation:none}}
-@media(max-width:1239px) {.hh-camp-game .hh-camp-price span {display:block;margin-left:0}}
+.h26-en span {display:inline-block;transform-origin:50% 100%;padding:0 .12em .26em;margin:0 -.12em -.26em;background:radial-gradient(circle at 50% 130%,#fffef8 35%,#fff0c9 65%,#ffdc93 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.h26-en span:nth-child(2) {margin-left:.15em}
+.h26-en span:nth-child(3) {display:block;width:max-content;margin:0 auto;font-size:calc(var(--lw)/4.62);line-height:1.02;transform-origin:50% 120%}
+.h26-fin[data-play] .h26-en span {animation:h26-up .6s cubic-bezier(.2,.8,.2,1) 1.35s backwards}
+.h26-fin[data-play] .h26-en span:nth-child(2) {animation-delay:1.5s}
+.h26-fin[data-play] .h26-en span:nth-child(3) {animation:h26-burst .62s cubic-bezier(.16,1.1,.3,1) 1.85s backwards} /* thrown out of the sun, then it stands */
+@keyframes h26-up {from {opacity:0;transform:translateY(.35em)}}
+@keyframes h26-burst {from {opacity:0;transform:scale(.3)} 30% {opacity:1}}
+@media(max-width:860px) {.h26-fin .h26-sunat {top:58%} .h26-fin .h26-hero2 {--w:min(50vw,25svh)} .h26-home .h26-fin .h26-en {--lw:min(90vw,62svh);top:3.5svh;font-size:calc(var(--lw)/3.84);line-height:1.06} .h26-en span,.h26-en span:nth-child(2) {display:block;width:max-content;margin:0 auto} .h26-en span:nth-child(2) {font-size:.52em;padding-bottom:0;margin-top:-.16em}}
+@media(prefers-reduced-motion:reduce) {.h26-fin[data-play] .h26-en span {animation:none!important}}
+@media(max-width:1239px) {:is(.hh-camp-game,.hh-camp-rbx) .hh-camp-price span {display:block;margin-left:0}}
 /* the torn note holds two full lines now (เก้น, 3 ม.ค.): a wider piece of paper, the words well inside it */
 .hs-kid figcaption > :is(span,b) {left:-1%}
 @media(min-aspect-ratio:92/100) {.hs-kid figcaption {left:-9%;top:11%;width:46%;height:22.7%;font-size:calc(var(--kid)*.0298)}}

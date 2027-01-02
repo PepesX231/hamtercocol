@@ -148,6 +148,15 @@ def main():
                 text = text.replace(old, new)
             open(path, "w", encoding="utf-8").write(text)
 
+    # a press on the map beside a student's page closes that page only, not the list under it as well (owner, 3 ม.ค.: back = the page before)
+    for name in os.listdir(os.path.join(tmp, "assets")):
+        if name.startswith("index-") and name.endswith(".js"):
+            path = os.path.join(tmp, "assets", name)
+            text, n = re.subn(r"(\w+\.current\|\|\(\w+\?)\((\w+)\.current=!0,(\w+\(\w+\))\)(:\w+\(\)\))", r"\1\3\4", open(path, encoding="utf-8").read())
+            if n != 1:
+                sys.exit(f"one step back: expected 1 match, found {n}")
+            open(path, "w", encoding="utf-8").write(text)
+
     # the 2026 home shows kids' works as photo pins (web/components/home26/HeroStage.tsx): ?photo hides the 3D number pins
     for name in os.listdir(os.path.join(tmp, "assets")):
         if name.startswith("ThailandMap-") and name.endswith(".js"):

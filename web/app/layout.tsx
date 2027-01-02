@@ -11,6 +11,7 @@ const noto = Noto_Sans_Thai({ subsets: ["thai", "latin"], weight: ["800"], varia
 const mali = Mali({ subsets: ["thai", "latin"], weight: ["600", "700"], variable: "--font-mali", display: "swap", preload: false });
 
 const mitr = Mitr({ subsets: ["thai", "latin"], weight: ["500", "600"], variable: "--font-mitr", display: "swap" });
+const mitrBold = Mitr({ subsets: ["latin"], weight: "700", variable: "--font-mitr-bold", display: "swap", preload: false }); // only the last words of the home page
 
 export const metadata: Metadata = {
   title: "Hamster Hub",
@@ -21,7 +22,7 @@ export const viewport: Viewport = { themeColor: "#F6AE55" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th" suppressHydrationWarning className={`${plex.variable} ${anuphan.variable} ${mali.variable} ${mitr.variable} ${noto.variable} ${kanit.variable}`}>
+    <html lang="th" suppressHydrationWarning className={`${plex.variable} ${anuphan.variable} ${mali.variable} ${mitr.variable} ${mitrBold.variable} ${noto.variable} ${kanit.variable}`}>
       <body>
         <div id="hhL" role="status" aria-label="กำลังโหลด Hamster Hub" dangerouslySetInnerHTML={{ __html: LOADER_HTML }} />
         <script dangerouslySetInnerHTML={{ __html: LOADER_JS }} />
