@@ -835,7 +835,7 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 
 /* every 7.5 seconds the headline turns to water (wave.ts): its canvas shows only while the wave runs */
 .hs h1 {position:relative}
-.hs-wet {position:absolute;max-width:none;pointer-events:none;display:none} .hs h1[data-wet] .hs-wet {display:block} .hs h1[data-wet] > span {color:transparent}
+.hs-wet {position:absolute;max-width:none;pointer-events:none;display:none} .hs h1[data-wet] .hs-wet {display:block} .hs h1[data-wet] > span {color:transparent} .hs h1[data-wet] svg {visibility:hidden}
 
 /* a phone has the headline alone (owner, 2 ม.ค.: "ในมือถือลบข้อความข้างบนไปเลย"); the picture comes up into its room */
 @media(max-aspect-ratio:92/100) and (max-width:599px) {.hs-say p {display:none}}
