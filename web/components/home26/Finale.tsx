@@ -81,7 +81,7 @@ export function Finale({ autoScroll: hold0 = true }: { autoScroll?: boolean }) {
         <div className="h26-hero2" role="img" aria-label="แฮมสเตอร์ยืนหันหลัง ผ้าพันคอปลิว มองไปที่แสง">
           <img src={"/hamtercocol/next/home26/back.svg"} alt="" /><img src={"/hamtercocol/next/home26/back.svg"} alt="" />
         </div>
-        <p className="h26-en" role="heading" aria-level={2} lang="en" aria-label="Everything begins with the first step.">{["EVERYTHING", "BEGINS WITH", "THE FIRST STEP"].map((w) => <span key={w}><i />{w} </span>)}</p>
+        <p className="h26-en" role="heading" aria-level={2} lang="en" aria-label="Anyone can do anything">{["ANYONE", "CAN DO", "ANYTHING"].map((w) => <span key={w}><i />{w} </span>)}</p>
         <div className="h26-go"><button type="button" className="h26-btn" onClick={()=>goTo("h26-courses", false)}>เริ่มเส้นทางของน้อง<Arrow /></button><a className="h26-btn h26-line" href={LINE_URL} target="_blank" rel="noopener">ทัก LINE</a></div>
       </section>
     </>

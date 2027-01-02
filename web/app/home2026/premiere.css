@@ -239,7 +239,8 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 @media(prefers-reduced-motion:reduce) {.hs-lips {display:none}}
 .hs-kid figcaption {position:absolute;z-index:3;left:37%;top:8%;width:36%;height:17.8%;rotate:-2deg;display:grid;place-content:center;justify-items:center;text-align:center;white-space:nowrap;font:600 calc(var(--kid)*.025)/1.3 var(--head)}
 .hs-kid figcaption img {left:0;top:0;width:100%;height:auto}
-.hs-kid figcaption > span {position:relative;left:-2.2%}
+.hs-kid figcaption > :is(span,b) {position:relative;left:-2.2%}
+.hs-kid figcaption b {font-size:1.16em;font-weight:600;color:#1b4fc2}
 /* the words grow with the room there is (owner, 1 ม.ค.: a wide window left a hole in the middle) */
 .hs {--f:min((100vw - var(--kid) - 4.5vw)/6.95,var(--h)*.142)}
 .hs-say {position:absolute;left:max(4.5vw,24px);right:calc(var(--kid) - 2vw);top:49%;translate:0 -50%}
@@ -247,11 +248,6 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hs h1 span {display:block}
 .hs-say p {margin:calc(var(--f)*.16) 0 0;font:500 calc(var(--f)*.36)/1.7 var(--head);color:inherit;white-space:nowrap}
 .hs-say p b {font-weight:600;color:#1b4fc2}
-.hs-first {height:1.7em;font-size:1.6em;line-height:1.7;overflow:hidden;overflow:clip;color:#1b4fc2}
-.hs-roll {display:block;animation:hs-roll 24.2s .8s cubic-bezier(.6,0,.2,1) infinite}
-.hs-roll b {display:block;height:2.4em;font-weight:700} /* more than the window: the tone marks of the next word stay out of sight */
-@keyframes hs-roll {0.00%,7.45% {transform:translateY(0.000%)} 9.09%,16.55% {transform:translateY(-8.333%)} 18.18%,25.64% {transform:translateY(-16.667%)} 27.27%,34.73% {transform:translateY(-25.000%)} 36.36%,43.82% {transform:translateY(-33.333%)} 45.45%,52.91% {transform:translateY(-41.667%)} 54.55%,62.00% {transform:translateY(-50.000%)} 63.64%,71.09% {transform:translateY(-58.333%)} 72.73%,80.18% {transform:translateY(-66.667%)} 81.82%,89.27% {transform:translateY(-75.000%)} 90.91%,98.36% {transform:translateY(-83.333%)} 100% {transform:translateY(-91.667%)}}
-@media(prefers-reduced-motion:reduce) {.hs-roll {animation:none}}
 .hs-do {display:flex;flex-wrap:wrap;align-items:center;gap:20px;margin-top:calc(var(--f)*.5)}
 .hs-want {min-height:max(58px,min(var(--f)*.86,var(--h)*.09))}
 .hs-want:focus-visible {outline:3px solid #2b2358;outline-offset:5px}
@@ -276,7 +272,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 @media(min-aspect-ratio:92/100) {
  .hs {--h:calc(max(620px,100svh) - 12px);--f:min(var(--h)*.078,4.2vw);--kid:min((var(--h) - max(var(--f)*2.3,110px) - 134px)/.95,64vw)}
  .hs-say {left:0;right:0;width:fit-content;margin:auto;top:80px;translate:none;text-align:center}
- .hs h1 {line-height:1.3} .hs h1 span {display:inline-block}
+ .hs h1 {line-height:1.3} .hs h1 span {display:inline-block} .hs h1 span + span {margin-left:.3em}
  .hs-say p {margin:0 0 calc(var(--f)*.06);font-size:max(18px,calc(var(--f)*.42));line-height:1.5}
  .hs-kid {right:auto;left:calc(50% - var(--kid)*.504)}
  .hs-burst {width:139%} .hs-film {width:110%} .hs-film :is(img,video) {top:-25%;height:125%} .hs-lips {width:175%}
@@ -803,7 +799,7 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* a phone (owner, 1 ม.ค.: nothing stuck round the picture, and the picture higher up): the words, and the torn picture right under them. --top = above the words; a tall phone gives its room to the picture first, then to the water below */
 @media(max-aspect-ratio:92/100) and (max-width:599px) {
  .hs-kid .hs-bit {display:none}
- .hs {--top:clamp(64px,10svh,92px);--f:min(11.3vw,6.3svh);--kid:clamp(100vw,(100svh - 22px - var(--top) - var(--f)*3.1)/1.02,112vw);--h:calc(var(--top) + var(--f)*3.1 + var(--kid)*.99)}
+ .hs {--top:clamp(64px,10svh,92px);--f:min(11.3vw,6.3svh);--kid:clamp(100vw,(100svh - 22px - var(--top) - var(--f)*3.75)/1.02,112vw);--h:calc(var(--top) + var(--f)*3.75 + var(--kid)*.99)}
  .hs-say {top:var(--top)}
 }
 .hs[data-away] *,:is(.hs-do,.hh-camps,.hh-year,.hh-live-banner)[data-away] *,html[data-doze] .h26 :is(.hh-sea,.hs-do,.hh-camps,.h26-fin) *,body:has(.hs[data-away]):has(.hs-do[data-away]):has(.hh-live-banner[data-away]) .hh-sea [data-b],.h26-fin:not([data-live]) * {animation-play-state:paused!important}
@@ -823,7 +819,7 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hs-wet {position:absolute;max-width:none;pointer-events:none} /* always there and empty between two waves: the words themselves are never swapped (wave.ts) */
 
 /* a phone has the headline alone (owner, 2 ม.ค.: "ในมือถือลบข้อความข้างบนไปเลย"); the picture comes up into its room */
-@media(max-aspect-ratio:92/100) and (max-width:599px) {.hs-say p {display:none}}
+@media(max-aspect-ratio:92/100) and (max-width:599px) {.hs-say p {font-size:calc(var(--f)*.48);line-height:1.5;margin:0} .hs-say p b {display:inline;font-weight:600;color:#1b4fc2}}
 
 /* a phone: the slow lights and the swing of the button go in small steps nobody sees, so the screen is not painted anew 60 times a second for them (2 ม.ค.) */
 @media(pointer:coarse) {.hh-sea [data-b] {animation-timing-function:steps(45)} .hh-edition .hs-do button.hs-want {animation-timing-function:steps(36)}}
@@ -848,13 +844,11 @@ html.hh-phone .hs-open {z-index:auto} html.hh-phone .hs-tear {z-index:2} html.hh
 html.hh-phone .hs-do:not([data-live]) .hs-want {opacity:1;translate:none}
 html.hh-phone :is(.hs-do button.hs-want,.hh-sea [data-b]) {animation:none!important} html.hh-phone .hh-shoal {display:none}
 html.hh-phone :is(.hh-camps *,.h26-fin *) {animation-iteration-count:2!important}
-html.hh-phone .hs-roll {animation-duration:44s}
 html.hh-phone .hh-sea:not([data-up]) {background:url(/hamtercocol/next/home26/world/sea-m.webp) 50% 0/100% 550px no-repeat}
 html.hh-phone body > header.nav {animation:hh-in .4s both} @keyframes hh-in {from {opacity:0}}
 html.hh-phone body:not(:has(> header.nav)) {padding-top:60px} /* the menu's own height, kept for it: nothing moves when it comes */
 html.hh-phone .hs:not([data-burst]) .hs-tear {clip-path:inset(49.9%)} /* shut until rip.ts opens it */
 html.hh-phone .hs-kids {clip-path:inset(0);transition:clip-path .22s} html.hh-phone .hs:not([data-torn]) .hs-kids {clip-path:inset(43.5% 0 0)} /* the picture holds the shade of the hole's edge: unseen while the sheet is whole */
-html.hh-phone .hs:not([data-torn]) .hs-roll {animation-play-state:paused}
 
 /* ---- the windows that open (owner, 2 ม.ค.: "UI ตอนขึ้นหน้าอินเทอร์เฟซให้มันเท่ๆ"): one language for both, the level plates of Mo's film ---- */
 .ny-lv {grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(7,1fr);margin-top:16px;padding-top:12px;--at:0}
@@ -940,10 +934,15 @@ html.hh-phone .hs:not([data-torn]) .hs-roll {animation-play-state:paused}
 
 /* the last words are made of the light (owner, 3 ม.ค.: "แสงศักดิ์สิทธิ์จากแสงแดด ต่อเนื่องกับแสง ไม่มีขอบตัด เป็นเนื้อเดียวกัน"; the Thai line is gone): one line in the sky, white where the sun is near and gold further out, added to what lies under it; the beams through it are drawn by beam.ts */
 .h26-fin .h26-sunat {top:45%}
-.h26-home .h26-fin .h26-en {left:0;right:0;top:13.5%;margin:0;pointer-events:none;text-align:center;white-space:nowrap;font:600 min(3.25vw,7svh)/1.3 var(--head);letter-spacing:.15em;text-indent:.15em;color:#0000;background:radial-gradient(52vw 30vw at 50% 330%,#fffdf2 28%,#ffe9ac 58%,#ffbe62 96%);-webkit-background-clip:text;background-clip:text;mix-blend-mode:screen}
+.h26-home .h26-fin .h26-en {left:0;right:0;top:13.5%;margin:0;pointer-events:none;text-align:center;white-space:nowrap;font:600 min(4.7vw,9.5svh)/1.3 var(--head);letter-spacing:.15em;text-indent:.15em;color:#0000;background:radial-gradient(52vw 30vw at 50% 270%,#fffdf2 28%,#ffe9ac 58%,#ffbe62 96%);-webkit-background-clip:text;background-clip:text;mix-blend-mode:screen}
 .h26-en i {display:inline-block;width:0;height:0}
 .h26-fin[data-play] .h26-en {animation:h26-holy 1.7s cubic-bezier(.2,.7,.2,1) 1.7s backwards}
 @keyframes h26-holy {from {opacity:0;filter:blur(18px)} 35% {opacity:1} 75% {filter:blur(0) brightness(1.25)}}
-@media(max-width:860px) {.h26-fin .h26-sunat {top:47%} .h26-home .h26-fin .h26-en {top:7.5%;font-size:min(8.6vw,4.9svh);line-height:1.34;letter-spacing:.07em;text-indent:.07em;background-image:radial-gradient(86vw 64vw at 50% 200%,#fffdf2 30%,#ffe9ac 62%,#ffcf85)} .h26-en span {display:block}}
+@media(max-width:860px) {.h26-fin .h26-sunat {top:47%} .h26-home .h26-fin .h26-en {top:7.5%;font-size:min(11.5vw,5.6svh);line-height:1.24;letter-spacing:.07em;text-indent:.07em;background-image:radial-gradient(86vw 64vw at 50% 200%,#fffdf2 30%,#ffe9ac 62%,#ffcf85)} .h26-en span {display:block}}
 @media(prefers-reduced-motion:reduce) {.h26-fin[data-play] .h26-en {animation:none}}
 @media(max-width:1239px) {.hh-camp-game .hh-camp-price span {display:block;margin-left:0}}
+/* the torn note holds two full lines now (เก้น, 3 ม.ค.): a wider piece of paper, the words well inside it */
+.hs-kid figcaption > :is(span,b) {left:-1%}
+@media(min-aspect-ratio:92/100) {.hs-kid figcaption {left:-9%;top:11%;width:46%;height:22.7%;font-size:calc(var(--kid)*.0298)}}
+@media(max-aspect-ratio:92/100) {.hs-kid figcaption {left:max(0px,calc((var(--kid) - 100vw)/2 - 6px));top:0;width:56%;height:28.6%;font-size:calc(var(--kid)*.0365)}}
+@media(max-aspect-ratio:92/100) and (min-width:600px) {.hs-kid figcaption {left:-5%;top:9%;width:47%;height:22.6%;font-size:calc(var(--kid)*.031)}}
