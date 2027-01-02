@@ -468,7 +468,7 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-sheet:not([data-on]) {background:var(--paper);top:0;height:100%}
 .hh-land > :not(.hh-sheet) {position:relative}
 .hh-land .h26-mapsec,.hh-land .h26-mapsec iframe {background:none}
-.hh-land .h26-mapsec[data-sheet] iframe {background:var(--paper)}
+@media(max-width:900px) {.hh-land .h26-mapsec[data-sheet] iframe {background:var(--paper)}} /* on a computer the page's own ground goes on under the open map */
 /* the map comes in once its own white page is gone; shown after 12 s whatever happens */
 .hh-land .h26-mapsec:not([data-clear]) iframe {opacity:0;animation:hh-show 0s 12s forwards}
 .hh-land .h26-mapsec iframe {transition:opacity .4s}
@@ -929,3 +929,21 @@ html.hh-phone .hs:not([data-torn]) .hs-roll {animation-play-state:paused}
 @media(max-width:860px) {.ny-lv b svg {right:-14px;top:-17px;width:29px;height:29px}}
 
 .mp-title {transition:opacity .2s} .mp-map[data-covered] .mp-title {opacity:0} /* a card of the map needs its place */
+
+/* ---- the seniors' covers are buttons (owner, 3 ม.ค.: "พอร์ตรุ่นพี่มันยังดูกดไม่ได้เท่าไหร่"): the row as it was, and at the foot of every cover the yellow key of the site, with its lip; the one pointed at turns to you and comes up ---- */
+.hh-edition .h26-book {aspect-ratio:1/1.72;transition-property:transform,opacity,translate,scale,filter} .hh-edition .h26-own {padding-bottom:calc(var(--bw)*.29)}
+.hh-edition #h26-uni .h26-shelf {height:calc(var(--bw)*1.72 + 64px)}
+.hh-edition .h26-book > .bk-go {position:absolute;z-index:4;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(var(--bw)*.25);padding-bottom:calc(var(--bw)*.035);display:flex;align-items:center;justify-content:center;gap:calc(var(--bw)*.04);background:#ffc93c;box-shadow:inset 0 calc(var(--bw)*-.035) 0 #dd8f12;color:#2b2358;font:700 calc(var(--bw)*.105)/1 var(--head);text-decoration:none;translate:none!important;scale:none!important;transition:background .2s}
+.h26-book .bk-go s {text-decoration:none;white-space:nowrap} .h26-book .bk-go svg {flex:none;width:calc(var(--bw)*.13);height:calc(var(--bw)*.13);transition:translate .25s cubic-bezier(.2,1.5,.4,1)}
+.h26-book:not([aria-current]) .bk-go {padding-left:max(0px,calc(var(--s)*var(--bw)*.5));padding-right:max(0px,calc(var(--s)*var(--bw)*-.5))} .h26-book:not([aria-current]):not([data-near]) .bk-go s {display:none}
+.h26-book[data-near] .bk-go {padding-left:max(0px,calc(var(--s)*var(--bw)*.2));padding-right:max(0px,calc(var(--s)*var(--bw)*-.2))}
+@media(hover:hover) and (min-width:861px) {
+ .hh-edition .h26-shelf[data-go] .h26-book:is(:hover,:focus-visible) {z-index:40!important;translate:0 calc(var(--bw)*-.045);scale:1.07;filter:brightness(1.05);transition-duration:.28s;transform:translateX(calc(var(--bw)*(var(--s)*.42 + var(--d)*.5))) translateZ(calc(var(--s)*var(--s)*-90px)) rotateY(calc(var(--s)*-9deg))}
+ .hh-edition .h26-book:not(.h26-own):is(:hover,:focus-visible) :is(.bk-who,.bk-seal,span b,span strong,small) {translate:0 0;scale:1} .hh-edition .h26-book:not(.h26-own):is(:hover,:focus-visible) > span > strong {display:block} .hh-edition .h26-book:is(:hover,:focus-visible) > .bk-go {padding-left:0;padding-right:0} .hh-edition .h26-book:is(:hover,:focus-visible) > .bk-go s {display:inline}
+ .h26-book:is(:hover,:focus-visible) .bk-go {background:#ffdb70} .h26-book:is(:hover,:focus-visible) .bk-go svg {translate:calc(var(--bw)*.045) 0}
+ .hh-edition .h26-shelf[data-go] .h26-book:active {translate:0 0;scale:1.02;transition-duration:.08s}
+}
+@media(max-width:860px) {
+ .h26-book[data-near] .bk-go s {display:none} .h26-book:not([aria-current]) .bk-go {padding-left:max(0px,calc(var(--s)*var(--bw)*.64));padding-right:max(0px,calc(var(--s)*var(--bw)*-.64))}
+ .hh-edition .h26-book:active {scale:.97;transition-duration:.08s}
+}
