@@ -318,7 +318,6 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .h26 .hh-camp p {margin:0;font:600 15px/1.5 var(--font-display)}
 .h26 .hh-camp .hh-camp-price {font-weight:400;font-size:14px}
 .hh-camp-price span {margin-left:6px}
-.hh-camp video {position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1);transform-origin:55% 45%}
 .h26 .hh-camp-web h3 {margin:0 0 8px;font-size:19px;line-height:1.35}
 .hh-camp-web h3 b {display:block;margin:-14px 0 -6px -28px;font-size:164px;line-height:1.16;letter-spacing:-.045em;white-space:nowrap}
 .hh-camp-web h3 span {display:block}
@@ -338,7 +337,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hh-shop-blue img {animation-duration:9s!important;animation-delay:-3s!important;--r:4deg}
 @keyframes hh-hover {from{transform:translateY(-5px) rotate(calc(var(--r,2deg)*-1))}to{transform:translateY(6px) rotate(var(--r,2deg))}}
 @media(prefers-reduced-motion:reduce) {.hh-camp-web i img{animation:none}}
-@media(hover:hover) {.hh-camp-game:hover video {transform:scale(1.05)} .hh-camp-web:hover .hh-shop-phone {transform:translate(-4px,-8px)} .hh-camp-web:hover .hh-shop-orange {transform:translate(-8px,-16px)} .hh-camp-web:hover .hh-shop-green {transform:translate(-12px,16px)} .hh-camp-web:hover .hh-shop-blue {transform:translate(6px,-30px)}}
+@media(hover:hover) {.hh-camp-web:hover .hh-shop-phone {transform:translate(-4px,-8px)} .hh-camp-web:hover .hh-shop-orange {transform:translate(-8px,-16px)} .hh-camp-web:hover .hh-shop-green {transform:translate(-12px,16px)} .hh-camp-web:hover .hh-shop-blue {transform:translate(6px,-30px)}}
 .hh-camp-go {position:absolute;right:14px;bottom:14px;width:36px;height:36px;padding:9px;background:#fff;fill:none;stroke:#1d1712;stroke-width:3;transition:background .2s}
 .hh-camp:hover .hh-camp-go {background:var(--sun);stroke:#1d1712}
 .hh-offers a:focus-visible {outline-color:#fff!important}
@@ -527,13 +526,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 @media(min-width:1000px) {
  .hh-edition .hh-camps {display:grid;grid-template-columns:1fr auto;gap:20px}
  .h26 .hh-camp-web {zoom:1.28}
- .h26 .hh-camp-game {width:auto;height:512px;padding:44px 46px}
- .h26 .hh-camp-game video {left:auto;right:0;width:66%;object-position:50% 30%;-webkit-mask:linear-gradient(90deg,#0000,#000 42%);mask:linear-gradient(90deg,#0000,#000 42%)}
- .h26 .hh-camp-game small {font-size:17px}
- .h26 .hh-camp-game h3 {margin:8px 0 14px;font-size:clamp(34px,3.3vw,50px);line-height:1.25;max-width:7em}
- .h26 .hh-camp-game p {font-size:20px}
- .h26 .hh-camp-game .hh-camp-price {font-size:19px;margin-top:4px}
- .hh-camp-game .hh-camp-out {left:46px;bottom:42px;padding:13px 20px;font-size:18px}
 }
 
 /* 31 ธ.ค. 2569 (9): one sea down to the last thing for sale, one letter for the whole page. Mitr: round like the mascots, still a grown-up letter (the
@@ -556,8 +548,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* (clip-path, not border-radius: the shared old style sheet sets every radius on the site back to 0) */
 .hh-offers .hh-clock span {text-shadow:none;font-weight:500}
 .hh-offers .hh-clock :is(b,.hh-kids) {font-weight:500!important}
-.hh-offers .hh-camp-game {background:#0b1440}
-.hh-offers .hh-camp-game video {mix-blend-mode:screen}
 .hh-offers .hh-clock span {font-size:15px}
 .hh-offers .hh-clock > span,.hh-offers .hh-clock span {color:var(--edge)}
 
@@ -651,15 +641,21 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
  .hh-rail-go svg {width:26px;height:26px}
  .hh-rail-go:active {translate:0 4px;box-shadow:0 1px 0 #332b63}
 }
-/* The game card: words on plain navy; beside or under them the game, and the robot in front of it. */
-.h26-home.hh-edition .hh-offers .hh-camp-game {background:#0d1230}
-.h26 .hh-offers .hh-camp-game video {mix-blend-mode:normal;transform:none;opacity:1}
-.hh-camp-game > :not(video) {z-index:1}
-@media(max-width:1199px) {
- .h26 .hh-offers .hh-camp-game video {top:auto;bottom:0;left:0;right:0;width:100%;height:262px;object-position:50% 50%;-webkit-mask:linear-gradient(#0000,#000 34px);mask:linear-gradient(#0000,#000 34px)}
-}
-@media(min-width:1200px) {
- .h26 .hh-offers .hh-camp-game video {left:auto;right:0;width:66%;object-position:50% 50%;-webkit-mask:linear-gradient(90deg,#0000,#000 150px);mask:linear-gradient(90deg,#0000,#000 150px)}
+/* The game card (owner, 3 ม.ค.: "เปลี่ยน Banner ให้ดีๆหน่อย"): a poster of the students' own game. "สร้างเกม" hangs in its evening sky behind the gate and the raised sword, so that word is in the picture (dev/hero3d/camp.sh) and the h3 keeps it for readers; the rest stands on the dark side */
+.h26-home.hh-edition .hh-offers .hh-camp-game {background:#1a123c}
+.hh-camp-game :is(img,video) {position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.hh-camp-game h3 b {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.h26 .hh-camp-game {padding-top:20px}
+.h26 .hh-camp-game small {color:#ffd08a}
+.h26 .hh-camp-game h3 {margin:80px 0 2px;font-size:25px}
+@media(min-width:1000px) and (max-width:1239px) {.hh-edition .hh-camps {grid-template-columns:auto auto;justify-content:center} .h26 .hh-camp-game {width:330px;zoom:1.28}}
+@media(min-width:1240px) {
+ .h26 .hh-camp-game {width:auto;height:512px;padding:30px 46px}
+ .h26 .hh-camp-game small {font-size:17px}
+ .h26 .hh-camp-game h3 {margin:146px 0 8px;font-size:38px;line-height:1.3}
+ .h26 .hh-camp-game p {font-size:20px}
+ .h26 .hh-camp-game .hh-camp-price {font-size:19px;margin-top:2px}
+ .hh-camp-game .hh-camp-out {left:46px;bottom:42px;padding:13px 20px;font-size:18px}
 }
 
 /* The sea begins LEAD (Sea.tsx) higher than its own place, over the foot of the first screen. */
@@ -950,3 +946,4 @@ html.hh-phone .hs:not([data-torn]) .hs-roll {animation-play-state:paused}
 @keyframes h26-holy {from {opacity:0;filter:blur(18px)} 35% {opacity:1} 75% {filter:blur(0) brightness(1.25)}}
 @media(max-width:860px) {.h26-fin .h26-sunat {top:47%} .h26-home .h26-fin .h26-en {top:7.5%;font-size:min(8.6vw,4.9svh);line-height:1.34;letter-spacing:.07em;text-indent:.07em;background-image:radial-gradient(86vw 64vw at 50% 200%,#fffdf2 30%,#ffe9ac 62%,#ffcf85)} .h26-en span {display:block}}
 @media(prefers-reduced-motion:reduce) {.h26-fin[data-play] .h26-en {animation:none}}
+@media(max-width:1239px) {.hh-camp-game .hh-camp-price span {display:block;margin-left:0}}

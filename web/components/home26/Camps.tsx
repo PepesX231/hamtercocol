@@ -4,8 +4,8 @@ import { START } from "@/lib/pathway";
 import { Arrow } from "./Arrow";
 import { InView } from "./InView";
 
-// Two product cards (owner, 30 ธ.ค.). The game card: the robot at the red gate of its own game, then the game being played (owner, 3 ม.ค.: another picture; 31 ธ.ค.: no console or other
-// decoration, and words on plain ground, never on the picture). camp/gate.mp4 = Save The (real)World by Pun, กร, อัด, ปลื้ม, from hero.mp4 of the camp's page (dev/hero3d/camp.sh).
+// Two product cards (owner, 30 ธ.ค.). The game card: a poster of Save The (real)World by Pun, กร, อัด, ปลื้ม: its robot lifts the sword before the red gate,
+// "สร้างเกม" hangs in the sky behind it (owner, 3 ม.ค.: a better banner; 31 ธ.ค.: no console or other decoration, the words easy to read). dev/hero3d/camp.sh makes camp/poster*.
 // The web camp follows his ref pin.it/8vcSYy8Fl: white, one huge black word cut by the edges, a parcel and the shop itself on a phone (dev/hero3d/shop; the two blurred shapes went on 1 ม.ค.).
 // On a phone the cards are one row that slides sideways: the next one shows its edge, the row nudges once, an arrow moves it.
 // Facts: hamsterhub.co/aib and lib/pathway.ts (the web camp has no class dates yet). Prices 190 and 590: the owner, 1 ม.ค. 2570.
@@ -25,9 +25,10 @@ export function Camps() {
     <div className="hh-rail">
     <div className="hh-camps" ref={row}>
       <a data-float="" className="hh-camp hh-camp-game" href="https://www.hamsterhub.co/aib">
-        <InView src={art + "gate.mp4"} phone={art + "gate-m.mp4"} poster={art + "gate.webp"} />
+        <picture><source media="(min-width:1240px)" srcSet={art + "poster.webp"} /><img src={art + "poster-m.webp"} alt="" loading="lazy" decoding="async" /></picture>
+        <InView src={art + "poster.mp4"} phone={art + "poster-m.mp4"} />
         <small>Path of AI Battlefield</small>
-        <h3>สร้างเกมใน 2 สัปดาห์</h3>
+        <h3><b>สร้างเกม</b>ใน 2 สัปดาห์</h3>
         <p>ไม่เคยทำเกมก็มาได้</p>
         <p className="hh-camp-price">190 บาท <span className="nw">28 ธ.ค. ถึง 8 ม.ค.</span></p>
         <span className="hh-camp-out" aria-hidden="true">ดูแคมป์<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" /></svg></span>
