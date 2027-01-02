@@ -17,14 +17,18 @@ export function Finale({ autoScroll: hold0 = true }: { autoScroll?: boolean }) {
   const root = useRef<HTMLElement>(null), dim = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const thumb = matchMedia("(pointer: coarse)").matches, autoScroll = hold0 && !thumb;
-    const el = root.current!, q = (s: string) => el.querySelector<HTMLElement>(s)!, sun = q(".h26-sunat"), ham = q(".h26-hero2"), words = [...el.querySelectorAll<HTMLElement>("h2 span")];
+    const el = root.current!, q = (s: string) => el.querySelector<HTMLElement>(s)!, sun = q(".h26-sunat"), ham = q(".h26-hero2");
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, light = beam(cv.current!), html = document.documentElement;
     let raf = 0, on = false, start = 0, seen = false, last = 0, mx = 0, tx = 0, size = "", was = "", hold = 0, from = 0;
     // the letters as a picture for the shader, at the places where they stand on the page
     const letters = () => {
-      const t = document.createElement("canvas"), k = 0.5; t.width = Math.ceil(el.clientWidth * k); t.height = Math.ceil(el.clientHeight * k); const c = t.getContext("2d")!; c.scale(k, k); c.fillStyle = "#fff";
-      words.forEach((w) => { let x = 0, y = 0; for (let e: HTMLElement | null = w.querySelector("i"); e && e !== el; e = e.offsetParent as HTMLElement | null) { x += e.offsetLeft; y += e.offsetTop; } c.font = getComputedStyle(w).font; c.fillText(w.textContent!, x, y); });
-      light?.letters(t);
+      const k = Math.min(1, 860 / el.clientWidth), sheet = () => { const t = document.createElement("canvas"); t.width = Math.ceil(el.clientWidth * k); t.height = Math.ceil(el.clientHeight * k); return [t, t.getContext("2d")!] as const; };
+      // the light that goes through the words: every letter drawn out along the line to the sun, away from it (long) and back to it (faint), so it all hangs together. Each pass doubles the length: seven make 128 steps. Worked out once; the shader only reads it
+      const X = sun.offsetLeft * k, Y = sun.offsetTop * k, drag = (t: HTMLCanvasElement, step: number, fade: number) => {
+        let a = t; for (let n = 0, z = step, f = fade; n < 7; n++, z *= z, f *= f) { const [b, c] = sheet(); c.globalCompositeOperation = "lighter"; c.globalAlpha = 1 / (1 + f); c.drawImage(a, 0, 0); c.globalAlpha = f / (1 + f); c.setTransform(z, 0, 0, z, X - X * z, Y - Y * z); c.drawImage(a, 0, 0); a = b; } return a; };
+      const ink = () => { const [t, c] = sheet(), line = q(".h26-en"), o = el.getBoundingClientRect(), r = document.createRange(); c.scale(k, k); c.fillStyle = "#0f0"; c.font = getComputedStyle(line).font;
+        line.querySelectorAll("span").forEach((w) => { const y = w.querySelector("i")!.getBoundingClientRect().bottom - o.top, n = [...w.childNodes].find((e) => e.nodeType === 3)!; [...n.textContent!].forEach((ch, i) => { r.setStart(n, i); r.setEnd(n, i + 1); c.fillText(ch, r.getBoundingClientRect().left - o.left, y); }); }); return t; };
+      const [t, c] = sheet(); c.fillStyle = "#000"; c.fillRect(0, 0, t.width, t.height); c.globalCompositeOperation = "lighter"; const w = ink(); c.drawImage(drag(w, 1.0045, .972), 0, 0); c.globalAlpha = .7; c.drawImage(drag(w, 1 / 1.006, .984), 0, 0); light?.letters(t);
     };
     document.fonts.ready.then(() => { size = ""; wake(); });
     // while it plays the page stands still; release both directions together when the shot finishes
@@ -77,8 +81,7 @@ export function Finale({ autoScroll: hold0 = true }: { autoScroll?: boolean }) {
         <div className="h26-hero2" role="img" aria-label="แฮมสเตอร์ยืนหันหลัง ผ้าพันคอปลิว มองไปที่แสง">
           <img src={"/hamtercocol/next/home26/back.svg"} alt="" /><img src={"/hamtercocol/next/home26/back.svg"} alt="" />
         </div>
-        <h2><span><i />ทุกความสำเร็จ</span><span><i />มีก้าวแรก</span></h2>
-        <p className="h26-en" lang="en"><span>Everything begins</span> <span>with the first step.</span></p>
+        <p className="h26-en" role="heading" aria-level={2} lang="en" aria-label="Everything begins with the first step.">{["EVERYTHING", "BEGINS WITH", "THE FIRST STEP"].map((w) => <span key={w}><i />{w} </span>)}</p>
         <div className="h26-go"><button type="button" className="h26-btn" onClick={()=>goTo("h26-courses", false)}>เริ่มเส้นทางของน้อง<Arrow /></button><a className="h26-btn h26-line" href={LINE_URL} target="_blank" rel="noopener">ทัก LINE</a></div>
       </section>
     </>

@@ -19,7 +19,6 @@ html:has(.hh-grad[open],.hh-newyear[open]) { overflow:hidden; }
 .hh-games h2,.hh-games h3 { text-align:center; margin:0 auto clamp(24px,3.3vw,54px); }
 .hh-games h2 span { display:block; }
 .hh-games h3 { font:800 clamp(24px,3vw,48px)/1.2 var(--head); padding-top:52px; }
-.hh-edition .h26-fin[data-night] h2,.hh-edition .h26-fin[data-night] h2 span { visibility:visible; color:#fff3dc; z-index:2; }
 .hh-edition .h26-fin .h26-go { z-index:3; }
 .hh-edition .h26-fin button.h26-btn { color:var(--ink); }
 @media(min-width:861px){ .hh-edition .h26-bend { --th:min(25vw,51svh,455px); } }
@@ -188,7 +187,6 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hh-edition .h26-fin {margin-top:-3px;background:#0b0710} /* it lies 3px over the evening: where the two only met, on a fraction of a pixel, the cream page showed through as a hairline (owner, 3 ม.ค.) */
 .hh-dusk::after {content:"";position:absolute;inset:auto 0 -1px;height:5px;background:#0b0710}
 .hh-edition .h26-fin[data-night] {background:radial-gradient(ellipse at 50% 85%,#432337,#0b0710 65%)}
-.hh-edition .h26-fin[data-play] h2 {animation-delay:1.13s}
 .hh-edition .h26-fin[data-play] > .h26-go {animation-delay:1.58s}
 @media(min-width:861px) {
 }
@@ -806,7 +804,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* on a phone nothing stands inside the picture but the students and their film */
 @media(max-aspect-ratio:92/100) {.hs-bit.hs-r-ku {display:none}}
 .hh-edition .h26-fin[data-lit] .h26-hero2 {filter:none}
-@media(pointer:coarse) {.h26-fin[data-play] h2 {animation-name:h26-late}}
 /* a phone (owner, 1 ม.ค.: nothing stuck round the picture, and the picture higher up): the words, and the torn picture right under them. --top = above the words; a tall phone gives its room to the picture first, then to the water below */
 @media(max-aspect-ratio:92/100) and (max-width:599px) {
  .hs-kid .hs-bit {display:none}
@@ -945,9 +942,11 @@ html.hh-phone .hs:not([data-torn]) .hs-roll {animation-play-state:paused}
 /* the last button carries the plain arrow of all the others (3 ม.ค.: the dark square in it was the only one left) */
 .hh-edition .h26-fin button.h26-btn svg {padding:0;width:1.15em;height:1.15em;background:none;color:inherit}
 
-/* the same words in English, small, under each half of the last line (owner, 3 ม.ค.: "ทุกความสำเร็จมีก้าวแรก / Everything begins with the first step.") */
-.h26-en {position:absolute;inset:0;margin:0;pointer-events:none;color:#ffd79a;font:500 max(17px,calc(var(--fz)*.27))/1.3 var(--head)}
-.h26-en span {position:absolute;top:calc(61% + var(--fz)*.72);white-space:nowrap} .h26-en span:first-child {right:calc(50% + max(8.2vw,16.5svh))} .h26-en span + span {left:calc(50% + max(9.8vw,20svh))}
-.h26-fin[data-play] .h26-en {animation:h26-late .5s ease-out 2.05s backwards}
-@media(max-width:860px) {.h26-en {inset:calc(3% + var(--fz)*2.72) 0 auto;text-align:center;font-size:max(17px,calc(var(--fz)*.33))} .h26-en span:nth-child(n) {position:static}}
+/* the last words are made of the light (owner, 3 ม.ค.: "แสงศักดิ์สิทธิ์จากแสงแดด ต่อเนื่องกับแสง ไม่มีขอบตัด เป็นเนื้อเดียวกัน"; the Thai line is gone): one line in the sky, white where the sun is near and gold further out, added to what lies under it; the beams through it are drawn by beam.ts */
+.h26-fin .h26-sunat {top:45%}
+.h26-home .h26-fin .h26-en {left:0;right:0;top:13.5%;margin:0;pointer-events:none;text-align:center;white-space:nowrap;font:600 min(3.25vw,7svh)/1.3 var(--head);letter-spacing:.15em;text-indent:.15em;color:#0000;background:radial-gradient(52vw 30vw at 50% 330%,#fffdf2 28%,#ffe9ac 58%,#ffbe62 96%);-webkit-background-clip:text;background-clip:text;mix-blend-mode:screen}
+.h26-en i {display:inline-block;width:0;height:0}
+.h26-fin[data-play] .h26-en {animation:h26-holy 1.7s cubic-bezier(.2,.7,.2,1) 1.7s backwards}
+@keyframes h26-holy {from {opacity:0;filter:blur(18px)} 35% {opacity:1} 75% {filter:blur(0) brightness(1.25)}}
+@media(max-width:860px) {.h26-fin .h26-sunat {top:47%} .h26-home .h26-fin .h26-en {top:7.5%;font-size:min(8.6vw,4.9svh);line-height:1.34;letter-spacing:.07em;text-indent:.07em;background-image:radial-gradient(86vw 64vw at 50% 200%,#fffdf2 30%,#ffe9ac 62%,#ffcf85)} .h26-en span {display:block}}
 @media(prefers-reduced-motion:reduce) {.h26-fin[data-play] .h26-en {animation:none}}

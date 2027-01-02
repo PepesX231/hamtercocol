@@ -11,19 +11,19 @@ void main(){
  vec2 p=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/R.y; vec2 d=p-V; float z=min(1.,A*1.2); vec2 q=d/z; float r=length(q); vec2 u=q/max(r,1e-4);
  float ray=n(u*5.+vec2(t*.17,3.))*.6+n(u*13.+vec2(7.,-t*.24))*.4; ray=smoothstep(.28,.74,ray);
  float fine=smoothstep(.35,.75,n(u*26.+vec2(-t*.2,1.)));
- float fl=smoothstep(-.003,.003,d.y), L;
+ float hz=.003+.16*abs(d.x), fl=smoothstep(-hz,hz,d.y), L;
  float floorL=exp(-r*1.15)*(.36+.52*ray+.1*fine)+.34*exp(-r*7.);
  float sky=.62*exp(-r*4.2)+ray*ray*(.5+.3*fine)*exp(-r*2.1)*.62;
  L=mix(sky,floorL,fl);
  L*=1.+.1*sin(t*1.1)+.05*sin(t*2.7+u.x*4.); float R0=.105*(1.+.022*sin(t*1.1)), sd=r-R0;
  L+=exp(-max(sd,0.)*15.)*mix(.62,.4,fl)+exp(-abs(d.y)*90.)*exp(-abs(d.x)*2.2)*.4;
- // the letters stand in the light: walk from here towards the sun and see how much of them is in the way
- float sw=0.; if(P.w>0.){float j=h(gl_FragCoord.xy); for(int i=0;i<22;i++){float s=1.-(float(i)+j)*.021; vec2 c=(V+d*s)*vec2(1./A,1.); sw+=texture2D(T,c).a*(1.-float(i)/26.);} L*=1.-min(.9,sw*.3)*P.w;}
  float k=d.y/(F.y-V.y), cx=V.x+(F.x-V.x)*k, ax=abs(p.x-cx), so=.004+.13*max(k-1.,0.);
  float sh=smoothstep(F.z*k+so,F.z*k-so,ax); float gap=smoothstep(F.z*.36*k+so,F.z*.36*k-so*.5,ax)*smoothstep(1.32,1.08,k);
  L*=1.-(sh-gap*.85*sh)*smoothstep(.985,1.02,k)*mix(.86,.30,clamp((k-1.)*1.5,0.,1.));
  float reach=max(A,1.)*1.2/z; L*=smoothstep(0.,.35,min(g,1.)*(reach+.35)-r)*(.35+.65*g)*step(.001,g); L+=P.z*exp(-r*1.3)*.5;
  L*=smoothstep(0.,.2,p.y)*smoothstep(.985,.7,p.y);
+ // the English line is made of the light itself (owner, 3 ม.ค.: "แสงศักดิ์สิทธิ์จากแสงแดด"): the sun shines through its letters, and they send its rays on, away from it
+ float en=texture2D(T,vec2(p.x/A,p.y)).g; L+=en*(1.1+1.5*ray)*max(0.,.84-L)*P.w*smoothstep(0.,.16,p.y);
  // the sun itself and the first line of light do not wait for the rays
  L+=(1.-fl)*smoothstep(.004,-.004,length(q-vec2(0.,P.y*R0*1.15))-R0)*smoothstep(1.,.97,P.y);
  L+=exp(-abs(d.y)*420.)*smoothstep(P.x,P.x*.15,abs(d.x))*(1.-.8*min(g,1.));
@@ -38,7 +38,7 @@ export function beam(show: HTMLCanvasElement) {
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "a"); gl.vertexAttribPointer(gl.getAttribLocation(pr, "a"), 2, gl.FLOAT, false, 0, 0);
   const at = (n: string) => gl.getUniformLocation(pr, n), [uR, uV, uF, uG, uT, uA, uP] = ["R", "V", "F", "g", "t", "A", "P"].map(at);
-  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
   for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
   const letters = (t: HTMLCanvasElement) => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, t);
   let q = matchMedia("(pointer: coarse)").matches ? .5 : 1, slow = 0; // a device that cannot keep up draws the light coarser; it is soft light, so it looks the same
