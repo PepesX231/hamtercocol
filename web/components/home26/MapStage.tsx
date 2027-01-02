@@ -484,7 +484,7 @@ export function MapStage() {
     <section className="mp-map h26-mapsec" id="map" ref={root} data-still={still ? "" : undefined} data-open={open || undefined}>
       {near ? <MapFrame photo /> : <span className="h26-wait" />}
       {still && <MapStill onAsk={(x, y) => { ask.current = [x, y]; setNear(true); }} />}
-      <div className="mp-title"><h2><i>Ham</i> for Thailand</h2><p>เลือกจังหวัดสีส้ม ดูผลงานน้องๆ</p></div>
+      <div className="mp-title"><h2><i>Hams</i> for Thailand</h2><p>เลือกจังหวัดสีส้ม ดูผลงานน้องๆ</p></div>
     </section>
   );
 }

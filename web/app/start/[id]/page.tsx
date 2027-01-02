@@ -44,7 +44,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       <section className="h26-sec"><h2>ผลงานที่น้องๆ เคยทำ</h2>
         <div className="h26-works">{c.works.map((w) => <figure key={w.name}><img src={w.img} alt={`ภาพผลงาน ${w.name}`} loading="lazy" /><figcaption><strong>{w.name}</strong><span>{w.by}</span></figcaption></figure>)}</div></section>
       <section className="h26-sec h26-other"><h2>ดู Route อื่น</h2>
-        <ul>{COURSES.filter((x) => x.id !== c.id).map((x) => <li key={x.id}><a className="st-card" href={START(x.id)}>
+        <ul>{COURSES.filter((x) => x.id !== c.id && x.id !== "web").map((x) => <li key={x.id}><a className="st-card" href={START(x.id)}>
           <span className="st-card-t"><b>{x.name}</b><em>{x.kind ?? "ทดลองฟรี"}</em></span>
           <img src={x.pic} alt="" loading="lazy" style={{ objectPosition: x.at }} /><Arrow /></a></li>)}</ul></section>
       <LegacyRuntime view="shell" current="nv-none" />

@@ -183,7 +183,6 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
   @keyframes hh-draw {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
 }
 .hh-edition .h26-shelf {--bw:clamp(174px,18.5vw,252px)}
-.hh-edition .h26-own img {padding:9% 0}
 .hh-edition .h26-fin {margin-top:-3px;background:#0b0710} /* it lies 3px over the evening: where the two only met, on a fraction of a pixel, the cream page showed through as a hairline (owner, 3 ม.ค.) */
 .hh-dusk::after {content:"";position:absolute;inset:auto 0 -1px;height:5px;background:#0b0710}
 .hh-edition .h26-fin[data-night] {background:radial-gradient(ellipse at 50% 85%,#432337,#0b0710 65%)}
@@ -308,32 +307,14 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hh-camps {display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:clamp(20px,2vw,30px) auto 0}
 .h26 .hh-camp {position:relative;isolation:isolate;overflow:hidden;width:310px;height:400px;padding:24px 22px;text-align:left}
 .hh-camp-game {color:#fff!important;background:#070304;box-shadow:0 0 70px -6px #ff4a1a70}
-.hh-camp-web {color:#141210!important;background:#f6f6f5}
 .h26 .hh-camp small {display:block;font:600 13px/1.4 var(--font-display);color:#ff9a55}
 .h26 .hh-camp h3 {margin:3px 0 5px;font:800 23px/1.3 var(--head);letter-spacing:-.01em}
 .h26 .hh-camp p {margin:0;font:600 15px/1.5 var(--font-display)}
 .h26 .hh-camp .hh-camp-price {font-weight:400;font-size:14px}
 .hh-camp-price span {margin-left:6px}
-.h26 .hh-camp-web h3 {margin:0 0 8px;font-size:19px;line-height:1.35}
-.hh-camp-web h3 b {display:block;margin:-14px 0 -6px -28px;font-size:164px;line-height:1.16;letter-spacing:-.045em;white-space:nowrap}
-.hh-camp-web h3 span {display:block}
-.h26 .hh-camp-web p {font-size:13px}
-.h26 .hh-camp-web .hh-camp-price {margin-top:5px;font-weight:600;color:#141210;font-size:13px}
 .hh-camp-out {position:absolute;left:22px;bottom:20px;display:flex;align-items:center;gap:18px;padding:7px 10px;border:1.5px solid #141210;font:600 13px/1.3 var(--font-display);transition:background .2s,color .2s}
 .hh-camp-out svg {width:16px;fill:none;stroke:currentColor;stroke-width:2.2}
-.hh-camp-web:hover .hh-camp-out {background:#141210;color:#fff}
-.hh-camp-web i {position:absolute;z-index:1;transition:transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.hh-camp-web i img {display:block;width:100%;animation:hh-hover 7s ease-in-out infinite alternate}
-.hh-shop-phone {width:158px;right:-14px;top:148px}
-.hh-shop-orange {width:128px;left:112px;top:104px}
-.hh-shop-green {width:168px;right:-53px;top:-55px}
-.hh-camp-web .hh-shop-blue {width:200px;left:113px;bottom:-161px;z-index:2}
-.hh-shop-orange img {animation-duration:5.6s!important;animation-delay:-2s!important;--r:5deg}
-.hh-shop-green img {animation-duration:8.4s!important;animation-delay:-5s!important;--r:-4deg}
-.hh-shop-blue img {animation-duration:9s!important;animation-delay:-3s!important;--r:4deg}
 @keyframes hh-hover {from{transform:translateY(-5px) rotate(calc(var(--r,2deg)*-1))}to{transform:translateY(6px) rotate(var(--r,2deg))}}
-@media(prefers-reduced-motion:reduce) {.hh-camp-web i img{animation:none}}
-@media(hover:hover) {.hh-camp-web:hover .hh-shop-phone {transform:translate(-4px,-8px)} .hh-camp-web:hover .hh-shop-orange {transform:translate(-8px,-16px)} .hh-camp-web:hover .hh-shop-green {transform:translate(-12px,16px)} .hh-camp-web:hover .hh-shop-blue {transform:translate(6px,-30px)}}
 .hh-camp-go {position:absolute;right:14px;bottom:14px;width:36px;height:36px;padding:9px;background:#fff;fill:none;stroke:#1d1712;stroke-width:3;transition:background .2s}
 .hh-camp:hover .hh-camp-go {background:var(--sun);stroke:#1d1712}
 .hh-offers a:focus-visible {outline-color:#fff!important}
@@ -473,7 +454,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-offers .hh-live-banner {box-shadow:0 20px 34px -20px #3b2110b3;outline:0}
 .hh-edition .hh-offers #h26-courses > h2 {color:#2f1a08;text-shadow:none}
 .hh-camp-game {box-shadow:0 20px 34px -20px #3b2110b3}
-.hh-camp-web {box-shadow:0 20px 34px -20px #3b211099}
 .hh-offers a:focus-visible {outline-color:#2f1a08!important}
 .hh-edition .hh-clock .hh-kids {margin:0 0 0 auto;font:800 clamp(28px,3.9vw,58px)/1.2 var(--head);letter-spacing:-.02em;white-space:nowrap}
 @media(max-width:860px) {.hh-edition .hh-clock .hh-kids {order:-1;width:100%;margin:0;font-size:clamp(34px,10vw,58px)}}
@@ -521,7 +501,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-camp-game:hover .hh-camp-out {background:#fff;border-color:#fff}
 @media(min-width:1000px) {
  .hh-edition .hh-camps {display:grid;grid-template-columns:1fr auto;gap:20px}
- .h26 .hh-camp-web {zoom:1.28}
 }
 
 /* 31 ธ.ค. 2569 (9): one sea down to the last thing for sale, one letter for the whole page. Mitr: round like the mascots, still a grown-up letter (the
@@ -679,13 +658,9 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-edition .hh-year button:active + h2 .hh-year-play {translate:0 5px;box-shadow:0 0 0 #332b63}
 .hh-edition .h26-book:active {filter:brightness(1.05)}
 @media(max-width:700px) {.hh-edition .hs-want {white-space:nowrap}}
-@media(max-width:700px) {.hh-edition .hh-camp-web .hh-camp-out {bottom:15px;padding:5px 12px}}
 @media(max-width:700px) {.hh-edition .hs-want {flex:1;justify-content:space-between;font-size:max(15px,5.1vw)!important;gap:.4em;padding:0 .5em 0 .8em!important}}
 /* the web camp is drawn 1.28 times as large on a wide screen, its button is not: the same button as on the game beside it, clear of the phone and of the words */
 @media(min-width:1000px) {
- .h26 .hh-camp-web .hh-camp-out {zoom:.78125;left:28px;bottom:54px;z-index:3}
- .h26 .hh-camp-web .hh-shop-blue {left:150px}
- .h26 .hh-camp-web h3 b {font-size:150px;margin-top:-30px}
 }
 
 /* Three first places (Firsts.tsx): prints of different sizes that lie together, the largest in the middle, each with its prize under it. */
@@ -713,7 +688,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-edition .hh-offers .hh-clock strong {display:grid;justify-items:center;padding:.12em .3em .2em;min-width:2.2em}
 .hh-clock small {font:500 max(12px,.42em)/1.2 var(--font-display);color:#fff;opacity:.92}
 /* the shop's word begins where the words under it begin */
-.h26 .hh-camp-web h3 b {margin-left:0}
 
 /* The sea of a touch screen is two still pictures; the light of the second comes and goes over the first (Sea.tsx). */
 .hh-sea [data-b] {animation:hh-light 5s ease-in-out infinite alternate}
@@ -754,32 +728,13 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* the seniors' covers (Shelf.tsx). Everything is measured by the width of the cover. The seal of the university is largest and on top, the senior under it goes over into the colour of the cover, the words stand on that colour: no box (owner, 1 ม.ค.). The one in the middle can be read from a chair; of the others only the strip that shows is used */
 .hh-edition #h26-uni .h26-shelf {height:calc(var(--bw)*1.48 + 64px);max-width:none}
 .hh-edition .h26-book {aspect-ratio:1/1.48}
-.hh-edition .h26-book:not(.h26-own) {overflow:hidden;color:#fff;font-family:var(--head)}
-.hh-edition .h26-book > .bk-seal {position:absolute;z-index:1;left:50%;top:calc(var(--bw)*.05);box-sizing:border-box;width:calc(var(--bw)*.58);height:calc(var(--bw)*.58);margin-left:calc(var(--bw)*-.29);padding:calc(var(--bw)*.02);border-radius:50%;background:#fffdf8;object-fit:contain;transition:translate .5s,scale .5s}
-.hh-edition .h26-book > .bk-seal[data-u=c] {padding:calc(var(--bw)*.04)}
-.hh-edition .h26-book > .bk-who {position:absolute;z-index:2;left:0;top:calc(var(--bw)*.545);width:100%;height:auto;object-fit:fill;transition:translate .5s}
-.h26-book > span {position:absolute;z-index:3;inset:calc(var(--bw)*1.01) 0 0 5%;display:grid;align-content:start;justify-items:center;text-align:center}
-.h26-book span b {font:700 calc(var(--bw)*.145)/1.17 var(--head);transition:translate .5s}
-.h26-own > b {font:700 calc(var(--bw)*.125)/1.3 var(--head);width:auto}
-.h26-book strong {font:600 calc(var(--bw)*.076)/1.3 var(--head)} .h26-book strong i {display:inline-block;font-style:normal;white-space:nowrap} .h26-book strong[data-long] {font-size:calc(var(--bw)*.07)} .h26-book strong[data-long] i {display:block}
-.h26-own strong {font-size:calc(var(--bw)*.17);font-weight:700}
-.h26-book small {font:500 calc(var(--bw)*.078)/1.3 var(--head);transition:translate .5s} .h26-book:not([aria-current]) small {translate:calc(var(--s)*var(--bw)*.25)}
-.h26-book:not([aria-current]) > .bk-who {translate:calc(var(--s)*var(--bw)*.25)}
-.h26-book:not([aria-current]) > .bk-seal {translate:calc(var(--s)*var(--bw)*.25);scale:.84}
-.h26-book:not([aria-current]) span b {translate:calc(var(--s)*var(--bw)*.25);font-size:calc(var(--bw)*.13)}
-.h26-book:not([aria-current]) > span > strong {display:none}
-.hh-edition .h26-own > * {transition:translate .5s,scale .5s} .hh-edition .h26-own:not([aria-current]) > * {translate:calc(var(--s)*var(--bw)*.24)!important;scale:.62}
 @media(min-width:861px) {
  .hh-edition #h26-uni .h26-shelf {--bw:clamp(160px,min(17.5vw,30svh),290px)}
  .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.42 + var(--d)*.5))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-30deg))}
  /* the two beside the middle show more of themselves: their course can be read too */
- .h26-book[data-near] > .bk-who {translate:calc(var(--s)*var(--bw)*.1)} .h26-book[data-near] > .bk-seal {translate:calc(var(--s)*var(--bw)*.1);scale:1}
- .h26-book[data-near] :is(span b,small) {translate:calc(var(--s)*var(--bw)*.1)} .h26-book[data-near] > span > strong {display:block;translate:calc(var(--s)*var(--bw)*.1)}
 }
 @media(max-width:860px) {
  .hh-edition #h26-uni .h26-shelf {--bw:min(48vw,300px);perspective:none}
- .h26-book:not([aria-current]) > .bk-seal {translate:calc(var(--s)*var(--bw)*.32);scale:.56} .h26-book:not([aria-current]) :is(.bk-who,span b,small) {translate:calc(var(--s)*var(--bw)*.32)} .h26-book:not([aria-current]) span b {font-size:calc(var(--bw)*.1)}
- .hh-edition .h26-own:not([aria-current]) > * {translate:calc(var(--s)*var(--bw)*.32)!important;scale:.46}
  .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.1 + var(--d)*.28))) scale(calc(1 - var(--s)*var(--s)*.2));box-shadow:3px 4px 0 #0000001f}
 }
 /* pointed at (owner, 1 ม.ค.: the button as it was, only better when one points at it): it comes up level out of the water, the arrow sets off, and rings run out over the water from it */
@@ -914,18 +869,11 @@ html.hh-phone .hs-kids {clip-path:inset(0);transition:clip-path .22s} html.hh-ph
 
 /* ---- the seniors' covers are buttons: the one pointed at turns to you, grows and comes up (owner, 3 ม.ค.: the yellow "ดูประวัติ" is gone again; only the cover of the one who starts now keeps its key) ---- */
 .hh-edition .h26-book {transition-property:transform,opacity,translate,scale,filter} .hh-edition .h26-own {padding-bottom:calc(var(--bw)*.25)}
-.hh-edition .h26-book > .bk-go {position:absolute;z-index:4;left:0;right:0;bottom:0;box-sizing:border-box;height:calc(var(--bw)*.25);padding-bottom:calc(var(--bw)*.035);display:flex;align-items:center;justify-content:center;gap:calc(var(--bw)*.04);background:#ffc93c;box-shadow:inset 0 calc(var(--bw)*-.035) 0 #dd8f12;color:#2b2358;font:700 calc(var(--bw)*.105)/1 var(--head);text-decoration:none;translate:none!important;scale:none!important;transition:background .2s}
-.h26-book .bk-go s {text-decoration:none;white-space:nowrap} .h26-book .bk-go svg {flex:none;width:calc(var(--bw)*.13);height:calc(var(--bw)*.13);transition:translate .25s cubic-bezier(.2,1.5,.4,1)}
-.h26-book:not([aria-current]) .bk-go {padding-left:max(0px,calc(var(--s)*var(--bw)*.5));padding-right:max(0px,calc(var(--s)*var(--bw)*-.5))} .h26-book:not([aria-current]):not([data-near]) .bk-go s {display:none}
-.h26-book[data-near] .bk-go {padding-left:max(0px,calc(var(--s)*var(--bw)*.2));padding-right:max(0px,calc(var(--s)*var(--bw)*-.2))}
 @media(hover:hover) and (min-width:861px) {
  .hh-edition .h26-shelf[data-go] .h26-book:is(:hover,:focus-visible) {z-index:40!important;translate:0 calc(var(--bw)*-.045);scale:1.07;filter:brightness(1.05);transition-duration:.28s;transform:translateX(calc(var(--bw)*(var(--s)*.42 + var(--d)*.5))) translateZ(calc(var(--s)*var(--s)*-90px)) rotateY(calc(var(--s)*-9deg))}
- .hh-edition .h26-book:not(.h26-own):is(:hover,:focus-visible) :is(.bk-who,.bk-seal,span b,span strong,small) {translate:0 0;scale:1} .hh-edition .h26-book:not(.h26-own):is(:hover,:focus-visible) > span > strong {display:block} .hh-edition .h26-book:is(:hover,:focus-visible) > .bk-go {padding-left:0;padding-right:0} .hh-edition .h26-book:is(:hover,:focus-visible) > .bk-go s {display:inline}
- .h26-book:is(:hover,:focus-visible) .bk-go {background:#ffdb70} .h26-book:is(:hover,:focus-visible) .bk-go svg {translate:calc(var(--bw)*.045) 0}
  .hh-edition .h26-shelf[data-go] .h26-book:active {translate:0 0;scale:1.02;transition-duration:.08s}
 }
 @media(max-width:860px) {
- .h26-book[data-near] .bk-go s {display:none} .h26-book:not([aria-current]) .bk-go {padding-left:max(0px,calc(var(--s)*var(--bw)*.64));padding-right:max(0px,calc(var(--s)*var(--bw)*-.64))}
  .hh-edition .h26-book:active {scale:.97;transition-duration:.08s}
 }
 
@@ -946,3 +894,58 @@ html.hh-phone .hs-kids {clip-path:inset(0);transition:clip-path .22s} html.hh-ph
 @media(min-aspect-ratio:92/100) {.hs-kid figcaption {left:-9%;top:11%;width:46%;height:22.7%;font-size:calc(var(--kid)*.0298)}}
 @media(max-aspect-ratio:92/100) {.hs-kid figcaption {left:max(0px,calc((var(--kid) - 100vw)/2 - 6px));top:0;width:56%;height:28.6%;font-size:calc(var(--kid)*.0365)}}
 @media(max-aspect-ratio:92/100) and (min-width:600px) {.hs-kid figcaption {left:-5%;top:9%;width:47%;height:22.6%;font-size:calc(var(--kid)*.031)}}
+
+/* The camps, 3 ม.ค. (owner): two trailers of the same size and weight. From 1240px everything in a card grows with the card (cqw), so that the words stay beside the word in the picture (Camps.tsx, dev/hero3d/camp.sh) */
+.h26-home.hh-edition .hh-offers .hh-camp-rbx {color:#fff!important;background:#12103a}
+.hh-camp-rbx :is(img,video) {position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:0 50%}
+.hh-camp-rbx h3 b {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.h26 .hh-camp-rbx {padding-top:20px}
+.h26 .hh-camp-rbx small {color:#8fe3ff}
+.h26 .hh-camp-rbx h3 {margin:86px 0 2px;font-size:25px}
+@media(min-width:1000px) {.hh-edition .hh-camps {grid-template-columns:1fr 1fr}}
+@media(min-width:1000px) and (max-width:1239px) {.hh-edition .hh-camps {grid-template-columns:auto auto;justify-content:center} .h26 .hh-camp-rbx {width:330px;zoom:1.28}}
+@media(min-width:1240px) {
+ .h26 :is(.hh-camp-game,.hh-camp-rbx) {container-type:inline-size;width:auto;height:auto;aspect-ratio:620/512;padding:0}
+ .h26 :is(.hh-camp-game,.hh-camp-rbx) :is(small,h3,p) {margin-inline:6.2cqw}
+ .h26 :is(.hh-camp-game,.hh-camp-rbx) small {margin-top:4.6cqw;font-size:2.7cqw}
+ .h26 :is(.hh-camp-game,.hh-camp-rbx) h3 {margin-block:23.2cqw .8cqw;font-size:5.2cqw;line-height:1.3}
+ .h26 :is(.hh-camp-game,.hh-camp-rbx) p {font-size:3cqw}
+ .h26 :is(.hh-camp-game,.hh-camp-rbx) .hh-camp-price {margin-top:.6cqw;font-size:3cqw}
+ .hh-edition :is(.hh-camp-game,.hh-camp-rbx) .hh-camp-out {left:6.2cqw;bottom:6.4cqw;padding:2cqw 3.1cqw;font-size:2.9cqw}
+}
+
+/* The covers of the seniors, 3 ม.ค. (เก้น: "ให้มันดู Pro กว่านี้หน่อย"): pale paper above, a foot of the university's colour below, both full width. The seal is printed on the paper, the senior stands on the foot.
+   --x: how far the things move to stay in the part of a cover that can be seen. */
+.hh-edition .h26-book {--x:0;overflow:hidden;background:#d2570a;color:#fff;font-family:var(--head)}
+.hh-edition .h26-book::before {content:"";position:absolute;inset:0 0 auto;height:calc(var(--bw)*.95);background:var(--paper)}
+.hh-edition .h26-book::after {z-index:5;width:4.5%;background:linear-gradient(90deg,#0000002e,#0000000f 70%,#00000026);border:0}
+.hh-edition .h26-book > :is(img,span),.h26-book span > * {transition:translate .5s,scale .5s}
+.hh-edition .h26-book > .bk-seal {position:absolute;z-index:1;left:calc(var(--bw)*.095);top:calc(var(--bw)*.07);width:calc(var(--bw)*.43);height:calc(var(--bw)*.43);object-fit:contain;object-position:50% 50%;translate:calc(var(--bw)*var(--x))}
+.hh-edition .h26-book > .bk-who {position:absolute;z-index:2;left:calc(var(--bw)*.13);top:calc(var(--bw)*.2625);width:var(--bw);height:calc(var(--bw)*.6875);transform-origin:50% 100%;translate:calc(var(--bw)*var(--x))}
+.hh-edition .h26-book > span {position:absolute;z-index:3;left:calc(var(--bw)*.1);right:0;top:calc(var(--bw)*.985);display:grid;justify-items:start;text-align:left;translate:calc(var(--bw)*var(--x))}
+.h26-book span b {font:700 calc(var(--bw)*.155)/1.2 var(--head)}
+.h26-book strong {font:500 calc(var(--bw)*.071)/1.32 var(--head)} .h26-book strong i {display:inline-block;font-style:normal;white-space:nowrap} .h26-book strong[data-long] i {display:block}
+.h26-book small {font:500 calc(var(--bw)*.08)/1.36 var(--head);opacity:.86}
+.hh-edition .h26-own {--paper:#ffdda9;padding:0!important}
+.hh-edition .h26-own > img {position:absolute;z-index:2;left:calc(var(--bw)*.15);top:calc(var(--bw)*.09);width:calc(var(--bw)*.74);height:calc(var(--bw)*.84);padding:0;object-fit:contain;translate:calc(var(--bw)*var(--x))}
+.hh-edition .h26-own span b {font-size:calc(var(--bw)*.2)} .hh-edition .h26-own small {font-weight:600;letter-spacing:.08em;opacity:1}
+.h26-book:not([aria-current]) {--x:calc(var(--s)*.2 - .03)}
+.h26-book[data-near] {--x:calc(var(--s)*.07 + .02)}
+.h26-book:not([aria-current]):not([data-near]) > .bk-who {scale:.86;translate:calc(var(--bw)*(var(--s)*.25 - .13))}
+.h26-book:not([aria-current]):not([data-near]) > .bk-seal {scale:.9;translate:calc(var(--bw)*(var(--s)*.25 + .19))}
+.h26-book:not([aria-current]):not([data-near]) > span {justify-items:center;left:0;translate:calc(var(--bw)*var(--s)*.25)}
+.h26-book:not([aria-current]):not([data-near]) strong {display:none}
+.h26-own:not([aria-current]):not([data-near]) > img {scale:.6;translate:calc(var(--bw)*(var(--s)*.25 - .02))}
+.h26-own:not([aria-current]):not([data-near]) span b {font-size:calc(var(--bw)*.13)} .h26-own:not([aria-current]):not([data-near]):not(:hover) small {display:none}
+@media(hover:hover) and (min-width:861px) { /* a cover that is pointed at comes forward and shows itself like the one in the middle */
+ .hh-edition .h26-book:is(:hover,:focus-visible) {--x:0!important}
+ .hh-edition .h26-book:is(:hover,:focus-visible) > :is(.bk-who,.bk-seal,span,img) {scale:1!important;translate:0 0!important}
+ .hh-edition .h26-book:is(:hover,:focus-visible) > span {left:calc(var(--bw)*.1)!important;justify-items:start!important} .hh-edition .h26-book:is(:hover,:focus-visible) strong {display:block!important}
+}
+@media(max-width:860px) {
+ .h26-book:not([aria-current]) > .bk-who {scale:.66!important;translate:calc(var(--bw)*(var(--s)*.35 - .13))!important}
+ .h26-book:not([aria-current]) > .bk-seal {scale:.66!important;translate:calc(var(--bw)*(var(--s)*.35 + .19)) calc(var(--bw)*.04)!important}
+ .h26-book:not([aria-current]) > span {justify-items:center!important;left:0!important;translate:calc(var(--bw)*var(--s)*.35)!important}
+ .h26-book:not([aria-current]) strong {display:none} .h26-book:not([aria-current]) span b {font-size:calc(var(--bw)*.105)!important}
+ .hh-edition .h26-own:not([aria-current]) span b {font-size:calc(var(--bw)*.088)!important} .h26-own:not([aria-current]) > img {scale:.42!important;translate:calc(var(--bw)*(var(--s)*.35 - .02))!important} .h26-own:not([aria-current]) small {display:none}
+}

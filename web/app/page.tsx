@@ -32,7 +32,7 @@ export default function Home() {
       <Shoal />
       <EventTicket />
       <section id="h26-courses" className="h26-sec">
-        <h2><span className="nw">แคมป์สร้างเกมและเว็บ</span> <span className="nw">ต้อนรับปีใหม่</span></h2>
+        <h2><span className="nw">แคมป์สร้างเกม</span> <span className="nw">ต้อนรับปีใหม่</span></h2>
         <Camps />
       </section>
       </div>
