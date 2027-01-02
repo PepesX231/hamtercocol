@@ -2,7 +2,7 @@
 import os,numpy as np,cv2
 from PIL import Image
 from rembg import remove,new_session
-R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../..')+'/'; O=R+'web/public/home26/shelf/'
+R=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../..')+'/'; O=R+'dev/shelf/cut/'
 s=new_session('birefnet-general-lite'); se=dict.fromkeys(range(1,18),470); se[3]=416
 for i in range(6,11): se[i]=446
 se[11]=se[12]=428

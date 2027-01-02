@@ -4,13 +4,11 @@
 .hh-edition button:disabled { cursor:default; }
 
 
-@media(hover:hover) {
-}
 @media(prefers-reduced-motion:no-preference){
   @keyframes hh-paper { from { opacity:.5; transform:translateY(18px) } }
   @keyframes hh-slide { from { opacity:0; scale:.8; transform:translateX(35%) } }
 }
-html:has(.hh-grad[open],.hh-newyear[open]) { overflow:hidden; }
+html:has(.hh-newyear[open]) { overflow:hidden; }
 @media(prefers-reduced-motion:no-preference) {
   @keyframes hh-tide { from{transform:translateY(3px) rotate(-1.3deg)}to{transform:translateY(-4px) rotate(1.3deg)} }
 }
@@ -139,8 +137,6 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 }
 
 /* Center the opening film and keep its controls aligned with its frame. */
-@media(min-width:861px) {
-}
 .hh-clock {width:86%;max-width:1460px;justify-content:flex-start;align-items:center;gap:18px;margin:0 auto 18px}
 .hh-clock b {font-size:20px}
 .hh-clock strong {font-size:23px}
@@ -182,18 +178,10 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
   html.hl-on .hh-ink-arrow path,html.hh-pc .hh-ink-arrow path {animation-play-state:paused}
   @keyframes hh-draw {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
 }
-.hh-edition .h26-shelf {--bw:clamp(174px,18.5vw,252px)}
 .hh-edition .h26-fin {margin-top:-3px;background:#0b0710} /* it lies 3px over the evening: where the two only met, on a fraction of a pixel, the cream page showed through as a hairline (owner, 3 ม.ค.) */
 .hh-dusk::after {content:"";position:absolute;inset:auto 0 -1px;height:5px;background:#0b0710}
 .hh-edition .h26-fin[data-night] {background:radial-gradient(ellipse at 50% 85%,#432337,#0b0710 65%)}
 .hh-edition .h26-fin[data-play] > .h26-go {animation-delay:2.3s}
-@media(min-width:861px) {
-}
-@media(max-width:860px) {
- .hh-edition .h26-shelf {--bw:min(50vw,220px)}
-}
-@media(max-height:560px) {
-}
 
 /* One distinct stage for choosing events and camps. */
 .hh-offers {
@@ -303,20 +291,7 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 .hh-offers {padding-top:clamp(20px,2.6vw,40px);padding-bottom:clamp(56px,6vw,96px);overflow-x:clip}
 .hh-edition .hh-offers .hh-live-events {padding-top:clamp(12px,1.6vw,24px)}
 .hh-edition .hh-offers #h26-courses {max-width:none;padding-inline:0}
-/* Camp: two small product cards. Words on top, the product large and cut by the card's edge. */
-.hh-camps {display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:clamp(20px,2vw,30px) auto 0}
-.h26 .hh-camp {position:relative;isolation:isolate;overflow:hidden;width:310px;height:400px;padding:24px 22px;text-align:left}
-.hh-camp-game {color:#fff!important;background:#070304;box-shadow:0 0 70px -6px #ff4a1a70}
-.h26 .hh-camp small {display:block;font:600 13px/1.4 var(--font-display);color:#ff9a55}
-.h26 .hh-camp h3 {margin:3px 0 5px;font:800 23px/1.3 var(--head);letter-spacing:-.01em}
-.h26 .hh-camp p {margin:0;font:600 15px/1.5 var(--font-display)}
-.h26 .hh-camp .hh-camp-price {font-weight:400;font-size:14px}
-.hh-camp-price span {margin-left:6px}
-.hh-camp-out {position:absolute;left:22px;bottom:20px;display:flex;align-items:center;gap:18px;padding:7px 10px;border:1.5px solid #141210;font:600 13px/1.3 var(--font-display);transition:background .2s,color .2s}
-.hh-camp-out svg {width:16px;fill:none;stroke:currentColor;stroke-width:2.2}
 @keyframes hh-hover {from{transform:translateY(-5px) rotate(calc(var(--r,2deg)*-1))}to{transform:translateY(6px) rotate(var(--r,2deg))}}
-.hh-camp-go {position:absolute;right:14px;bottom:14px;width:36px;height:36px;padding:9px;background:#fff;fill:none;stroke:#1d1712;stroke-width:3;transition:background .2s}
-.hh-camp:hover .hh-camp-go {background:var(--sun);stroke:#1d1712}
 .hh-offers a:focus-visible {outline-color:#fff!important}
 /* Game Show: a short dissolve from the last frame, no colour wall, and the cards move in half the time. */
 .hh-edition .tgf-band {display:none}
@@ -332,9 +307,6 @@ body:has(main.hh-edition) li:has(> a[href$="/allforone"]) { display: none !impor
 @media(prefers-reduced-motion:reduce) {.hh-edition :is(.tgf-cur,.tgf-label,.tgw-card,.tgw-in) {animation:none!important;transition:none!important}}
 
 /* University covers: the ring's far ends stay out of sight while they change sides. */
-.hh-edition .h26-book {transition-property:transform,opacity}
-.hh-edition .h26-book {outline:1px solid transparent}
-.hh-edition .h26-book[data-end] {opacity:0;visibility:hidden;pointer-events:none;transition:transform .6s cubic-bezier(.2,.9,.25,1),opacity .3s,visibility 0s .3s}
 
 /* the night water ends in the paper under a moving surface, no straight cut */
 .hh-shore {position:absolute;z-index:-1;left:0;bottom:-1px;width:100%;height:clamp(220px,24vw,340px);pointer-events:none}
@@ -360,8 +332,6 @@ body:has(main.hh-edition) header.nav .menu {width:44px;height:44px;margin-right:
 body:has(main.hh-edition) .menu[aria-expanded=true] path {d:path("M5 5l14 14M5 19L19 5")}
 body:has(main.hh-edition) footer .fcols a {display:inline-flex;align-items:center;min-height:44px;font-size:16px}
 body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
-@media(min-width:861px) {
-}
 @media(max-width:860px) {
  .hh-edition {--wrap:calc(100% - 36px)}
  .hh-edition #tgs :is(.gd,.tgx) {width:calc(100% - 36px)}
@@ -453,7 +423,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-offers .hh-clock strong {background:#3b2110;box-shadow:none}
 .hh-offers .hh-live-banner {box-shadow:0 20px 34px -20px #3b2110b3;outline:0}
 .hh-edition .hh-offers #h26-courses > h2 {color:#2f1a08;text-shadow:none}
-.hh-camp-game {box-shadow:0 20px 34px -20px #3b2110b3}
 .hh-offers a:focus-visible {outline-color:#2f1a08!important}
 .hh-edition .hh-clock .hh-kids {margin:0 0 0 auto;font:800 clamp(28px,3.9vw,58px)/1.2 var(--head);letter-spacing:-.02em;white-space:nowrap}
 @media(max-width:860px) {.hh-edition .hh-clock .hh-kids {order:-1;width:100%;margin:0;font-size:clamp(34px,10vw,58px)}}
@@ -488,20 +457,8 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-dusk {position:relative;height:clamp(340px,52svh,560px)}
 .hh-dusk i {position:absolute;inset:48% 0 0}
 .hh-land:has(.hh-sheet:not([data-on])) .hh-dusk {background:linear-gradient(#f8ecd2,#e07a24 45%,#5a1c0c 70%,#0b0710)}
-.hh-edition #h26-uni .h26-shelf {width:100%}
-@media(min-width:861px) {.hh-edition #h26-uni .h26-shelf {--bw:clamp(160px,min(17.5vw,31svh),270px)}}
 /* fewer covers, further apart: every face can be seen, and the pictures are the proof */
-@media(min-width:861px) {
- .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.46 + var(--d)*.4))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-34deg))}
-}
 
-/* The camps: together as wide as the event above. The one with class dates is the big one, the other waits beside it. */
-.hh-edition .hh-camps {width:var(--wrap);margin-inline:auto}
-.hh-camp-game .hh-camp-out {background:var(--sun);border-color:var(--sun);color:#1d1712}
-.hh-camp-game:hover .hh-camp-out {background:#fff;border-color:#fff}
-@media(min-width:1000px) {
- .hh-edition .hh-camps {display:grid;grid-template-columns:1fr auto;gap:20px}
-}
 
 /* 31 ธ.ค. 2569 (9): one sea down to the last thing for sale, one letter for the whole page. Mitr: round like the mascots, still a grown-up letter (the
    handwriting before it made parents think of a small child's game). --outline = the mascots' dark line round words on the water. */
@@ -516,10 +473,10 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-offers .hh-clock :is(b,span),.hh-offers .hh-clock .hh-kids,.hh-edition .hh-offers #h26-courses > h2 {color:#fff;font-family:var(--head);text-shadow:var(--outline)}
 .hh-offers .hh-clock em {text-shadow:none}
 .hh-offers .hh-clock strong {background:var(--edge);text-shadow:none}
-.h26-home.hh-edition .hh-offers :is(.hh-live-banner,.hh-live-slide,.hh-camp) {clip-path:inset(0 round 34px);box-shadow:none}
+.h26-home.hh-edition .hh-offers :is(.hh-live-banner,.hh-live-slide,.hh-camps) {clip-path:inset(0 round 34px);box-shadow:none}
 .hh-offers a:focus-visible {outline-color:#fff!important}
 .hh-land {--over:0px;padding-top:var(--shore)}
-@media(max-width:700px) {.h26-home.hh-edition .hh-offers :is(.hh-live-banner,.hh-live-slide,.hh-camp) {clip-path:inset(0 round 24px)}}
+@media(max-width:700px) {.h26-home.hh-edition .hh-offers :is(.hh-live-banner,.hh-live-slide,.hh-camps) {clip-path:inset(0 round 24px)}}
 /* (clip-path, not border-radius: the shared old style sheet sets every radius on the site back to 0) */
 .hh-offers .hh-clock span {text-shadow:none;font-weight:500}
 .hh-offers .hh-clock :is(b,.hh-kids) {font-weight:500!important}
@@ -586,7 +543,6 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 /* The bar (16, owner: "มองบ่เห็นเท่าไหร่ แต่ไม่อยากให้มีสี่เหลี่ยม"): no band, glass or box behind it anywhere. White words with the mascots' dark line round them read on every picture.
    It slips away while the visitor scrolls down and comes back on the way up (data-away, Menu.tsx), so it never lies over what is being read. */
 
-.hh-edition #h26-uni .h26-shelf {margin-top:calc(var(--bw)*.14)}
 /* while its pieces fall the map fades out under its title, so nothing crosses the words or is cut at the top */
 .hh-land .h26-mapsec:not([data-up]):not([data-sheet]) iframe {mask-image:linear-gradient(transparent clamp(56px,8vw,130px),#000 clamp(110px,14vw,230px))}
 .hh-edition #h26-uni {padding-top:clamp(20px,2vw,32px)}
@@ -602,44 +558,11 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
  .hh-edition .hh-clock .hh-kids {text-align:center;font-size:min(9.4vw,44px)}
  .hh-edition .hh-live-banner {height:500px}
  .hh-edition .hh-offers #h26-courses {padding-top:34px}
- .hh-edition .hh-camps {display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:12px;width:100%;margin-top:0;padding:0 18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none}
- .hh-camps::-webkit-scrollbar {display:none}
- .h26 .hh-camp {flex:none;scroll-snap-align:start}
- .h26 .hh-camp:last-child {scroll-snap-align:end}
- .hh-rail {margin-top:22px}
-}
-.hh-rail {position:relative;pointer-events:auto}
-.hh-rail-go {display:none}
-@media(max-width:700px) {
- .hh-rail-go {position:absolute;z-index:3;right:10px;top:36%;display:grid;place-items:center;width:52px;height:52px;margin-top:-26px;border:3px solid #332b63!important;background:#ffc93c!important;color:#2b2358!important;box-shadow:0 5px 0 #332b63}
- .hh-rail-go[data-end] {right:auto;left:10px}
- .hh-rail-go svg {width:26px;height:26px}
- .hh-rail-go:active {translate:0 4px;box-shadow:0 1px 0 #332b63}
-}
-/* The game card (owner, 3 ม.ค.: "เปลี่ยน Banner ให้ดีๆหน่อย"): a poster of the students' own game. "สร้างเกม" hangs in its evening sky behind the gate and the raised sword, so that word is in the picture (dev/hero3d/camp.sh) and the h3 keeps it for readers; the rest stands on the dark side */
-.h26-home.hh-edition .hh-offers .hh-camp-game {background:#1a123c}
-.hh-camp-game :is(img,video) {position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:0 50%}
-.hh-camp-game h3 b {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.h26 .hh-camp-game {padding-top:20px}
-.h26 .hh-camp-game small {color:#ffd08a}
-.h26 .hh-camp-game h3 {margin:80px 0 2px;font-size:25px}
-@media(min-width:1000px) and (max-width:1239px) {.hh-edition .hh-camps {grid-template-columns:auto auto;justify-content:center} .h26 .hh-camp-game {width:330px;zoom:1.28}}
-@media(min-width:1240px) {
- .h26 .hh-camp-game {width:auto;height:512px;padding:30px 46px}
- .h26 .hh-camp-game small {font-size:17px}
- .h26 .hh-camp-game h3 {margin:146px 0 8px;font-size:38px;line-height:1.3}
- .h26 .hh-camp-game p {font-size:20px}
- .h26 .hh-camp-game .hh-camp-price {font-size:19px;margin-top:2px}
- .hh-camp-game .hh-camp-out {left:46px;bottom:42px;padding:13px 20px;font-size:18px}
 }
 
 /* The sea begins LEAD (Sea.tsx) higher than its own place, over the foot of the first screen. */
 .hh-sea {top:-190px}
 /* a phone shows three covers and all three whole, inside the screen */
-@media(max-width:860px) {
- .hh-edition #h26-uni .h26-shelf {--bw:min(38vw,220px)}
- .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.50 + var(--d)*.14))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-34deg))}
-}
 
 /* Whatever can be pressed looks like it (20, owner: "อะไรที่เป็นปุ่ม กดได้ต้องดูกดได้น่ากด"): one family with the main button, a dark line, a thick edge under it, and it goes down under the finger.
    Yellow = go on; white = look at something. Nothing else on the page wears this edge. */
@@ -649,28 +572,23 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-edition .hh-camp .hh-camp-out {padding:9px 14px;font:600 18px/1.3 var(--head)}
 .hh-edition .hh-camp .hh-camp-out svg {width:20px;stroke-width:3}
 .hh-edition .hh-year-play {box-sizing:border-box;width:1.5em;height:1.5em;padding:.16em;border:3px solid #332b63;background:#ffc93c;box-shadow:0 5px 0 #332b63;margin-right:.18em}
-.hh-edition .hh-rail-go {transition:translate .1s,box-shadow .1s}
 @media(hover:hover) {
  .hh-edition :is(.hh-camp:hover .hh-camp-out,#h26-uni .h26-arrows button:hover) {background:#ffd96a!important}
 }
 .hh-edition :is(.hh-camp:active .hh-camp-out,#h26-uni .h26-arrows button:active,.h26-fin a.h26-line:active) {translate:0 var(--e);box-shadow:0 0 0 #332b63!important}
 .hh-edition .hh-year h2:active .hh-year-play {translate:0 5px;box-shadow:0 0 0 #332b63}
 .hh-edition .hh-year button:active + h2 .hh-year-play {translate:0 5px;box-shadow:0 0 0 #332b63}
-.hh-edition .h26-book:active {filter:brightness(1.05)}
 @media(max-width:700px) {.hh-edition .hs-want {white-space:nowrap}}
 @media(max-width:700px) {.hh-edition .hs-want {flex:1;justify-content:space-between;font-size:max(15px,5.1vw)!important;gap:.4em;padding:0 .5em 0 .8em!important}}
 /* the web camp is drawn 1.28 times as large on a wide screen, its button is not: the same button as on the game beside it, clear of the phone and of the words */
-@media(min-width:1000px) {
-}
 
 /* Three first places (Firsts.tsx): prints of different sizes that lie together, the largest in the middle, each with its prize under it. */
 .hh-firsts {padding:0 0 clamp(60px,6vw,96px);text-align:center}
 .hh-edition .hh-firsts h2 {display:flex;flex-wrap:wrap;justify-content:center;font:600 var(--section-size)/1.25 var(--head)}
-.hh-firsts > div {display:grid;grid-template-columns:1fr 1.22fr 1fr;align-items:center;width:min(var(--wrap),1180px);margin:clamp(22px,2.6vw,40px) auto 0}
+.hh-firsts > div {display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:end;gap:clamp(10px,1.6vw,26px);width:min(var(--wrap),1180px);margin:clamp(14px,1.6vw,26px) auto 0}
 .hh-firsts figure {position:relative;margin:0}
 .hh-firsts figure img {display:block;width:100%;height:auto}
-.hh-first-mit {left:2%} .hh-first-depa {z-index:1} .hh-first-revoice {left:-2%} .hh-first-mit img {rotate:-1.6deg} .hh-first-revoice img {rotate:1.6deg}
-.hh-first-depa {margin-top:clamp(20px,3vw,46px)!important}
+.hh-first-depa {z-index:1} .hh-first-mit img {rotate:-1.6deg} .hh-first-revoice img {rotate:1.6deg}
 .hh-firsts figcaption {display:grid;justify-items:center;margin-top:6px;font:500 clamp(15px,1.2vw,18px)/1.5 var(--font-display)}
 .hh-firsts figcaption b {font:600 clamp(24px,2.3vw,34px)/1.3 var(--head);color:#2b2358}
 .hh-first-depa figcaption b {font-size:clamp(30px,3.3vw,48px)}
@@ -696,14 +614,14 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 
 /* Buttons without the heavy frame (owner, 1 ม.ค.: "ปุ่มมันดูไม่สวยเลย"): one clean block of colour on an edge of the same colour, darker, and it still goes down under the finger.
    Navy = the main one, yellow = go on, white = look at something, green = LINE. */
-.hh-edition :is(.hs-want,.h26-fin button.h26-btn,.h26-fin a.h26-line,.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-rail-go,.hh-firsts-all,.hh-year-play) {border:0!important}
-.hh-edition :is(.h26-fin button.h26-btn,.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-rail-go,.hh-year-play) {--lip:#dd8f12;background:#ffc93c!important}
+.hh-edition :is(.hs-want,.h26-fin button.h26-btn,.h26-fin a.h26-line,.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-firsts-all,.hh-year-play) {border:0!important}
+.hh-edition :is(.h26-fin button.h26-btn,.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-year-play) {--lip:#dd8f12;background:#ffc93c!important}
 .hh-edition .h26-fin button.h26-btn {box-shadow:0 var(--lift) 0 var(--lip)!important}
 .hh-edition .h26-fin button.h26-btn:hover {background:#ffd75c!important;box-shadow:0 calc(var(--lift) + 2px) 0 var(--lip)!important}
 .hh-edition .h26-fin button.h26-btn:active {box-shadow:0 0 0 var(--lip)!important}
-.hh-edition :is(.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-rail-go,.hh-year-play) {box-shadow:0 5px 0 var(--lip)!important}
+.hh-edition :is(.hh-camp .hh-camp-out,#h26-uni .h26-arrows button,.hh-year-play) {box-shadow:0 5px 0 var(--lip)!important}
 .hh-edition :is(.hh-firsts-all,#no#no) {background:#fff;color:#2b2358!important;box-shadow:0 5px 0 #d8cbb4,0 12px 18px -8px #5a3a1a4d!important}
-.hh-edition :is(.hh-camp:active .hh-camp-out,#h26-uni .h26-arrows button:active,.hh-rail-go:active,.hh-year h2:active .hh-year-play,.hh-year button:active + h2 .hh-year-play) {translate:0 5px;box-shadow:0 0 0 var(--lip)!important}
+.hh-edition :is(.hh-camp:active .hh-camp-out,#h26-uni .h26-arrows button:active,.hh-year h2:active .hh-year-play,.hh-year button:active + h2 .hh-year-play) {translate:0 5px;box-shadow:0 0 0 var(--lip)!important}
 .hh-edition :is(.hh-firsts-all,#no#no):active {translate:0 5px;box-shadow:0 0 0 #d8cbb4!important}
 .hh-edition #h26-uni .h26-arrows {gap:12px}
 .hh-edition #h26-uni .h26-arrows button {width:62px;height:54px;color:#2b2358!important}
@@ -726,16 +644,8 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 @media(max-aspect-ratio:92/100) and (max-height:700px) {.hh-edition .hs-do button.hs-want {top:-90px}}
 
 /* the seniors' covers (Shelf.tsx). Everything is measured by the width of the cover. The seal of the university is largest and on top, the senior under it goes over into the colour of the cover, the words stand on that colour: no box (owner, 1 ม.ค.). The one in the middle can be read from a chair; of the others only the strip that shows is used */
-.hh-edition #h26-uni .h26-shelf {height:calc(var(--bw)*1.48 + 64px);max-width:none}
-.hh-edition .h26-book {aspect-ratio:1/1.48}
 @media(min-width:861px) {
- .hh-edition #h26-uni .h26-shelf {--bw:clamp(160px,min(17.5vw,30svh),290px)}
- .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.42 + var(--d)*.5))) translateZ(calc(var(--s)*var(--s)*-150px)) rotateY(calc(var(--s)*-30deg))}
  /* the two beside the middle show more of themselves: their course can be read too */
-}
-@media(max-width:860px) {
- .hh-edition #h26-uni .h26-shelf {--bw:min(48vw,300px);perspective:none}
- .hh-edition .h26-shelf[data-go] .h26-book {transform:translateX(calc(var(--bw)*(var(--s)*.1 + var(--d)*.28))) scale(calc(1 - var(--s)*var(--s)*.2));box-shadow:3px 4px 0 #0000001f}
 }
 /* pointed at (owner, 1 ม.ค.: the button as it was, only better when one points at it): it comes up level out of the water, the arrow sets off, and rings run out over the water from it */
 @media(hover:hover) {
@@ -817,50 +727,12 @@ html.hh-phone .hs-kids {clip-path:inset(0);transition:clip-path .22s} html.hh-ph
 @media(max-width:860px) {.hh-newyear {width:min(100vw,620px)} .ny-lv {order:2;margin:10px 14px 0;padding-bottom:30px} .hh-newyear aside {order:3} .ny-lv b {width:40px;height:40px;font-size:18px} .ny-lv small {font-size:10px} .ny-lv > i {top:25px}
  .ny-lv button {position:static;padding:0 0 4px} .ny-lv span {display:none;position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:17px} .ny-lv [aria-current] span {display:block}}
 
-.hh-grad {width:min(1160px,calc(100vw - 150px));height:min(680px,calc(100svh - 60px));max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible;color:#2b2358}
-.hh-grad::backdrop,.hh-newyear::backdrop {background:#1c1338d9}
-.srp {position:relative;width:100%;height:100%;background:#fff6e2;box-shadow:0 30px 60px #0007}
-.srp-face,.srp-tear {position:absolute;left:0;top:0;width:46%;height:80%} .srp-tear {overflow:hidden;pointer-events:none} .srp-tear path:first-child {filter:drop-shadow(-4px -5px 7px #1c133866)} /* on the path, not on the box: a shadow of the box would draw its edges on the paper */ .srp-tear + .srp-tear {display:none}
-.srp-face {overflow:hidden;background:var(--c);color:#fff;container-type:size}
-.srp-uni {position:absolute;left:6cqw;top:3cqh;font:700 min(31cqw,30cqh)/1.3 var(--head);letter-spacing:-.02em;white-space:nowrap}
-.srp-who {position:absolute;right:3.5cqw;bottom:2cqh;height:calc(var(--t)*min(74cqh,94cqw));width:auto;max-width:none}
-.srp-name {position:absolute;left:0;bottom:0;width:46%;height:20%;display:flex;align-items:center;gap:20px;padding:0 20px 14px 30px}
-.srp-name i {flex:none;display:grid;justify-items:center;padding:7px 9px 5px;background:var(--sun);color:#2b2358;border:3px solid #2b2358;box-shadow:0 4px 0 #2b2358;font:700 14px/1 var(--head)} .srp-name i b {font-size:38px;line-height:.95}
-.srp h2 {margin:0;font:700 50px/1.2 var(--head);color:#2b2358} .srp-name p {margin:0;font:500 19px/1.4 var(--head);color:#4b3f66}
-.srp-way {position:absolute;left:48%;right:0;top:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr);margin:0!important;padding:26px 0 22px!important;list-style:none;overflow:hidden}
-.srp-way > svg {position:absolute;left:0;top:26px;width:124px;height:calc(100% - 48px);overflow:visible} .srp-way > svg path {fill:none;stroke:var(--c);stroke-width:5;stroke-dasharray:13 10;vector-effect:non-scaling-stroke}
-.srp-way li {position:relative;display:flex;align-items:center;gap:22px;min-height:0;padding:0 40px 0 150px}
-.srp-way li > i {position:absolute;left:62px;top:50%;translate:-50% -50%;display:grid;place-items:center;width:56px;height:56px;border:3px solid #2b2358;box-shadow:0 5px 0 #2b2358;background:var(--sun)} .srp-way li > i svg {width:32px;height:32px;fill:none;stroke:#2b2358;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.srp-way li:nth-of-type(2) > i {left:88px} .srp-way li:nth-of-type(3) > i {left:40px}
-.srp-way li[data-no] > i {width:34px;height:34px;border-width:2px;border-color:#a99bb0;box-shadow:none;background:#fff6e2} .srp-way li[data-no] > i svg {width:19px;height:19px;stroke:#a99bb0}
-.srp-way li > div {flex:1;min-width:0} .srp-way small {display:block;font:500 18px/1.4 var(--head);color:#6b5a48} .srp-way li b {display:block;font:700 35px/1.25 var(--head);color:#2b2358} .srp-way p {margin:2px 0 0;font:500 19px/1.45 var(--head);color:#4b3f66}
-.srp-way li[data-no] > div {display:flex;align-items:baseline;gap:14px} .srp-way li[data-no] small {color:#8d7f86} .srp-way li .srp-no {font-size:22px;line-height:1.3;color:#a99bb0}
-.srp-way li > :is(img,video) {flex:none;width:min(40%,230px);height:auto;border:6px solid #fff;box-shadow:0 5px 14px #4a2a0040;rotate:2deg}
-.srp-way .srp-end > img {position:absolute;left:66px;top:50%;translate:-50% -50%;rotate:none;width:auto;height:128px;border:0;box-shadow:none} .srp-way .srp-end {padding-right:14px} .srp-way .srp-end b {font-size:33px;text-wrap:balance}
-.srp-step button {position:absolute;top:50%;display:grid;place-items:center;width:54px;height:54px;border:0;background:var(--sun);color:#2b2358;box-shadow:0 6px 0 #dd8f12;cursor:pointer;transition:translate .12s,box-shadow .12s,background .2s} .srp-step button:first-child {left:-66px} .srp-step button:last-child {right:-66px} .srp-step svg {width:26px}
-.srp-step button:hover {background:#ffdb70;translate:0 -2px;box-shadow:0 8px 0 #dd8f12} .srp-step button:active {translate:0 5px;box-shadow:0 1px 0 #dd8f12} .srp-step button:focus-visible {outline:3px solid #fff;outline-offset:3px}
-@media(min-width:861px) and (max-height:760px),(min-width:861px) and (max-width:1150px) {.srp-way li b {font-size:28px} .srp-way .srp-end b {font-size:30px} .srp-way p,.srp-way small {font-size:16px} .srp-way .srp-end > img {height:104px} .srp h2 {font-size:40px} .srp-name i b {font-size:30px} .srp-name p {font-size:17px} .srp-way li > :is(img,video) {width:min(36%,190px)} .srp-way li {padding-right:24px}}
-@media(max-width:860px) {
- .hh-grad {width:100vw;height:100dvh;margin:0}
- .srp-face,.srp-tear {width:100%;height:41%} .srp-tear {display:none} .srp-tear + .srp-tear {display:block}
- .srp-uni {left:16px;top:1cqh;font-size:min(25cqw,37cqh)} .srp-who {right:0;height:calc(var(--t)*min(88cqh,92cqw))}
- .srp-name {top:41%;bottom:auto;width:100%;height:11%;gap:14px;padding:0 16px} .srp-name i {font-size:12px;padding:5px 7px 3px} .srp-name i b {font-size:28px} .srp h2 {font-size:33px} .srp-name p {font-size:16px;line-height:1.3}
- .srp-way {left:0;top:52%;padding:8px 0 14px!important} .srp-way > svg {left:-10px;top:8px;height:calc(100% - 22px)} .srp-way li {padding:0 18px 0 106px;gap:12px} .srp-way li b {font-size:23px} .srp-way .srp-end b {font-size:21px} .srp-way p,.srp-way small {font-size:15px;line-height:1.35}
- .srp-way li > i {left:52px;width:42px;height:42px} .srp-way li > i svg {width:25px;height:25px} .srp-way li:nth-of-type(2) > i {left:70px} .srp-way li:nth-of-type(3) > i {left:32px} .srp-way li[data-no] > i {width:28px;height:28px} .srp-way .srp-end > img {left:56px;height:82px} .srp-way li > :is(img,video) {border-width:4px;width:36%}
- .srp-step {position:absolute;right:16px;top:46.5%;translate:0 calc(-50% - 3px);display:flex;gap:10px} .srp-step button,.srp-step button:first-child,.srp-step button:last-child {position:static;width:46px;height:46px}
- .srp > .hh-newyear-x {color:#fff}
-}
-@media(max-width:860px) and (max-height:700px) {.srp-way li b {font-size:19px} .srp-way .srp-end b {font-size:17px} .srp-way p,.srp-way small {font-size:14px;line-height:1.3} .srp-way .srp-end > img {height:66px} .srp h2 {font-size:28px}}
+.hh-newyear::backdrop {background:#1c1338d9}
 @media(min-width:861px) and (max-height:760px) {.hh-newyear aside img {height:108px;aspect-ratio:auto;object-fit:cover} .hh-newyear {width:min(94vw,calc((100svh - 190px)*1.7778 + 330px))}}
 @media(prefers-reduced-motion:no-preference) {
- .hh-grad[open] .srp {animation:srp-in .45s cubic-bezier(.2,.9,.3,1) both} @keyframes srp-in {from {opacity:0;transform:translateY(40px) scale(.94)}}
- .srp-uni {animation:srp-uni .5s .05s cubic-bezier(.2,.9,.3,1) both} @keyframes srp-uni {from {opacity:0;transform:translateX(-30%)}}
- .srp-who {animation:srp-who .55s .1s cubic-bezier(.2,1.2,.4,1) both} @keyframes srp-who {from {transform:translateY(60%)}}
- .srp-way > svg {animation:srp-way .9s .25s ease-in-out both} @keyframes srp-way {from {clip-path:inset(0 0 100% 0)} to {clip-path:inset(0)}}
- .srp-name {animation:srp-pop .4s .2s cubic-bezier(.3,1.3,.5,1) both} .srp-way li > * {animation:srp-pop .35s cubic-bezier(.3,1.5,.5,1) both} .srp-way li:nth-of-type(1) > * {animation-delay:.28s} .srp-way li:nth-of-type(2) > * {animation-delay:.5s} .srp-way li:nth-of-type(3) > * {animation-delay:.72s} .srp-way li:nth-of-type(4) > * {animation-delay:.98s} @keyframes srp-pop {from {opacity:0;transform:translateY(14px) scale(.8)}}
+ @keyframes srp-in {from {opacity:0;transform:translateY(40px) scale(.94)}}
  .hh-newyear[open] {animation:srp-in .45s cubic-bezier(.2,.9,.3,1) both}
 }
-.hh-grad,.hh-grad * {touch-action:pan-y}
 /* the second LV.1 is a new life, not the first again: it has a star (เก้น, 3 ม.ค.) */
 .ny-lv b svg {position:absolute;right:-17px;top:-19px;width:34px;height:34px;overflow:visible;rotate:12deg} .ny-lv b path {fill:var(--sun);stroke:#2b2358;stroke-width:2.4;stroke-linejoin:round}
 @media(max-width:860px) {.ny-lv b svg {right:-14px;top:-17px;width:29px;height:29px}}
@@ -868,14 +740,6 @@ html.hh-phone .hs-kids {clip-path:inset(0);transition:clip-path .22s} html.hh-ph
 .mp-title {transition:opacity .2s} .mp-map[data-covered] .mp-title {opacity:0} /* a card of the map needs its place */
 
 /* ---- the seniors' covers are buttons: the one pointed at turns to you, grows and comes up (owner, 3 ม.ค.: the yellow "ดูประวัติ" is gone again; only the cover of the one who starts now keeps its key) ---- */
-.hh-edition .h26-book {transition-property:transform,opacity,translate,scale,filter} .hh-edition .h26-own {padding-bottom:calc(var(--bw)*.25)}
-@media(hover:hover) and (min-width:861px) {
- .hh-edition .h26-shelf[data-go] .h26-book:is(:hover,:focus-visible) {z-index:40!important;translate:0 calc(var(--bw)*-.045);scale:1.07;filter:brightness(1.05);transition-duration:.28s;transform:translateX(calc(var(--bw)*(var(--s)*.42 + var(--d)*.5))) translateZ(calc(var(--s)*var(--s)*-90px)) rotateY(calc(var(--s)*-9deg))}
- .hh-edition .h26-shelf[data-go] .h26-book:active {translate:0 0;scale:1.02;transition-duration:.08s}
-}
-@media(max-width:860px) {
- .hh-edition .h26-book:active {scale:.97;transition-duration:.08s}
-}
 
 /* the last button carries the plain arrow of all the others (3 ม.ค.: the dark square in it was the only one left) */
 .hh-edition .h26-fin button.h26-btn svg {padding:0;width:1.15em;height:1.15em;background:none;color:inherit}
@@ -899,64 +763,65 @@ html.hh-phone .hs-kids {clip-path:inset(0);transition:clip-path .22s} html.hh-ph
 @keyframes h26-burst {from {opacity:0;transform:scale(.3)} 30% {opacity:1}}
 @media(max-width:860px) {.h26-fin {--w:min(50vw,21.5svh);--feet:79%} .h26-home .h26-fin .h26-en {--lw:min(90vw,56svh);top:3.5svh;font-size:calc(var(--lw)/3.84);line-height:1.06} .h26-en span,.h26-en span:nth-child(2) {display:block;width:max-content;margin:0 auto} .h26-en span:nth-child(2) {font-size:.52em;padding-bottom:0;margin-top:-.16em}}
 @media(prefers-reduced-motion:reduce) {.h26-fin[data-play] .h26-en span {animation:none!important}}
-@media(max-width:1239px) {:is(.hh-camp-game,.hh-camp-rbx) .hh-camp-price span {display:block;margin-left:0}}
 /* the torn note holds two full lines now (เก้น, 3 ม.ค.): a wider piece of paper, the words well inside it */
 .hs-kid figcaption > :is(span,b) {left:-1%}
 @media(min-aspect-ratio:92/100) {.hs-kid figcaption {left:-9%;top:11%;width:46%;height:22.7%;font-size:calc(var(--kid)*.0298)}}
 @media(max-aspect-ratio:92/100) {.hs-kid figcaption {left:max(0px,calc((var(--kid) - 100vw)/2 - 6px));top:0;width:56%;height:28.6%;font-size:calc(var(--kid)*.0365)}}
 @media(max-aspect-ratio:92/100) and (min-width:600px) {.hs-kid figcaption {left:-5%;top:9%;width:47%;height:22.6%;font-size:calc(var(--kid)*.031)}}
 
-/* The camps, 3 ม.ค. (owner): two trailers of the same size and weight. From 1240px everything in a card grows with the card (cqw), so that the words stay beside the word in the picture (Camps.tsx, dev/hero3d/camp.sh) */
-.h26-home.hh-edition .hh-offers .hh-camp-rbx {color:#fff!important;background:#12103a}
-.hh-camp-rbx :is(img,video) {position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:0 50%}
-.hh-camp-rbx h3 b {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.h26 .hh-camp-rbx {padding-top:20px}
-.h26 .hh-camp-rbx small {color:#8fe3ff}
-.h26 .hh-camp-rbx h3 {margin:86px 0 2px;font-size:25px}
-@media(min-width:1000px) {.hh-edition .hh-camps {grid-template-columns:1fr 1fr}}
-@media(min-width:1000px) and (max-width:1239px) {.hh-edition .hh-camps {grid-template-columns:auto auto;justify-content:center} .h26 .hh-camp-rbx {width:330px;zoom:1.28}}
-@media(min-width:1240px) {
- .h26 :is(.hh-camp-game,.hh-camp-rbx) {container-type:inline-size;width:auto;height:auto;aspect-ratio:620/512;padding:0}
- .h26 :is(.hh-camp-game,.hh-camp-rbx) :is(small,h3,p) {margin-inline:6.2cqw}
- .h26 :is(.hh-camp-game,.hh-camp-rbx) small {margin-top:4.6cqw;font-size:2.7cqw}
- .h26 :is(.hh-camp-game,.hh-camp-rbx) h3 {margin-block:23.2cqw .8cqw;font-size:5.2cqw;line-height:1.3}
- .h26 :is(.hh-camp-game,.hh-camp-rbx) p {font-size:3cqw}
- .h26 :is(.hh-camp-game,.hh-camp-rbx) .hh-camp-price {margin-top:.6cqw;font-size:3cqw}
- .hh-edition :is(.hh-camp-game,.hh-camp-rbx) .hh-camp-out {left:6.2cqw;bottom:6.4cqw;padding:2cqw 3.1cqw;font-size:2.9cqw}
-}
 
-/* The covers of the seniors, 3 ม.ค. (เก้น: "ให้มันดู Pro กว่านี้หน่อย"): pale paper above, a foot of the university's colour below, both full width. The seal is printed on the paper, the senior stands on the foot.
-   --x: how far the things move to stay in the part of a cover that can be seen. */
-.hh-edition .h26-book {--x:0;overflow:hidden;background:#d2570a;color:#fff;font-family:var(--head)}
-.hh-edition .h26-book::before {content:"";position:absolute;inset:0 0 auto;height:calc(var(--bw)*.95);background:var(--paper)}
-.hh-edition .h26-book::after {z-index:5;width:4.5%;background:linear-gradient(90deg,#0000002e,#0000000f 70%,#00000026);border:0}
-.hh-edition .h26-book > :is(img,span),.h26-book span > * {transition:translate .5s,scale .5s}
-.hh-edition .h26-book > .bk-seal {position:absolute;z-index:1;left:calc(var(--bw)*.095);top:calc(var(--bw)*.07);width:calc(var(--bw)*.43);height:calc(var(--bw)*.43);object-fit:contain;object-position:50% 50%;translate:calc(var(--bw)*var(--x))}
-.hh-edition .h26-book > .bk-who {position:absolute;z-index:2;left:calc(var(--bw)*.13);top:calc(var(--bw)*.2625);width:var(--bw);height:calc(var(--bw)*.6875);transform-origin:50% 100%;translate:calc(var(--bw)*var(--x))}
-.hh-edition .h26-book > span {position:absolute;z-index:3;left:calc(var(--bw)*.1);right:0;top:calc(var(--bw)*.985);display:grid;justify-items:start;text-align:left;translate:calc(var(--bw)*var(--x))}
-.h26-book span b {font:700 calc(var(--bw)*.155)/1.2 var(--head)}
-.h26-book strong {font:500 calc(var(--bw)*.071)/1.32 var(--head)} .h26-book strong i {display:inline-block;font-style:normal;white-space:nowrap} .h26-book strong[data-long] i {display:block}
-.h26-book small {font:500 calc(var(--bw)*.08)/1.36 var(--head);opacity:.86}
-.hh-edition .h26-own {--paper:#ffdda9;padding:0!important}
-.hh-edition .h26-own > img {position:absolute;z-index:2;left:calc(var(--bw)*.15);top:calc(var(--bw)*.09);width:calc(var(--bw)*.74);height:calc(var(--bw)*.84);padding:0;object-fit:contain;translate:calc(var(--bw)*var(--x))}
-.hh-edition .h26-own span b {font-size:calc(var(--bw)*.2)} .hh-edition .h26-own small {font-weight:600;letter-spacing:.08em;opacity:1}
-.h26-book:not([aria-current]) {--x:calc(var(--s)*.2 - .03)}
-.h26-book[data-near] {--x:calc(var(--s)*.07 + .02)}
-.h26-book:not([aria-current]):not([data-near]) > .bk-who {scale:.86;translate:calc(var(--bw)*(var(--s)*.25 - .13))}
-.h26-book:not([aria-current]):not([data-near]) > .bk-seal {scale:.9;translate:calc(var(--bw)*(var(--s)*.25 + .19))}
-.h26-book:not([aria-current]):not([data-near]) > span {justify-items:center;left:0;translate:calc(var(--bw)*var(--s)*.25)}
-.h26-book:not([aria-current]):not([data-near]) strong {display:none}
-.h26-own:not([aria-current]):not([data-near]) > img {scale:.6;translate:calc(var(--bw)*(var(--s)*.25 - .02))}
-.h26-own:not([aria-current]):not([data-near]) span b {font-size:calc(var(--bw)*.13)} .h26-own:not([aria-current]):not([data-near]):not(:hover) small {display:none}
-@media(hover:hover) and (min-width:861px) { /* a cover that is pointed at comes forward and shows itself like the one in the middle */
- .hh-edition .h26-book:is(:hover,:focus-visible) {--x:0!important}
- .hh-edition .h26-book:is(:hover,:focus-visible) > :is(.bk-who,.bk-seal,span,img) {scale:1!important;translate:0 0!important}
- .hh-edition .h26-book:is(:hover,:focus-visible) > span {left:calc(var(--bw)*.1)!important;justify-items:start!important} .hh-edition .h26-book:is(:hover,:focus-visible) strong {display:block!important}
+/* The line-up of the seniors (Shelf.tsx; owner, 3 ม.ค. 22:50). Leaning panels: the button is skewed, what stands in it is skewed back.
+   --tall: height, --slim: width of a panel in the row, --wide: of the one in the middle. Lengths in px: Shelf.tsx reads them (registered below) */
+@property --slim {syntax:"<length>";inherits:true;initial-value:150px}
+@property --wide {syntax:"<length>";inherits:true;initial-value:340px}
+.hl + .h26-arrows {margin-top:26px!important}
+.hl {--tall:clamp(360px,min(56svh,37vw),620px);--slim:calc(var(--tall)*.335);--wide:calc(var(--tall)*.74);--gap:5px;position:relative;height:calc(var(--tall)*1.1);margin-top:clamp(14px,1.8vw,30px);touch-action:pan-y;user-select:none}
+.hl-p {--c:#d9590a;position:absolute;left:50%;bottom:calc(var(--tall)*.04);width:var(--slim);height:var(--tall);margin:0 0 0 calc(var(--slim)/-2);padding:0;border:0;overflow:hidden;background:var(--c);color:#fff6e2;font-family:var(--head);cursor:pointer;box-shadow:0 calc(var(--tall)*.03) calc(var(--tall)*.05) calc(var(--tall)*-.03) #3a210c80;
+ transform:translateX(calc(var(--s)*((var(--wide) + var(--slim))/2 + var(--gap)) + (var(--d) - var(--s))*(var(--slim) + var(--gap)))) skewX(-6deg);transition:transform .55s cubic-bezier(.2,.85,.25,1),width .55s cubic-bezier(.2,.85,.25,1),margin .55s cubic-bezier(.2,.85,.25,1),height .55s cubic-bezier(.2,.85,.25,1),bottom .55s cubic-bezier(.2,.85,.25,1),opacity .3s,translate .25s,filter .25s;-webkit-tap-highlight-color:transparent}
+.hl-p[aria-current] {z-index:2;width:var(--wide);height:calc(var(--tall)*1.08);bottom:0;margin-left:calc(var(--wide)/-2)}
+.hl-p[data-end] {opacity:0;visibility:hidden;pointer-events:none}
+.hl-in {position:absolute;left:50%;top:0;bottom:0;width:calc(var(--tall)*1.2);margin-left:calc(var(--tall)*-.6);transform:skewX(6deg)}
+.hl-in::after {content:"";position:absolute;z-index:2;inset:auto 0 0;height:33%;background:linear-gradient(transparent,color-mix(in srgb,var(--c) 82%,transparent) 34%,var(--c) 54%)} /* the chest goes over into the colour: no cut edge */
+.hl-in > :is(img,span),.hl-say b {transition:scale .55s cubic-bezier(.2,.85,.25,1),translate .55s cubic-bezier(.2,.85,.25,1)}
+.hl-seal {position:absolute;left:50%;top:3.5%;width:calc(var(--tall)*.38);height:calc(var(--tall)*.38);margin-left:calc(var(--tall)*-.19);object-fit:contain;transform-origin:50% 0;transform:translateX(calc(var(--tall)*.03));scale:.74}
+.hl-who {position:absolute;z-index:1;left:50%;bottom:15%;width:calc(var(--tall)*.9);height:auto;margin-left:calc(var(--tall)*-.45);transform-origin:50% 100%;scale:.92}
+.hl-say {position:absolute;z-index:3;inset:auto 0 5%;transform:translateX(calc(var(--tall)*-.04)); /* the panel leans: at its foot the middle is further left */ display:grid;justify-items:center;text-align:center}
+.hl-say b {font:700 calc(var(--tall)*.085)/1.2 var(--head);letter-spacing:-.01em}
+.hl-say strong {font:500 calc(var(--tall)*.042)/1.4 var(--head)}
+.hl-say small {display:none;width:calc(var(--wide)*.88);font:500 calc(var(--tall)*.036)/1.35 var(--head)} .hl-say i {font-style:normal;white-space:nowrap}
+.hl-ham {position:absolute;z-index:3;left:50%;top:6%;width:calc(var(--tall)*.66);height:calc(var(--tall)*.66);margin-left:calc(var(--tall)*-.33);object-fit:contain;transform-origin:50% 60%;scale:.46}
+.hl-p[aria-current] :is(.hl-who,.hl-ham) {scale:1} .hl-p[aria-current] .hl-seal {scale:.94}
+.hl-p[aria-current] .hl-say b {font-size:calc(var(--tall)*.135)} .hl-p[aria-current] .hl-say strong {font-size:calc(var(--tall)*.05);font-weight:600} .hl-p[aria-current] .hl-say small {display:block}
+.hl-own .hl-say strong {font-weight:600;letter-spacing:.06em} .hl-own:not([aria-current]) .hl-say b {font-size:calc(var(--tall)*.072)} .hl-own:not([aria-current]) .hl-say strong {font-size:calc(var(--tall)*.03)}
+/* they rise one after the other */
+.hl:not([data-go]) .hl-p {opacity:0;translate:0 22%}
+.hl[data-go] .hl-p:not([data-end]) {animation:hl-up .6s cubic-bezier(.2,.85,.25,1) calc(var(--a)*55ms) backwards} @keyframes hl-up {from {opacity:0;translate:0 22%}}
+@media(hover:hover) {.hl-p:not([aria-current]):hover {translate:0 -14px;filter:brightness(1.1)} .hl-p:not([aria-current]):hover .hl-who {scale:.97}}
+.hl-p:focus-visible {outline:4px solid var(--ink);outline-offset:3px} .hl-p:not([aria-current]):active {translate:0 2px;transition-duration:.55s,.55s,.55s,.55s,.55s,.3s,.08s,.08s}
+@media(max-width:860px) {.hl {--tall:min(104vw,56svh,560px);--slim:calc(var(--tall)*.225);--wide:calc(var(--tall)*.52);--gap:4px} .hl-p:not([aria-current]) .hl-seal {scale:.5;translate:0 6%} .hl-p:not([aria-current]) .hl-who {scale:.76;translate:0 -4%} .hl-p:not([aria-current]) .hl-say b {font-size:calc(var(--tall)*.064)}}
+@media(prefers-reduced-motion:reduce) {.hl-p,.hl-in * {transition:none!important;animation:none!important}}
+
+/* The two camps (Camps.tsx; owner, 3 ม.ค. 22:50: two boxes of the same size felt strange): ONE picture, cut in two by the stroke of a sword. --at: how far down / across the cut runs at its two ends, the same numbers as in dev/hero3d/poster/duo.py.
+   The sides are two links over one film; everything in them grows with the picture (cqw). Under 700px the cut lies and the sides stand one above the other */
+.hh-camps {position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;width:min(100vw - 36px,480px);aspect-ratio:712/1068;margin:22px auto 0;background:#1a123c;pointer-events:auto}
+.hh-camps > :is(picture,video),.hh-camps img {position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;object-fit:cover}
+.h26 .hh-camp {position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:0 5.2cqw;color:#fff;text-align:left;-webkit-tap-highlight-color:transparent}
+.h26 .hh-camp-game {clip-path:polygon(0 0,100% 0,100% 45.5%,0 54.5%);padding-top:28.4cqw} .h26 .hh-camp-rbx {clip-path:polygon(0 54.5%,100% 45.5%,100% 100%,0 100%);align-items:flex-end;text-align:right;padding-top:102.6cqw}
+.hh-camp::before {content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#140c2e;opacity:0;transition:opacity .3s}
+.h26 .hh-camp small {display:none}
+.h26 .hh-camp h3 {margin:0;font:600 6cqw/1.3 var(--head)} .hh-camp h3 b {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.h26 .hh-camp p {margin:0;font:500 max(14px,3.9cqw)/1.5 var(--font-display)} .h26 .hh-camp-price {display:flex;flex-direction:column;font-weight:400!important}
+.hh-camp-out {position:absolute;display:flex;align-items:center;gap:.9em} .hh-camp-out svg {fill:none;stroke:currentColor}
+.hh-camp-game .hh-camp-out {left:5.2cqw;top:58cqw} .hh-camp-rbx .hh-camp-out {right:5.2cqw;bottom:7cqw}
+@media(min-width:700px) {
+ .hh-camps {width:var(--wrap);aspect-ratio:1920/780;margin-top:clamp(20px,2vw,30px)}
+ .h26 .hh-camp {padding-inline:2.8cqw}
+ .h26 .hh-camp-game {clip-path:polygon(0 0,54.5% 0,45.5% 100%,0 100%);padding-top:2.5cqw} .h26 .hh-camp-rbx {clip-path:polygon(54.5% 0,100% 0,100% 100%,45.5% 100%);padding-top:2.5cqw}
+ .hh-camp-game::before {background:linear-gradient(90deg,#140c2e 62%,transparent 98%);inset:0 50% 0 0} .hh-camp-rbx::before {background:linear-gradient(270deg,#140c2e 62%,transparent 98%);inset:0 0 0 50%}
+ .h26 .hh-camp small {display:block;font:600 max(13px,1.3cqw)/1.4 var(--font-display)} .hh-camp-game small {color:#ffd08a} .hh-camp-rbx small {color:#8fe3ff}
+ .h26 .hh-camp h3 {margin-top:max(9.9cqw,13.6cqw - max(13px,1.3cqw)*1.4 - 1cqw);font-size:max(19px,2.5cqw)}
+ .h26 .hh-camp p {font-size:max(14px,1.45cqw)} .h26 .hh-camp-price {flex-direction:row;gap:.5em}
+ .hh-edition .hh-camp .hh-camp-out {font-size:max(15px,1.4cqw);padding:.62em .95em} .hh-camp-game .hh-camp-out {left:2.8cqw;top:auto;bottom:3.2cqw} .hh-camp-rbx .hh-camp-out {right:2.8cqw;bottom:3.2cqw}
 }
-@media(max-width:860px) {
- .h26-book:not([aria-current]) > .bk-who {scale:.66!important;translate:calc(var(--bw)*(var(--s)*.35 - .13))!important}
- .h26-book:not([aria-current]) > .bk-seal {scale:.66!important;translate:calc(var(--bw)*(var(--s)*.35 + .19)) calc(var(--bw)*.04)!important}
- .h26-book:not([aria-current]) > span {justify-items:center!important;left:0!important;translate:calc(var(--bw)*var(--s)*.35)!important}
- .h26-book:not([aria-current]) strong {display:none} .h26-book:not([aria-current]) span b {font-size:calc(var(--bw)*.105)!important}
- .hh-edition .h26-own:not([aria-current]) span b {font-size:calc(var(--bw)*.088)!important} .h26-own:not([aria-current]) > img {scale:.42!important;translate:calc(var(--bw)*(var(--s)*.35 - .02))!important} .h26-own:not([aria-current]) small {display:none}
-}
+@media(hover:hover) {.hh-camps:has(.hh-camp-game:hover) .hh-camp-rbx::before,.hh-camps:has(.hh-camp-rbx:hover) .hh-camp-game::before {opacity:.62}}
+.hh-camp:focus-visible {outline:0} .hh-camp:focus-visible .hh-camp-out {outline:4px solid #fff;outline-offset:3px}

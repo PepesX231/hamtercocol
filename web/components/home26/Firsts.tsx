@@ -5,8 +5,8 @@ import { Arrow } from "./Arrow";
 const art = "/hamtercocol/next/home26/world/";
 const WINS = [
   { k: "mit", w: 741, h: 492, prize: "ชนะเลิศ", work: ["AI & Robotics Hackathon 2026", "Bangkok Bank x MIT Media Lab"], alt: "น้องๆ ถือป้าย Winner บนเวที" },
-  { k: "depa", w: 870, h: 506, prize: "200,000 บาท", work: ["ชนะ depa 2026", "เกม Apocalypse Building"], alt: "ภาพจากเกม Apocalypse Building" },
-  { k: "revoice", w: 795, h: 358, prize: "ชนะเลิศ", work: ["NSC 2025 ระดับประเทศ", "แอปฝึกพูด ReVoice"], alt: "น้องไอดินกับแอป ReVoice บนคอมและมือถือ" },
+  { k: "depa", w: 1120, h: 842, prize: "200,000 บาท", work: ["ชนะ depa 2026", "เกม Apocalypse Building"], alt: "ภาพจากเกม Apocalypse Building" },
+  { k: "revoice", w: 1120, h: 764, prize: "ชนะเลิศ", work: ["NSC 2025 ระดับประเทศ", "แอปฝึกพูด ReVoice"], alt: "น้องไอดินกับแอป ReVoice ในมือถือ" },
 ];
 export function Firsts() {
   return (

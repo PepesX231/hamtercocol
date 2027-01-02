@@ -1,4 +1,4 @@
 :HL["/hamtercocol/next/_next/static/chunks/3x894jwu_co5o.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"_nn6tiHcjJxf7WlfFW0WO","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"eLUeYb_pQUpBRz7c7pktw","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

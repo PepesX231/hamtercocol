@@ -1,4 +1,4 @@
-# The two films of the camp cards (owner, 3 ม.ค.: the first one "ขยับแค่ยกมือขึ้นลง"): a short trailer behind a word that stays where it is. film.py <card> <wide|tall> <n> <of> draws every n-th picture of <of>; camp.sh runs it
+# The scenes of the camp banner; duo.py uses them (first made as two films for two cards, owner, 3 ม.ค.: the first one "ขยับแค่ยกมือขึ้นลง"): a short trailer behind a word that stays where it is. film.py <card> <wide|tall> <n> <of> draws every n-th picture of <of>; camp.sh runs it
 import cv2,numpy as np,sys,os
 CREAM=np.array([0xe2,0xf6,0xff],'f4')/255
 SIZE={'wide':(1240,1024),'tall':(660,800)}

@@ -1,2 +1,2 @@
 O="$1"; X="-c:v libx264 -preset veryslow -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -movflags +faststart"; V="scale=out_color_matrix=bt709:out_range=tv"
-for c in "game-wide poster 28" "game-tall poster-m 31" "rbx-wide roblox 27" "rbx-tall roblox-m 29"; do set -- $c; ffmpeg -v error -y -framerate 30 -i o/$1-%03d.png -vf "$V" $X -threads 2 -crf $3 "$O/$2.mp4" & ffmpeg -v error -y -i o/$1-000.png -c:v libwebp -quality 86 "$O/$2.webp"; done; wait
+for c in "duo-wide duo 27" "duo-tall duo-m 29"; do set -- $c; ffmpeg -v error -y -framerate 30 -i o/$1-%03d.png -vf "$V" $X -threads 2 -crf $3 "$O/$2.mp4" & ffmpeg -v error -y -i o/$1-000.png -c:v libwebp -quality 86 "$O/$2.webp"; done; wait
