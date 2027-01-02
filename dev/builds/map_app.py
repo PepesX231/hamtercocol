@@ -47,6 +47,8 @@ def main():
     import json as _json
     if _json.loads(snap).get("source") != "sheets":
         sys.exit("hall-of-fame snapshot: unexpected reply")
+    from map_own import own  # what the owner corrected (dev/builds/map_own.py)
+    snap = _json.dumps(own(_json.loads(snap)), ensure_ascii=False)
     open(os.path.join(tmp, "hall-of-fame.json"), "w", encoding="utf-8").write(snap)
     # the hamster's script as the team last saved it in Hamster Studio (text, poses, promo events such as a camp)
     ms = urllib.request.urlopen("https://hamsterhub-map-review.vercel.app/api/mascot-script", timeout=60).read().decode("utf-8")

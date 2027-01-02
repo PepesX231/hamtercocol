@@ -1,0 +1,243 @@
+
+
+<head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a href="#main" style="position:absolute;left:-999px">ข้ามไปเนื้อหา</a>
+<header class="nav"><div class="nav-in">
+  <a class="brand" href="#home"><img loading="lazy" decoding="async" src="/hamtercocol/img/logo.webp" alt="" width="30" height="30">Hamster Hub</a>
+  <a class="v nv-a" href="#activity"><span class="roll"><span>กิจกรรมทั้งปี</span><span class="nx" id="nvNextStatic">ดูทั้งหมด</span></span></a><a class="v nv-w" href="https://www.hamsterhub.co/nest" target="_blank" rel="noopener"><span>ผลงาน</span></a><a class="v nv-b" href="#about"><span>เกี่ยวกับเรา</span></a><a class="v nv-q" href="https://village.hamsterquest.com/" target="_blank" rel="noopener"><span class="nq-t" aria-label="HamsQuest"><b style="--i:0" aria-hidden="true">H</b><b style="--i:1" aria-hidden="true">a</b><b style="--i:2" aria-hidden="true">m</b><b style="--i:3" aria-hidden="true">s</b><b style="--i:4" aria-hidden="true">Q</b><b style="--i:5" aria-hidden="true">u</b><b style="--i:6" aria-hidden="true">e</b><b style="--i:7" aria-hidden="true">s</b><b style="--i:8" aria-hidden="true">t</b><i class="nq-mk" aria-hidden="true">!</i></span></a>
+  <a class="lbtn" href="https://page.line.me/jkm4247u?openQrModal=true" target="_blank" rel="noopener">ทัก LINE</a>
+  <a class="login" href="https://www.hamsterhub.co/login" target="_blank" rel="noopener"><span class="lg-t">เข้าสู่ระบบ</span><i class="lg-cm" aria-hidden="true"></i><i class="lg-in" aria-hidden="true"></i></a>
+  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="เปิดเมนู"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+</div>
+<nav class="drawer" id="drawer" hidden aria-label="เมนู"><a href="#activity">กิจกรรมทั้งปี</a><a href="https://www.hamsterhub.co/nest" target="_blank" rel="noopener">ผลงาน</a><a href="#about">เกี่ยวกับเรา</a><a href="https://village.hamsterquest.com/" target="_blank" rel="noopener">HamsQuest</a><a href="https://page.line.me/jkm4247u?openQrModal=true" target="_blank" rel="noopener" style="color:#06C755">ทัก LINE</a><a href="https://www.hamsterhub.co/login" target="_blank" rel="noopener">เข้าสู่ระบบ</a></nav>
+</header>
+
+<div class="pt" id="pt" aria-hidden="true"></div>
+
+
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><h4>Hams Route</h4><ul><li><a href="https://www.hamsterhub.co/portex-site/index.html" target="_blank" rel="noopener">Port Express</a></li><li><a href="/hamtercocol/next/routes/">Hams Route ทั้งหมด</a></li></ul></div>
+    <div><h4>กิจกรรม</h4><ul><li><a href="#activity">กิจกรรมทั้งหมด</a></li><li><a href="https://www.hamsterhub.co/allforone" target="_blank" rel="noopener">All for One University</a></li></ul></div>
+    <div><h4>ผลงาน</h4><ul><li><a href="#works">Hall of Fame</a></li><li><a href="#works" data-pane="sen">รุ่นพี่ DEK69</a></li></ul></div>
+    <div><h4>ติดต่อ</h4><ul><li><a href="https://page.line.me/jkm4247u?openQrModal=true" target="_blank" rel="noopener">LINE @smart-school</a></li><li><a href="https://www.facebook.com/HamsterHubThailand" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.instagram.com/hamsterhub_ig/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  </div>
+  <p class="flegal">© 2569 Hamster Hub ตัวเลขบนเว็บนี้อ้างอิงจากรายงาน 2025 Success Story · <a href="/hamtercocol/map-app/credits.txt" target="_blank" rel="noopener">เครดิตแผนที่</a></p>
+</div></footer>
+
+
+
+
+
+
+
+<!-- layer: 00-fixes.html -->
+
+
+
+
+<!-- layer: 05-hamblob.html -->
+
+
+
+<!-- layer: 10-home.html -->
+<!-- 10-home: home page art + feel (hero slime world, hamblob family, seed feeding, Port Express stage, peeks).
+     Uses 05-hamblob (window.Hamblob) and 15-motion (window.Motion, ready on 'load'). Hall of Fame (.h5f) untouched. -->
+
+
+
+<!-- layer: 15-motion.html -->
+<!--
+  15-motion: Hamster Hub motion system (generic, class based, no dependencies)
+  ---------------------------------------------------------------------------
+  Everything here is progressive enhancement. Nothing is hidden unless this script runs,
+  IntersectionObserver exists and the viewer has not asked for reduced motion
+  (the script then sets html.mo-js). Anything already on screen is revealed at once.
+  No scroll-jacking: scrolling is always native.
+
+  Reveal (add the class in HTML or from your layer's script, before or after load):
+    .mo-goo    block appears with a gooey slime edge pouring DOWN over it while it rises a little.
+               Best on cards, panels, media, banners (things with a filled background).
+    .mo-rise   block rises 28px and fades in (good for headings and text).
+    .mo-kids   container: its direct children rise one after another (70ms apart, max 10).
+    data-mo-delay="120"   optional extra delay in ms on any of the above.
+  Feel:
+    .mo-press  buttons / chips: hover lift 2px, press squash, jelly wobble on release.
+    .mo-lift   cards: hover lift 6px with a deeper shadow, slight press on click.
+  JS API (window.Motion, ready after this layer runs; layers before 15 can call it on 'load'):
+    Motion.scan(root?)              pick up new .mo-* elements (runs on load and on every hashchange).
+    Motion.reveal(el)               reveal now.
+    Motion.cue(parent, {label, target, dark})
+                                    add a scroll cue (a slime drop that drips down + label) at the
+                                    bottom centre of parent (parent must be positioned). It fades
+                                    away after the first scroll and smooth-scrolls to target on click.
+    Motion.tag(selector, 'press'|'lift'|'goo'|'rise'|'kids', root?)   add a class to every match.
+    Motion.scrollTo(el|y)           smooth scroll (instant when reduced motion).
+  Site-wide, automatic: a slime scroll-progress bar at the top (replaces the old .sp-bar).
+-->
+
+
+
+<!-- layer: 20-pages.html -->
+
+
+
+<!-- layer: 30-polish.html -->
+<!--
+  30-polish: independent critic pass (loads last, overrides only). Prefix: pl-
+  Fixes found in the audit; every rule is commented with the issue it closes.
+-->
+
+
+
+
+
+<!-- layer: 40-lead.html -->
+
+
+
+<!-- layer: 50-hero.html -->
+
+
+
+
+
+
+
+
+
+
+<!-- layer: 52-herobg.html -->
+<!-- hero clip background removed (owner: did not work) -->
+
+
+
+<!-- layer: 55-cling.html -->
+
+
+
+<!-- layer: 60-slurp.html -->
+
+
+
+<!-- layer: 65-search.html -->
+
+
+
+<!-- layer: 70-qa.html -->
+
+
+
+
+
+
+<!-- layer: 80-kno.html -->
+
+
+
+
+
+<!-- layer: 85-art.html -->
+
+
+
+<!-- layer: 90-review.html -->
+
+
+
+<!-- layer: 95-calls.html -->
+
+
+
+<!-- layer: 97-copy.html -->
+
+
+
+<!-- layer: 98-owner.html -->
+
+
+
+
+
+
+
+
+
+
+<!-- layer: 99-feel.html -->
+
+
+
+<!-- layer: 99z-round.html -->
+
+
+
+<!-- layer: 99zz-about.html -->
+
+
+
+<!-- layer: 99zzz-nav.html -->
+
+
+
+
+
+
+<!-- layer: 99zzzz-fix.html -->
+
+
+
+<!-- layer: 99zzzzz-perf.html -->
+
+
+
+
+
+<!-- layer: 99zzzzzz-search.html -->
+
+
+
+
+
+
+
+<!-- layer: 99zzzzzzzz-courses.html -->
+
+
+
+<!-- layer: 99zzzzzzzzz-review.html -->
+
+
+<!-- layer: 99zzzzzzzzzz-perf.html -->
+
+
+
+<!-- layer: 99zzzzzzzzzzz-lists.html -->
+
+
+
+<!-- layer: 99zzzzzzzzzzzzz-plain.html -->
+
+
+
+<!-- layer: 99zzzzzzzzzzzzzzz-noreveal.html -->
+
+
+
+
+<!-- layer: 99zzzzzzzzzzzzzzzz-square.html -->
+
+

@@ -16,9 +16,6 @@ c:I[68027,["$b"],"default",1]
 :HL["/hamtercocol/next/_next/static/media/e2b1e0023710773f-s.p.3rroua0c3mb_u.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/hamtercocol/next/_next/static/media/fb0e2aa825b52995-s.p.3i1t85x_jyyil.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/hamtercocol/next/_next/static/media/fe99e0d97b1bdacf-s.p.2chmmw5jncpj5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/hamtercocol/next/legacy/legacy.css","style"]
-:HL["/hamtercocol/next/legacy/body.html","fetch",{"crossOrigin":"anonymous"}]
-:HL["/hamtercocol/next/legacy/manifest.json","fetch",{"crossOrigin":"anonymous"}]
 2:T432,<style>
 html.hl-on{overflow:hidden}
 #hhL{position:fixed;inset:0;z-index:2147483000;background:rgb(247,243,240);display:grid;place-items:center;cursor:pointer;overflow:hidden}
@@ -73,7 +70,7 @@ requestAnimationFrame(frame)})();
 }7:X
 8:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L9","p":false,"v":null}}]]
 5:[["children",{"s":"map","h":512,"d":{"r":"$L6","p":false,"v":"$7"},"c":"$Q8"}]]
-0:{"P":null,"c":["","map",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/21dbu8yqm74rc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/hamtercocol/next/_next/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","suppressHydrationWarning":true,"className":"Eerhnq_variable pOx_Ka_variable HSlqVW_variable Nghy7a_variable aQYjxa_variable _4A3J-W_variable","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preload","href":"/hamtercocol/next/legacy/legacy.css","as":"style"}],["$","link",null,{"rel":"preload","href":"/hamtercocol/next/legacy/body.html","as":"fetch","crossOrigin":"anonymous"}],["$","link",null,{"rel":"preload","href":"/hamtercocol/next/legacy/manifest.json","as":"fetch","crossOrigin":"anonymous"}]]}],["$","body",null,{"children":[["$","div",null,{"id":"hhL","role":"status","aria-label":"กำลังโหลด Hamster Hub","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}]]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$c",["$Ld"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"TBjP3lnDQO5pK0wOXxSws"}
+0:{"P":null,"c":["","map",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/21dbu8yqm74rc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/hamtercocol/next/_next/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","suppressHydrationWarning":true,"className":"Eerhnq_variable pOx_Ka_variable HSlqVW_variable Nghy7a_variable aQYjxa_variable _4A3J-W_variable","children":["$","body",null,{"children":[["$","div",null,{"id":"hhL","role":"status","aria-label":"กำลังโหลด Hamster Hub","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$c",["$Ld"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"CFI7rEJGRHM5Kibq58UqS"}
 e:I[39756,["$b"],"default"]
 f:I[37457,["$b"],"default"]
 10:I[97367,["$b"],"OutletBoundary"]

@@ -17,9 +17,6 @@ c:I[68027,["$b"],"default",1]
 :HL["/hamtercocol/next/_next/static/media/fb0e2aa825b52995-s.p.3i1t85x_jyyil.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/hamtercocol/next/_next/static/media/fe99e0d97b1bdacf-s.p.2chmmw5jncpj5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/hamtercocol/next/_next/static/chunks/3wmvp3z_zfmpk.css","style"]
-:HL["/hamtercocol/next/legacy/legacy.css","style"]
-:HL["/hamtercocol/next/legacy/body.html","fetch",{"crossOrigin":"anonymous"}]
-:HL["/hamtercocol/next/legacy/manifest.json","fetch",{"crossOrigin":"anonymous"}]
 2:T432,<style>
 html.hl-on{overflow:hidden}
 #hhL{position:fixed;inset:0;z-index:2147483000;background:rgb(247,243,240);display:grid;place-items:center;cursor:pointer;overflow:hidden}
@@ -74,10 +71,10 @@ requestAnimationFrame(frame)})();
 }7:X
 8:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L9","p":false,"v":null}}]]
 5:[["children",{"s":"routes","h":512,"d":{"r":"$L6","p":false,"v":"$7"},"c":"$Q8"}]]
-0:{"P":null,"c":["","routes",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/21dbu8yqm74rc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/hamtercocol/next/_next/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","suppressHydrationWarning":true,"className":"Eerhnq_variable pOx_Ka_variable HSlqVW_variable Nghy7a_variable aQYjxa_variable _4A3J-W_variable","children":[["$","head",null,{"children":[["$","link",null,{"rel":"preload","href":"/hamtercocol/next/legacy/legacy.css","as":"style"}],["$","link",null,{"rel":"preload","href":"/hamtercocol/next/legacy/body.html","as":"fetch","crossOrigin":"anonymous"}],["$","link",null,{"rel":"preload","href":"/hamtercocol/next/legacy/manifest.json","as":"fetch","crossOrigin":"anonymous"}]]}],["$","body",null,{"children":[["$","div",null,{"id":"hhL","role":"status","aria-label":"กำลังโหลด Hamster Hub","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}]]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$c",["$Ld"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"TBjP3lnDQO5pK0wOXxSws"}
+0:{"P":null,"c":["","routes",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/21dbu8yqm74rc.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/hamtercocol/next/_next/static/chunks/3qfy96eoyh-ek.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"th","suppressHydrationWarning":true,"className":"Eerhnq_variable pOx_Ka_variable HSlqVW_variable Nghy7a_variable aQYjxa_variable _4A3J-W_variable","children":["$","body",null,{"children":[["$","div",null,{"id":"hhL","role":"status","aria-label":"กำลังโหลด Hamster Hub","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$3"}}],"$L4"]}]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$c",["$Ld"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"CFI7rEJGRHM5Kibq58UqS"}
 e:I[39756,["$b"],"default"]
 f:I[37457,["$b"],"default"]
-10:"/hamtercocol/next/_next/static/chunks/1d479x-ymzvaj.js"
+10:"/hamtercocol/next/_next/static/chunks/443p-ii71t0u2.js"
 11:I[90018,["$b","$10"],"GoalSearch"]
 12:I[25843,["$b","$10"],"Shelf"]
 22:"ViewportBoundary"
@@ -137,7 +134,7 @@ d:["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chu
 1d:["$","$L29",null,{"still":true}]
 1e:["$","$L2a",null,{"view":"shell"}]
 1f:["$","link","0",{"rel":"stylesheet","href":"/hamtercocol/next/_next/static/chunks/3wmvp3z_zfmpk.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-20:["$","script","script-0",{"src":"/hamtercocol/next/_next/static/chunks/1d479x-ymzvaj.js","async":true,"nonce":"$undefined"}]
+20:["$","script","script-0",{"src":"/hamtercocol/next/_next/static/chunks/443p-ii71t0u2.js","async":true,"nonce":"$undefined"}]
 21:["$","$L2b",null,{"children":["$","$27",null,{"name":"Next.MetadataOutlet","children":"$@2c"}]}]
 24:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#F6AE55"}]]
 28:[["$","title","0",{"children":"Hams Route | Hamster Hub"}],["$","meta","1",{"name":"description","content":"เลือกแพ็กเกจตามผลงานที่น้องอยากมี หรือฝึกทีละทักษะ"}]]

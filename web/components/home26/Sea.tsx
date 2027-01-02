@@ -27,22 +27,26 @@ vec4 shore(vec2 px,float y,vec3 c,float tide,float seed,float soak){
   float thin=smoothstep(150.,0.,d)*smoothstep(0.,90.,y); vec3 w=mix(c,vec3(.47,.84,.98),thin*(soak<1.?.45:.72)); w=mix(w,vec3(.96,1.,1.),white); float aw=edge*mix(1.,mix(.80,.96,white),thin);
   float wet=max(damp*.24,edge*.24)*soak, shad=.34*exp(min(d,0.)/7.)*(1.-edge); vec4 under=vec4(vec3(.24,.13,.04)*(wet+shad*(1.-wet)),wet+shad*(1.-wet)); return vec4(w,1.)*aw+under*(1.-aw); }
 void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=smoothstep(.0,1.,px.y/H)*(1.-.92*smoothstep(-460.,-20.,px.y-H)), foam=0., sh=0.;
+  float y=px.y-H, e=0., d=0., w=0., q=1.; vec4 back=vec4(0.); if(y>tide*1.1+110.){ o=back; return; } // past the last wave there is only land
+  if(y<-260.&&px.y<80.) { // the wave of the first screen: above it nothing else is worked out
+    float W=r.x/k, u=px.x/W*max(1.,W/620.), g=(T-40.)*.22, far=min(300.,W*.5-box[0].z+30.);
+    q=max(1.1,1.5/k); e=box[0].w-box[0].y+21.-51.*smoothstep(-box[0].z*.55,far,abs(px.x-box[0].x)-box[0].z)+4.5*sin(u*5.1+2.3+g)+2.2*sin(u*11.3+.6-g*1.4)+.9*sin(u*19.7+1.1+g*2.)+1.2*sin(g*2.6); d=e+px.y; w=2.2+2.6*textureLod(tx,px*.006+3.,max(0.,log2(3.072/k)+2.2)).g;
+    if(L<T+.1) back=vec4(.03,.10,.20,1.)*.22*exp(min(d,0.)/9.)*smoothstep(4.,-1.,d); if(d<-q) { o=back; return; } } // the wave's shade on the table behind it
   for(int i=0;i<${MAX};i++) if(box[i].z>0.&&rb(px-box[i].xy,box[i].zw,min(rad,box[i].w*.3))<-18.){ o=vec4(.05,.36,.62,1.); return; } // under a card nobody sees the sea: not worked out
-  for(int i=0;i<${MAX};i++){ if(box[i].z<=0.)continue; vec2 v=px-box[i].xy; float a=atan(v.y/box[i].w,v.x/box[i].z), d=rb(v,box[i].zw,min(rad,box[i].w*.3)), n=seaN(tx,px*.0011+T*.012)-.42, w1=i==0?4.6+1.5*sin(px.x*.047+T*1.1)+1.3*sin(px.y*.071-px.x*.021-T*.8):4.+12.*n+2.*sin(a*14.+T*1.6), f=d-w1;
+  for(int i=0;i<${MAX};i++){ if(box[i].z<=0.)continue; vec2 v=px-box[i].xy; float d=rb(v,box[i].zw,min(rad,box[i].w*.3)); if(d>80.)continue; float a=atan(v.y/box[i].w,v.x/box[i].z), n=textureLod(tx,px*.0011+T*.012,max(0.,log2(.5632/k)+2.2)).g-.42, w1=i==0?4.6+1.5*sin(px.x*.047+T*1.1)+1.3*sin(px.y*.071-px.x*.021-T*.8):4.+12.*n+2.*sin(a*14.+T*1.6), f=d-w1;
     foam=max(foam,smoothstep(1.4,-1.4,f)); float b=20.+9.*sin(T*.7+a*3.)+16.*n; foam=max(foam,.55*smoothstep(2.6+4.*n,.6,abs(d-b))*smoothstep(-.02,.06,n+.05*sin(a*9.-T)));
     sh=max(sh,smoothstep(46.,-10.,rb(v-vec2(10.,20.),box[i].zw,min(rad,box[i].w*.3)))*.5); }
   vec3 c=sea(tx,px,L,deep); if(px.y<240.) { // the first screen's water: clear and light where it is shallow, deeper blue further out, with the sun glittering on it. No drawn swells (owner, 1 ม.ค.: "ไม่ใช่แบบนั้น แค่ให้ดูสวยๆ")
     float fade=smoothstep(240.,120.,px.y), net=seaLit(tx,px/150.+3.7,T*1.15); c=mix(c,vec3(.36,.84,.97),.50*smoothstep(62.,-34.,px.y)); c=mix(c,vec3(.03,.42,.78),.30*smoothstep(0.,110.,px.y)*fade);
     c+=vec3(.50,.58,.52)*min(pow(net,2.6)*.42,.30)*fade; c=mix(c,min(c,vec3(.80,.97,1.)),fade); vec2 g=px/15.+vec2(0.,T*.05), id=floor(g), h=fract(sin(vec2(dot(id,vec2(127.1,311.7)),dot(id,vec2(269.5,183.3))))*43758.5453), v=(fract(g)-.25-.5*h)*15.; // one small glint in some of the squares, each in its own time
     float on=step(.86,h.x)*pow(max(0.,sin(T*(.7+h.y)+h.y*40.)),6.)*smoothstep(.25,.75,net), star=exp(-dot(v,v)/1.6)+.55*exp(-abs(v.x)*1.5-abs(v.y)*.38)+.55*exp(-abs(v.y)*1.5-abs(v.x)*.38); c=mix(c,vec3(1.),min(1.,on*star*1.3*fade)); }
-  c=mix(c,vec3(.04,.33,.60),sh); c=mix(c,vec3(1.),foam); float y=px.y-H; if(y<-260.){ float a=1.; vec4 back=vec4(0.); if(px.y<80.) { // the water lies low and swells up only round the button, over its head (box 0; owner, 1 ม.ค.); one long clear wave stands before the students; through it their table is seen to sink, and nothing ends on a line (owner, 1 ม.ค.)
-    float W=r.x/k, u=px.x/W*max(1.,W/620.), g=(T-40.)*.22, q=max(1.1,1.5/k), far=min(300.,W*.5-box[0].z+30.), e=box[0].w-box[0].y+21.-51.*smoothstep(-box[0].z*.55,far,abs(px.x-box[0].x)-box[0].z)+4.5*sin(u*5.1+2.3+g)+2.2*sin(u*11.3+.6-g*1.4)+.9*sin(u*19.7+1.1+g*2.)+1.2*sin(g*2.6), d=e+px.y, n=seaN(tx,px*.006+3.), w=2.2+2.6*n;
-    if(L<T+.1) back=vec4(.03,.10,.20,1.)*.22*exp(min(d,0.)/9.)*smoothstep(4.,-1.,d); if(d<-q) { o=back; return; } // the wave's shade on the table behind it
+  c=mix(c,vec3(.04,.33,.60),sh); c=mix(c,vec3(1.),foam); if(y<-260.){ float a=1.; if(px.y<80.) { // the water lies low and swells up only round the button, over its head (box 0; owner, 1 ม.ค.); one long clear wave stands before the students; through it their table is seen to sink, and nothing ends on a line (owner, 1 ม.ค.)
     float crest=smoothstep(w+3.6,w-1.6,d)*.96*smoothstep(-q,q*1.6,d); // a soft rim of foam
     c=mix(c,vec3(.50,.88,1.),.55*smoothstep(46.,0.,d)); c=mix(c,vec3(1.),crest); a=smoothstep(-q,q,d)*max(mix(.30,1.,smoothstep(0.,min(50.,e-3.),d)),max(crest,foam)); }
     if(L>T+.1) a*=smoothstep(10.,80.,px.y); // the second light begins lower, so the clear part stays as clear
     o=vec4(min(c,1.),1.)*a+back*(1.-a); return; }
-  o=shore(px,y,c,tide,0.,1.); }`;
+  // the lines of foam end 58px before the last wave's rim: further out the three waves are not worked out
+  if(y<-70.){ o=vec4(min(c,1.),1.); return; } o=shore(px,y,c,tide,0.,1.); }`;
 export function Sea() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { let stop: (() => void) | undefined, t = 0; const run = () => { stop = flow(ref.current!); }; if (!phone()) { run(); return () => stop?.(); } const off = afterLoader(() => { t = window.setTimeout(run, 350); }); return () => { off(); clearTimeout(t); stop?.(); }; }, []); // a phone: painted once the paper has torn; until then its top is one picture (premiere.css)
@@ -67,7 +71,7 @@ function flow(el: HTMLDivElement): (() => void) | undefined {
       const i = await picture(c, !c.dataset.b && Number(c.dataset.top) > 0 && Number(c.dataset.top) + Number(c.dataset.h) < H - tail - 280); if (dead || my !== turn) return; if (i) swap(c, i); const on = () => { if (dead || my !== turn) return; if (performance.now() - slid < 180) { setTimeout(on, 90); return; } bake = requestAnimationFrame(next); }; if (phone()) setTimeout(on, 90); else on(); }; // a phone gets air between two strips, and none is painted under a moving thumb
     const paint = (c: HTMLCanvasElement) => {
       c.dataset.at = String(now);
-      const top = Number(c.dataset.top), h = Number(c.dataset.h), k = Math.min(devicePixelRatio || 1, baked ? 1.7 : 1.25, 2400 / W) * soft, w1 = Math.round(W * k), h1 = Math.round(h * k);
+      const top = Number(c.dataset.top), h = Number(c.dataset.h), k = Math.min(devicePixelRatio || 1, baked ? 1.7 : 1.25, (baked ? 2400 : 2000) / W) * soft, w1 = Math.round(W * k), h1 = Math.round(h * k);
       if (c.width !== w1 || c.height !== h1) { c.width = w1; c.height = h1; } const full = Math.round((STRIP + 1) * k); if (pen.width !== w1 || pen.height !== full) { pen.width = w1; pen.height = full; gl.viewport(0, 0, w1, full); } gl.scissor(0, full - h1, w1, h1); // one size for every strip: a new size each time is dear
       gl.uniform2f(U.r, w1, full); gl.uniform1f(U.k, k); gl.uniform2f(U.at, -W / 2, top - LEAD); gl.uniform1f(U.T, baked ? 40 : now); gl.uniform1f(U.L, baked ? (c.dataset.b ? 42.6 : 40) : now); gl.uniform1f(U.H, H - tail - LEAD); gl.uniform1f(U.tide, tail * .36); gl.drawArrays(gl.TRIANGLES, 0, 3); const g = c.getContext("2d")!; g.clearRect(0, 0, w1, h1); g.drawImage(pen, 0, 0);
     };
@@ -77,6 +81,7 @@ function flow(el: HTMLDivElement): (() => void) | undefined {
     // The water has one clock and it never jumps (owner, 3 ม.ค.: "ทุกครั้งที่เลื่อนมันโหลดใหม่"): a strip that comes into sight is painted in that very frame, in the same moment as the strips beside it
     // (it used to show an old picture until the scrolling was over: a line across the sea). A computer that keeps up lets the water run on while the page moves; one that drops frames holds it still then, and it sets off again softly.
     const fresh = (more = 140) => { if (!ready || baked || gl.isContextLost()) return; const top = el.getBoundingClientRect().top; for (const c of el.children as unknown as HTMLCanvasElement[]) { const y = top + Number(c.dataset.top); if (y < innerHeight + more && y + Number(c.dataset.h) > -more && c.dataset.at !== String(now)) paint(c); } };
+    let fill = 0; const rest = () => { const c = ([...el.children] as HTMLCanvasElement[]).find((c) => !c.dataset.at); if (dead || !c) return; if (performance.now() - moved > 200) paint(c); fill = window.setTimeout(rest, 120); };
     const tick = (ms: number) => { raf = requestAnimationFrame(tick); const gap = ms - prev, d = ms - last, move = performance.now() - moved < 160; prev = ms;
       if (move && keeps && gap < 400) { rolled++; if (gap > 25) late++; if (rolled >= 30) { if (late > 7) keeps = false; rolled = late = 0; } }
       if (move && !keeps) { sped = 0; last = ms; return; } if (d < 30) return; last = ms; sped += (1 - sped) * .09; now += Math.min(d, 60) / 1000 * sped; fresh(8);
@@ -94,7 +99,7 @@ function flow(el: HTMLDivElement): (() => void) | undefined {
         [...el.children].forEach((c, i) => { const s = c as HTMLCanvasElement; const y = i ? LEAD + (i - 1) * STRIP : 0, tall = i ? Math.min(STRIP, H - y) : LEAD, more = y + tall < H - tail - 280 ? 1 : 0; s.dataset.top = String(y); s.dataset.h = String(tall + more); s.style.top = y + "px"; s.style.height = tall + more + "px"; // one line over the next strip: a phone's pixels do not fall on whole lines
           if (!baked) io.observe(s); });
         if (baked) { if (!phone()) [...el.children].slice(0, 2).forEach((c, i) => { const b = c.cloneNode() as HTMLCanvasElement; b.dataset.b = String(i + 1); el.append(b); }); el.prepend(...old); }
-        all(true); } // every strip once, so none is blank when it scrolls in
+        if (baked) all(true); else { for (const c of el.children as unknown as HTMLCanvasElement[]) delete c.dataset.at; fresh(); clearTimeout(fill); fill = window.setTimeout(rest, 400); } } // what is in sight at once, the others one by one while nothing else goes on: all twelve in one go held the opening up
       all();
     };
     const ask = () => { if (!still) still = requestAnimationFrame(lay); }, ro = new ResizeObserver(ask);
@@ -102,5 +107,5 @@ function flow(el: HTMLDivElement): (() => void) | undefined {
     im.decode().then(() => { if (dead) return; gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); ready = true; now = seaTime(); ro.observe(host); host.querySelectorAll("[data-float]").forEach((b) => ro.observe(b)); lay(); sync(); if (!baked) told(); }).catch(told);
     if (!baked) host.addEventListener("scroll", ask, { capture: true, passive: true }); // the row of camps slides sideways on a phone: its foam goes with it
     document.addEventListener("visibilitychange", sync);
-    return () => { dead = true; cancelAnimationFrame(bake); removeEventListener("scroll", roll); removeEventListener("scroll", slide); removeEventListener("hh:opening", open); cancelAnimationFrame(raf); cancelAnimationFrame(still); ro.disconnect(); io.disconnect(); host.removeEventListener("scroll", ask, true); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
+    return () => { dead = true; cancelAnimationFrame(bake); clearTimeout(fill); removeEventListener("scroll", roll); removeEventListener("scroll", slide); removeEventListener("hh:opening", open); cancelAnimationFrame(raf); cancelAnimationFrame(still); ro.disconnect(); io.disconnect(); host.removeEventListener("scroll", ask, true); document.removeEventListener("visibilitychange", sync); el.replaceChildren(); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
 }

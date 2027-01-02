@@ -14,7 +14,7 @@ const ROUTES: Record<string, string> = { home: "/", courses: "/routes/", activit
 let started = false;
 
 // `current`: on a shell page, the nav link to mark as this page ("nv-c" Hams Route, "nv-w" ผลงาน, …).
-// `lean`: only the header and the footer, none of the old page behind them and none of its 47 scripts (home, 1 ม.ค.: 4,500 hidden elements and a dozen scroll handlers made the phone stick).
+// `lean`: only the header and the footer, with the few rules of the old stylesheet they need (lean.css and lean.html: dev/builds/lean.mjs), none of the old page behind them and none of its 47 scripts (home, 1 ม.ค.: 4,500 hidden elements and a dozen scroll handlers made the phone stick).
 // `move`: legacy parts to put somewhere else before the old scripts run: [what, "into" | "after", where].
 type Move = [string, "into" | "after", string];
 export function LegacyRuntime({ view, hide = [], current = "nv-c", move = [], lean = false }: { view: keyof typeof ROUTES | "shell"; hide?: string[]; current?: string; move?: Move[]; lean?: boolean }) {
@@ -49,17 +49,17 @@ export function LegacyRuntime({ view, hide = [], current = "nv-c", move = [], le
       });
 
     (async () => {
-      const bodyP = fetch(`${BASE}/legacy/body.html`).then((r) => r.text());
+      const bodyP = fetch(`${BASE}/legacy/${lean ? "lean" : "body"}.html`).then((r) => r.text());
       const manifest: { fonts: string[]; scripts: string[] } = await (await fetch(`${BASE}/legacy/manifest.json`)).json();
       if (!shell) manifest.fonts.forEach((f) => load("link", f)); // the React pages already carry these fonts themselves
       await new Promise<void>((done) => {
         const st = document.createElement("style");
-        st.textContent = `@import url("${BASE}/legacy/legacy.css") layer(legacy);`;
+        st.textContent = `@import url("${BASE}/legacy/${lean ? "lean" : "legacy"}.css") layer(legacy);`;
         st.onload = st.onerror = () => done();
         document.head.appendChild(st);
         setTimeout(done, 4000);
       });
-      const html = lean ? (await bodyP).replace(/<main id="main">[\s\S]*<\/main>/, "") : await bodyP;
+      const html = await bodyP;
       if (cancelled) return;
       if (!shell) history.replaceState(history.state, "", location.pathname + location.search + "#" + view);
       el.innerHTML = html;
@@ -182,6 +182,9 @@ export function LegacyRuntime({ view, hide = [], current = "nv-c", move = [], le
 
   return (
     <>
+      <link rel="preload" href={`${BASE}/legacy/${lean ? "lean" : "legacy"}.css`} as="style" />
+      <link rel="preload" href={`${BASE}/legacy/${lean ? "lean" : "body"}.html`} as="fetch" crossOrigin="anonymous" />
+      <link rel="preload" href={`${BASE}/legacy/manifest.json`} as="fetch" crossOrigin="anonymous" />
       <style>{`.lg-box #hhL{display:none!important}html[data-nx-view=other] .nx-home{display:none!important}${shell ? ".lg-box #main{display:none!important}" : ""}${hide.map((h) => `.lg-box ${h}{display:none!important}`).join("")}`}</style>
       <div ref={box} className="lg-box" />
     </>

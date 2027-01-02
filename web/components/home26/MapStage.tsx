@@ -119,16 +119,18 @@ html[data-embed][data-theme] body :is(.province-back-pill,.discovery-back,.hh-ba
 html[data-embed][data-theme] body :is(.province-back-pill,.discovery-back,.hh-back,.map-home,.student-profile-link,.student-project-link,#no#no):active{translate:0 5px;box-shadow:0 0 0 #dd8f12!important}
 html[data-embed][data-theme] body :is(.student-profile-link,#no#no){background:#fffefa!important;box-shadow:0 5px 0 #d9c7a4!important} html[data-embed][data-theme] body :is(.student-profile-link,#no#no):active{box-shadow:none!important}
 html[data-embed][data-theme] body .competition-bubble{display:none!important}
+html[data-embed][data-theme] body button.student-project-link:disabled{display:none!important} /* a work without a page of its own: no dead button */
+html[data-embed][data-theme] body .student-competition:is(:hover,:focus-visible)>span:not([class]) :is(strong,.student-competition__project){color:var(--ink)!important}
 @media(min-width:901px){html[data-embed][data-theme] body :is(.student-preview .student-portrait,.student-preview__name,.student-preview .hh-back,.student-preview .discovery-back){translate:0 15px!important} html[data-embed][data-theme] body .province-back-pill{translate:0 10px} html[data-embed][data-theme] body .province-back-pill:active{translate:0 15px} html[data-embed][data-theme] body .student-preview .discovery-back:active,html[data-embed][data-theme] body .student-preview .hh-back:active{translate:0 20px}} /* clear of the torn top */
 html[data-embed][data-theme] body :is(.map-home,#no#no){bottom:calc(26px + var(--below,0px))!important;padding:14px 22px!important;font-size:18px!important} /* --below: how much of the map lies under the edge of the screen */
 html[data-embed][data-theme] body .student-preview__name{background:none!important;box-shadow:none!important} html[data-embed][data-theme] body .student-preview__nickname{color:var(--ink)!important;font-family:"IBM Plex Sans Thai",sans-serif!important} html[data-embed][data-theme] body .student-preview__nickname::before{content:"น้อง"}
 html[data-embed][data-theme] body :is(.competition-list>h3,.competition-list>.discovery-muted){display:none!important}
 html[data-embed][data-theme] body .competition-list ul{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px;padding:6px 2px 14px!important;margin:0!important}
 html[data-embed][data-theme] body .competition-list li{margin:0!important} html[data-embed][data-theme] body .competition-list li:first-child{grid-column:1/-1}
-html[data-embed][data-theme] body .student-competition>span:first-of-type{position:relative;z-index:1;display:flex!important;flex-direction:column-reverse;justify-content:flex-end;gap:1px;padding:10px 14px 13px;background:inherit}
+html[data-embed][data-theme] body .student-competition>span:not([class]){position:relative;z-index:1;display:flex!important;flex-direction:column-reverse;justify-content:flex-end;gap:1px;padding:10px 14px 13px;background:inherit}
 html[data-embed][data-theme] body .student-competition strong{color:#5f4f40!important;font:500 15px/1.4 "IBM Plex Sans Thai",sans-serif!important;letter-spacing:0!important} html[data-embed][data-theme] body .student-competition .student-competition__project{margin:0!important;color:var(--ink)!important;font:700 19px/1.3 "IBM Plex Sans Thai",sans-serif!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 html[data-embed][data-theme] body li:first-child .student-competition__project{font-size:25px!important}
-html[data-embed][data-theme] body :is(.student-competition__arrow,.competition-featured){display:none!important}
+html[data-embed][data-theme] body :is(.student-competition__arrow,.student-competition__bg,.competition-featured){display:none!important}
 html[data-embed][data-theme] body .student-preview__project-heading{display:flex;flex-direction:column-reverse} html[data-embed][data-theme] body .student-preview__project-heading h3{color:#6b5a48!important;font:500 17px/1.4 "IBM Plex Sans Thai",sans-serif!important;letter-spacing:0!important} html[data-embed][data-theme] body .student-preview__project-heading h4{color:var(--ink)!important;font:700 30px/1.25 "IBM Plex Sans Thai",sans-serif!important}
 html[data-embed][data-theme] body .presentation-media{border:3px solid var(--ink)!important;border-radius:0!important;background:var(--pic,none) center/cover #2b2358!important;box-sizing:border-box}
 html[data-embed][data-theme] body .competition-presentation[data-pic] .presentation-unavailable{visibility:hidden}
@@ -277,10 +279,10 @@ export function MapStage() {
       };
       const aim = () => { if (!box.hasAttribute("data-pins")) return; if (hot && !hot.isConnected) hot = null; const up = provs(hot); land.forEach((l, c) => { l.goal = tall(l.kids) + (up.has(c) ? 9 : 0); }); if (!spring) { last = performance.now(); spring = requestAnimationFrame(move); } };
       // Once the works stand, a phone's map is a picture: it is drawn again only while a finger uses it and three seconds after (owner, 2 ม.ค.: "แล็คมาก"; its little scenes used to keep it drawing).
-      // Any screen: nothing is drawn while the page itself moves. The number is how long the map may sleep before it asks again.
+      // A computer nobody touches the map on draws it 30 times a second instead of 60 (its little scenes look the same). Any screen: nothing is drawn while the page itself moves. The number is how long the map may sleep before it asks again.
       const coarse = matchMedia("(pointer: coarse)").matches; let moved = 0, used = -9999;
       { const use = () => { used = performance.now(); }; ["pointerdown", "pointermove", "wheel"].forEach((e) => doc.addEventListener(e, use, { passive: true, capture: true })); const roll = () => { moved = performance.now(); }; window.addEventListener("scroll", roll, { passive: true }); unroll = () => window.removeEventListener("scroll", roll);
-        let drawn = 0; hook.rest = (t) => { const now = performance.now(); if (now - moved < 180) return 120; if (!coarse) return false; if (now - used > 3000) return 3000; if (t - drawn < 60) return true; drawn = t; return false; }; }
+        let drawn = 0; hook.rest = (t) => { const now = performance.now(); if (now - moved < 180) return 120; if (!coarse) { if (!spring && now - used > 2500 && t - drawn < 30) return true; drawn = t; return false; } if (now - used > 3000) return 3000; if (t - drawn < 60) return true; drawn = t; return false; }; }
       hook.controls.maxZoom = 14; hook.near = canvas.clientWidth < 700 ? 38 : 28;
       hook.paint = (all) => {
         const k = px(), lit = provs(hot && hot.isConnected ? hot : null), chosen = canvas.dataset.selectedProvince;
@@ -423,7 +425,7 @@ export function MapStage() {
 
       };
       // the lists beside the map are the map's own; each of their rows is told which work it is for, and shows it (PANEL_CSS)
-      const pinOf = (k: Kid) => PINS.find((p) => p.prov === k.province && p.by === k.nickname), picOf = (k: Kid, w?: Work | null) => { const p = pinOf(k); return p && (!w || w.title === k.featuredProject?.title) ? mid(p) : OWN[w?.title.trim() ?? ""] ?? w?.thumbnailUrl ?? ""; };
+      const pinOf = (k: Kid) => PINS.find((p) => p.prov === k.province && p.by === k.nickname), picOf = (k: Kid, w?: Work | null) => { const p = pinOf(k); return p && (!w || w.title === k.featuredProject?.title) ? mid(p) : Object.entries(OWN).find(([t]) => w?.title.trim().startsWith(t))?.[1] ?? w?.thumbnailUrl ?? ""; };
       const mark = (b: HTMLElement, pic: string) => { if (b.dataset.pic === pic || !pic) return; b.dataset.pic = pic; b.style.setProperty("--pic", `url("${pic}")`); if (/^https/.test(pic)) { const t = new Image(); t.onerror = () => { delete b.dataset.pic; }; t.src = pic; } }; // a picture that cannot be fetched: the student's own stands there
       // and where there is a film of it, it plays by itself (owner, 3 ม.ค.: "ให้เล่นคลิปอัตโนมัติด้วยถ้ามี")
       const filmOf = (k: Kid, w: Work) => (w.title === k.featuredProject?.title ? pinOf(k)?.clip : undefined);
