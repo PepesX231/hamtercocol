@@ -11,9 +11,10 @@ import { still as picture, swap, touch } from "./still";
 // It starts LEAD above its own place: its waves run up on the exam sheet of the first screen, wet it, and run round the students who come out of it, so the two have no line between them.
 const STRIP = 360, MAX = 4, LEAD = 190;
 const FRAG = `#version 300 es
-precision highp float; out vec4 o; uniform sampler2D tx; uniform vec2 r,at; uniform float k,T,L,H,tide; uniform vec4 box[${MAX}]; uniform float rad;
+precision highp float; out vec4 o; uniform sampler2D tx; uniform vec2 r,at; uniform float k,T,L,H,tide; uniform vec4 box[${MAX}]; uniform vec2 lean[${MAX}]; uniform float rad;
 ${SEA}
 float rb(vec2 p,vec2 b,float q){ vec2 a=abs(p)-b+q; return length(max(a,0.))+min(max(a.x,a.y),0.)-q; }
+float card(vec2 v,vec4 b,vec2 s){ float t=clamp(v.y/b.w*.5+.5,0.,1.), l=s.x*(1.-t), m=s.y*t; return rb(vec2(v.x+(m-l)*.5,v.y),vec2(b.z-(l+m)*.5,b.w),min(rad,b.w*.3)); } // a card whose left or right side leans (Camps.tsx)
 float soft4(vec2 p,float l,float w){ return (texture(tx,p-vec2(w*1.5,0.),l).g+texture(tx,p-vec2(w*.5,0.),l).g+texture(tx,p+vec2(w*.5,0.),l).g+texture(tx,p+vec2(w*1.5,0.),l).g)*.25; } // smooth, without the corners of one stretched texel
 // a shore: three waves run up over the land one after another, stretch into tongues, and slide back. Each leaves it wet for a while.
 vec4 shore(vec2 px,float y,vec3 c,float tide,float seed,float soak){
@@ -32,10 +33,10 @@ void main(){ vec2 px=vec2(gl_FragCoord.x,r.y-gl_FragCoord.y)/k+at; float deep=sm
     float W=r.x/k, u=px.x/W*max(1.,W/620.), g=(T-40.)*.22, far=min(300.,W*.5-box[0].z+30.);
     q=max(1.1,1.5/k); e=box[0].w-box[0].y+21.-51.*smoothstep(-box[0].z*.55,far,abs(px.x-box[0].x)-box[0].z)+4.5*sin(u*5.1+2.3+g)+2.2*sin(u*11.3+.6-g*1.4)+.9*sin(u*19.7+1.1+g*2.)+1.2*sin(g*2.6); d=e+px.y; w=2.2+2.6*textureLod(tx,px*.006+3.,max(0.,log2(3.072/k)+2.2)).g;
     if(L<T+.1) back=vec4(.03,.10,.20,1.)*.22*exp(min(d,0.)/9.)*smoothstep(4.,-1.,d); if(d<-q) { o=back; return; } } // the wave's shade on the table behind it
-  for(int i=0;i<${MAX};i++) if(box[i].z>0.&&rb(px-box[i].xy,box[i].zw,min(rad,box[i].w*.3))<-18.){ o=vec4(.05,.36,.62,1.); return; } // under a card nobody sees the sea: not worked out
-  for(int i=0;i<${MAX};i++){ if(box[i].z<=0.)continue; vec2 v=px-box[i].xy; float d=rb(v,box[i].zw,min(rad,box[i].w*.3)); if(d>80.)continue; float a=atan(v.y/box[i].w,v.x/box[i].z), n=textureLod(tx,px*.0011+T*.012,max(0.,log2(.5632/k)+2.2)).g-.42, w1=i==0?4.6+1.5*sin(px.x*.047+T*1.1)+1.3*sin(px.y*.071-px.x*.021-T*.8):4.+12.*n+2.*sin(a*14.+T*1.6), f=d-w1;
+  for(int i=0;i<${MAX};i++) if(box[i].z>0.&&card(px-box[i].xy,box[i],lean[i])<-18.){ o=vec4(.05,.36,.62,1.); return; } // under a card nobody sees the sea: not worked out
+  for(int i=0;i<${MAX};i++){ if(box[i].z<=0.)continue; vec2 v=px-box[i].xy; float d=card(v,box[i],lean[i]); if(d>80.)continue; float a=atan(v.y/box[i].w,v.x/box[i].z), n=textureLod(tx,px*.0011+T*.012,max(0.,log2(.5632/k)+2.2)).g-.42, w1=i==0?4.6+1.5*sin(px.x*.047+T*1.1)+1.3*sin(px.y*.071-px.x*.021-T*.8):4.+12.*n+2.*sin(a*14.+T*1.6), f=d-w1;
     foam=max(foam,smoothstep(1.4,-1.4,f)); float b=20.+9.*sin(T*.7+a*3.)+16.*n; foam=max(foam,.55*smoothstep(2.6+4.*n,.6,abs(d-b))*smoothstep(-.02,.06,n+.05*sin(a*9.-T)));
-    sh=max(sh,smoothstep(46.,-10.,rb(v-vec2(10.,20.),box[i].zw,min(rad,box[i].w*.3)))*.5); }
+    sh=max(sh,smoothstep(46.,-10.,card(v-vec2(10.,20.),box[i],lean[i]))*.5); }
   vec3 c=sea(tx,px,L,deep); if(px.y<240.) { // the first screen's water: clear and light where it is shallow, deeper blue further out, with the sun glittering on it. No drawn swells (owner, 1 ม.ค.: "ไม่ใช่แบบนั้น แค่ให้ดูสวยๆ")
     float fade=smoothstep(240.,120.,px.y), net=seaLit(tx,px/150.+3.7,T*1.15); c=mix(c,vec3(.36,.84,.97),.50*smoothstep(62.,-34.,px.y)); c=mix(c,vec3(.03,.42,.78),.30*smoothstep(0.,110.,px.y)*fade);
     c+=vec3(.50,.58,.52)*min(pow(net,2.6)*.42,.30)*fade; c=mix(c,min(c,vec3(.80,.97,1.)),fade); vec2 g=px/15.+vec2(0.,T*.05), id=floor(g), h=fract(sin(vec2(dot(id,vec2(127.1,311.7)),dot(id,vec2(269.5,183.3))))*43758.5453), v=(fract(g)-.25-.5*h)*15.; // one small glint in some of the squares, each in its own time
@@ -60,7 +61,7 @@ function flow(el: HTMLDivElement): (() => void) | undefined {
     gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return;
     gl.useProgram(pr); gl.enable(gl.SCISSOR_TEST); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const a = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    const at = (n: string) => gl.getUniformLocation(pr, n), U = { r: at("r"), k: at("k"), at: at("at"), T: at("T"), L: at("L"), H: at("H"), tide: at("tide"), box: at("box"), rad: at("rad") };
+    const at = (n: string) => gl.getUniformLocation(pr, n), U = { r: at("r"), k: at("k"), at: at("at"), T: at("T"), L: at("L"), H: at("H"), tide: at("tide"), box: at("box"), lean: at("lean"), rad: at("rad") };
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, tex = gl.createTexture(), im = new Image();
     let W = 0, H = 0, tail = 0, now = 0, raf = 0, last = 0, ready = false, dead = false, soft = 1, slow = 0, n = 0, still = 0; const seen = new Set<HTMLCanvasElement>(); let said = false; const told = () => { if (!said) { said = true; el.dataset.up = ""; dispatchEvent(new Event("hh:sea")); } }; // the loader waits for it (Premiere.tsx)
     // A touch screen never runs the sea live: every strip is painted once and becomes a picture (still.ts). The first two, the water in sight of the first screen, are painted twice, with the light in two places, and the second comes and goes over the first (premiere.css).
@@ -89,11 +90,12 @@ function flow(el: HTMLDivElement): (() => void) | undefined {
     const sync = () => { const go = !baked && ready && !(document.getElementById("hhL") && !opened) && seen.size > 0 && !document.hidden && !calm; if (go && !raf) { last = prev = performance.now(); raf = requestAnimationFrame(tick); } else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; } if (!go) all(); };
     const io = new IntersectionObserver((es) => { es.forEach((e) => { const c = e.target as HTMLCanvasElement; if (e.isIntersecting) seen.add(c); else seen.delete(c); }); sync(); }, { rootMargin: "8px 0px" });
     const lay = () => {
-      still = 0; const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; const o = el.getBoundingClientRect(), f = new Float32Array(MAX * 4);
+      still = 0; const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; const o = el.getBoundingClientRect(), f = new Float32Array(MAX * 4), lean = new Float32Array(MAX * 2);
       [...document.querySelectorAll(".hs-want"), ...host.querySelectorAll(baked ? ".hh-live-banner" : "[data-float]")].forEach((b, i) => { if (i >= MAX) return; const t = b as HTMLElement; let r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
         if (t.className === "hs-want") { r = t.offsetParent!.getBoundingClientRect(); x = r.left + t.offsetLeft + t.offsetWidth / 2; y = r.top + t.offsetTop + t.offsetHeight / 2; } // where the button rests, not where it happens to be while it comes in or is pointed at: the water stayed 24px too low for some (1 ม.ค.)
-        f.set([x - o.left - w / 2, y - o.top - LEAD, t.offsetWidth / 2, t.offsetHeight / 2], i * 4); });
-      gl.uniform4fv(U.box, f); gl.uniform1f(U.rad, w < 700 ? 24 : 34);
+        let hh = t.offsetHeight / 2; const s = (t.dataset.float || "0 0").split(" ").map(Number); if (w >= 700) lean.set(s.map((v) => v * t.offsetWidth), i * 2); else if (s[0] + s[1]) { hh *= .83; y += (s[0] ? .17 : -.17) * t.offsetHeight / 2; } // in a narrow window the leaning side is above or below: its foam stays under the card
+        f.set([x - o.left - w / 2, y - o.top - LEAD, t.offsetWidth / 2, hh], i * 4); });
+      gl.uniform4fv(U.box, f); gl.uniform2fv(U.lean, lean); gl.uniform1f(U.rad, w < 700 ? 24 : 34);
       if (w !== W || h !== H) { W = w; H = h; tail = h - LEAD - host.clientHeight; el.dataset.on = ""; io.disconnect(); seen.clear(); const m = 1 + Math.ceil((H - LEAD) / STRIP); // the first strip is only the lead, so nothing more is drawn while the first screen stands still
         if (baked) { old.push(...[...el.children].filter((c) => c.tagName === "IMG")); old.forEach((o) => o.remove()); el.querySelectorAll("canvas[data-b]").forEach((b) => b.remove()); } while (el.children.length > m) el.lastChild!.remove(); while (el.children.length < m) el.append(document.createElement("canvas"));
         [...el.children].forEach((c, i) => { const s = c as HTMLCanvasElement; const y = i ? LEAD + (i - 1) * STRIP : 0, tall = i ? Math.min(STRIP, H - y) : LEAD, more = y + tall < H - tail - 280 ? 1 : 0; s.dataset.top = String(y); s.dataset.h = String(tall + more); s.style.top = y + "px"; s.style.height = tall + more + "px"; // one line over the next strip: a phone's pixels do not fall on whole lines

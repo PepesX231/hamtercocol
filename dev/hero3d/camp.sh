@@ -1,5 +1,5 @@
 #!/bin/bash
-# The film of the camp banner (Camps.tsx; owner, 3 ม.ค.: the first one "ขยับแค่ยกมือขึ้นลง", then two equal boxes felt strange): two trailers of games by our own students in one picture, cut in two by the stroke of a sword, behind two words that never move. poster/film.py has the scenes, poster/duo.py puts them together.
+# The film of the camp banner (Camps.tsx; owner, 3 ม.ค.: the first one "ขยับแค่ยกมือขึ้นลง", then two equal boxes felt strange): two trailers of games by our own students side by side in one film, behind two words that never move; Camps.tsx cuts two leaning cards out of it. poster/film.py has the scenes, poster/duo.py puts them together.
 # Writes web/public/home26/camp/duo{,-m}.{mp4,webp}: wide from 700px, tall below. The first and the last picture of a film are the still one.
 # camp.sh <hero.mp4 of hamsterhub.co/pob-site/img/v> <realesr-general-x4v3.pth of github.com/xinntao/Real-ESRGAN v0.2.5.0> ; about 25 minutes, nearly all of it making 200 pictures sharper. pip: onnx onnxruntime opencv-python-headless numpy
 # The words: poster/word.js (needs the built site on :8791 for its font) makes poster/word-*.png. hero-f.png, hero-s.png: the two heroes cut out by rembg (birefnet-general-lite).

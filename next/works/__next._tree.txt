@@ -15,4 +15,4 @@
 :HL["/hamtercocol/next/_next/static/media/fe99e0d97b1bdacf-s.p.2chmmw5jncpj5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"works","h":64,"c":"$Q2"}]]
-0:{"b":"eLUeYb_pQUpBRz7c7pktw","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"CW6HfQpOWy-aLVWK2kRME","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

@@ -473,10 +473,10 @@ body:has(main.hh-edition) footer .flegal {padding-top:20px;font-size:14px}
 .hh-offers .hh-clock :is(b,span),.hh-offers .hh-clock .hh-kids,.hh-edition .hh-offers #h26-courses > h2 {color:#fff;font-family:var(--head);text-shadow:var(--outline)}
 .hh-offers .hh-clock em {text-shadow:none}
 .hh-offers .hh-clock strong {background:var(--edge);text-shadow:none}
-.h26-home.hh-edition .hh-offers :is(.hh-live-banner,.hh-live-slide,.hh-camps) {clip-path:inset(0 round 34px);box-shadow:none}
+.h26-home.hh-edition .hh-offers :is(.hh-live-banner,.hh-live-slide) {clip-path:inset(0 round 34px);box-shadow:none}
 .hh-offers a:focus-visible {outline-color:#fff!important}
 .hh-land {--over:0px;padding-top:var(--shore)}
-@media(max-width:700px) {.h26-home.hh-edition .hh-offers :is(.hh-live-banner,.hh-live-slide,.hh-camps) {clip-path:inset(0 round 24px)}}
+@media(max-width:700px) {.h26-home.hh-edition .hh-offers :is(.hh-live-banner,.hh-live-slide) {clip-path:inset(0 round 24px)}}
 /* (clip-path, not border-radius: the shared old style sheet sets every radius on the site back to 0) */
 .hh-offers .hh-clock span {text-shadow:none;font-weight:500}
 .hh-offers .hh-clock :is(b,.hh-kids) {font-weight:500!important}
@@ -801,27 +801,27 @@ html.hh-phone .hs-kids {clip-path:inset(0);transition:clip-path .22s} html.hh-ph
 @media(max-width:860px) {.hl {--tall:min(104vw,56svh,560px);--slim:calc(var(--tall)*.225);--wide:calc(var(--tall)*.52);--gap:4px} .hl-p:not([aria-current]) .hl-seal {scale:.5;translate:0 6%} .hl-p:not([aria-current]) .hl-who {scale:.76;translate:0 -4%} .hl-p:not([aria-current]) .hl-say b {font-size:calc(var(--tall)*.064)}}
 @media(prefers-reduced-motion:reduce) {.hl-p,.hl-in * {transition:none!important;animation:none!important}}
 
-/* The two camps (Camps.tsx; owner, 3 ม.ค. 22:50: two boxes of the same size felt strange): ONE picture, cut in two by the stroke of a sword. --at: how far down / across the cut runs at its two ends, the same numbers as in dev/hero3d/poster/duo.py.
-   The sides are two links over one film; everything in them grows with the picture (cqw). Under 700px the cut lies and the sides stand one above the other */
-.hh-camps {position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;width:min(100vw - 36px,480px);aspect-ratio:712/1068;margin:22px auto 0;background:#1a123c;pointer-events:auto}
-.hh-camps > :is(picture,video),.hh-camps img {position:absolute;inset:0;z-index:-1;display:block;width:100%;height:100%;object-fit:cover}
-.h26 .hh-camp {position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:0 5.2cqw;color:#fff;text-align:left;-webkit-tap-highlight-color:transparent}
-.h26 .hh-camp-game {clip-path:polygon(0 0,100% 0,100% 45.5%,0 54.5%);padding-top:28.4cqw} .h26 .hh-camp-rbx {clip-path:polygon(0 54.5%,100% 45.5%,100% 100%,0 100%);align-items:flex-end;text-align:right;padding-top:102.6cqw}
+/* The two camps (Camps.tsx; owner, 4 ม.ค.: "ให้มันแยกกันดีกว่า"): two cards that lean towards each other, water between them, cut out of one film. Their shapes come from Camps.tsx (--duo-*); everything in them grows with the pair (cqw).
+   Under 700px they stand one above the other */
+.hh-camps {position:relative;isolation:isolate;container-type:inline-size;width:min(100vw - 36px,480px);aspect-ratio:712/1068;margin:22px auto 0;pointer-events:auto}
+.hh-duo {position:absolute;inset:0;z-index:-1;clip-path:var(--duo-t);background:#1a123c} .hh-duo :is(img,video) {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.h26 .hh-camp {position:absolute;left:0;width:100%;height:53.2%;display:flex;flex-direction:column;align-items:flex-start;padding:0 5.2cqw;color:#fff;text-align:left;-webkit-tap-highlight-color:transparent}
+.h26 .hh-camp-game {top:0;clip-path:var(--duo-t-game);padding-top:27.6cqw} .h26 .hh-camp-rbx {top:46.8%;clip-path:var(--duo-t-rbx);align-items:flex-end;text-align:right;padding-top:34.2cqw}
 .hh-camp::before {content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#140c2e;opacity:0;transition:opacity .3s}
 .h26 .hh-camp small {display:none}
 .h26 .hh-camp h3 {margin:0;font:600 6cqw/1.3 var(--head)} .hh-camp h3 b {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .h26 .hh-camp p {margin:0;font:500 max(14px,3.9cqw)/1.5 var(--font-display)} .h26 .hh-camp-price {display:flex;flex-direction:column;font-weight:400!important}
 .hh-camp-out {position:absolute;display:flex;align-items:center;gap:.9em} .hh-camp-out svg {fill:none;stroke:currentColor}
-.hh-camp-game .hh-camp-out {left:5.2cqw;top:58cqw} .hh-camp-rbx .hh-camp-out {right:5.2cqw;bottom:7cqw}
+.hh-camp-game .hh-camp-out {left:5.2cqw;top:57cqw} .hh-camp-rbx .hh-camp-out {right:5.2cqw;bottom:7cqw}
 @media(min-width:700px) {
  .hh-camps {width:var(--wrap);aspect-ratio:1920/780;margin-top:clamp(20px,2vw,30px)}
- .h26 .hh-camp {padding-inline:2.8cqw}
- .h26 .hh-camp-game {clip-path:polygon(0 0,54.5% 0,45.5% 100%,0 100%);padding-top:2.5cqw} .h26 .hh-camp-rbx {clip-path:polygon(54.5% 0,100% 0,100% 100%,45.5% 100%);padding-top:2.5cqw}
- .hh-camp-game::before {background:linear-gradient(90deg,#140c2e 62%,transparent 98%);inset:0 50% 0 0} .hh-camp-rbx::before {background:linear-gradient(270deg,#140c2e 62%,transparent 98%);inset:0 0 0 50%}
+ .hh-duo {clip-path:var(--duo-w)}
+ .h26 .hh-camp {top:0;width:53%;height:100%;padding-inline:2.8cqw}
+ .h26 .hh-camp-game {clip-path:var(--duo-w-game);padding-top:2.5cqw} .h26 .hh-camp-rbx {left:47%;clip-path:var(--duo-w-rbx);padding-top:2.5cqw}
  .h26 .hh-camp small {display:block;font:600 max(13px,1.3cqw)/1.4 var(--font-display)} .hh-camp-game small {color:#ffd08a} .hh-camp-rbx small {color:#8fe3ff}
  .h26 .hh-camp h3 {margin-top:max(9.9cqw,13.6cqw - max(13px,1.3cqw)*1.4 - 1cqw);font-size:max(19px,2.5cqw)}
  .h26 .hh-camp p {font-size:max(14px,1.45cqw)} .h26 .hh-camp-price {flex-direction:row;gap:.5em}
  .hh-edition .hh-camp .hh-camp-out {font-size:max(15px,1.4cqw);padding:.62em .95em} .hh-camp-game .hh-camp-out {left:2.8cqw;top:auto;bottom:3.2cqw} .hh-camp-rbx .hh-camp-out {right:2.8cqw;bottom:3.2cqw}
 }
-@media(hover:hover) {.hh-camps:has(.hh-camp-game:hover) .hh-camp-rbx::before,.hh-camps:has(.hh-camp-rbx:hover) .hh-camp-game::before {opacity:.62}}
+@media(hover:hover) {.hh-camps:has(.hh-camp-game:hover) .hh-camp-rbx::before,.hh-camps:has(.hh-camp-rbx:hover) .hh-camp-game::before {opacity:.5}}
 .hh-camp:focus-visible {outline:0} .hh-camp:focus-visible .hh-camp-out {outline:4px solid #fff;outline-offset:3px}
