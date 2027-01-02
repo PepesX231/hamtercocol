@@ -932,13 +932,13 @@ html.hh-phone .hs-kids {clip-path:inset(0);transition:clip-path .22s} html.hh-ph
 /* the last button carries the plain arrow of all the others (3 ม.ค.: the dark square in it was the only one left) */
 .hh-edition .h26-fin button.h26-btn svg {padding:0;width:1.15em;height:1.15em;background:none;color:inherit}
 
-/* the last words are made of the light (owner, 3 ม.ค.: "แสงศักดิ์สิทธิ์จากแสงแดด ต่อเนื่องกับแสง ไม่มีขอบตัด เป็นเนื้อเดียวกัน"; the Thai line is gone): one line in the sky, white where the sun is near and gold further out, added to what lies under it; the beams through it are drawn by beam.ts */
+/* the last words (owner, 3 ม.ค.: light from the sun, one with it; เก้น the same evening: "อ่านยากชิบ"): first they are read: large, plain, near white, on a soft shade; the beams start behind them and are seen round them (beam.ts) */
 .h26-fin .h26-sunat {top:45%}
-.h26-home .h26-fin .h26-en {left:0;right:0;top:13.5%;margin:0;pointer-events:none;text-align:center;white-space:nowrap;font:600 min(4.7vw,9.5svh)/1.3 var(--head);letter-spacing:.15em;text-indent:.15em;color:#0000;background:radial-gradient(52vw 30vw at 50% 270%,#fffdf2 28%,#ffe9ac 58%,#ffbe62 96%);-webkit-background-clip:text;background-clip:text;mix-blend-mode:screen}
+.h26-home .h26-fin .h26-en {left:0;right:0;top:11.5%;margin:0;pointer-events:none;text-align:center;white-space:nowrap;font:600 min(6.3vw,12svh)/1.25 var(--head);letter-spacing:0;color:#fffaf0;text-shadow:0 0 .03em #2a0a02,0 0 .5em #ff8a1f59}
 .h26-en i {display:inline-block;width:0;height:0}
 .h26-fin[data-play] .h26-en {animation:h26-holy 1.7s cubic-bezier(.2,.7,.2,1) 1.7s backwards}
-@keyframes h26-holy {from {opacity:0;filter:blur(18px)} 35% {opacity:1} 75% {filter:blur(0) brightness(1.25)}}
-@media(max-width:860px) {.h26-fin .h26-sunat {top:47%} .h26-home .h26-fin .h26-en {top:7.5%;font-size:min(11.5vw,5.6svh);line-height:1.24;letter-spacing:.07em;text-indent:.07em;background-image:radial-gradient(86vw 64vw at 50% 200%,#fffdf2 30%,#ffe9ac 62%,#ffcf85)} .h26-en span {display:block}}
+@keyframes h26-holy {from {opacity:0;filter:blur(18px)} 35% {opacity:1} 75% {filter:blur(0)}}
+@media(max-width:860px) {.h26-fin .h26-sunat {top:47%} .h26-home .h26-fin .h26-en {top:8%;font-size:min(14vw,7.6svh);line-height:1.2} .h26-en span {display:block}}
 @media(prefers-reduced-motion:reduce) {.h26-fin[data-play] .h26-en {animation:none}}
 @media(max-width:1239px) {.hh-camp-game .hh-camp-price span {display:block;margin-left:0}}
 /* the torn note holds two full lines now (เก้น, 3 ม.ค.): a wider piece of paper, the words well inside it */

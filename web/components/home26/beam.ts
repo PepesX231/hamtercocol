@@ -23,7 +23,7 @@ void main(){
  float reach=max(A,1.)*1.2/z; L*=smoothstep(0.,.35,min(g,1.)*(reach+.35)-r)*(.35+.65*g)*step(.001,g); L+=P.z*exp(-r*1.3)*.5;
  L*=smoothstep(0.,.2,p.y)*smoothstep(.985,.7,p.y);
  // the English line is made of the light itself (owner, 3 ม.ค.: "แสงศักดิ์สิทธิ์จากแสงแดด"): the sun shines through its letters, and they send its rays on, away from it
- float en=texture2D(T,vec2(p.x/A,p.y)).g; L+=en*(1.1+1.5*ray)*max(0.,.84-L)*P.w*smoothstep(0.,.16,p.y);
+ vec2 en=texture2D(T,vec2(p.x/A,p.y)).rg; L+=en.g*(.45+.8*ray)*max(0.,.55-L)*P.w*smoothstep(0.,.16,p.y); L*=1.-.66*smoothstep(0.,.9,en.r)*P.w;
  // the sun itself and the first line of light do not wait for the rays
  L+=(1.-fl)*smoothstep(.004,-.004,length(q-vec2(0.,P.y*R0*1.15))-R0)*smoothstep(1.,.97,P.y);
  L+=exp(-abs(d.y)*420.)*smoothstep(P.x,P.x*.15,abs(d.x))*(1.-.8*min(g,1.));

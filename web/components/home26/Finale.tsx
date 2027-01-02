@@ -28,7 +28,12 @@ export function Finale({ autoScroll: hold0 = true }: { autoScroll?: boolean }) {
         let a = t; for (let n = 0, z = step, f = fade; n < 7; n++, z *= z, f *= f) { const [b, c] = sheet(); c.globalCompositeOperation = "lighter"; c.globalAlpha = 1 / (1 + f); c.drawImage(a, 0, 0); c.globalAlpha = f / (1 + f); c.setTransform(z, 0, 0, z, X - X * z, Y - Y * z); c.drawImage(a, 0, 0); a = b; } return a; };
       const ink = () => { const [t, c] = sheet(), line = q(".h26-en"), o = el.getBoundingClientRect(), r = document.createRange(); c.scale(k, k); c.fillStyle = "#0f0"; c.font = getComputedStyle(line).font;
         line.querySelectorAll("span").forEach((w) => { const y = w.querySelector("i")!.getBoundingClientRect().bottom - o.top, n = [...w.childNodes].find((e) => e.nodeType === 3)!; [...n.textContent!].forEach((ch, i) => { r.setStart(n, i); r.setEnd(n, i + 1); c.fillText(ch, r.getBoundingClientRect().left - o.left, y); }); }); return t; };
-      const [t, c] = sheet(); c.fillStyle = "#000"; c.fillRect(0, 0, t.width, t.height); c.globalCompositeOperation = "lighter"; const w = ink(); c.drawImage(drag(w, 1.0045, .972), 0, 0); c.globalAlpha = .7; c.drawImage(drag(w, 1 / 1.006, .984), 0, 0); light?.letters(t);
+      const [t, c] = sheet(); c.fillStyle = "#000"; c.fillRect(0, 0, t.width, t.height); c.globalCompositeOperation = "lighter"; const w = ink(); c.drawImage(drag(w, 1.0045, .972), 0, 0); c.globalAlpha = .7; c.drawImage(drag(w, 1 / 1.006, .984), 0, 0); 
+      // red: a soft shade round the words, so that no beam runs bright behind a letter (เก้น, 3 ม.ค.: "อ่านยากชิบ"). Blurred by drawing it small, and large again
+      const [s, sc] = sheet(), tiny = (n: number) => { const b = document.createElement("canvas"); b.width = Math.ceil(t.width / n); b.height = Math.ceil(t.height / n); const x = b.getContext("2d")!; x.imageSmoothingQuality = "high"; return [b, x] as const; };
+      let a = w; for (const n of [3, 9, 27, 48]) { const [b, x] = tiny(n); x.drawImage(a, 0, 0, b.width, b.height); a = b; }
+      sc.imageSmoothingQuality = "high"; sc.drawImage(a, 0, 0, t.width, t.height); sc.globalCompositeOperation = "source-in"; sc.fillStyle = "#f00"; sc.fillRect(0, 0, t.width, t.height);
+      c.globalAlpha = 1; for (let i = 0; i < 3; i++) c.drawImage(s, 0, 0); light?.letters(t);
     };
     document.fonts.ready.then(() => { size = ""; wake(); });
     // while it plays the page stands still; release both directions together when the shot finishes
@@ -81,7 +86,7 @@ export function Finale({ autoScroll: hold0 = true }: { autoScroll?: boolean }) {
         <div className="h26-hero2" role="img" aria-label="แฮมสเตอร์ยืนหันหลัง ผ้าพันคอปลิว มองไปที่แสง">
           <img src={"/hamtercocol/next/home26/back.svg"} alt="" /><img src={"/hamtercocol/next/home26/back.svg"} alt="" />
         </div>
-        <p className="h26-en" role="heading" aria-level={2} lang="en" aria-label="Anyone can do anything">{["ANYONE", "CAN DO", "ANYTHING"].map((w) => <span key={w}><i />{w} </span>)}</p>
+        <p className="h26-en" role="heading" aria-level={2} lang="en" aria-label="Anyone can do anything">{["Anyone can", "do Anything"].map((w) => <span key={w}><i />{w} </span>)}</p>
         <div className="h26-go"><button type="button" className="h26-btn" onClick={()=>goTo("h26-courses", false)}>เริ่มเส้นทางของน้อง<Arrow /></button><a className="h26-btn h26-line" href={LINE_URL} target="_blank" rel="noopener">ทัก LINE</a></div>
       </section>
     </>
